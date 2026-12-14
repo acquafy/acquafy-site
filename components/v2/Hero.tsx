@@ -435,7 +435,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
                       style={ph?.[k]?.height ? phonePlaced(ph[k]) : phoneStyle(h)}
                     />
                   )}
-                  {h.screen && h.ads && <div className="absolute" style={noMask(ph?.[k]?.height ? phonePlaced(ph[k]) : phoneStyle(h))}><HeroAds quad={h.screen} ads={h.ads} /></div>}
+                  {h.screen && h.ads && <div className="absolute" style={{ ...noMask(ph?.[k]?.height ? phonePlaced(ph[k]) : phoneStyle(h)), ...adMask(h) }}><HeroAds quad={h.screen} ads={h.ads} /></div>}
                   {photoArt && k === 0 && <div className="absolute" style={{ ...noMask(ph?.[k]?.height ? phonePlaced(ph[k]) : phoneStyle(h)), left: "clamp(16px,3vw,40px)", right: "clamp(16px,3vw,40px)", width: "auto" }}>{photoArt.mobile}</div>}
                 </div>
                 {/* o bloco-base da foto (fração `frame` da largura) ocupa a coluna de 1440; as sobras aparecem em telas mais largas */}
@@ -451,7 +451,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
                   />
                 )}
                 {h.screen && h.ads && (
-                  <div className="absolute left-1/2 top-1/2 hidden max-w-none -translate-x-1/2 -translate-y-1/2 lg:block" style={{ ...deskStyle(h), height: "auto", aspectRatio: `${h.ratio ?? 2}` }}>
+                  <div className="absolute left-1/2 top-1/2 hidden max-w-none -translate-x-1/2 -translate-y-1/2 lg:block" style={{ ...deskStyle(h), height: "auto", aspectRatio: `${h.ratio ?? 2}`, ...adMask(h) }}>
                     <HeroAds quad={h.screen} ads={h.ads} />
                   </div>
                 )}
@@ -585,6 +585,13 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
       )}
     </div>
   );
+}
+
+/** Recorte do que fica na frente da tela na foto (ex.: a cabeça de quem está ao lado), no tamanho da foto. */
+function adMask(h: Slide): React.CSSProperties {
+  if (!h.screenMask) return {};
+  const m = `url(${h.screenMask})`;
+  return { maskImage: m, WebkitMaskImage: m, maskSize: "100% 100%", WebkitMaskSize: "100% 100%", maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat" };
 }
 
 /** Anúncios trocando na tela de um produto dentro da foto do banner (Neo Media): mesma projeção do bloco de cenas. */

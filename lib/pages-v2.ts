@@ -35,6 +35,8 @@ const MEDIA_PHOTO = {
   // pelo site (MediaAd, no idioma da página) cobrem o anúncio em português gravado na foto
   screen: [[0.6026, 0.2309], [0.6595, 0.2432], [0.6592, 0.4771], [0.6026, 0.4771]] as [[number, number], [number, number], [number, number], [number, number]],
   ads: ["ad:neo-media", "ad:neo-max", "ad:neo-prestige", "ad:neo-infinity"],
+  // a cabeça do homem entra na frente da tela: a máscara (mesmo enquadramento da foto) recorta o anúncio ali
+  screenMask: "/site/banners/home-media-screen-mask.png",
 };
 
 export const BANNER = {
