@@ -98,7 +98,7 @@ export function Meet({ line }: { line: Pick<Line, "meet"> }) {
         }
         className="no-scrollbar mx-auto mt-[clamp(24px,3vw,40px)] flex max-w-[1440px] snap-x snap-mandatory gap-[clamp(12px,1.2vw,18px)] overflow-x-auto px-[clamp(16px,3vw,40px)] pb-[8px] [scroll-padding-inline:clamp(16px,3vw,40px)]"
       >
-        {line.meet.cards.map((c) => (
+        {line.meet.cards.map((c, ci) => (
           <li key={c.title} className="relative aspect-[3/4] w-[72vw] shrink-0 snap-start overflow-hidden rounded-[16px] sm:w-[40vw] lg:w-[calc((min(100vw,1440px)-80px-54px)/4)]">
             {c.img && c.frame ? (
               <>
@@ -106,7 +106,7 @@ export function Meet({ line }: { line: Pick<Line, "meet"> }) {
                     produto (mesma altura e base em todos). A linha vermelha aparece só onde a foto não cobre o cartão. */}
                 <img alt="" aria-hidden src={c.img} loading="lazy" className="absolute inset-0 size-full scale-110 object-cover blur-[24px]" />
                 {c.ads?.quad
-                  ? <FramedAds img={c.img} quad={c.ads.quad} ads={c.ads.srcs} alt={c.title} style={meetFrame(c.frame)} />
+                  ? <FramedAds img={c.img} quad={c.ads.quad} ads={c.ads.srcs} alt={c.title} style={meetFrame(c.frame)} start={ci} />
                   : <img alt="" src={c.img} loading="lazy" className="absolute max-w-none outline outline-2 outline-[#ff2d2d]" style={meetFrame(c.frame)} />}
               </>
             ) : c.img && c.ads ? (

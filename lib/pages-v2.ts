@@ -570,16 +570,18 @@ export const WAAS = {
       text: "Água de qualidade para toda a família, com uma simples mensalidade.",
       offer: [
         // há outros produtos no WaaS: os valores do Neo UP são o ponto de partida
+        // página do WaaS: a mensalidade vem primeiro e em destaque; a compra fica ao lado como comparação
+        { label: "WaaS · a partir de", value: "US$ 40/mês", note: "por 36 meses", main: true },
         { label: "Compra · a partir de", value: "US$ 400" },
-        { label: "WaaS · a partir de", value: "US$ 40/mês", note: "por 36 meses" },
       ],
-      primary: { label: "Faça seu pedido", href: buy("neo-up", "neo-up") },
+      // abre o pedido já na modalidade WaaS (locação)
+      primary: { label: "Assine o WaaS", href: `${buy("neo-up", "neo-up")}&pagamento=locacao` },
       secondary: { label: "Como funciona", href: "#como-funciona" },
-      // SITE NEW V2\WAAS\WAAS - BANNER.png (9736×5476, moça bebendo água ao lado do purificador na cozinha; sem diagrama):
+      // SITE NEW V2\WAAS\WAAS - BANNER.png (9736×5476, moça bebendo água ao lado do Neo UP na cozinha; sem diagrama):
       // no computador, o bloco de 9% a 97% da largura = coluna de 1440 (texto na parede lisa, antes dos armários, em 39% da foto);
       // no celular/tablet a cena é o purificador + a moça (ação direta), da cabeça (21%) à frente da bancada (78%)
-      img: "/site/banners/waas.webp",
-      imgSm: "/site/banners/waas-sm.webp",
+      img: "/site/banners/waas.webp?v=2",
+      imgSm: "/site/banners/waas-sm.webp?v=2",
       frame: 0.88,
       frameH: 0.8,
       cx: 0.53,

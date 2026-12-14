@@ -51,7 +51,7 @@ export const T04 = {
   steps: [
     { label: "Antes", img: "/site/waas-woman-bottles-2.webp", pos: "62% 35%", alt: "Mulher carregando fardos de garrafas de água",
       title: "Cansado de carregar água toda semana?", text: "Fardos pesados, idas ao mercado e garrafas plásticas acumulando em casa." },
-    { label: "Com o WaaS", img: "/site/waas-woman-purifier-2.webp", pos: "52% 35%", alt: "Mulher bebendo água do purificador Acquafy na cozinha",
+    { label: "Com o WaaS", img: "/site/waas-woman-purifier-3.webp", pos: "52% 35%", alt: "Mulher bebendo água do purificador Acquafy na cozinha",
       title: "Então chega. Conheça o Acquafy WaaS.", text: "Água de qualidade para toda a família, com uma simples mensalidade." },
   ] as [PSStep, PSStep],
 };

@@ -33,6 +33,14 @@ export default async function Waas() {
     <Page>
       <Hero slides={W.slides} strip={W.strip} label={T("Acquafy WaaS")} />
 
+      {/* Modelos logo abaixo do banner: as fileiras da home (cada cartão com compra e mensalidade) */}
+      <section id="modelos" aria-labelledby="w-mod" className={`${wrap} ${sec} scroll-mt-[80px]`}>
+        <Head id="w-mod" title={W.models.title} text={W.models.text} />
+      </section>
+      <S03 />
+      <S05 />
+      <S06 />
+
       <Steps id="como-funciona" title={W.how.title} text={W.how.text} steps={W.how.steps} />
 
       {/* Compra ou locação: as duas modalidades lado a lado, com os valores de referência do Neo UP */}
@@ -62,14 +70,6 @@ export default async function Waas() {
           <A href={b.cta.href} className={btnBlue}>{b.cta.label}<Icon name="arrow" size={18} stroke={2} /></A>
         </div>
       </section>
-
-      {/* Modelos: as fileiras da home (cada cartão com compra e mensalidade) */}
-      <section id="modelos" aria-labelledby="w-mod" className={`${wrap} ${sec} scroll-mt-[80px]`}>
-        <Head id="w-mod" title={W.models.title} text={W.models.text} />
-      </section>
-      <S03 />
-      <S05 />
-      <S06 />
 
       {/* Condições */}
       <section id="condicoes" aria-labelledby="w-cond" className={`${wrap} ${sec} scroll-mt-[80px]`}>

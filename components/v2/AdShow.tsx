@@ -41,9 +41,10 @@ export default function AdShow({ img, rect, ads, alt }: { img: string; rect: AdR
 }
 
 /** Foto posicionada por fora (ex.: cartões de locais enquadrados pelo produto) com os anúncios trocando na tela em perspectiva. */
-export function FramedAds({ img, quad, ads, style, alt }: { img: string; quad: Quad; ads: string[]; style: React.CSSProperties; alt: string }) {
+// `start` = anúncio inicial: cartões lado a lado começam em anúncios diferentes, para nunca mostrar o mesmo ao mesmo tempo.
+export function FramedAds({ img, quad, ads, style, alt, start = 0 }: { img: string; quad: Quad; ads: string[]; style: React.CSSProperties; alt: string; start?: number }) {
   const T = useT();
-  const [i, setI] = useState(0);
+  const [i, setI] = useState(start);
   useEffect(() => {
     if (ads.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => setI((k) => k + 1), STEP_MS);

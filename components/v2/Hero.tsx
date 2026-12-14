@@ -482,9 +482,10 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
             {s.offer && (
               <dl className="mt-[16px] grid grid-cols-2 gap-[8px] sm:mt-[20px] sm:inline-flex sm:flex-wrap sm:gap-[12px]">
                 {s.offer.map((o) => (
-                  <div key={o.label} className="rounded-[12px] border border-v-line bg-white px-[12px] py-[8px] text-left sm:px-[18px] sm:py-[12px]">
-                    <dt className="text-[12px] text-v-muted sm:text-[13px]">{o.label}</dt>
-                    <dd className="font-heavy text-[18px] leading-[24px] text-v-ink sm:text-[22px] sm:leading-[28px]">{o.value}{o.note && <span className="block text-[12px] font-normal leading-[16px] text-v-muted sm:ml-[6px] sm:inline sm:text-[13px]">{o.note}</span>}</dd>
+                  // `main` = oferta em destaque (bloco azul, sem contorno); as outras ficam brancas e menores, como comparação
+                  <div key={o.label} className={`rounded-[12px] px-[12px] py-[8px] text-left sm:px-[18px] sm:py-[12px] ${o.main ? "bg-azul text-white" : "border border-v-line bg-white sm:self-end"}`}>
+                    <dt className={`text-[12px] sm:text-[13px] ${o.main ? "text-white/80" : "text-v-muted"}`}>{o.label}</dt>
+                    <dd className={`font-heavy ${o.main ? "text-[18px] leading-[24px] sm:text-[24px] sm:leading-[30px]" : "text-[16px] leading-[22px] text-v-ink sm:text-[18px] sm:leading-[24px]"}`}>{o.value}{o.note && <span className={`block text-[12px] font-normal leading-[16px] sm:ml-[6px] sm:inline sm:text-[13px] ${o.main ? "text-white/80" : "text-v-muted"}`}>{o.note}</span>}</dd>
                   </div>
                 ))}
               </dl>
