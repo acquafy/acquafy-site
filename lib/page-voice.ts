@@ -12,7 +12,17 @@ export const VOICE = {
       text: "Peça água na temperatura ideal, consulte os filtros, verifique o consumo e muito mais, tudo por voz.",
       primary: { label: "Veja em ação", href: "#video" },
       secondary: { label: "Modelos compatíveis", href: "#modelos" },
-      img: "",
+      // SITE NEW V2\VOICE\BANNER TOPO - ACQUAFY VOICE ACQUAFY VOI.png (9526×3126, moça falando com o Neo TOUCH pelo celular
+      // na cozinha): no computador, o texto fica na parede lisa à esquerda; o purificador (a partir de 47,3% da largura)
+      // fica sempre depois do fim do texto; no celular/tablet a cena é o purificador + a moça, da cabeça (11%) até 95%
+      img: "/site/banners/voice.webp",
+      imgSm: "/site/banners/voice-sm.webp",
+      frame: 0.75,
+      cx: 0.49,
+      after: 0.473,
+      light: true, // parede escura atrás do texto: texto branco no computador
+      ratio: 9526 / 3126,
+      phone: { w: 300, x: 0.62, top: 0.11, bottom: 0.95, fill: "#c3afa8" },
     },
   ] as Slide[],
   // faixa abaixo do banner: o que o Voice reúne + o status (documento v2.0)

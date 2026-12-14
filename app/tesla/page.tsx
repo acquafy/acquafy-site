@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Header from "@/components/site/Header";
 import HeroCarousel from "@/components/site/HeroCarousel";
 import CardCarousel, { type Card } from "@/components/site/CardCarousel";
@@ -7,6 +8,10 @@ import BottomBar from "@/components/site/BottomBar";
 import { BG, FAMILIES, brl, buy } from "@/lib/home";
 import { LINES } from "@/lib/home-more";
 import { linePage } from "@/lib/site";
+
+
+// página de comparação: fora dos buscadores
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 // Home anterior (padrão Tesla), mantida em /tesla para comparação (backup: BACKUPACQUAFYTESLA).
 // Home no padrão da Tesla (docs/revisao-tesla.md), com o conteúdo da home atual em versão curta (lib/home.ts, lib/home-more.ts).

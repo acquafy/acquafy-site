@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n-server";
+import { pageMeta } from "@/lib/seo";
 import Page from "@/components/v2/Page";
 import Hero from "@/components/v2/Hero";
-import DeviceMockups from "@/components/v2/DeviceMockups";
 import Icon from "@/components/v2/Icon";
 import SystemDemo from "@/components/v2/SystemDemo";
 import LanguagesMap from "@/components/v2/LanguagesMap";
@@ -14,10 +14,7 @@ import { PLATAFORMA } from "@/lib/page-plataforma";
 // Acquafy Platform no padrão da página de modelo da Tesla (InfoBlocks): blocos grandes, um assunto por bloco.
 export async function generateMetadata(): Promise<Metadata> {
   const T = await getT();
-  return {
-    title: T("Plataforma — Acquafy"),
-    description: T("Gestão global, App + AI + IoT em uma experiência integrada para mídia, parceiros, vendas e operação."),
-  };
+  return pageMeta({ title: T("Plataforma — Acquafy"), description: T("Gestão global, App + AI + IoT em uma experiência integrada para mídia, parceiros, vendas e operação."), path: "/plataforma", og: "plataforma" });
 }
 
 // cartão cinza-azulado dos InfoBlocks (fundo diferente do entorno: sem contorno)
@@ -31,7 +28,7 @@ export default async function Plataforma() {
   const P = T(PLATAFORMA);
   return (
     <Page>
-      <Hero slides={P.slides} strip={P.strip} label={T("Acquafy Platform")} photoArt={{ desk: <DeviceMockups desk />, mobile: <DeviceMockups desk={false} /> }} />
+      <Hero slides={P.slides} strip={P.strip} label={T("Acquafy Platform")} />
 
       {/* 1 · módulos da plataforma (3 × 2) */}
       <Feature id="recursos" title={P.features.title} accent={P.features.accent} text={P.features.text} items={P.features.items} cols={3}>

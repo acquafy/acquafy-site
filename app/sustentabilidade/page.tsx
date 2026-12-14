@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n-server";
+import { pageMeta } from "@/lib/seo";
 import Page from "@/components/v2/Page";
 import Hero from "@/components/v2/Hero";
 import { CtaBand } from "@/components/v2/PageBlocks";
@@ -9,10 +10,7 @@ import { SUSTENTABILIDADE } from "@/lib/page-sustentabilidade";
 // Sustentabilidade no padrão da página de modelo da Tesla: banner, blocos grandes alternados e fecho.
 export async function generateMetadata(): Promise<Metadata> {
   const T = await getT();
-  return {
-    title: T("Sustentabilidade — Acquafy"),
-    description: T("Inovação que transforma água em qualidade de vida e preserva o planeta para as futuras gerações."),
-  };
+  return pageMeta({ title: T("Sustentabilidade — Acquafy"), description: T("Inovação que transforma água em qualidade de vida e preserva o planeta para as futuras gerações."), path: "/sustentabilidade", og: "sustentabilidade" });
 }
 
 export default async function Sustentabilidade() {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n-server";
+import { pageMeta } from "@/lib/seo";
 import Page from "@/components/v2/Page";
 import Hero from "@/components/v2/Hero";
 import ParceirosScene from "@/components/v2/ParceirosScene";
@@ -16,10 +17,7 @@ import { PARCEIROS } from "@/lib/page-parceiros";
 // Programa de Parceria Global no padrão da página de modelo da Tesla (blocos de InfoBlocks).
 export async function generateMetadata(): Promise<Metadata> {
   const T = await getT();
-  return {
-    title: T("Programa de Parceria Global — Acquafy"),
-    description: T("Três níveis para crescer com a Acquafy em escala global: Silver, Gold e Platinum."),
-  };
+  return pageMeta({ title: T("Programa de Parceria Global — Acquafy"), description: T("Três níveis para crescer com a Acquafy em escala global: Silver, Gold e Platinum."), path: "/parceiros", og: "home" });
 }
 
 // cartão cinza-azulado sobre página branca: sem contorno

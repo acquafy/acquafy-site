@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n-server";
+import { pageMeta } from "@/lib/seo";
 import Page from "@/components/v2/Page";
 import Hero from "@/components/v2/Hero";
 import { Video } from "@/components/v2/HomeDoc";
 import A from "@/components/v2/A";
-import VoiceScene from "@/components/v2/VoiceScene";
 import { CtaBand } from "@/components/v2/PageBlocks";
 import { wrap } from "@/components/v2/Sections";
 import { Feature, Head, h2, lead, sec } from "@/components/v2/InfoBlocks";
@@ -16,7 +16,7 @@ import { baseColor } from "@/lib/product-colors";
 // Acquafy Voice + AI no padrão V2 (o mesmo das páginas institucionais: Hero, blocos de InfoBlocks e faixa final).
 export async function generateMetadata(): Promise<Metadata> {
   const T = await getT();
-  return { title: T("Acquafy Voice + AI — Acquafy") };
+  return pageMeta({ title: T("Acquafy Voice + AI — Acquafy"), description: T("Acquafy Voice + AI: peça água na temperatura ideal e consulte os filtros e o consumo por voz. Recurso em desenvolvimento para os modelos com painel."), path: "/voice-ai", og: "voice-ai" });
 }
 
 // fundo do produto (recorte com transparência), o mesmo dos cartões de produto da Parceria
@@ -31,7 +31,6 @@ export default async function VoiceAI() {
         slides={V.slides}
         strip={V.strip}
         label={T("Acquafy Voice + AI")}
-        art={<VoiceScene product={V.scene.product} phone={V.scene.phone} quote={V.scene.quote} className="size-full" />}
       />
 
       {/* 1 · Vídeo: o mesmo bloco da Home (tela 02): texto à esquerda e o vídeo à direita, num cartão cinza-azulado */}

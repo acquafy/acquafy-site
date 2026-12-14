@@ -6,7 +6,7 @@ import type { Item } from "./pages-v2";
 // "Acquafy Media" virou Neo Media e "Neo Premium" virou linha Platinum (nomes atuais).
 
 export const PLATAFORMA = {
-  // banner: texto à esquerda; à direita, tablet e celular em 3D com as telas do sistema
+  // banner: texto à esquerda; à direita, tablet e celular com as telas do sistema (foto)
   slides: [
     {
       eyebrow: "Ecossistema digital Acquafy",
@@ -14,12 +14,15 @@ export const PLATAFORMA = {
       text: "Gestão global, App + AI + IoT em uma experiência integrada para mídia, parceiros, vendas e operação.",
       primary: { label: "Solicitar demonstração", href: ROUTES.contato },
       secondary: { label: "Falar com especialista", href: ROUTES.contato },
-      // SITE NEW V2\PLATAFORMA\PLATAFORMA - BANNER.png (9736×5476, fundo claro com dois anéis de água à direita, sem
-      // aparelhos): os aparelhos 3D com as telas do sistema entram por cima, sobre os anéis (pendente: modelos 3D reais)
-      img: "/site/plataforma/banner-v3.webp",
-      imgSm: "/site/plataforma/banner-v3-sm.webp",
-      frame: 1, cx: 0.5, cy: 0.5, after: 0.44, ratio: 9736 / 5476,
-      phone: { w: 225, x: 0.655, top: 0.15, bottom: 0.76, fill: "#f4f7fc" },
+      // banner anterior (foto do site antigo: tablet + celular à direita, área limpa à esquerda), com as telas do Portal
+      // já encaixadas nos aparelhos em cada idioma (/site/sistema/<idioma>/banner-plataforma.webp, escolhida pelo T())
+      img: "/site/sistema/banner-plataforma.webp",
+      frame: 1, // a foto inteira ocupa a coluna de 1440
+      cx: 0.5,
+      clear: 0.48, // texto até antes do tablet
+      ratio: 2880 / 985,
+      // celular/tablet: cena = tablet + celular (49–77% da largura, 18–82% da altura)
+      phone: { w: 310, x: 0.63, top: 0.18, bottom: 0.82, fill: "#eef2fb" },
     },
   ] as Slide[],
   strip: [

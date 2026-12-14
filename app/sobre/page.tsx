@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n-server";
+import { pageMeta } from "@/lib/seo";
 import Page from "@/components/v2/Page";
 import Hero from "@/components/v2/Hero";
 import Icon from "@/components/v2/Icon";
@@ -11,10 +12,7 @@ import { SOBRE } from "@/lib/page-sobre";
 // Sobre a Acquafy no padrão Tesla: blocos grandes, um assunto por bloco.
 export async function generateMetadata(): Promise<Metadata> {
   const T = await getT();
-  return {
-    title: T("Sobre Nós — Acquafy"),
-    description: T("Conheça a Acquafy: nossa história, missão, valores e o grupo Interfy ao qual pertencemos."),
-  };
+  return pageMeta({ title: T("Sobre Nós — Acquafy"), description: T("Conheça a Acquafy: nossa história, missão, valores e o grupo Interfy ao qual pertencemos."), path: "/sobre", og: "sobre" });
 }
 
 const tile = "rounded-[16px] bg-[#f4f7fb]"; // cartão cinza, sem contorno

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n-server";
+import { pageMeta } from "@/lib/seo";
 import Page from "@/components/v2/Page";
 import Hero from "@/components/v2/Hero";
 import Icon from "@/components/v2/Icon";
@@ -16,10 +17,7 @@ import { WAAS } from "@/lib/pages-v2";
 // banner, blocos largos sem contorno, cartões cinza-azulados, bloco azul-escuro e chamada final.
 export async function generateMetadata(): Promise<Metadata> {
   const T = await getT();
-  return {
-    title: T("Acquafy WaaS — Água como Serviço"),
-    description: T("Água de qualidade para toda a família, com uma simples mensalidade. Purificadores Acquafy no modelo WaaS."),
-  };
+  return pageMeta({ title: T("Acquafy WaaS — Água como Serviço"), description: T("Água de qualidade para toda a família, com uma simples mensalidade. Purificadores Acquafy no modelo WaaS."), path: "/waas", og: "waas" });
 }
 
 const btnBlue = "inline-flex items-center justify-center gap-[8px] whitespace-nowrap rounded-[10px] bg-azul px-[22px] py-[12px] font-heavy text-[15px] text-white transition-colors hover:bg-azul-hover press";

@@ -244,6 +244,19 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
   // anúncio por cima, de uma vez (sem esmaecer); a transição suave fica só para a troca de slides
   const [placed, setPlaced] = useState(false);
   const [fade, setFade] = useState(false); // transição só depois que a foto já apareceu (troca de slides)
+  // a foto do slide inicial só aparece inteira: espera a imagem visível (computador ou celular) baixar e decodificar,
+  // mede o texto e mostra de uma vez (sem ir surgindo de cima para baixo enquanto baixa)
+  useEffect(() => {
+    const sec = secRef.current;
+    if (!sec) return;
+    let dead = false;
+    const imgs = [...sec.querySelectorAll<HTMLImageElement>("[data-hero-slide='0'] img")].filter((im) => im.offsetWidth > 0);
+    const fonts = document.fonts?.ready ?? Promise.resolve();
+    const done = () => { if (!dead) requestAnimationFrame(() => setPlaced(true)); };
+    Promise.all([fonts, ...imgs.map((im) => im.decode().catch(() => {}))]).then(done);
+    const safety = setTimeout(done, 4000); // rede lenta: não deixa o banner vazio para sempre
+    return () => { dead = true; clearTimeout(safety); };
+  }, []);
   useEffect(() => { if (placed) { const id = requestAnimationFrame(() => requestAnimationFrame(() => setFade(true))); return () => cancelAnimationFrame(id); } }, [placed]);
   const [ph, setPh] = useState<{ height: number; width: number; top: number; left: number; fadeTop: boolean; fadeBot: boolean }[] | null>(null);
   // mede onde o texto termina e onde os botões começam, para a cena da foto ocupar exatamente o espaço entre eles
@@ -326,7 +339,6 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
     if (txt) ro.observe(txt);
     const late = setTimeout(measure, 800); // depois da animação de entrada do texto
     document.fonts?.ready.then(measure);
-    requestAnimationFrame(() => setPlaced(true));
     return () => {
       ro.disconnect();
       clearTimeout(late);
@@ -425,7 +437,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
         }}
         onClick={(e) => { if (s.video && !(e.target as HTMLElement).closest("a, button")) setTap((x) => x + 1); }} aria-roledescription={n > 1 ? T("carrossel") : undefined} aria-label={label} className={`relative min-h-0 flex-1 overflow-hidden bg-v-sky ${art && !photo ? "" : "max-lg:aspect-[4/5] max-lg:min-h-[500px] max-lg:max-h-[max(500px,calc(100svh-56px-260px))] sm:max-lg:max-h-[calc(100svh-56px-140px)] sm:max-lg:min-h-[min(600px,62vw)]"} lg:[container-type:size]`}>
         {slides.map((h, k) => (
-          <div key={h.title} aria-hidden={k !== i} className={`absolute inset-0 overflow-hidden ${fade ? "transition-opacity duration-700" : ""} ${k === i && (placed || !(h.after || h.clear || (h.screen && h.ads))) ? "opacity-100" : "opacity-0"}`}>
+          <div key={h.title} data-hero-slide={k} aria-hidden={k !== i} className={`absolute inset-0 overflow-hidden ${fade ? "transition-opacity duration-700" : ""} ${k === i && (placed || !h.img) ? "opacity-100" : "opacity-0"}`}>
             {h.img && h.frame ? (
               <>
                 {/* celular e tablet: a foto ocupa o banner inteiro, texto em cima e botões embaixo, sobre a foto */}
@@ -437,7 +449,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
                     <img
                       alt=""
                       src={h.imgSm ?? h.img}
-                      loading={k === 0 ? "eager" : "lazy"}
+                      loading={k === 0 ? "eager" : "lazy"} fetchPriority={k === 0 ? "high" : "auto"}
                       className="absolute max-w-none"
                       style={ph?.[k]?.height ? phonePlaced(ph[k]) : phoneStyle(h)}
                     />
@@ -452,7 +464,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
                   <img
                     alt=""
                     src={h.img}
-                    loading={k === 0 ? "eager" : "lazy"}
+                    loading={k === 0 ? "eager" : "lazy"} fetchPriority={k === 0 ? "high" : "auto"}
                     className="absolute left-1/2 top-1/2 hidden h-auto max-w-none -translate-x-1/2 -translate-y-1/2 lg:block"
                     style={deskStyle(h)}
                   />
@@ -481,18 +493,18 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
         </div>
         {/* mesma coluna e margem de segurança do cabeçalho: 1440 no máximo, 16–40 de respiro */}
         <div className={`relative mx-auto grid h-full w-full max-w-[1440px] items-center gap-[24px] px-[clamp(16px,3vw,40px)] py-[40px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] ${photo ? "max-lg:content-start max-lg:pt-[28px]" : ""}`}>
-          <div className={photo ? `hero-lift ${dark.top ? "hero-lift-dark" : ""} lg:justify-self-start` : ""}>
+          <div className={photo ? `hero-lift ${dark.top ? "hero-lift-dark" : ""} ${s.light ? "hero-lift-dark-lg" : ""} lg:justify-self-start` : ""}>
           <div key={i} data-hero-text className={`t-fade mx-auto max-w-[600px] text-center lg:mx-0 lg:max-w-[min(600px,var(--tmax,600px))] lg:text-left`} style={textMax(s) ? ({ "--tmax": textMax(s) } as React.CSSProperties) : undefined}>
-            <p className={`inline-block font-heavy text-[clamp(15px,1.3vw,20px)] leading-[1.3] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""} after:mt-[8px] after:block after:h-[4px] after:w-[48px] after:mx-auto after:rounded-full after:bg-azul lg:after:mx-0`}>{s.eyebrow}</p>
-            <h1 className={`mt-[16px] font-heavy text-[clamp(34px,3.8vw,60px)] max-lg:text-[clamp(27.2px,3.04vw,48px)] leading-[1.06] tracking-[-0.03em] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""}`}>{s.title}</h1>
-            <p className={`mx-auto mt-[16px] max-w-[600px] lg:mx-0 lg:max-w-[var(--tw,600px)] text-[clamp(15px,1.2vw,19px)] leading-[1.45] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""}`}>{s.text}</p>
+            <p className={`inline-block font-heavy text-[clamp(15px,1.3vw,20px)] leading-[1.3] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""} ${photo && s.light ? "lg:text-white" : ""} after:mt-[8px] after:block after:h-[4px] after:w-[48px] after:mx-auto after:rounded-full after:bg-azul lg:after:mx-0`}>{s.eyebrow}</p>
+            <h1 className={`mt-[16px] font-heavy text-[clamp(34px,3.8vw,60px)] max-lg:text-[clamp(27.2px,3.04vw,48px)] leading-[1.06] tracking-[-0.03em] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""} ${photo && s.light ? "lg:text-white" : ""}`}>{s.title}</h1>
+            <p className={`mx-auto mt-[16px] max-w-[600px] lg:mx-0 lg:max-w-[var(--tw,600px)] text-[clamp(15px,1.2vw,19px)] leading-[1.45] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""} ${photo && s.light ? "lg:text-white" : ""}`}>{s.text}</p>
             {s.offer && (
               <dl className="mt-[16px] grid grid-cols-2 gap-[8px] sm:mt-[20px] sm:inline-flex sm:flex-wrap sm:gap-[12px]">
                 {s.offer.map((o) => (
-                  // `main` = oferta em destaque (bloco azul, sem contorno); as outras ficam brancas e menores, como comparação
-                  <div key={o.label} className={`rounded-[12px] px-[12px] py-[8px] text-left sm:px-[18px] sm:py-[12px] ${o.main ? "bg-azul text-white" : "border border-v-line bg-white sm:self-end"}`}>
-                    <dt className={`text-[12px] sm:text-[13px] ${o.main ? "text-white/80" : "text-v-muted"}`}>{o.label}</dt>
-                    <dd className={`font-heavy ${o.main ? "text-[18px] leading-[24px] sm:text-[24px] sm:leading-[30px]" : "text-[16px] leading-[22px] text-v-ink sm:text-[18px] sm:leading-[24px]"}`}>{o.value}{o.note && <span className={`block text-[12px] font-normal leading-[16px] sm:ml-[6px] sm:inline sm:text-[13px] ${o.main ? "text-white/80" : "text-v-muted"}`}>{o.note}</span>}</dd>
+                  // ofertas lado a lado, todas no mesmo cartão branco (destaque em azul parecia botão)
+                  <div key={o.label} className="rounded-[12px] border border-v-line bg-white px-[12px] py-[8px] text-left sm:px-[18px] sm:py-[12px]">
+                    <dt className="text-[12px] text-v-muted sm:text-[13px]">{o.label}</dt>
+                    <dd className={`font-heavy text-[18px] leading-[24px] text-v-ink sm:text-[22px] sm:leading-[28px]`}>{o.value}{o.note && <span className={`block text-[12px] font-normal leading-[16px] sm:ml-[6px] sm:inline sm:text-[13px] text-v-muted`}>{o.note}</span>}</dd>
                   </div>
                 ))}
               </dl>

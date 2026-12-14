@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n-server";
+import { pageMeta } from "@/lib/seo";
 import Header from "@/components/v2/Header";
 import Hero from "@/components/v2/Hero";
 import { HIGHLIGHTS } from "@/lib/home-v2";
@@ -13,7 +14,7 @@ import { S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12, S13 } from "@/co
 
 export async function generateMetadata(): Promise<Metadata> {
   const T = await getT();
-  return { title: T("Acquafy — The Global Smart Water Platform") };
+  return pageMeta({ title: T("Acquafy — The Global Smart Water Platform"), description: T("Purificadores de água Acquafy com App + AI + IoT para casas e empresas. Compre ou assine pelo WaaS. The Global Smart Water Platform."), path: "/", og: "home" });
 }
 
 export default async function Page() {

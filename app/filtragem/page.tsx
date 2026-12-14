@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n-server";
+import { pageMeta } from "@/lib/seo";
 import Page from "@/components/v2/Page";
 import Hero from "@/components/v2/Hero";
 import Icon from "@/components/v2/Icon";
@@ -16,10 +17,7 @@ import { FILTRAGEM } from "@/lib/page-filtragem";
 // da água com a escala de pH, reposição inteligente e chamada final. Conteúdo da página atual de filtros.
 export async function generateMetadata(): Promise<Metadata> {
   const T = await getT();
-  return {
-    title: T("Filtragem — Acquafy"),
-    description: T("Performance, qualidade e proteção para cada gota. Os filtros Acquafy: quatro estágios, com Ultrafiltração (UFF) ou Osmose Reversa (ROF) conforme o modelo."),
-  };
+  return pageMeta({ title: T("Filtragem — Acquafy"), description: T("Performance, qualidade e proteção para cada gota. Os filtros Acquafy: quatro estágios, com Ultrafiltração (UFF) ou Osmose Reversa (ROF) conforme o modelo."), path: "/filtragem", og: "filtragem" });
 }
 
 const h2 = "font-heavy text-[clamp(26px,2.8vw,42px)] leading-[1.12] text-v-ink";

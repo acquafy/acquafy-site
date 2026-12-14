@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n-server";
+import { pageMeta } from "@/lib/seo";
 import Page from "@/components/v2/Page";
 import Hero from "@/components/v2/Hero";
 import Icon from "@/components/v2/Icon";
@@ -18,10 +19,7 @@ import { T10 as T10_DATA } from "@/lib/home-doc";
 // Fundo diferente do entorno nunca leva contorno.
 export async function generateMetadata(): Promise<Metadata> {
   const T = await getT();
-  return {
-    title: T("Acquafy Corporate Media — Acquafy"),
-    description: T("Hidratação premium, mídia digital e gestão remota para empresas: Neo Media e Linha Neo Platinum com plataforma de comunicação."),
-  };
+  return pageMeta({ title: T("Acquafy Corporate Media — Acquafy"), description: T("Hidratação premium, mídia digital e gestão remota para empresas: Neo Media e Linha Neo Platinum com plataforma de comunicação."), path: "/corporate-media", og: "corporate-media" });
 }
 
 const btnBlue = "inline-flex items-center justify-center gap-[8px] whitespace-nowrap rounded-[10px] bg-azul px-[22px] py-[12px] font-heavy text-[15px] text-white transition-colors hover:bg-azul-hover press";

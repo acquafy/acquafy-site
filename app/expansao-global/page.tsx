@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n-server";
+import { pageMeta } from "@/lib/seo";
 import Page from "@/components/v2/Page";
 import Hero from "@/components/v2/Hero";
 import Icon from "@/components/v2/Icon";
@@ -12,10 +13,7 @@ import { EXPANSAO } from "@/lib/page-expansao";
 // Expansão Global no padrão da página de modelo da Tesla: mapa largo com regiões, bloco da rede e pilares.
 export async function generateMetadata(): Promise<Metadata> {
   const T = await getT();
-  return {
-    title: T("Expansão Global — Acquafy"),
-    description: T("A Acquafy está construindo a maior rede global de hidratação inteligente, conectando parceiros, tecnologia e oportunidades em todos os continentes."),
-  };
+  return pageMeta({ title: T("Expansão Global — Acquafy"), description: T("A Acquafy está construindo a maior rede global de hidratação inteligente, conectando parceiros, tecnologia e oportunidades em todos os continentes."), path: "/expansao-global", og: "expansao-global" });
 }
 
 const tile = "rounded-[16px] bg-[#f4f7fb]"; // mesmo cartão cinza dos InfoBlocks, sem contorno

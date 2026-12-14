@@ -188,6 +188,11 @@ button:focus-visible {
   .hero-lift::before {
     inset: -64px -48px -64px -140px;
   }
+  /* computador com fundo escuro atrás do texto (`light` no slide): texto branco; desfoque só o necessário (o branco já destaca) */
+  .hero-lift-dark-lg::before {
+    -webkit-backdrop-filter: blur(2.5px) brightness(0.92);
+    backdrop-filter: blur(2.5px) brightness(0.92);
+  }
 }
 
 /* banner no celular: seta que indica arrastar para o lado (entra, desliza para a esquerda duas vezes e some) */
