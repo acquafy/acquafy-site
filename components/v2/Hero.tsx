@@ -239,6 +239,12 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
   const [tones, setTones] = useState<{ top: boolean; bot: boolean }[]>([]);
   const dark = tones[i] ?? { top: false, bot: false }; // tom já medido de cada slide: troca na hora, sem atraso
   // celular/tablet: posição da foto de cada slide (px), calculada na medição; todos os slides com a mesma altura de banner
+  // a posição da foto pode depender da largura do texto (--tx, --tw, medida na página) e os anúncios da tela só se
+  // projetam depois de montados: nesses banners a foto só aparece depois da primeira medição, já no lugar e com o
+  // anúncio por cima, de uma vez (sem esmaecer); a transição suave fica só para a troca de slides
+  const [placed, setPlaced] = useState(false);
+  const [fade, setFade] = useState(false); // transição só depois que a foto já apareceu (troca de slides)
+  useEffect(() => { if (placed) { const id = requestAnimationFrame(() => requestAnimationFrame(() => setFade(true))); return () => cancelAnimationFrame(id); } }, [placed]);
   const [ph, setPh] = useState<{ height: number; width: number; top: number; left: number; fadeTop: boolean; fadeBot: boolean }[] | null>(null);
   // mede onde o texto termina e onde os botões começam, para a cena da foto ocupar exatamente o espaço entre eles
   useEffect(() => {
@@ -320,6 +326,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
     if (txt) ro.observe(txt);
     const late = setTimeout(measure, 800); // depois da animação de entrada do texto
     document.fonts?.ready.then(measure);
+    requestAnimationFrame(() => setPlaced(true));
     return () => {
       ro.disconnect();
       clearTimeout(late);
@@ -418,7 +425,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
         }}
         onClick={(e) => { if (s.video && !(e.target as HTMLElement).closest("a, button")) setTap((x) => x + 1); }} aria-roledescription={n > 1 ? T("carrossel") : undefined} aria-label={label} className={`relative min-h-0 flex-1 overflow-hidden bg-v-sky ${art && !photo ? "" : "max-lg:aspect-[4/5] max-lg:min-h-[500px] max-lg:max-h-[max(500px,calc(100svh-56px-260px))] sm:max-lg:max-h-[calc(100svh-56px-140px)] sm:max-lg:min-h-[min(600px,62vw)]"} lg:[container-type:size]`}>
         {slides.map((h, k) => (
-          <div key={h.title} aria-hidden={k !== i} className={`absolute inset-0 overflow-hidden transition-opacity duration-700 ${k === i ? "opacity-100" : "opacity-0"}`}>
+          <div key={h.title} aria-hidden={k !== i} className={`absolute inset-0 overflow-hidden ${fade ? "transition-opacity duration-700" : ""} ${k === i && (placed || !(h.after || h.clear || (h.screen && h.ads))) ? "opacity-100" : "opacity-0"}`}>
             {h.img && h.frame ? (
               <>
                 {/* celular e tablet: a foto ocupa o banner inteiro, texto em cima e botões embaixo, sobre a foto */}

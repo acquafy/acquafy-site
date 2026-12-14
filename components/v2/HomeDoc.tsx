@@ -320,7 +320,6 @@ export async function S08() {
             <h2 id="t08" className={h2}>{t.title}</h2>
             <p className={lead}>{t.text}</p>
             <Buttons primary={t.primary} />
-            <p className="mt-[14px] text-[12px] text-v-muted">{t.note}</p>
           </div>
           <div>
             <ul className="grid grid-cols-2 gap-[10px] sm:grid-cols-4">

@@ -133,7 +133,6 @@ export const T08 = {
     { main: "SPARK", sub: "Água com gás", img: "/site/agua/gas.webp" },
     { main: "H₂", sub: "Água hidrogenada", img: "/site/agua/hidrogenada.webp" },
   ],
-  note: "Temperaturas de referência; os tipos de água variam conforme o modelo. Neo UP: somente água natural.",
   img: "",
 };
 
