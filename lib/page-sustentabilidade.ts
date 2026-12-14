@@ -51,7 +51,7 @@ export const SUSTENTABILIDADE = {
       { value: "+50M", label: "pessoas impactadas positivamente" },
       { value: "+2.000", label: "toneladas de plástico evitadas por ano" },
       { value: "+15M", label: "litros de água economizados por ano" },
-      { value: "+180", label: "países impactados e em expansão" },
+      { value: "+180", label: "países no alcance da plataforma" },
     ],
   },
   tech: {

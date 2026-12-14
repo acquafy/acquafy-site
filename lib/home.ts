@@ -94,7 +94,7 @@ export const FEATURE = {
   titleAccent: "Água de Qualidade",
   line: "Gestão inteligente da água com App, AI e IoT totalmente integrados.",
   stats: [
-    { value: "180+", label: "países" },
+    { value: "180+", label: "países no alcance" },
     { value: "16", label: "idiomas" },
   ],
   primary: { label: "Conheça a Plataforma", href: ROUTES.plataforma },
@@ -201,7 +201,7 @@ export const FOOTER = {
     },
   ],
   stats: [
-    { sub: "Presente em", main: "+ de 180 países" },
+    { sub: "Preparado para", main: "+ de 180 países" },
     { sub: "Disponível em", main: "16 idiomas" },
     { sub: "Operação", main: "100% global" },
     { sub: "Modelo de receita", main: "100% recorrente" },

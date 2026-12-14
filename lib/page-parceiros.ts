@@ -29,7 +29,7 @@ export const PARCEIROS = {
     { value: "20%", label: "Comissão Silver e Gold", text: "Sobre vendas indicadas via link ou QR Code." },
     { value: "US$ 2.000", label: "Entrada Gold", text: "Compra do Neo Media." },
     { value: "70%", label: "Desconto Platinum", text: "Sobre o preço EUA, modalidade FOB." },
-    { value: "180+", label: "Países", text: "Em 6 regiões comerciais." },
+    { value: "180+", label: "Países no alcance", text: "Em 6 regiões comerciais." },
   ],
   why: {
     title: "Por que se tornar um",
@@ -37,7 +37,7 @@ export const PARCEIROS = {
     items: [
       { icon: "layers", title: "Modelo escalável", text: "Atue localmente com estrutura global e grande potencial de crescimento." },
       { icon: "refresh", title: "Receita recorrente", text: "Ganhos contínuos com vendas, mídia ou distribuição do ecossistema Neo." },
-      { icon: "globe", title: "Expansão global", text: "Presença em mais de 180 países e 6 regiões comerciais." },
+      { icon: "globe", title: "Expansão global", text: "Preparado para mais de 180 países, em 6 regiões comerciais." },
       { icon: "chip", title: "Tecnologia inteligente", text: "Plataforma com App, IA e IoT para mais eficiência e controle total." },
       { icon: "diamond", title: "Produtos de alta performance", text: "Purificadores Neo de alta performance para todos os perfis de mercado." },
       { icon: "support", title: "Suporte comercial", text: "Acompanhamento global com materiais, treinamentos e suporte multilíngue." },
@@ -180,7 +180,7 @@ export const PARCEIROS = {
       { title: "Media Network", text: "Rede de conteúdo e valor para sua operação.", blocks: [
         { icon: "screen", value: "Neo Media", label: "Rede de conteúdo nos pontos" },
         { icon: "megaphone", value: "Mídia local", label: "Monetização no ponto de hidratação" },
-        { icon: "globe", value: "Até 180 países", label: "Expansão global" },
+        { icon: "globe", value: "Preparado para 180+ países", label: "Expansão global" },
       ] },
     ],
   },

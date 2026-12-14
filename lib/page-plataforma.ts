@@ -26,7 +26,7 @@ export const PLATAFORMA = {
     { icon: "database", title: "Cloud Platform", text: "Infraestrutura segura e escalável." },
     { icon: "spark", title: "App + AI", text: "Inteligência artificial para decisões e automação." },
     { icon: "wifi", title: "IoT & Dispositivos", text: "Monitoramento remoto e sensores conectados." },
-    { icon: "globe", title: "Gestão Global", text: "Operação em 180+ países e 16 idiomas." },
+    { icon: "globe", title: "Gestão Global", text: "Preparada para 180+ países e 16 idiomas." },
   ] as Item[],
   // bloco 1 · módulos: os 10 recursos antigos viraram 6 cartões (os textos longos de "Tudo conectado");
   // "App + IoT + AI", "Mapa Global" e "Configurações" foram para os blocos do app, global e perfis
@@ -75,7 +75,7 @@ export const PLATAFORMA = {
     accent: "global e escalável",
     map: "/site/plataforma/map-image.webp", // copiado de figma-assets do site atual
     stats: [
-      { value: "180+", label: "Presente em + de 180 países" },
+      { value: "180+", label: "Preparado para + de 180 países" },
       { value: "16", label: "Disponível em 16 idiomas" },
       { value: "100%", label: "Operação 100% global" },
       { value: "100%", label: "Modelo de receita 100% recorrente" },

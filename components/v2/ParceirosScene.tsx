@@ -17,7 +17,7 @@ type Card = { icon: string; title: string; text: string; x: number; y: number; d
 const CARDS: Card[] = [
   { icon: "phone", title: "App + AI + IoT", text: "Controle total na palma da mão", x: 2, y: 16, d: 1.2 },
   { icon: "translate", title: "16 idiomas", text: "Plataforma pronta para o mundo", x: 0, y: 36, d: 0.8 },
-  { icon: "globe", title: "Até 180 países", text: "Presença global e expansão real", x: 2, y: 56, d: 1 },
+  { icon: "globe", title: "Preparado para 180+ países", text: "Estrutura pronta para a expansão global", x: 2, y: 56, d: 1 },
   { icon: "play", title: "Media Network", text: "Rede global de conteúdo e valor", x: 72, y: 21, d: 0.9 },
   { icon: "bars", title: "Expansão Global", text: "Presença em 6 regiões comerciais", x: 73, y: 42, d: 1.3 },
 ];

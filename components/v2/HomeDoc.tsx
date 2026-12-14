@@ -417,7 +417,7 @@ export async function S13() {
     <>
       {/* Rede Global no padrão do bloco de números azul (Numbers dark), com os números da Acquafy Platform */}
       <Numbers id="t13-global" title={T("Rede Global")} accent="Acquafy" text={g.text} dark stats={[
-        { value: "180+", label: T("Presente em + de 180 países") },
+        { value: "180+", label: T("Preparado para + de 180 países") },
         { value: "16", label: T("Disponível em 16 idiomas") },
         { value: "100%", label: T("Modelo de receita 100% recorrente") },
       ]} />

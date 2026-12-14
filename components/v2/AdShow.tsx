@@ -10,7 +10,7 @@ import ScreenSlides, { type Quad } from "./ScreenSlides";
 // `rect` = posição da tela na foto (frações da largura e da altura). Mesma lógica do PanelShow: a foto e a tela andam juntas,
 // numa caixa com a proporção da foto que cobre o espaço (como object-cover) em qualquer formato.
 export type AdRect = { ratio: number; x: number; y: number; w: number; h: number; quad?: Quad }; // quad = tela em perspectiva (cantos)
-const STEP_MS = 3000;
+const STEP_MS = 2200;
 
 export default function AdShow({ img, rect, ads, alt }: { img: string; rect: AdRect; ads: string[]; alt: string }) {
   const T = useT();

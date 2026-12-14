@@ -108,7 +108,7 @@ export const SOBRE = {
     title: "Transformamos tecnologia em",
     accent: "impacto positivo para pessoas e para o planeta.",
     stats: [
-      { icon: "globe", label: "Presença global", count: "180+", text: "países com visão e expansão" },
+      { icon: "globe", label: "Alcance global", count: "180+", text: "países no alcance da plataforma" },
       { icon: "handshake", label: "Rede de parceiros", count: "150+", text: "parceiros distribuidores e integrados" },
       { icon: "people", label: "Pessoas impactadas", count: "+50M", text: "soluções que melhoram vidas" },
       { icon: "leaf", label: "Sustentabilidade", count: "Milhões", text: "de litros de água preservados" },

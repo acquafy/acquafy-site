@@ -287,9 +287,9 @@ export const MEDIA = {
 /* ── 9 · Rede global (números do site atual) ───────────────────────────── */
 export const GLOBAL = {
   title: "Rede Global Acquafy",
-  text: "Presente em mais de 180 países, com tecnologia 100% digital e modelos de venda escaláveis.",
+  text: "Preparado para mais de 180 países, com tecnologia 100% digital e modelos de venda escaláveis.",
   stats: [
-    { icon: "globe", value: "180+", label: "países" },
+    { icon: "globe", value: "180+", label: "países no alcance" },
     { icon: "chat", value: "16", label: "idiomas" },
     { icon: "people", value: "100%", label: "receita recorrente" },
   ],
@@ -338,7 +338,7 @@ export const FOOTER = {
   ],
   partner: { label: "Seja um Parceiro", href: ROUTES.parceria },
   stats: [
-    { icon: "/site/footer/icon-globe-world.svg", sub: "Presente em", main: "+ de 180 países" },
+    { icon: "/site/footer/icon-globe-world.svg", sub: "Preparado para", main: "+ de 180 países" },
     { icon: "/site/footer/icon-chat-large.svg", sub: "Disponível em", main: "16 idiomas" },
     { icon: "/site/footer/icon-location-b.svg", sub: "Operação", main: "100% global" },
     { icon: "/site/footer/icon-money-large-b.svg", sub: "Modelo de receita", main: "100% recorrente" },

@@ -34,30 +34,39 @@ export const isAd = (s: string) => s.startsWith("ad:");
 
 /** Anúncio principal do Neo Media (o "azul"): fundo sem texto (SITE NEW V2\MEDIA\TELA\ANUNCIO AZUL - fundo sem texto.png)
  *  com o mesmo layout do anúncio original, mas com os textos traduzidos. O QR é gerado (leva a https://acquafy.com). */
+/** Título do anúncio azul o maior possível (como na arte original), sem a palavra mais longa passar da largura. */
+function titleSize(t: string) {
+  if (/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(t)) return 12; // CJK: quebra em qualquer caractere
+  const longest = Math.max(...t.split(/\s+/).map((w) => w.length));
+  const em = /[\u0590-\u05ff]/.test(t) ? 0.62 : /[\u0400-\u04ff]/.test(t) ? 0.53 : 0.37; // largura média medida: Bebas Neue 0,37; cirílico cai na Oswald 0,53; hebraico sem condensada
+  return Math.min(21, 87 / (longest * em));
+}
+
 function BlueAd({ className }: { className: string }) {
   const T = useT();
+  const title = T("Hidratação pura, sustentável.");
   const shade = "linear-gradient(to bottom, rgba(0,40,80,.28), transparent 38%)";
   return (
     <div className={`overflow-hidden text-left text-white [container-type:inline-size] ${className}`} style={{ background: "#13a6d6" }}>
       <img alt="" src="/site/media-ads/fundo-neo-media.webp" className="absolute inset-0 size-full object-cover" />
       <div className="absolute inset-0" style={{ background: shade }} />
       <div className="relative px-[6.5cqw] pt-[6cqw]">
-        <p className="flex items-center gap-[2.4cqw] text-[4.3cqw] uppercase leading-none">
-          <span className="font-heavy">Neo Media</span>
-          <span className="h-[4.6cqw] w-[0.4cqw] bg-white/80" />
-          <span>{T("Purificador de água")}</span>
+        <p className="flex items-center gap-[2.6cqw] whitespace-nowrap font-condensed text-[6.4cqw] uppercase leading-none">
+          <span className="font-semibold">Neo Media</span>
+          <span className="h-[6.4cqw] w-[0.4cqw] bg-white/80" />
+          <span className="font-normal">{T("Purificador de água")}</span>
         </p>
-        <p className="mt-[13cqw] max-w-[82cqw] text-balance font-heavy text-[11.5cqw] uppercase leading-[1.02] tracking-[-0.01em] [text-shadow:0_0.4cqw_2cqw_rgba(0,40,80,.25)]">{T("Hidratação pura, sustentável.")}</p>
+        <p className={`mt-[27cqw] font-display uppercase leading-[0.98] [text-shadow:0_0.4cqw_2cqw_rgba(0,40,80,.25)] ${/[\u0400-\u04ff]/.test(title) ? "font-semibold" : /[\u0590-\u05ff\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(title) ? "font-bold" : ""}`} style={{ fontSize: `${titleSize(title)}cqw` }}>{title}</p>
       </div>
       <div className="absolute inset-x-0 bottom-0 flex items-center gap-[4cqw] px-[6.5cqw] py-[5cqw]" style={{ background: "rgba(8,58,104,.72)" }}>
         <div className="flex-1 space-y-[3.5cqw]">
           <div className="flex items-center gap-[2.6cqw]">
-            <span className="grid size-[7cqw] shrink-0 place-items-center text-[#7fe0ff] [&>svg]:size-full"><Icon name="filter" size={24} /></span>
-            <p className="text-[3.7cqw] leading-[1.25]">{T("Status do filtro:")}<br /><b className="font-heavy text-[4.6cqw] text-[#7fe0ff]">{T("98% limpo")}</b></p>
+            <span className="grid size-[9cqw] shrink-0 place-items-center text-[#7fe0ff] [&>svg]:size-full"><Icon name="filter" size={24} /></span>
+            <p className="text-[4.5cqw] leading-[1.2]">{T("Status do filtro:")}<br /><b className="font-heavy text-[5.6cqw] text-[#7fe0ff]">{T("98% limpo")}</b></p>
           </div>
           <div className="flex items-center gap-[2.6cqw]">
-            <span className="grid size-[7cqw] shrink-0 place-items-center text-[#7fe0ff] [&>svg]:size-full"><Icon name="thermo" size={24} /></span>
-            <p className="text-[3.7cqw] leading-[1.25]">{T("Temperatura da água:")}<br /><b className="font-heavy text-[4.6cqw] text-[#7fe0ff]">6°C</b></p>
+            <span className="grid size-[9cqw] shrink-0 place-items-center text-[#7fe0ff] [&>svg]:size-full"><Icon name="thermo" size={24} /></span>
+            <p className="text-[4.5cqw] leading-[1.2]">{T("Temperatura da água:")}<br /><b className="font-heavy text-[5.6cqw] text-[#7fe0ff]">6°C</b></p>
           </div>
         </div>
         <div className="flex w-[24cqw] flex-col items-center gap-[1.6cqw]">

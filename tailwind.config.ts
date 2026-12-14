@@ -35,6 +35,8 @@ const config: Config = {
         heavy: ['"Avenir LT Pro:85 Heavy"', '"Avenir Heavy Fallback"', "Arial", "sans-serif"],
         montserrat: ["var(--font-montserrat)", "Arial", "sans-serif"],
         jakarta: ["var(--font-jakarta)", "Arial", "sans-serif"],
+        display: ["var(--font-bebas)", "var(--font-oswald)", '"Arial Narrow"', "sans-serif"],
+        condensed: ["var(--font-oswald)", '"Arial Narrow"', "sans-serif"],
       },
       maxWidth: {
         site: "1720px",

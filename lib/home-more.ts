@@ -6,7 +6,7 @@ import { ROUTES } from "@/lib/site";
 
 /** Faixa de números logo abaixo do banner (barra azul do banner atual). */
 export const STATS = [
-  { value: "180+", label: "países" },
+  { value: "180+", label: "países no alcance" },
   { value: "16", label: "idiomas" },
   { value: "App + AI", label: "Acquafy AI integrada" },
   { value: "Wi-Fi 5", label: "+ Bluetooth 5.3" },

@@ -3,6 +3,7 @@ import { getT } from "@/lib/i18n-server";
 import Page from "@/components/v2/Page";
 import Hero from "@/components/v2/Hero";
 import Icon from "@/components/v2/Icon";
+import Faq from "@/components/v2/Faq";
 import A from "@/components/v2/A";
 import { CtaBand } from "@/components/v2/PageBlocks";
 import { wrap } from "@/components/v2/Sections";
@@ -87,17 +88,7 @@ export default async function Waas() {
       {/* Perguntas frequentes: abre e fecha */}
       <section id="faq" aria-labelledby="w-faq" className={`${wrap} ${sec} scroll-mt-[80px]`}>
         <Head id="w-faq" title={W.faq.title} />
-        <div className="mt-[clamp(24px,3vw,40px)] grid gap-[10px]">
-          {W.faq.items.map((f) => (
-            <details key={f.q} className={`group ${tile} px-[clamp(20px,2.2vw,32px)]`}>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-[16px] py-[clamp(16px,1.6vw,22px)] font-heavy text-[clamp(16px,1.3vw,19px)] leading-[1.3] text-v-ink [&::-webkit-details-marker]:hidden">
-                {f.q}
-                <span className="shrink-0 text-azul transition-transform duration-300 group-open:rotate-45"><Icon name="plus" size={22} /></span>
-              </summary>
-              <p className="max-w-[860px] pb-[clamp(16px,1.6vw,22px)] text-[15px] leading-[1.6] text-v-text">{f.a}</p>
-            </details>
-          ))}
-        </div>
+        <Faq items={W.faq.items} className="mt-[clamp(24px,3vw,40px)]" />
       </section>
 
       <CtaBand {...W.cta} />
