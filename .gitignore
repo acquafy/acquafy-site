@@ -1,32 +1,23 @@
-# Dependencies
-node_modules/
+# dependências (node_modules aqui é uma junção para o site atual)
+node_modules
+/node_modules
 
-# Next.js build output
-.next/
-out/
+# build do Next
+/.next/
+/out/
+/build
 
-# TypeScript build info
-tsconfig.tsbuildinfo
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
 
-# Environment variables (never commit secrets)
-.env
-.env.local
-.env.*.local
-.env.production
+# ambiente
+.env*
 
-# OS files
+# sistema
 .DS_Store
 Thumbs.db
 *.log
 
-# Claude AI session data
-.claude/
-
-# Misc
-*.tmp
-.vercel
-figma-assets-png-backup/
-
-# icon build
-tools/icons/node_modules/
-tools/icons/icon_report.json
+# fotos do check-in: junção para public/images do site atual (não duplicar 200 MB)
+/public/images

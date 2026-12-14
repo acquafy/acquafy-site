@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="56" height="61" viewBox="0 0 56 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="CALENDAR" filter="url(#filter0_d_0_171)">
+<path id="CALENDAR_2" d="M38 5.5V15.5M18 5.5V15.5M5.5 25.5H50.5M10.5 10.5H45.5C48.2614 10.5 50.5 12.7386 50.5 15.5V50.5C50.5 53.2614 48.2614 55.5 45.5 55.5H10.5C7.73858 55.5 5.5 53.2614 5.5 50.5V15.5C5.5 12.7386 7.73858 10.5 10.5 10.5Z" stroke-width="3" stroke-miterlimit="22.9256" stroke-linecap="round" stroke="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_171" x="-1" y="0" width="58" height="61" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_171"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_171" result="shape"/>
+</filter>
+</defs>
+</svg>

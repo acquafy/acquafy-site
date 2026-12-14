@@ -1,0 +1,134 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roteiro do site V2 — Acquafy</title><style>body{margin:0;background:#f6f9fe;color:#1f2a44;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:30px;color:#0b1d4a;margin:0 0 8px} h2{font-size:21px;color:#0b1d4a;margin:36px 0 10px;padding-top:14px;border-top:1px solid #dfe7f3}
+p,li{color:#33405e} ul,ol{padding-left:22px} li{margin:5px 0} hr{border:0;border-top:1px solid #dfe7f3;margin:24px 0}
+code{background:#eaf1fb;padding:1px 5px;border-radius:4px;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6edf7} th{background:#0b1d4a;color:#fff;font-weight:600}</style></head><body><main>
+<h1>Roteiro do novo site (V2)</h1>
+<p>Base: <b>ACQUAFY_Projeto_Novo_Website_Documentacao_Completa.docx</b> (v2.0, nov/2026). Por cima dele, as imagens de <code>ACQ - MATERIAIS DE SUPORTE\SITE NEW V2\IMAGENS BASE</code>. Situação em 30/11/2026 (item 1 atualizado).</p>
+<p>Legenda: ✅ feito · 🟡 feito em parte / precisa ajuste · ⬜ falta · ⏸ só depois de validar (não publicar antes)</p>
+<hr>
+<h2>0. Decisões já tomadas</h2>
+<ul>
+<li><b>Páginas de linha e de família</b>, como pede o documento (seção 13): cada linha tem a sua página e cada família física também. As versões Standard, SPARK e SPARK H₂ são escolhidas dentro da página da família (não há página por versão).</li>
+<li>Só ficam clicáveis as páginas feitas a partir das imagens: home, 3 linhas, Corporate Media e Voice + AI (lista em <code>components/v2/A.tsx</code>). O resto aparece em cinza claro.</li>
+<li>Nomes do documento: Neo Essentials, Neo Professional, Neo Premium, Neo Media, Acquafy Corporate Media.</li>
+<li>Ícones só dos bancos livres do sistema de ícones (Hugeicons etc.).</li>
+</ul>
+<h2>1. Ajustes de regra no que já existe (rápido, sem imagem nova)</h2>
+<ul>
+<li>✅ Descritor institucional <b>&quot;The Global Smart Water Platform&quot;</b> no título da home e no rodapé.</li>
+<li>✅ Assinatura <b>&quot;Pure Water. Full Life.&quot;</b> no rodapé (documento, tela 14).</li>
+<li>✅ Botões do documento: &quot;Faça seu pedido&quot; / &quot;Saiba mais&quot;; nos banners de linha &quot;Explore os modelos&quot; (+ &quot;Compare produtos&quot; nas páginas de linha); Corporate Media &quot;Conheça as soluções&quot; / &quot;Solicite uma proposta&quot;; Voice &quot;Veja em ação&quot;.</li>
+<li>✅ <b>Voice</b> marcado como recurso futuro: selo &quot;Em desenvolvimento&quot; no bloco da home e na página <code>/voice-ai</code>, &quot;(em desenvolvimento)&quot; nas faixas e modelos &quot;previstos&quot;. ⏸ Tirar da versão pública ou liberar só após validação.</li>
+<li>✅ <b>Neo UP</b> revisado: nenhum texto atribui a ele painel, Wi-Fi, voz ou temperaturas.</li>
+<li>🟡 <b>Banner Neo UP</b> criado como 1º slide da home, com o texto e o preço do documento (US$ 400 ou US$ 40/mês). Falta definir a moeda por região (o site atual mostra R$).</li>
+<li>⬜ Cabeçalho: o documento pede <b>suporte (?), globo (país/idioma) e conta</b> à direita; hoje há busca, &quot;BR&quot;, conta e &quot;Comprar Agora&quot;. Decidir com você.</li>
+</ul>
+<h2>2. Cabeçalho e navegação (documento, seção 02)</h2>
+<ul>
+<li>✅ Menu: Essentials, Professional, Premium, Corporate Media, WaaS, Tecnologia, Descubra, Loja.</li>
+<li>🟡 Menus das linhas: o documento pede <b>painéis visuais com foto, nome, &quot;Conheça&quot; e &quot;Faça seu pedido&quot;</b>; hoje são listas.</li>
+<li>⬜ País independente do idioma (preço, moeda, termos, entrega por região) e escolha guardada.</li>
+<li>⬜ Redirecionar as rotas antigas do site atual para as novas.</li>
+</ul>
+<h2>3. Home — as 14 telas do documento (seção 07)</h2>
+<p>✅ A home segue a <b>ordem do documento</b> (seção 07, pág. 8). As imagens de referência dão só a linguagem visual. Textos em <code>lib/home-doc.ts</code>; seções em <code>components/v2/HomeDoc.tsx</code>.</p>
+<table><thead><tr><th>Tela</th><th>Documento</th><th>Hoje</th></tr></thead><tbody>
+<tr><td>01</td><td>Banners: Neo UP, Essentials, Professional, Premium, Voice</td><td>✅ 5 slides nessa ordem, com a faixa de destaques no rodapé</td></tr>
+<tr><td>02</td><td>Voice + AI: texto à esquerda, vídeo à direita</td><td>✅ selo &quot;Recurso em desenvolvimento&quot; · falta o vídeo</td></tr>
+<tr><td>03</td><td>Neo Essentials: carrossel com 2 banners por vez (5 famílias)</td><td>✅ falta foto de ambiente de cada família</td></tr>
+<tr><td>04</td><td>Acquafy WaaS: compra US$ 400 / US$ 40/mês</td><td>✅ falta o vídeo comercial</td></tr>
+<tr><td>05</td><td>Neo Professional: 2 banners grandes (ULTRA e MAX)</td><td>✅ falta foto de ambiente</td></tr>
+<tr><td>06</td><td>Neo Premium: 3 famílias + link &quot;Soluções para empresas&quot;</td><td>✅ falta foto de ambiente</td></tr>
+<tr><td>07</td><td>Acquafy App: 5 módulos + lojas</td><td>✅ falta o vídeo</td></tr>
+<tr><td>08</td><td>Experiência com a água (tipos e temperaturas)</td><td>✅ falta o vídeo</td></tr>
+<tr><td>09</td><td>Filtragem: 4 estágios</td><td>✅ falta a animação 3D</td></tr>
+<tr><td>10</td><td>Acquafy Corporate Media</td><td>✅ falta o vídeo</td></tr>
+<tr><td>11</td><td>Global Network</td><td>🟡 selo &quot;Mapa em preparação&quot; · ⏸ mapa só com dados reais</td></tr>
+<tr><td>12</td><td>Filtros e acessórios: 2 banners lado a lado</td><td>✅</td></tr>
+<tr><td>13</td><td>Parceiros: um banner, sem os quadros de níveis</td><td>✅ falta imagem</td></tr>
+<tr><td>14</td><td>Rodapé</td><td>✅ padrão do site atual</td></tr>
+<tr><td>Fixa</td><td>Barra Acquafy AI (pergunta + &quot;Faça seu pedido&quot;)</td><td>⏸ só com a integração validada</td></tr>
+</tbody></table>
+<p>Links das telas para páginas ainda não feitas (WaaS, App, Tecnologia, Rede, Parceiros, Loja) ficam em cinza até existirem.</p>
+<h2>4. Páginas de linha (seções 03, 04, 05)</h2>
+<ul>
+<li>✅ Essentials, Professional, Premium (pelas imagens).</li>
+<li>⬜ <b>Comparador</b> em cada linha (documento pede), usando a mesma fonte de especificações do configurador.</li>
+<li>🟡 &quot;Saiba mais&quot; dos modelos hoje vai para a demo 3D; passa para a página da família quando ela existir (item 4b).</li>
+<li>⬜ Conferir fichas técnicas por modelo antes de publicar (refrigeração, capacidade, painel de cada versão).</li>
+</ul>
+<h2>4b. Páginas de família (seção 13)</h2>
+<p>Onze páginas, uma por família física: <b>Essentials</b> — Neo UP, Neo FIT, Neo TOUCH, Neo PLUS, Neo SMART H₂ · <b>Professional</b> — Neo ULTRA, Neo MAX · <b>Premium</b> — Neo INFINITY, Neo PRESTIGE, Neo PRIME · <b>Neo Media</b> (dentro de Corporate Media). ⬜ Todas faltam; aguardam a imagem de referência da página de família.</p>
+<p>Estrutura de cada uma, na ordem do documento:</p>
+<ol>
+<li>Hero: nome, imagem/vídeo em ambiente real, preço regional e botões</li>
+<li>Demonstração: vídeo do equipamento funcionando</li>
+<li>Diferenciais e uso recomendado</li>
+<li>Tipos de água, volumes e temperaturas (conforme a versão)</li>
+<li>Painel e controles, quando houver</li>
+<li>App, AI, Voice e IoT — só o que o modelo realmente tem</li>
+<li>Filtragem: sistema, estágios, vida útil e reposição</li>
+<li>Integração com geladeira e requisitos de instalação</li>
+<li>Cores e acabamentos reais, com os ângulos disponíveis</li>
+<li>Versões Standard, SPARK e SPARK H₂, quando oferecidas</li>
+<li>Dimensões, capacidade, energia, alimentação de água e especificações</li>
+<li>Instalação, manutenção, manuais e vídeos de suporte</li>
+<li>Garantia, assistência e perguntas frequentes</li>
+<li>Comparador entre famílias e versões</li>
+<li>Modalidades: Cash, WaaS ou Corporate Media, quando elegível</li>
+<li>Botão de configuração e pedido, com o resumo das condições</li>
+</ol>
+<p>Quando existirem, o &quot;Saiba mais&quot; dos cartões de modelo nas páginas de linha passa a abrir a página da família (hoje vai para a demo 3D).</p>
+<h2>5. Páginas complementares (seção 14)</h2>
+<table><thead><tr><th>Página</th><th>Situação</th></tr></thead><tbody>
+<tr><td>Acquafy Corporate Media</td><td>✅ (imagem) · validar preços US$ 200/400/500 e se são públicos; separar uso interno × publicitário</td></tr>
+<tr><td>Neo Media / Media Network</td><td>⬜ página própria dentro de Corporate Media</td></tr>
+<tr><td>Acquafy Voice + AI</td><td>✅ (imagem) · ⏸ marcar Voice como futuro</td></tr>
+<tr><td>Acquafy WaaS</td><td>⬜</td></tr>
+<tr><td>Acquafy App / AI</td><td>⬜ (telas reais do app do cliente, nunca o painel administrativo)</td></tr>
+<tr><td>Tecnologia e filtragem</td><td>⬜</td></tr>
+<tr><td>Sobre a Acquafy / Platform</td><td>⬜</td></tr>
+<tr><td>Global Network</td><td>⏸ só com dados reais</td></tr>
+<tr><td>Programa de parceiros (Silver, Gold, Platinum + formulário)</td><td>⬜</td></tr>
+<tr><td>Loja (purificadores, filtros, acessórios) e comparador</td><td>⬜</td></tr>
+<tr><td>Suporte</td><td>⬜ (hoje no site atual)</td></tr>
+<tr><td>Minha conta</td><td>continua no portal atual</td></tr>
+<tr><td>Políticas e termos</td><td>⬜ (hoje no site atual)</td></tr>
+</tbody></table>
+<h2>6. Compra e ativação (seção 15)</h2>
+<ul>
+<li>🟡 Configurador/check-in: existe (<code>/buy/checkin-…</code>) na linguagem Tesla; refazer pela imagem <b>NEO ESSENTIALS - BUY SETUP</b> e reaproveitar o fluxo do site atual (pedido, conta, pagamento, app).</li>
+<li>⬜ CEP/país, disponibilidade e estimativa de entrega no configurador.</li>
+<li>⬜ Registro por número de série e ativação (Neo UP sem ativação eletrônica) — depende do portal/app.</li>
+</ul>
+<h2>7. Imagens e vídeos (seção 16)</h2>
+<ul>
+<li>⬜ Fotos de ambiente para todos os espaços reservados (banners, cards das linhas, ambientes de uso, pessoas).</li>
+<li>⬜ Vídeos: abertura, Neo UP, Essentials, Professional, Premium, App, WaaS, Experiência com a água, Filtragem, Corporate Media, por família, instalação. Versões 16:9 e 9:16, com poster e legendas.</li>
+<li>Na primeira fase, usar as fotos oficiais existentes enquanto a produção não fica pronta.</li>
+</ul>
+<h2>8. Técnico (seções 17 e 18)</h2>
+<ul>
+<li>⬜ Textos, CTAs, mídia e ordem editáveis (CMS) com uma única fonte de catálogo e preços para site, app e configurador.</li>
+<li>⬜ Regionalização (URL por país/idioma), SEO (metadata, sitemap, dados estruturados) e medição de eventos com consentimento.</li>
+<li>⬜ Performance (LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1), acessibilidade (teclado, foco, legendas) e testes no celular.</li>
+<li>⬜ Remover do site público as ferramentas de trabalho (<code>/demo</code>, <code>/tesla</code>, <code>/figma</code>, medidor) ou deixá-las restritas.</li>
+</ul>
+<h2>9. Validações antes de publicar (seção 18)</h2>
+<p>Nome Neo Professional · ordem final dos banners · fichas técnicas por modelo · moeda e taxa de pedido · entrega e contratos · preços e prazos do Corporate Media · Voice, IA, mapa e QR Code · responsáveis por conteúdo, catálogo, segurança, design e aceite.</p>
+<h2>Ordem sugerida</h2>
+<ol>
+<li>Ajustes de regra (item 1) — rápido, deixa o que existe de acordo com o documento.</li>
+<li>✅ Home na ordem do documento (14 telas), com espaços reservados para fotos e vídeos.</li>
+<li>Configurador pela imagem BUY SETUP.</li>
+</ol>
+<p>3b. Páginas de família (11), quando chegar a imagem de referência.</p>
+<ol>
+<li>Páginas WaaS, App, Tecnologia, Parceiros e Loja, conforme você mandar as imagens.</li>
+<li>Fotos e vídeos substituindo os espaços reservados.</li>
+<li>CMS, regionalização, SEO, métricas, testes e publicação por país.</li>
+</ol>
+</main></body></html>

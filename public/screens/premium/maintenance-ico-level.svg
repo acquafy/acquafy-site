@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="61" height="50" viewBox="0 0 61 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="LEVEL N&#195;&#141;VEL SENSOR SINAL" filter="url(#filter0_d_0_183)">
+<path id="Vector" d="M11.7982 43.549V37.5702M24.2661 43.549V39.2866M18.0321 43.549V35.0241M36.7339 43.549V30.0353M30.5 43.549V36.4069M49.2017 43.549V37.8497M42.9679 43.549V35.0241M48.1694 13.7816C43.6425 9.25472 37.3924 6.45098 30.5 6.45098C23.6074 6.45098 17.3575 9.25472 12.8306 13.7816M17.5424 18.4934C20.8621 15.1737 25.4455 13.1177 30.5 13.1177C35.5545 13.1177 40.1378 15.1737 43.4575 18.4934M38.7456 23.2053C36.6332 21.0927 33.7165 19.7843 30.5 19.7843C27.2835 19.7843 24.3668 21.0927 22.2543 23.2053M48.7431 30.0353H12.2568C8.52511 30.0353 5.5 33.0605 5.5 36.7921C5.5 40.5239 8.52511 43.549 12.2568 43.549H48.7431C52.4749 43.549 55.5 40.5239 55.5 36.7921C55.5 33.0605 52.4749 30.0353 48.7431 30.0353Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_183" x="0" y="-4" width="61" height="58" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_183"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_183" result="shape"/>
+</filter>
+</defs>
+</svg>

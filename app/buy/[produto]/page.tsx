@@ -1,66 +1,39 @@
 import type { Metadata } from "next";
+import { getT } from "@/lib/i18n-server";
 import { notFound } from "next/navigation";
-import FlowHeader from "@/components/flow/FlowHeader";
-import CheckinProduct from "@/components/CheckinProduct";
-import { CHECKIN_FAMILIES } from "@/lib/checkin-products";
-import { buyNow } from "@/lib/flags";
-import { snipcartCrawlerProps } from "@/lib/snipcart";
+import FlowHeader from "@/components/checkin/FlowHeader";
+import Configurator from "@/components/checkin/Configurator";
+import { FAMILIES, familyBySlug } from "@/lib/checkin";
 
-// Evaluated per request: the Buy Now flag decides whether the purchase flow exists at all.
-export const dynamic = "force-dynamic";
+// Check-in (etapa 1 da compra): /buy/checkin-<família>?modelo=<versão>&cor=<cor>&pagamento=locacao|compra
+// Mesmo endereço e mesma função do check-in do site atual; o pedido segue para a Acquafy Account.
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return CHECKIN_FAMILIES.map((f) => ({ produto: `checkin-${f.slug}` }));
+  return FAMILIES.map((f) => ({ produto: `checkin-${f.slug}` }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ produto: string }>;
-}): Promise<Metadata> {
-  const { produto } = await params;
-  const slug = produto.replace(/^checkin-/, "");
-  const family = CHECKIN_FAMILIES.find((f) => f.slug === slug);
-  if (!family) return {};
+export async function generateMetadata({ params }: { params: Promise<{ produto: string }> }): Promise<Metadata> {
+  const f = familyBySlug((await params).produto.replace(/^checkin-/, ""));
+  if (!f) return {};
+  const T = await getT();
   return {
-    title: `${family.title} — Acquafy`,
-    description: `Compre o ${family.title}: ${family.subtitle}. Filtros premium, App Acquafy, UV LED.`,
+    title: T("{title} — Encomendar · Acquafy").replace("{title}", T(f.title)),
+    description: T("Compre o {title}: {subtitle}. Filtros premium, App Acquafy, UV LED.").replace("{title}", T(f.title)).replace("{subtitle}", T(f.subtitle)),
   };
 }
 
-export default async function BuyCheckinPage({
-  params,
-}: {
-  params: Promise<{ produto: string }>;
-}) {
-  if (!(await buyNow())) notFound();
-  const { produto } = await params;
-  const slug = produto.replace(/^checkin-/, "");
-  const family = CHECKIN_FAMILIES.find((f) => f.slug === slug);
-  if (!family) notFound();
-
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-
+export default async function Page({ params }: { params: Promise<{ produto: string }> }) {
+  const f = familyBySlug((await params).produto.replace(/^checkin-/, ""));
+  if (!f) notFound();
+  const T = await getT();
   return (
     <>
       <FlowHeader step={1} />
-      <main>
-        <CheckinProduct family={family} />
+      <main className="pt-[56px]">
+        <Configurator family={T(f)} />
       </main>
-
-      {siteUrl && (
-        <div aria-hidden="true" style={{ display: "none" }}>
-          {family.variants.map((variant) =>
-            snipcartCrawlerProps(variant.id, siteUrl).map((props) => (
-              <button
-                key={`${variant.id}-${props["data-item-currency"]}`}
-                className="snipcart-add-item"
-                {...props}
-              />
-            ))
-          )}
-        </div>
-      )}
     </>
   );
 }

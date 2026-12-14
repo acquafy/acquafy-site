@@ -1,0 +1,138 @@
+import { ROUTES } from "./site";
+import type { Slide } from "./home-v2";
+import type { Item } from "./pages-v2";
+
+// Página Acquafy Platform (/plataforma): textos pt-br da página antiga (app/plataforma do site atual).
+// "Acquafy Media" virou Neo Media e "Neo Premium" virou linha Platinum (nomes atuais).
+
+export const PLATAFORMA = {
+  // banner: texto à esquerda; à direita, tablet e celular em 3D com as telas do sistema
+  slides: [
+    {
+      eyebrow: "Ecossistema digital Acquafy",
+      title: "Plataforma Web + App Inteligente",
+      text: "Gestão global, App + AI + IoT em uma experiência integrada para mídia, parceiros, vendas e operação.",
+      primary: { label: "Solicitar demonstração", href: ROUTES.contato },
+      secondary: { label: "Falar com especialista", href: ROUTES.contato },
+      // SITE NEW V2\PLATAFORMA\PLATAFORMA - BANNER.png (9736×5476, fundo claro com dois anéis de água à direita, sem
+      // aparelhos): os aparelhos 3D com as telas do sistema entram por cima, sobre os anéis (pendente: modelos 3D reais)
+      img: "/site/plataforma/banner-v3.webp",
+      imgSm: "/site/plataforma/banner-v3-sm.webp",
+      frame: 1, cx: 0.5, cy: 0.5, after: 0.44, ratio: 9736 / 5476,
+      phone: { w: 225, x: 0.655, top: 0.15, bottom: 0.76, fill: "#f4f7fc" },
+    },
+  ] as Slide[],
+  strip: [
+    { icon: "database", title: "Cloud Platform", text: "Infraestrutura segura e escalável." },
+    { icon: "spark", title: "App + AI", text: "Inteligência artificial para decisões e automação." },
+    { icon: "wifi", title: "IoT & Dispositivos", text: "Monitoramento remoto e sensores conectados." },
+    { icon: "globe", title: "Gestão Global", text: "Operação em 180+ países e 16 idiomas." },
+  ] as Item[],
+  // bloco 1 · módulos: os 10 recursos antigos viraram 6 cartões (os textos longos de "Tudo conectado");
+  // "App + IoT + AI", "Mapa Global" e "Configurações" foram para os blocos do app, global e perfis
+  features: {
+    title: "Tudo em uma",
+    accent: "única plataforma",
+    text: "Visão completa do negócio em tempo real: parceiros, mídia, vendas e comissões conectados em uma única experiência.",
+    items: [
+      { icon: "bars", title: "Dashboard Global", text: "Visão completa do negócio em tempo real, com operação global e multi-região." },
+      { icon: "handshake", title: "Parceiros", text: "Gestão completa de parceiros Gold, Silver e Platinum. Rede Silver e regras comerciais estratégicas." },
+      { icon: "qr", title: "QR Codes & Links", text: "Geração, rastreio, origem das vendas, performance e conversão em tempo real." },
+      { icon: "megaphone", title: "Media Network", text: "Gestão de anunciantes, campanhas, criativos e exibição no Neo Media e na linha Platinum." },
+      { icon: "store", title: "Produtos & Vendas", text: "Catálogo da linha Neo e acessórios, preços EUA, pedidos, clientes, faturamento e devoluções." },
+      { icon: "invoice", title: "Comissões", text: "Cálculo e pagamento de comissões para Gold e Silver. Regra FOB do Platinum." },
+    ] as Item[],
+  },
+  app: {
+    title: "App +",
+    accent: "AI + IoT",
+    text: "Dispositivos, IoT e inteligência no app para os dispositivos Neo e Neo Media.",
+    // telas do app que se revezam no celular
+    imgs: ["purificadores", "home", "financeiro", "calendario", "suporte"].map((p) => `/site/sistema/phone-${p}.webp`),
+    blocks: [
+      { icon: "chart", title: "Monitoramento em tempo real" },
+      { icon: "filters", title: "Status dos filtros" },
+      { icon: "calendar", title: "Contagem regressiva 365 dias" },
+      { icon: "drop", title: "Qualidade da água" },
+      { icon: "bell", title: "Alertas automáticos" },
+      { icon: "gear", title: "Manutenção preventiva" },
+      { icon: "spark", title: "Acquafy AI Insights" },
+    ] as Item[],
+  },
+  // selos de confiança em cartões grandes
+  trust: {
+    title: "Segura, escalável e",
+    accent: "sempre disponível",
+    items: [
+      { icon: "shield", title: "Seguro & Confiável", text: "Dados protegidos." },
+      { icon: "chart", title: "Escalável", text: "Performance elástica." },
+      { icon: "nodes", title: "Integração Total", text: "App + Web + IoT + AI." },
+      { icon: "clock", title: "Disponibilidade", text: "99,9% uptime." },
+    ] as Item[],
+  },
+  global: {
+    title: "Operação",
+    accent: "global e escalável",
+    map: "/site/plataforma/map-image.webp", // copiado de figma-assets do site atual
+    stats: [
+      { value: "180+", label: "Presente em + de 180 países" },
+      { value: "16", label: "Disponível em 16 idiomas" },
+      { value: "100%", label: "Operação 100% global" },
+      { value: "100%", label: "Modelo de receita 100% recorrente" },
+    ],
+  },
+  // mapa só visual: a bandeira de cada idioma no país de origem (posição aproximada, não é local específico)
+  languages: {
+    title: "Uma experiência multilíngue",
+    accent: "para equipes globais",
+    items: [
+      { flag: "br", label: "Português (Brasil)", lat: -10, lng: -52 },
+      { flag: "pt", label: "Português (Portugal)", lat: 39.6, lng: -8.0 },
+      { flag: "us", label: "English (Global)", lat: 39.5, lng: -98.5 },
+      { flag: "uk", label: "English (England)", lat: 52.8, lng: -1.5 },
+      { flag: "es", label: "Español", lat: 40.2, lng: -3.7 },
+      { flag: "fr", label: "Français", lat: 46.6, lng: 2.4 },
+      { flag: "de", label: "Deutsch", lat: 51.1, lng: 10.4 },
+      { flag: "it", label: "Italiano", lat: 42.8, lng: 12.6 },
+      { flag: "zh", label: "中文", lat: 35, lng: 103 },
+      { flag: "ja", label: "日本語 (日本)", lat: 36.5, lng: 138.5 },
+      { flag: "ko", label: "한국어 (한국)", lat: 36.3, lng: 127.8 },
+      { flag: "sv", label: "Svenska (Sverige)", lat: 62, lng: 15.5 },
+      { flag: "fi", label: "Suomi", lat: 63.5, lng: 26 },
+      { flag: "ru", label: "Русский", lat: 60, lng: 90 },
+      { flag: "ro", label: "Română (România)", lat: 45.9, lng: 24.9 },
+      { flag: "he", label: "עברית (ישראל)", lat: 31.4, lng: 35.0 },
+    ],
+  },
+  // perfis: ícone do banco ou selo de parceiro (imagens do site antigo)
+  profiles: {
+    title: "Perfis de",
+    accent: "acesso",
+    text: "Ajustes, usuários e permissões para cada perfil da plataforma.",
+    items: [
+      { icon: "account", title: "Admin Acquafy", text: "Acesso total à plataforma e gestão global." },
+      { img: "/site/product-silver-e.webp", title: "Parceiro Silver", text: "Vendas, comissões e acompanhamento." },
+      { img: "/site/product-gold-e.webp", title: "Parceiro Gold", text: "Gestão de equipe, vendas, comissões e relatórios." },
+      { img: "/site/product-platinum-e.webp", title: "Parceiro Platinum", text: "Gestão avançada, regras FOB e performance." },
+      { icon: "megaphone", title: "Anunciante", text: "Criação e gestão de campanhas e mídia." },
+    ] as { icon?: string; img?: string; title: string; text: string }[],
+  },
+  ecosystem: {
+    title: "Como a plataforma conecta o ecossistema",
+    steps: [
+      { icon: "drop", title: "Produtos Neo / Neo Media" },
+      { icon: "phone", title: "App + IoT" },
+      { icon: "database", title: "Plataforma Cloud" },
+      { icon: "spark", title: "AI Insights" },
+      { icon: "qr", title: "QR Codes + Vendas" },
+      { icon: "invoice", title: "Comissões + Operação Global" },
+    ] as Item[],
+  },
+  cta: {
+    title: "Pronto para operar a nova geração da Acquafy?",
+    accent: "nova geração",
+    text: "The Global Smart Water Platform.",
+    action: { label: "Solicitar demonstração", href: ROUTES.contato },
+    secondary: { label: "Falar com especialista", href: ROUTES.contato },
+  },
+};

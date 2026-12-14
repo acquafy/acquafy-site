@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="76" height="83" viewBox="0 0 76 83" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="LOCK" filter="url(#filter0_d_0_67)">
+<path id="LOCK_2" d="M21.6846 38.9775V22.8964C21.6846 13.7523 29.1154 6.5 38.4846 6.5C47.8538 6.5 55.2846 13.7523 55.2846 22.8964V38.9775M65.6231 38.9775C67.8846 38.9775 69.5 40.5541 69.5 42.7613V72.7162C69.5 74.9234 67.8846 76.5 65.6231 76.5H10.3769C8.11538 76.5 6.5 74.9234 6.5 72.7162V42.7613C6.5 40.5541 8.11538 38.9775 10.3769 38.9775H65.6231Z" stroke-width="5" stroke-miterlimit="10" stroke-linecap="round" stroke="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_67" x="-1" y="0" width="78" height="83" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_67"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_67" result="shape"/>
+</filter>
+</defs>
+</svg>

@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="TIME" filter="url(#filter0_d_0_157)">
+<path id="Vector" d="M30.5 15.1386C30.5 20.259 30.5 25.3795 30.5 30.5C34.1145 32.3072 37.7289 34.1145 41.6446 35.6205M55.5 30.5C55.5 44.3071 44.3071 55.5 30.5 55.5C16.6929 55.5 5.5 44.3071 5.5 30.5C5.5 16.6929 16.6929 5.5 30.5 5.5C44.3071 5.5 55.5 16.6929 55.5 30.5Z" stroke-width="3" stroke-miterlimit="22.9256" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_157" x="0" y="0" width="61" height="61" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_157"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_157" result="shape"/>
+</filter>
+</defs>
+</svg>

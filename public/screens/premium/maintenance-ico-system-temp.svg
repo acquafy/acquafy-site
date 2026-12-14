@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="61" height="61" viewBox="0 0 61 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="TEMPERATURA TERMOSTATO" filter="url(#filter0_d_0_184)">
+<path id="Vector" d="M41.033 19.9671L21.2081 39.7919M8.38138 9.2175C13.3381 4.26083 21.4021 4.26083 26.3587 9.2175M14.3739 15.2099C16.0286 13.5551 18.7116 13.5551 20.3663 15.2099M22.4492 42.7881C22.4492 45.1283 20.5521 47.0254 18.2119 47.0254C15.8717 47.0254 13.9746 45.1283 13.9746 42.7881C13.9746 40.4479 15.8717 38.5508 18.2119 38.5508C20.5521 38.5508 22.4492 40.4479 22.4492 42.7881ZM30.8602 42.1247L53.0178 19.9671C56.3275 16.6574 56.3273 11.2917 53.0178 7.98223C49.7084 4.6728 44.3426 4.67259 41.033 7.98223L18.8754 30.1398C15.4036 29.9588 11.8749 31.1479 9.22323 33.7995C4.25892 38.7638 4.25892 46.8125 9.22323 51.7768C14.1875 56.7411 22.2363 56.7411 27.2006 51.7768C29.8523 49.1251 31.0412 45.5963 30.8602 42.1247Z" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_184" x="-1.19209e-07" y="0" width="61" height="61" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_184"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_184" result="shape"/>
+</filter>
+</defs>
+</svg>

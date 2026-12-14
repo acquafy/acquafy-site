@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="103" height="103" viewBox="0 0 103 103" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="CHECKIN" filter="url(#filter0_d_0_2913)">
+<path id="CHECKIN_2" d="M36.9317 51.5C40.3849 54.6295 43.8381 57.6511 47.2914 60.7806C53.0108 54.7374 58.7302 48.6942 64.5576 42.6511M96.5 51.5C96.5 76.3528 76.3528 96.5 51.5 96.5C26.6472 96.5 6.5 76.3528 6.5 51.5C6.5 26.6472 26.6472 6.5 51.5 6.5C76.3528 6.5 96.5 26.6472 96.5 51.5Z" stroke-width="5" stroke-miterlimit="22.9256" stroke-linecap="round" stroke="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_2913" x="0" y="0" width="103" height="103" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_2913"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_2913" result="shape"/>
+</filter>
+</defs>
+</svg>

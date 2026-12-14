@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64.0007" height="72" viewBox="0 0 64.0007 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="SNOWFLAKE COLD GELO GELADA" filter="url(#filter0_d_0_169)">
+<path id="Vector" d="M6.00033 51L17.9325 44.1161M17.9325 44.1161L32.0003 36M17.9325 44.1161L8.11353 41.4855M17.9325 44.1161L17.9381 44.1176L15.3056 53.9404M32.0003 36L46.0681 27.884M32.0003 36V52.2352M32.0003 36L32.0003 19.7648M32.0003 36L46.0681 44.116M32.0003 36L17.9325 27.8839M58.0003 21L46.0681 27.884M46.0681 27.884L46.0625 27.8825L48.6951 18.0595M46.0681 27.884L55.8871 30.5145M32.0003 66V52.2352M32.0003 52.2352L24.8083 59.426M32.0003 52.2352L39.1924 59.426M32.0003 6V19.7648M32.0003 19.7648L24.8083 12.574M32.0003 19.7648L39.1924 12.574M58.0003 51L46.0681 44.116M46.0681 44.116L46.0625 44.1175L48.6951 53.9405M46.0681 44.116L55.8871 41.4855M6.00033 21L17.9325 27.8839M17.9325 27.8839L8.11353 30.5145M17.9325 27.8839L17.9381 27.8824L15.3056 18.0596" stroke-width="4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_169" x="-1.99967" y="0" width="68" height="72" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_169"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_169" result="shape"/>
+</filter>
+</defs>
+</svg>

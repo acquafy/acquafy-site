@@ -36,9 +36,6 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules",
-    "system",
-    "**/*.backup.tsx",
-    "**/*.backup.ts"
+    "node_modules"
   ]
 }

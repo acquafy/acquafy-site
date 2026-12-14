@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="72" height="71.9162" viewBox="0 0 72 71.9162" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="CO2" filter="url(#filter0_d_0_72)">
+<path id="Vector" d="M25.7866 30.052C24.7561 29.3546 23.514 28.9473 22.1769 28.9473C18.6112 28.9473 15.7208 31.843 15.7208 35.4153C15.7208 38.9874 18.6112 41.8833 22.1769 41.8833C23.6249 41.8833 24.8161 41.4056 25.7203 40.599C25.9073 40.4321 26.0821 40.2511 26.2443 40.0575M56.2794 42.9471C56.2794 42.9471 51.7077 43.0047 51.4911 42.9323C51.2746 42.86 51.8383 42.4781 54.8356 38.1876C55.3954 37.3862 55.7035 36.7102 55.8347 36.144L55.8811 35.7799C55.8811 34.4496 54.8046 33.3712 53.4766 33.3712C52.3082 33.3712 51.3344 34.2061 51.1174 35.313M66 35.9581C66 52.5035 52.5685 65.9162 36 65.9162C19.4315 65.9162 6 52.5035 6 35.9581C6 19.4127 19.4315 6 36 6C52.5685 6 66 19.4127 66 35.9581ZM44.5078 35.4151C44.5078 38.9873 41.6173 41.8831 38.0517 41.8831C34.486 41.8831 31.5955 38.9873 31.5955 35.4151C31.5955 31.843 34.486 28.9472 38.0517 28.9472C41.6173 28.9472 44.5078 31.843 44.5078 35.4151Z" stroke-width="4" stroke-miterlimit="22.9256" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_72" x="0" y="0" width="72" height="71.9162" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_72"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_72" result="shape"/>
+</filter>
+</defs>
+</svg>

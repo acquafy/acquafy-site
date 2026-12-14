@@ -1,0 +1,100 @@
+"use client";
+
+import type React from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import ScreenSlides, { type Quad } from "./ScreenSlides";
+import { useT } from "./LangProvider";
+
+// Bloco do Corporate Media: os locais (shopping, aeroporto, academia) trocam com a rolagem da página e os
+// anúncios na tela do Neo Media trocam sozinhos. No computador o bloco fica parado na tela enquanto a
+// rolagem passa pelos locais (folga de 3 giros da roda no começo e no fim, padrão do site); quando o bloco
+// não cabe na tela (ou no celular), o local troca conforme o bloco atravessa a tela.
+// Cada foto tem o produto num lugar diferente; s/t/r/ml põem o produto no mesmo tamanho e posição em todas:
+// s = altura da foto, t = topo, r = sobra à direita (em alturas do bloco, --h); ml = esquerda no celular.
+export type Scene = { img: string; alt: string; screen: Quad; s: number; t: number; r: number; ml: string };
+
+const HEADER = 56; // cabeçalho fixo
+const SLACK = 300; // 3 giros da roda
+const STEP = 400; // rolagem para passar de um local para o outro
+const AD_MS = 4000; // tempo de cada anúncio
+
+export default function MediaScenes({ scenes, ads, children }: { scenes: Scene[]; ads: string[]; children: ReactNode }) {
+  const T = useT();
+  const outer = useRef<HTMLDivElement>(null);
+  const pin = useRef<HTMLDivElement>(null);
+  const [layout, setLayout] = useState<{ height: number; top: number } | null>(null);
+  const [cur, setCur] = useState(0);
+  const [ad, setAd] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setAd((k) => k + 1), AD_MS);
+    return () => clearInterval(t);
+  }, []);
+
+  useEffect(() => {
+    const o = outer.current, p = pin.current;
+    if (!o || !p) return;
+    const n = scenes.length, dist = STEP * (n - 1);
+    let pinned = false, top = HEADER;
+
+    const measure = () => {
+      const avail = window.innerHeight - HEADER;
+      const h = p.offsetHeight;
+      pinned = window.innerWidth >= 768 && h <= avail;
+      top = Math.round(HEADER + Math.max(0, (avail - h) / 2));
+      setLayout(pinned ? { height: h + dist + SLACK * 2, top } : null);
+    };
+
+    const sync = () => {
+      const r = o.getBoundingClientRect();
+      let k: number;
+      if (pinned) {
+        const done = top - r.top - SLACK; // quanto já rolou com o bloco parado
+        k = Math.round(Math.min(dist, Math.max(0, done)) / STEP);
+      } else {
+        const vh = window.innerHeight; // fração do caminho do bloco pela tela
+        const f = Math.min(0.999, Math.max(0, (vh - r.top - r.height * 0.35) / (vh * 0.6)));
+        k = Math.floor(f * n);
+      }
+      setCur(k);
+    };
+
+    measure();
+    sync();
+    const ro = new ResizeObserver(() => { measure(); sync(); });
+    ro.observe(p);
+    const onResize = () => { measure(); sync(); };
+    window.addEventListener("resize", onResize);
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", sync);
+    };
+  }, [scenes.length]);
+
+  return (
+    <div ref={outer} style={layout ? { height: layout.height } : undefined}>
+      <div ref={pin} className={layout ? "sticky" : undefined} style={layout ? { top: layout.top } : undefined}>
+        <div className="relative isolate overflow-hidden rounded-[16px] bg-v-ink [--h:clamp(480px,72vw,760px)] sm:h-[var(--h)]">
+          <div className="relative aspect-[4/3] overflow-hidden sm:absolute sm:inset-0 sm:aspect-auto">
+            {scenes.map((c, k) => (
+              <div
+                key={c.img}
+                aria-hidden={k !== cur}
+                style={{ "--s": c.s, "--t": c.t, "--r": c.r, "--ml": c.ml } as React.CSSProperties}
+                className={`absolute left-[var(--ml)] top-0 h-full w-[134.33%] transition-opacity duration-700 motion-reduce:transition-none sm:left-auto sm:right-[calc(var(--r)*var(--h))] sm:top-[calc(var(--t)*var(--h))] sm:h-[calc(var(--s)*var(--h))] sm:w-auto sm:aspect-[2400/1340] ${k === cur ? "opacity-100" : "opacity-0"}`}
+              >
+                <img alt={T(c.alt)} src={c.img} loading="lazy" className="absolute inset-0 size-full" />
+                <ScreenSlides srcs={ads} quad={c.screen} index={ad} />
+              </div>
+            ))}
+            {/* escurece a região dos textos (mesma máscara de antes, agora sobre qualquer local) */}
+            <div aria-hidden className="lvl-media absolute inset-0 max-sm:hidden" style={{ backdropFilter: "brightness(.32) contrast(1.08)", WebkitBackdropFilter: "brightness(.32) contrast(1.08)" }} />
+          </div>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}

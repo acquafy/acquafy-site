@@ -1,0 +1,29 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="154.334" height="165" viewBox="0 0 154.334 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="SNOWFLAKE COLD GELO GELADA" filter="url(#filter0_ddd_0_88)">
+<path id="Vector" d="M42.5004 102.5L58.4099 93.3214M58.4099 93.3214L77.1671 82.5M58.4099 93.3214L45.318 89.8139M58.4099 93.3214L58.4174 93.3234L54.9074 106.421M77.1671 82.5L95.9241 71.6786M77.1671 82.5V104.147M77.1671 82.5L77.1671 60.8531M77.1671 82.5L95.9241 93.3214M77.1671 82.5L58.4099 71.6786M111.834 62.5L95.9241 71.6786M95.9241 71.6786L95.9167 71.6766L99.4267 58.5794M95.9241 71.6786L109.016 75.186M77.1671 122.5V104.147M77.1671 104.147L67.5777 113.735M77.1671 104.147L86.7565 113.735M77.1671 42.5V60.8531M77.1671 60.8531L67.5777 51.2654M77.1671 60.8531L86.7565 51.2654M111.834 102.5L95.9241 93.3214M95.9241 93.3214L95.9167 93.3234L99.4267 106.421M95.9241 93.3214L109.016 89.814M42.5004 62.5L58.4099 71.6786M58.4099 71.6786L45.318 75.1861M58.4099 71.6786L58.4174 71.6766L54.9074 58.5794" stroke-width="5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="#73D0FF"/>
+</g>
+<defs>
+<filter id="filter0_ddd_0_88" x="-2.83291" y="0" width="160" height="165" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="20"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.145098 0 0 0 0 0.65098 0 0 0 0 0.964706 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_88"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="14.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.145098 0 0 0 0 0.65098 0 0 0 0 0.964706 0 0 0 0.8 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_88" result="effect2_dropShadow_0_88"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.145098 0 0 0 0 0.650523 0 0 0 0 0.964706 0 0 0 0.65 0"/>
+<feBlend mode="normal" in2="effect2_dropShadow_0_88" result="effect3_dropShadow_0_88"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect3_dropShadow_0_88" result="shape"/>
+</filter>
+</defs>
+</svg>

@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="94" height="94" viewBox="0 0 94 94" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="WATER &#195;&#129;GUA BUBBLE GOTA" filter="url(#filter0_d_0_2301)">
+<path id="Vector" d="M87 47C87 69.0915 69.0915 87 47 87C24.9085 87 7 69.0915 7 47C7 24.9084 24.9085 7 47 7C69.0915 7 87 24.9084 87 47ZM31.0872 53.384C31.0872 44.5956 47.0001 24.7027 47.0001 24.7027C47.0001 24.7027 62.9131 44.5956 62.9131 53.384C62.9131 62.1726 55.7887 69.297 47.0001 69.297C38.2117 69.297 31.0872 62.1726 31.0872 53.384Z" stroke-width="6" stroke-miterlimit="22.9256" stroke-linecap="round" stroke="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_2301" x="0" y="0" width="94" height="94" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_2301"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_2301" result="shape"/>
+</filter>
+</defs>
+</svg>

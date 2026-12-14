@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="63.2229" height="61" viewBox="0 0 63.2229 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ADAPTIVE WATER" filter="url(#filter0_d_0_196)">
+<path id="Vector" d="M57.7226 20.5117L55.6407 24.6829L51.5104 22.5805M55.3935 23.6758C52.4528 13.1857 42.9014 5.5 31.5725 5.5C20.2436 5.5 10.6921 13.1857 7.75144 23.6758M5.50033 40.4883L7.58214 36.3171L11.7125 38.4195M7.82939 37.3242C10.7701 47.8143 20.3215 55.5 31.6504 55.5C42.9793 55.5 52.5307 47.8143 55.4713 37.3242M42.8939 36.0173C42.8939 36.0173 43.1269 34.4862 43.1269 33.6886C43.1269 24.4025 31.6114 15.7331 31.6114 15.7331C31.6114 15.7331 20.096 24.2646 20.096 33.6886C20.096 40.0832 25.2516 45.2669 31.6114 45.2669C33.0512 45.2669 34.4292 45.0013 35.6997 44.516C41.6116 42.1667 42.8939 36.0173 42.8939 36.0173Z" stroke-width="3" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_196" x="0" y="0" width="63.2229" height="61" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_196"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_196" result="shape"/>
+</filter>
+</defs>
+</svg>

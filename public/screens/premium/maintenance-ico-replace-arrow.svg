@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 18">
+<rect x="1" y="1" width="62" height="62" rx="31" fill="url(#paint0_radial_0_193)"/>
+<rect x="1" y="1" width="62" height="62" rx="31" stroke="url(#paint1_linear_0_193)" stroke-width="2"/>
+<path id="ARROW DOWN" d="M27.2027 47L41.7973 32L27.2027 17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_193" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 32) rotate(-180) scale(51.8834 31.0638)">
+<stop stop-opacity="0"/>
+<stop offset="1" stop-color="#012C6A" stop-opacity="0.9"/>
+</radialGradient>
+<linearGradient id="paint1_linear_0_193" x1="2" y1="32" x2="62" y2="32" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3D94D2" stop-opacity="0.8"/>
+<stop offset="0.25" stop-color="#85C8F8" stop-opacity="0.8"/>
+<stop offset="0.5" stop-color="#3D94D2" stop-opacity="0.8"/>
+<stop offset="0.75" stop-color="#85C8F8" stop-opacity="0.8"/>
+<stop offset="1" stop-color="#3D94D2" stop-opacity="0.8"/>
+</linearGradient>
+</defs>
+</svg>

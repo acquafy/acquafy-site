@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="50" height="61" viewBox="0 0 50 61" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="BAIXA TEMPERATURA FRIO GELADA" filter="url(#filter0_d_0_174)">
+<path id="Vector" d="M39.2825 22.305V34.0285M35.9966 31.7977L39.2825 34.6527L42.5684 31.7977M24.1144 34.6527V42.6258M11.5843 34.6527H7.43164M11.5843 28.4237H7.43164M11.5843 22.1946H7.43164M11.5843 15.9656H7.43164M27.2122 46.1732C27.2122 47.8841 25.8253 49.271 24.1144 49.271C22.4036 49.271 21.0166 47.8841 21.0166 46.1732C21.0166 44.4623 22.4036 43.0754 24.1144 43.0754C25.8253 43.0754 27.2122 44.4623 27.2122 46.1732ZM17.8854 39.2378V11.729C17.8854 8.28884 20.6742 5.5 24.1144 5.5C27.5546 5.5 30.3435 8.28884 30.3435 11.729V39.2378C32.296 40.9932 33.5064 43.5588 33.4386 46.3999C33.3218 51.297 29.3777 55.3034 24.4829 55.4929C19.1731 55.6984 14.7877 51.4383 14.7877 46.1732C14.7876 43.4224 15.9849 40.9464 17.8854 39.2378Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_174" x="-4" y="0" width="58" height="61" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_174"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_174" result="shape"/>
+</filter>
+</defs>
+</svg>

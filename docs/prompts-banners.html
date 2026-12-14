@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompts dos banners</title>
+<style>
+  :root { --ink:#0b1d4a; --text:#46506a; --muted:#6b7591; --line:#dfe7f3; --sky:#eef4fd; --azul:#0233c3; --bg:#ffffff; --code:#f6f9fe; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink:#e8eefc; --text:#c3cbe0; --muted:#97a2bf; --line:#26324f; --sky:#141f3a; --azul:#7aa2ff; --bg:#0a1226; --code:#111a33; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { color:var(--ink); font-size: 28px; margin: 0 0 6px; }
+  h2 { color:var(--ink); font-size: 21px; margin: 40px 0 6px; padding-top: 20px; border-top: 1px solid var(--line); }
+  h3 { color:var(--ink); font-size: 15px; margin: 18px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .box { background: var(--sky); border-radius: 12px; padding: 14px 18px; margin: 12px 0; }
+  .box p { margin: 4px 0; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  .doc { color: var(--muted); font-size: 14px; }
+  .prompt { position: relative; background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 14px; white-space: pre-wrap; font: 13.5px/1.55 ui-monospace, Consolas, monospace; color: var(--ink); }
+  .copy { position: absolute; top: 8px; right: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 4px 10px; font: 600 12px system-ui; cursor: pointer; }
+  .tag { display:inline-block; font: 600 12px system-ui; color: var(--azul); border:1px solid var(--azul); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+  svg { width: 100%; height: auto; display: block; }
+</style>
+</head>
+<body>
+<main>
+<h1>Prompts dos banners da home</h1>
+<p class="sub">Cenas da seção 08 do documento v2.0 (Tela 01), simplificadas: <b>1 ambiente, 1 produto e 1 vídeo por banner</b>. A imagem é gerada primeiro e vira a capa do vídeo e a imagem do banner; o vídeo parte dela.</p>
+
+<div class="box">
+  <p><b>Como o banner está montado no site</b></p>
+  <ul>
+    <li>Imagem em largura total, de 2:1 a 2,3:1 conforme a tela (gere em <b>21:9</b>; o site recorta as laterais).</li>
+    <li><b>Metade esquerda</b>: texto azul-marinho (linha, título grande, frase, 2 botões). O fundo ali precisa ser claro, calmo e sem objetos fortes.</li>
+    <li><b>Metade direita</b>: o produto, com o centro em ~70% da largura e a base em ~85% da altura.</li>
+    <li><b>Faixa de baixo</b> (~12%): bolinhas e setas. Sem detalhe importante.</li>
+    <li>Com o produto já na foto, o recorte que hoje fica por cima sai do banner.</li>
+  </ul>
+  <svg viewBox="0 0 420 180" role="img" aria-label="Esquema do banner: texto à esquerda, produto à direita, faixa das bolinhas embaixo">
+    <rect x="1" y="1" width="418" height="178" rx="8" fill="none" stroke="currentColor" opacity=".35"/>
+    <rect x="16" y="40" width="170" height="10" rx="3" fill="currentColor" opacity=".25"/>
+    <rect x="16" y="58" width="190" height="16" rx="3" fill="currentColor" opacity=".45"/>
+    <rect x="16" y="80" width="150" height="16" rx="3" fill="currentColor" opacity=".45"/>
+    <rect x="16" y="104" width="160" height="8" rx="3" fill="currentColor" opacity=".25"/>
+    <rect x="16" y="122" width="56" height="16" rx="4" fill="#0233c3" opacity=".8"/>
+    <rect x="78" y="122" width="50" height="16" rx="4" fill="none" stroke="currentColor" opacity=".5"/>
+    <rect x="256" y="34" width="72" height="118" rx="6" fill="#0233c3" opacity=".18" stroke="#0233c3" stroke-dasharray="4 3"/>
+    <text x="292" y="98" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">produto</text>
+    <line x1="210" y1="10" x2="210" y2="158" stroke="currentColor" stroke-dasharray="3 4" opacity=".3"/>
+    <text x="100" y="24" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">área calma para o texto</text>
+    <rect x="1" y="158" width="418" height="21" fill="currentColor" opacity=".06"/>
+    <text x="210" y="172" text-anchor="middle" font-size="9" fill="currentColor" opacity=".6">bolinhas e setas</text>
+  </svg>
+  <p><b>Regras do documento que valem para todos</b>: produto original, sem trocar geometria, acabamento, marca ou tamanho aparente; nada de funções fictícias no painel; sem texto na imagem; cores neutras dos ambientes com o azul só como acento. Anexe sempre a foto oficial do produto como referência.</p>
+</div>
+
+<!-- ───────────── 01 ───────────── -->
+<h2>Banner 01 · Neo UP</h2>
+<p class="doc">Do documento: cozinha americana de luxo, bancada clara, copo de água, geladeira à direita do Neo UP, com saída de água e base de copo na porta, ligada ao Neo UP por um cano branco que sai da parte traseira de baixo dele, fica visível no espaço livre da bancada entre os dois e passa por trás da geladeira; pessoa enchendo o copo na geladeira (um copo só na cena). Sem funções eletrônicas no Neo UP.</p>
+<p class="doc">Referência a anexar: <code>public/img/p/neo-up.webp</code></p>
+<h3>1 · Imagem do banner = capa do vídeo (Nano Banana Pro) <span class="tag">21:9</span></h3>
+<div class="prompt"><button class="copy">Copiar</button>Ultra-wide 21:9 photograph of a luxury American-style kitchen in daylight. Use the attached Acquafy Neo UP exactly as it is (same shape, panel, knob, colors, proportions, and the ACQUAFY logo spelled exactly as in the reference; no screens or lights). Place it in the right half of the frame, centered at about 70% of the width, its base at about 85% of the frame height, fully visible. It sits on a light stone countertop in a three-quarter view, rotated about 30° so its front faces the LEFT side of the frame, toward the text area: the camera sees the front and the purifier's RIGHT side panel; its left side panel is hidden. Do not show it facing right or straight at the camera. Its own glass rest stays empty: no glass on the Neo UP and no glass on the countertop. A tall modern refrigerator stands on the right side of the frame, between the Neo UP and the right edge, slightly behind the countertop and not covering the purifier. The refrigerator door has a built-in water dispenser recess with a water outlet and a drip tray / glass rest. Leave a clear stretch of empty countertop (about 40 cm) between the Neo UP and the refrigerator. A thin white water tube comes out from the lower rear of the Neo UP, near the countertop, runs across that empty stretch along the base of the backsplash, fully visible, and disappears behind the refrigerator, showing that the purifier feeds the refrigerator's water dispenser. A person stands at the refrigerator and fills a glass at the refrigerator door dispenser. This is the only glass in the whole scene. The left half of the frame is calm, bright and uncluttered (soft-focus light wall, low contrast, no objects, no text) so dark navy headline text can sit on top. Keep the bottom 12% simple. Natural window light, warm whites, light stone, brushed steel. Eye-level camera, shallow depth of field, photorealistic. No text, no extra logos, no watermarks.</div>
+<h3>1b · Ajuste da imagem já gerada (editar com 2 imagens: a cozinha + a foto frontal do Neo UP) <span class="tag">editar</span></h3>
+<div class="prompt"><button class="copy">Copiar</button>Edit image 1 (the kitchen). Remove the wooden cutting board, the small ceramic jar and the spice rack from the countertop. In their place, on the countertop right next to the refrigerator, put the Acquafy Neo UP from image 2, exactly as it is (same shape, panel, knob, colors, proportions and the ACQUAFY logo spelled exactly as in image 2; no screens or lights).
+Keep about 40 cm of empty countertop between the Neo UP and the refrigerator. Show the Neo UP straight-on, its front facing the camera exactly as in image 2 (black panel with the ACQUAFY logo and the round knob, NEO label, stainless spout, hexagon-pattern front, drip tray with UP); do not rotate it. Its glass rest stays empty, with no glass on it and no glass on the countertop.
+A thin white water tube comes out from behind the lower right side of the Neo UP, near the countertop, runs across the empty stretch along the base of the backsplash, fully visible, and disappears behind the refrigerator.
+Match the scene's lighting, shadows, reflections on the marble and the warm under-cabinet light. Keep everything else exactly as it is: the window, both plants, cabinets, refrigerator, the woman filling the only glass at the refrigerator dispenser, framing and colors. No text, no extra logos.</div>
+<h3>2 · Vídeo a partir dessa imagem (Veo) <span class="tag">8 s · 1 cena · sem som</span></h3>
+<div class="prompt"><button class="copy">Copiar</button>At the refrigerator door dispenser, the person fills the glass with water and lifts it away to drink. No other glasses appear; the Neo UP stays still and nothing on it lights up or changes. Slow push-in. Use the attached image as the first frame. One continuous shot, slow and subtle camera movement. The product stays exactly as in the image, in the right half of the frame and fully visible; the left half stays calm for text. No text, no overlays. End close to the opening framing so it loops smoothly.</div>
+
+<!-- ───────────── 02 ───────────── -->
+<h2>Banner 02 · Neo Essentials</h2>
+<p class="doc">Do documento: linha residencial em casa, painel em operação, água gelada e preparo de bebidas. Simplificado para uma casa e um modelo (Neo FIT, o que o site já usa nesse banner).</p>
+<p class="doc">Referência a anexar: <code>public/img/p/neo-fit.webp</code></p>
+<h3>1 · Imagem do banner = capa do vídeo (Nano Banana Pro) <span class="tag">21:9</span></h3>
+<div class="prompt"><button class="copy">Copiar</button>Ultra-wide 21:9 photograph of a contemporary family kitchen with a stone countertop, morning light. Use the attached Acquafy Neo FIT exactly as it is (shape, colors, proportions and the same panel content as the reference; no invented icons). Place it in the right half of the frame, centered at about 70% of the width, its base at about 85% of the frame height, fully visible. Show it in a three-quarter view, rotated about 30° so its front faces the LEFT side of the frame, toward the text area: the camera sees the front and the purifier's RIGHT side panel; its left side panel is hidden. Do not show it facing right or straight at the camera. A hand holds a glass of cold water with light condensation under the dispenser. This is the only glass in the whole scene. The left half of the frame is calm, bright and uncluttered (soft-focus light wall, low contrast, no objects, no text) so dark navy headline text can sit on top. Keep the bottom 12% simple. Warm whites, light wood and stone, blue only from the product panel. Eye-level camera, shallow depth of field, photorealistic. No text, no extra logos, no watermarks.</div>
+<h3>2 · Vídeo a partir dessa imagem (Veo) <span class="tag">8 s · 1 cena · sem som</span></h3>
+<div class="prompt"><button class="copy">Copiar</button>A finger touches the panel exactly as shown in the reference and cold water fills the glass. Slow push-in. Use the attached image as the first frame. One continuous shot, slow and subtle camera movement. The product stays exactly as in the image, in the right half of the frame and fully visible; the left half stays calm for text. No text, no overlays. End close to the opening framing so it loops smoothly.</div>
+
+<!-- ───────────── 03 ───────────── -->
+<h2>Banner 03 · Neo Professional</h2>
+<p class="doc">Do documento: ULTRA e MAX em escritório ou área de convivência, com pessoas usando, sem exagerar a capacidade. Simplificado para uma cena: Neo MAX na área de convivência (o que o site usa nesse banner).</p>
+<p class="doc">Referência a anexar: <code>public/img/p/neo-max.webp</code></p>
+<h3>1 · Imagem do banner = capa do vídeo (Nano Banana Pro) <span class="tag">21:9</span></h3>
+<div class="prompt"><button class="copy">Copiar</button>Ultra-wide 21:9 photograph of a bright modern corporate break area with glass walls and plants. Use the attached Acquafy Neo MAX floor-standing purifier exactly as it is (shape, colors, proportions, panel as in the reference). Place it in the right half of the frame, centered at about 70% of the width, its base at about 85% of the frame height, fully visible. Show it in a three-quarter view, rotated about 30° so its front faces the LEFT side of the frame, toward the text area: the camera sees the front and the purifier's RIGHT side panel; its left side panel is hidden. Do not show it facing right or straight at the camera. A professional in business-casual clothes fills a reusable bottle from it. No glasses or other bottles in the scene. The left half of the frame is calm, bright and uncluttered (soft-focus light wall, low contrast, no objects, no text) so dark navy headline text can sit on top. Keep the bottom 12% simple. Neutral whites, grey, light wood, green plants; blue only as a small accent. Eye-level camera, shallow depth of field, photorealistic. No text, no extra logos, no watermarks.</div>
+<h3>2 · Vídeo a partir dessa imagem (Veo) <span class="tag">8 s · 1 cena · sem som</span></h3>
+<div class="prompt"><button class="copy">Copiar</button>The professional finishes filling the bottle at an everyday pace and steps away. No queues, no exaggerated output. Slow lateral move. Use the attached image as the first frame. One continuous shot, slow and subtle camera movement. The product stays exactly as in the image, in the right half of the frame and fully visible; the left half stays calm for text. No text, no overlays. End close to the opening framing so it loops smoothly.</div>
+
+<!-- ───────────── 04 ───────────── -->
+<h2>Banner 04 · Neo Premium</h2>
+<p class="doc">Do documento: residência de alto padrão, iluminação arquitetônica, aço inox, painel e acabamento, interação real. Simplificado para um modelo (Neo PRESTIGE, o que o site usa nesse banner).</p>
+<p class="doc">Referência a anexar: <code>public/img/p/neo-prestige.webp</code></p>
+<h3>1 · Imagem do banner = capa do vídeo (Nano Banana Pro) <span class="tag">21:9</span></h3>
+<div class="prompt"><button class="copy">Copiar</button>Ultra-wide 21:9 photograph of a high-end residence at dusk: open living and dining space, architectural cove lighting, stone floors, large windows. Use the attached Acquafy Neo PRESTIGE exactly as it is (stainless steel finish, panel, proportions, colors as in the reference). Place it in the right half of the frame, centered at about 70% of the width, its base at about 85% of the frame height, fully visible. Show it in a three-quarter view, rotated about 30° so its front faces the LEFT side of the frame, toward the text area: the camera sees the front and the purifier's RIGHT side panel; its left side panel is hidden. Do not show it facing right or straight at the camera. A hand reaches toward the panel; a crystal glass sits under the dispenser. This is the only glass in the whole scene. The left half of the frame is calm, bright and uncluttered (soft-focus light wall, low contrast, no objects, no text) so dark navy headline text can sit on top. Keep the bottom 12% simple. Warm white, travertine, brushed stainless steel, soft gold light; blue only from the panel. Eye-level camera, shallow depth of field, photorealistic. No text, no extra logos, no watermarks.</div>
+<h3>2 · Vídeo a partir dessa imagem (Veo) <span class="tag">8 s · 1 cena · sem som</span></h3>
+<div class="prompt"><button class="copy">Copiar</button>The hand touches the panel and water fills the crystal glass while warm light slides softly across the stainless steel. Very slow orbit. Use the attached image as the first frame. One continuous shot, slow and subtle camera movement. The product stays exactly as in the image, in the right half of the frame and fully visible; the left half stays calm for text. No text, no overlays. End close to the opening framing so it loops smoothly.</div>
+
+<!-- ───────────── 05 ───────────── -->
+<h2>Banner 05 · Acquafy Voice <span class="tag">recurso futuro</span></h2>
+<p class="doc">Do documento: pessoa pede por voz pelo app a um equipamento compatível (comando, confirmação, resposta). Publicar só depois de validado. A tela do celular fica de costas para a câmera, para não mostrar funções que ainda não existem.</p>
+<p class="doc">Referência a anexar: <code>public/img/p/neo-touch.webp</code></p>
+<h3>1 · Imagem do banner = capa do vídeo (Nano Banana Pro) <span class="tag">21:9</span></h3>
+<div class="prompt"><button class="copy">Copiar</button>Ultra-wide 21:9 photograph of a bright contemporary kitchen in the evening. Use the attached Acquafy Neo TOUCH exactly as it is (shape, colors, proportions, panel as in the reference). Place it in the right half of the frame, centered at about 70% of the width, its base at about 85% of the frame height, fully visible. Show it in a three-quarter view, rotated about 30° so its front faces the LEFT side of the frame, toward the text area: the camera sees the front and the purifier's RIGHT side panel; its left side panel is hidden. Do not show it facing right or straight at the camera. A person beside it holds a smartphone near their mouth, speaking naturally; the phone screen faces away from the camera. A glass sits under the dispenser. This is the only glass in the whole scene. The left half of the frame is calm, bright and uncluttered (soft-focus light wall, low contrast, no objects, no text) so dark navy headline text can sit on top. Keep the bottom 12% simple. Warm neutral palette, soft practical lighting, blue only from the product panel. No sound-wave graphics or UI overlays. Eye-level camera, shallow depth of field, photorealistic. No text, no extra logos, no watermarks.</div>
+<h3>2 · Vídeo a partir dessa imagem (Veo) <span class="tag">8 s · 1 cena · sem som</span></h3>
+<div class="prompt"><button class="copy">Copiar</button>The person finishes speaking into the phone, then glances at the Neo TOUCH as the glass fills with water. Calm, real-life pace. Use the attached image as the first frame. One continuous shot, slow and subtle camera movement. The product stays exactly as in the image, in the right half of the frame and fully visible; the left half stays calm for text. No text, no overlays. End close to the opening framing so it loops smoothly.</div>
+
+<h2>Versão celular</h2>
+<p>O documento pede versões mobile sem cortar o produto. Para cada banner, peça ao gerador a mesma imagem em <b>9:16</b>, com o produto inteiro no terço de baixo e o terço de cima calmo e claro, porque no celular o texto fica acima do produto. O site ainda usa a mesma imagem nos dois tamanhos; quando as versões 9:16 chegarem, eu ligo cada uma no celular.</p>
+</main>
+<script>
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
+    const text = b.parentElement.innerText.replace(/^Copiar\s*/, '').trim();
+    navigator.clipboard.writeText(text).then(() => { b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1400); });
+  }));
+</script>
+</body>
+</html>
