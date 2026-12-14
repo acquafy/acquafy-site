@@ -54,6 +54,13 @@ export const SOBRE = {
       "Desde nossa fundação comercializamos purificadores, filtros, jarras, filtros de chuveiro e garrafas de água alcalina, sempre com foco em inovação, desempenho e bem-estar.",
       "Em 2026 entramos em uma nova fase com o lançamento de nossas linhas exclusivas de produtos e a expansão da Acquafy Global Smart Water Platform.",
     ],
+    // ícone e rótulo curto de cada parágrafo (mesma ordem), em cartões
+    marks: [
+      { icon: "calendar", label: "Fundação" },
+      { icon: "family", label: "Água de qualidade" },
+      { icon: "box", label: "Produtos" },
+      { icon: "globe", label: "Nova fase" },
+    ],
     group: {
       prefix: "A Acquafy faz parte do",
       name: "Interfy Corporation",

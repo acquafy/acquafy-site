@@ -103,8 +103,8 @@ export const BANNER = {
   },
   professional: {
     eyebrow: "Neo ULTRA · SPARK · SPARK H₂", // a família inteira (Neo ULTRA é só o 1º modelo)
-    title: "Performance e praticidade para ambientes profissionais.",
-    text: "Soluções ideais para escritórios, clínicas, recepções e pequenas operações que exigem água de qualidade com design e eficiência.",
+    title: "Água de qualidade para toda a equipe.",
+    text: "Para bancadas de copas e áreas de convivência de escritórios, clínicas e pequenas operações, com design e eficiência.",
     primary: { label: "Faça seu pedido", href: buy("neo-ultra", "neo-ultra") },
     secondary: { label: "Conheça a Linha Neo Professional", href: "/linha/professional" },
     // SITE NEW V2\HOME - BANNER 5.png (9736×5476, Neo ULTRA SPARK H₂ no escritório): no computador, o mesmo bloco
@@ -122,8 +122,8 @@ export const BANNER = {
   },
   professional2: {
     eyebrow: "Neo MAX · SPARK · SPARK H₂", // a família inteira (Neo MAX é só o 1º modelo)
-    title: "Desempenho profissional para ambientes que exigem mais.",
-    text: "Soluções para empresas e ambientes profissionais.",
+    title: "Desempenho para ambientes que exigem mais.",
+    text: "Para recepções, escritórios e áreas de circulação de empresas e ambientes profissionais.",
     primary: { label: "Faça seu pedido", href: buy("neo-max", "neo-max") },
     secondary: { label: "Conheça a Linha Neo Professional", href: "/linha/professional" },
     // SITE NEW V2\HOME - BANNER 4.png (9736×5476, Neo MAX no escritório; versão ampliada, a anterior está dentro dela
@@ -168,8 +168,8 @@ export const BANNER = {
   // no celular/tablet a cena é o produto + a moça (ação direta), 51,8–83,4% × 22,2–72%
   platinum2: {
     eyebrow: "Neo INFINITY · SPARK · SPARK H₂",
-    title: "Design sofisticado, tecnologia máxima e uma experiência premium.",
-    text: "Purificadores em aço inox com LCD IPS Touch, osmose reversa e conectividade inteligente para residências de alto padrão e ambientes corporativos.",
+    title: "Uma experiência premium em cada detalhe.",
+    text: "Aço inox, LCD IPS Touch, osmose reversa e conectividade inteligente para residências de alto padrão e empresas.",
     primary: { label: "Faça seu pedido", href: buy("neo-infinity", "neo-infinity") },
     secondary: { label: "Conheça a Linha Neo Platinum", href: "/linha/platinum" },
     img: "/site/banners/home-platinum-infinity.webp",
@@ -456,7 +456,7 @@ export const CORPORATE = {
     {
       eyebrow: "Acquafy Corporate Media",
       title: "Água de qualidade e comunicação digital para empresas.",
-      text: "Uma solução empresarial que une hidratação premium, mídia digital, conectividade e gestão remota para marcas, recepções, lojas e ambientes corporativos.",
+      text: "Hidratação premium, mídia digital e gestão remota para marcas, recepções, lojas e ambientes corporativos.",
       primary: { label: "Conheça as soluções", href: "#solucoes" },
       secondary: { label: "Solicite uma proposta", href: ROUTES.contato },
       ...MEDIA_PHOTO, // mesma foto do banner do Neo Media na home

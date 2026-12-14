@@ -31,11 +31,20 @@ export default async function Sobre() {
       {/* Quem Somos: título, frase e o texto em duas colunas */}
       <section aria-labelledby="sb-about" className={`${wrap} ${sec}`}>
         <Head id="sb-about" title={a.title} text={a.lead} />
-        <div className="mt-[clamp(24px,3vw,40px)] grid gap-x-[clamp(24px,4vw,64px)] gap-y-[16px] md:grid-cols-2">
-          {a.paragraphs.map((t) => (
-            <p key={t} className="text-[16px] leading-[1.65] text-v-text">{t}</p>
+        {/* cada parágrafo num cartão claro, com ícone (banco do site) e rótulo curto */}
+        <ul className="mt-[clamp(24px,3vw,40px)] grid gap-[12px] md:grid-cols-2">
+          {a.paragraphs.map((t, k) => (
+            <li key={t} className="flex gap-[16px] rounded-[16px] bg-[#f4f7fb] p-[clamp(18px,2vw,28px)]">
+              <span className="grid size-[48px] shrink-0 place-items-center rounded-[12px] bg-white text-azul">
+                <Icon name={a.marks[k]?.icon ?? "drop"} size={28} />
+              </span>
+              <div>
+                <p className="font-heavy text-[17px] leading-[1.3] text-v-ink">{a.marks[k]?.label}</p>
+                <p className="mt-[6px] text-[16px] leading-[1.6] text-v-text">{t}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* Impacto: números grandes em bloco escuro */}
