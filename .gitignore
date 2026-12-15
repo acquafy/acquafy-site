@@ -13,11 +13,13 @@ next-env.d.ts
 
 # ambiente
 .env*
+!.env.example
 
 # sistema
 .DS_Store
 Thumbs.db
 *.log
 
-# fotos do check-in: junção para public/images do site atual (não duplicar 200 MB)
-/public/images
+# portal e banco local
+supabase/.temp
+supabase/.branches

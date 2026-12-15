@@ -1,5 +1,5 @@
 /** Base do site atual: checkout, páginas internas e textos legais continuam lá até serem refeitos. */
-export const LEGACY = process.env.NEXT_PUBLIC_LEGACY_URL ?? "http://localhost:3000";
+export const LEGACY = process.env.NEXT_PUBLIC_LEGACY_URL ?? (process.env.NODE_ENV === "production" ? "" : "http://localhost:3000");
 
 /** Link para uma rota do site atual. */
 export const old = (path: string) => `${LEGACY}${path}`;

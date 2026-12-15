@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getT } from "@/lib/i18n-server";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import FlowHeader from "@/components/checkin/FlowHeader";
-import Configurator from "@/components/checkin/Configurator";
+import CheckinProduct from "@/components/checkin/CheckinProduct";
 import { FAMILIES, familyBySlug } from "@/lib/checkin";
 
 // Check-in (etapa 1 da compra): /buy/checkin-<família>?modelo=<versão>&cor=<cor>&pagamento=locacao|compra
@@ -11,7 +11,9 @@ import { FAMILIES, familyBySlug } from "@/lib/checkin";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return FAMILIES.map((f) => ({ produto: `checkin-${f.slug}` }));
+  // também o endereço por modelo (checkin-neo-fit), usado pelo "voltar" do pedido no portal: leva à família com o modelo escolhido
+  const slugs = new Set(FAMILIES.flatMap((f) => [f.slug, ...f.variants.map((v) => v.id)]));
+  return [...slugs].map((s) => ({ produto: `checkin-${s}` }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ produto: string }> }): Promise<Metadata> {
@@ -25,14 +27,19 @@ export async function generateMetadata({ params }: { params: Promise<{ produto: 
 }
 
 export default async function Page({ params }: { params: Promise<{ produto: string }> }) {
-  const f = familyBySlug((await params).produto.replace(/^checkin-/, ""));
-  if (!f) notFound();
+  const slug = (await params).produto.replace(/^checkin-/, "");
+  const f = familyBySlug(slug);
+  if (!f) {
+    const fam = FAMILIES.find((x) => x.variants.some((v) => v.id === slug));
+    if (fam) permanentRedirect(`/buy/checkin-${fam.slug}?modelo=${slug}`);
+    notFound();
+  }
   const T = await getT();
   return (
     <>
       <FlowHeader step={1} />
       <main className="pt-[56px]">
-        <Configurator family={T(f)} />
+        <CheckinProduct key={slug} slug={slug} />
       </main>
     </>
   );

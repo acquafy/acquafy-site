@@ -3,7 +3,7 @@ import { old } from "./site";
 // Dados do check-in (/buy/checkin-<família>?modelo=<versão>): os mesmos do site atual
 // (CODE - Site Acquafy: lib/checkin-products.ts, lib/products.ts e components/CheckinProduct.tsx, textos em pt).
 // Só a linguagem visual muda; produtos, preços, fotos, ficha técnica, filtros e o pedido continuam iguais.
-// As fotos ficam em public/images, uma junção para public/images do site atual.
+// As fotos ficam em public/images (cópias otimizadas das do site antigo, até 2880 px).
 
 /* ── Preços (tabela oficial em USD; BRL = USD × 5) ─────────────────────── */
 export const USD_TO_BRL = 5;
@@ -215,7 +215,7 @@ export const filterSet = (ro: boolean) => ({
 
 /* ── Textos ────────────────────────────────────────────────────────────── */
 export const TXT = {
-  lease: "Leasing",
+  lease: "Locação",
   compra: "Encomendar",
   financiar: "Financiar",
   emBreve: "Em breve",
@@ -226,24 +226,22 @@ export const TXT = {
   mais: "Demais funcionalidades",
   menos: "Ocultar funcionalidades",
   cores: "Cores",
-  filtros: "Filtros de Alta Performance",
+  filtros: "Alta Performance com 4 Elementos Filtrantes",
   beneficios: "Tabela de Benefícios",
   garantias: "Garantias",
   garantiaTitulo: "Garantia do Purificador",
   garantiaDesc: "1 ano de garantia de fábrica contra defeitos de fabricação. Suporte técnico especializado incluso.",
   vidaTitulo: "Vida útil dos Filtros",
-  vidaDesc: "Filtros com duração de 12 meses ou conforme indicação do sistema de monitoramento do APP.",
-  resumo: "Resumo do pedido",
-  taxa: "Taxa do pedido · paga hoje",
-  purchase:
-    "Na próxima etapa você cria sua Acquafy Account, informa o endereço e paga a taxa. Ela é abatida do total; o saldo é cobrado antes da entrega. Frete grátis. Cancele em até 7 dias, antes de começarmos a preparar o pedido, e receba tudo de volta.",
-  leaseNote:
-    "Na próxima etapa você cria sua Acquafy Account, informa o endereço e paga a taxa, que reserva sua locação. A mensalidade começa com o acordo de locação. Cancele em até 7 dias, antes da primeira mensalidade, e receba a taxa de volta.",
-  share: "Compartilhar",
-  copied: "Link copiado",
-  inStock: (d: number) => `Disponível agora · entrega em até ${d} dias`,
-  madeToOrder: (w: number) => `Sob encomenda · entrega em cerca de ${w} semanas`,
-  encomendar: "Encomendar",
+  vidaDesc: "Filtros com duração de 12 meses.",
+  disponivelEm: "Disponível em: ~{w} semanas",
+  valorEstimadoTitle: "Valor estimado de compra",
+  valorEstimadoDesc: "Incluso Valor do Produto e Taxa de Pedido",
+  parcelaTitle: "Parcela estimada",
+  dueTodayTitle: "Devido hoje",
+  taxaPedidoTitle: "Taxa de Pedido",
+  taxaPedidoDesc: "Taxa de pedido não reembolsável",
+  pagamentoTitle: "Pagamento",
+  feeNote: "A taxa de reserva de {v} é cobrada agora para confirmar a sua encomenda e não é reembolsável.",
   imgPrev: "Imagem anterior",
   imgNext: "Próxima imagem",
 };
@@ -255,4 +253,4 @@ export const orderHref = (o: { product: string; lease: boolean; image: string; c
       new URLSearchParams({ product: o.product, mode: o.lease ? "lease" : "purchase", currency: "brl", image: o.image, ...(o.color ? { color: o.color } : {}) }).toString(),
   );
 export const STOCK_URL = "/api/stock"; // app/api/stock/route.ts repassa o estoque do portal
-export const FLOW_LINKS = { outro: old("/buy"), pedidos: old("/app/pedidos"), ajuda: old("/central-de-suporte") };
+export const FLOW_LINKS = { outro: "/#t03", pedidos: "/app/pedidos", ajuda: "/central-de-suporte" };
