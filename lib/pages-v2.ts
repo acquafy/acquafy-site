@@ -404,8 +404,6 @@ export const PREMIUM = {
     { icon: "hand", title: "LCD IPS Touch", text: "Interface moderna, intuitiva e elegante" },
     { icon: "drop", title: "RO / Osmose Reversa", text: "Água pura, segura e de alta qualidade" },
     { icon: "wifi", title: "App + AI + IoT", text: "Controle, monitoramento e diagnósticos remotos" },
-    { icon: "spark", title: "Água com gás (SPARK)" },
-    { icon: "h2", title: "Água hidrogenada (H₂)" },
   ] as Item[],
   // tudo o que a Professional tem + os recursos da Platinum (documento base, "Neo Premium Residential": aço inox,
   // LCD IPS Touch 15,6", osmose reversa, UV LED, Wi-Fi 5 e Bluetooth 5.3). Sem foto ainda: espaço de foto
