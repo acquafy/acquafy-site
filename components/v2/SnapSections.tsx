@@ -33,6 +33,9 @@ export default function SnapSections() {
         const pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0;
         const h = el.offsetHeight - pt - pb;
         if (h < 120) continue;
+        // seção com bloco que fica parado enquanto o dedo rola (WheelRow, ProblemSolution): o encaixe da seção puxaria a
+        // página de volta; lá quem encaixa são os pontos do próprio bloco
+        if (el.querySelector("[data-pinned]")) { el.style.scrollSnapAlign = "none"; continue; }
         const fits = h + GAP * 2 <= avail;
         el.style.scrollSnapAlign = fits ? "center" : "start";
         // cabe: a área de encaixe é só o conteúdo (margens negativas tiram o respiro). Não cabe: começa na borda da seção

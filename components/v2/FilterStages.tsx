@@ -116,7 +116,7 @@ export default function FilterStages({ stages, head }: { stages: Stage[]; head: 
     <div ref={track}>
       <div
         ref={card}
-        className="relative isolate grid items-center gap-[24px] overflow-hidden rounded-[16px] bg-[#e8f1fd] bg-[url(/site/filtros/agua-fundo.webp)] bg-cover bg-center p-[clamp(24px,3vw,48px)] lg:sticky lg:top-[max(72px,calc(50vh-300px))] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)]"
+        className="relative isolate grid grid-cols-[minmax(0,1fr)] items-center gap-[24px] overflow-hidden rounded-[16px] bg-[#e8f1fd] bg-[url(/site/filtros/agua-fundo.webp)] bg-cover bg-center p-[clamp(24px,3vw,48px)] lg:sticky lg:top-[max(72px,calc(50vh-300px))] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)]"
       >
         {/* fundo: vídeo de água (960 × 540, ~370 KB, sem som, em loop), carregado só perto da seção; a foto é o 1º quadro.
             Véu branco do lado do texto para a leitura. */}
@@ -126,7 +126,7 @@ export default function FilterStages({ stages, head }: { stages: Stage[]; head: 
         <div>{head}</div>
 
         {/* cartões de transição */}
-        <div ref={deck} className="relative h-[clamp(470px,40vw,540px)]">
+        <div ref={deck} className="relative h-[calc(clamp(470px,40vw,540px)+360px*(var(--ts)-1))]">
           {stages.map((s, k) => {
             const d = k - si, on = d === 0;
             const cur = on ? s.filters[fi] : s.filters[0];
@@ -151,7 +151,7 @@ export default function FilterStages({ stages, head }: { stages: Stage[]; head: 
                     </p>
                   )}
                 </div>
-                <div aria-live={on ? "polite" : undefined} data-stage-text className={`shrink-0 border-t border-[#eef1f6] p-[18px] ${s.filters.length > 1 ? "h-[272px] sm:h-[232px]" : "h-[240px] sm:h-[172px]"}`}>
+                <div aria-live={on ? "polite" : undefined} data-stage-text className={`shrink-0 border-t border-[#eef1f6] p-[18px] ${s.filters.length > 1 ? "h-[calc(272px*(1.5*var(--ts)-0.5))] sm:h-[232px]" : "h-[calc(240px*(1.5*var(--ts)-0.5))] sm:h-[172px]"}`}>
                   <p className="font-heavy text-[20px] leading-[26px] text-v-ink">{on ? cur.code : s.code} <span className="font-normal text-v-muted">{T(on ? cur.title : s.name)}</span></p>
                   <p className={`mt-[6px] text-[14px] leading-[20px] text-v-text transition-opacity duration-300 ${on ? "opacity-100" : "opacity-0"}`}>{T(cur.desc)}</p>
                   {on && cur.note && <p className="mt-[6px] text-[13px] font-heavy leading-[18px] text-v-ink">{T(cur.note)}</p>}
@@ -160,7 +160,7 @@ export default function FilterStages({ stages, head }: { stages: Stage[]; head: 
             );
           })}
           {/* o 3D fica fixo no lugar da mídia do cartão da frente; com a chave UFF/ROF, começa abaixo dela (não cobre os botões) */}
-          <div aria-hidden className={`pointer-events-none absolute left-1/2 z-[4] w-[min(92%,400px)] sm:w-[min(78%,400px)] -translate-x-1/2 overflow-hidden ${stages[si].filters.length > 1 ? "top-[48px] h-[calc(100%-320px)] sm:h-[calc(100%-280px)]" : "top-0 h-[calc(100%-240px)] rounded-t-[20px] sm:h-[calc(100%-172px)]"}`}>
+          <div aria-hidden className={`pointer-events-none absolute left-1/2 z-[4] w-[min(92%,400px)] sm:w-[min(78%,400px)] -translate-x-1/2 overflow-hidden ${stages[si].filters.length > 1 ? "top-[48px] h-[calc(100%-320px-360px*(var(--ts)-1))] sm:h-[calc(100%-280px)]" : "top-0 h-[calc(100%-240px-360px*(var(--ts)-1))] rounded-t-[20px] sm:h-[calc(100%-172px)]"}`}>
             <canvas ref={canvas} className="size-full" />
           </div>
           {/* celular: o número impresso no filtro fica pequeno demais; repete no canto do cartão da frente, como no rótulo */}

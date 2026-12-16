@@ -53,11 +53,20 @@ const JSON_LD = {
   ],
 };
 
+// Celular, antes de desenhar a página:
+// 1. "tamanho de exibição" pequeno deixa a tela com 450–600 px e tudo encolhe: o site se desenha em 430 px e o navegador amplia
+// 2. iPhone: lê o tamanho de fonte do aparelho (no Android vem pelo CSS, env(preferred-text-scale)); 17 px é o padrão da Apple
+const DEVICE = `(function(){try{var d=document,h=d.documentElement;
+if(matchMedia("(pointer:coarse)").matches&&screen.width<screen.height&&screen.width>440&&screen.width<600){var c="width=430, initial-scale="+(screen.width/430).toFixed(4),f=function(){d.querySelectorAll("meta[name=viewport]").forEach(function(m){if(m.content!==c)m.content=c})};f();new MutationObserver(f).observe(d.head,{childList:true,subtree:true,attributes:true,attributeFilter:["content"]})}
+if(window.CSS&&CSS.supports("font","-apple-system-body")&&matchMedia("(pointer:coarse)").matches){var e=d.createElement("i");e.style.font="-apple-system-body";h.appendChild(e);var s=parseFloat(getComputedStyle(e).fontSize);e.remove();if(s)h.style.setProperty("--os",(s/17).toFixed(3))}
+}catch(e){}})()`;
+
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const lang = await getLang();
   return (
-    <html lang={HTML_LANG[lang]} dir="ltr" data-rtl={RTL.has(lang) ? "" : undefined} className={`${montserrat.variable} ${jakarta.variable} ${oswald.variable} ${bebas.variable}`}>
+    <html lang={HTML_LANG[lang]} dir="ltr" data-rtl={RTL.has(lang) ? "" : undefined} suppressHydrationWarning className={`${montserrat.variable} ${jakarta.variable} ${oswald.variable} ${bebas.variable}`}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: DEVICE }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
         <LangProvider lang={lang} dict={dictOf(lang)}>{children}</LangProvider>
         {/* medidor de elementos: só no desenvolvimento (npm run dev), nunca no site publicado */}

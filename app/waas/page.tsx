@@ -50,7 +50,7 @@ export default async function Waas() {
               <span className={k ? "text-[#8fb4ff]" : "text-azul"}><Icon name={o.icon} size={32} stroke={1.3} /></span>
               <p className={`mt-[16px] font-heavy text-[clamp(18px,1.5vw,22px)] ${k ? "" : "text-v-ink"}`}>{o.label} · {b.product}</p>
               <p className="mt-[6px] font-heavy leading-[1] tracking-[-0.02em]">
-                <span className={`text-[clamp(36px,3.6vw,56px)] ${k ? "" : "text-v-ink"}`}>{o.value}</span>
+                <span className={`whitespace-nowrap max-[340px]:!text-[34px] text-[clamp(36px,3.6vw,56px)] ${k ? "" : "text-v-ink"}`}>{o.value}</span>
                 <span className={`ml-[8px] text-[15px] font-normal ${k ? "text-white/80" : "text-v-muted"}`}>{o.note}</span>
               </p>
               <ul className="mt-[20px] grid gap-[10px]">

@@ -1,8 +1,18 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
+
+// Tamanho de letra definido no celular: todo text-[..px] e leading-[..px] é multiplicado por --ts (textos) ou --tl (títulos,
+// que crescem menos para não estourar a linha); as duas variáveis estão no globals.css. cqw/%/em (artes e telas) não mudam.
+const scaled = (v: string, limit: number) => {
+  const m = /^(?:(?:clamp|max|min)\(\s*)?(\d*\.?\d+)(px|rem)/.exec(v);
+  if (!m || /cq[whi]|%|var\(/.test(v)) return v;
+  return `calc(${v} * var(${+m[1] * (m[2] === "rem" ? 16 : 1) > limit ? "--tl" : "--ts"}))`;
+};
 
 /** Home (padrão Tesla): tokens "t-*" e fonte Avenir da marca.
  *  /figma (versão baseada no Figma "Acquafy - SITE"): tokens texto, base-escura, azul-base-escuro, roxo e fonte Montserrat. */
 const config: Config = {
+  corePlugins: { fontSize: false, lineHeight: false }, // refeitos em `plugins`, com a escala da letra
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
@@ -44,7 +54,21 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(({ matchUtilities, theme }) => {
+      matchUtilities(
+        {
+          text: (value: string | [string, string | { lineHeight?: string }], { modifier }) => {
+            const [size, opt] = Array.isArray(value) ? value : [value, undefined];
+            const lh = modifier ?? (typeof opt === "string" ? opt : opt?.lineHeight);
+            return { fontSize: scaled(size, 20), ...(lh ? { lineHeight: scaled(lh, 28) } : {}) };
+          },
+        },
+        { values: theme("fontSize"), modifiers: theme("lineHeight"), type: ["absolute-size", "relative-size", "length", "percentage"] },
+      );
+      matchUtilities({ leading: (value: string) => ({ lineHeight: scaled(value, 28) }) }, { values: theme("lineHeight") });
+    }),
+  ],
 };
 
 export default config;

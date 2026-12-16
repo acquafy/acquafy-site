@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { dragX } from "@/lib/drag-x";
+import { settle } from "@/lib/settle";
 
-// Carrossel que anda para o lado com a rolagem da página (computador, ≥768px).
+// Carrossel que anda para o lado com a rolagem da página, com o mouse no computador e com o dedo no celular.
+// Celular: se título + cartões não cabem juntos na tela, o bloco para com os cartões inteiros à vista (o título sobe).
 // O bloco (título + cartões) fica fixo e inteiro na tela enquanto a rolagem para baixo passa os
 // cartões para o lado; quando chega no último, a página segue (com folga de 3 giros da roda no começo e no fim). Funciona com roda, trackpad, teclado
 // e barra de rolagem, e com o mouse em qualquer ponto. Também dá para arrastar os cartões para o lado, com o dedo ou
@@ -13,33 +15,45 @@ import { dragX } from "@/lib/drag-x";
 
 const HEADER = 56; // altura do cabeçalho fixo
 const SLACK = 300; // 3 giros da roda do mouse (~100 px cada)
+const SLACK_TOUCH = 90; // com o dedo a folga é curta: o gesto já percorre bastante
 
 export default function WheelRow({ head, className, children }: { head?: ReactNode; className?: string; children: ReactNode }) {
   const outer = useRef<HTMLDivElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLUListElement>(null);
-  const [layout, setLayout] = useState<{ height: number; top: number } | null>(null);
+  const [layout, setLayout] = useState<{ height: number; top: number; touch: boolean } | null>(null);
 
   useEffect(() => {
     const o = outer.current, p = pin.current, el = list.current;
     if (!o || !p || !el) return;
-    let dist = 0, top = HEADER, slack = 0, hold = false, raf = 0, from = 0;
+    let dist = 0, top = HEADER, slack = 0, hold = false, raf = 0, from = 0, marks: number[] = [];
 
     const measure = () => {
       const max = el.scrollWidth - el.clientWidth;
-      const avail = window.innerHeight - HEADER;
+      // celular: clientHeight não muda quando a barra do navegador some ou aparece (innerHeight muda e faria o bloco pular)
+      const touch = window.innerWidth < 1024 && window.matchMedia("(pointer: coarse)").matches;
+      const screen = touch ? document.documentElement.clientHeight : window.innerHeight;
+      const avail = screen - HEADER;
       const h = p.offsetHeight;
-      if (window.innerWidth < 768 || max <= 1 || h > avail) {
+      const tall = h > avail;
+      const fits = tall ? touch && p.getBoundingClientRect().bottom - el.getBoundingClientRect().top <= avail - 8 : true;
+      if ((!touch && window.innerWidth < 768) || max <= 1 || !fits) {
         dist = 0;
+        marks = [];
         setLayout(null);
         return;
       }
       dist = max;
-      top = Math.round(HEADER + Math.max(0, (avail - h) / 2));
+      top = Math.round(tall ? screen - h - 8 : HEADER + (avail - h) / 2);
       // folga no começo e no fim: o bloco fica parado por 3 giros da roda (padrão de rolagem do site)
       // antes de os cartões começarem a andar e depois do último, antes de a página seguir
-      slack = SLACK;
-      setLayout({ height: h + max + slack * 2, top });
+      slack = touch ? SLACK_TOUCH : SLACK;
+      // dedo: ao soltar, a rolagem para num cartão inteiro (lib/settle), nunca no meio de dois
+      const pad = parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0;
+      const left = el.getBoundingClientRect().left + pad - el.scrollLeft;
+      marks = touch ? [...new Set([...el.children].map((c) => Math.round(Math.min(max, Math.max(0, c.getBoundingClientRect().left - left)) + slack)))] : [];
+      const next = { height: h + max + slack * 2, top, touch };
+      setLayout((old) => (JSON.stringify(old) === JSON.stringify(next) ? old : next));
     };
 
     const sync = () => {
@@ -83,6 +97,7 @@ export default function WheelRow({ head, className, children }: { head?: ReactNo
       },
     });
 
+    const offSettle = settle(() => { const at = window.scrollY + o.getBoundingClientRect().top - top; return hold ? [] : marks.map((m) => at + m); });
     measure();
     sync();
     const ro = new ResizeObserver(() => { measure(); sync(); });
@@ -92,6 +107,7 @@ export default function WheelRow({ head, className, children }: { head?: ReactNo
     window.addEventListener("scroll", sync, { passive: true });
     return () => {
       offDrag();
+      offSettle();
       cancelAnimationFrame(raf);
       ro.disconnect();
       window.removeEventListener("resize", onResize);
@@ -100,7 +116,7 @@ export default function WheelRow({ head, className, children }: { head?: ReactNo
   }, []);
 
   return (
-    <div ref={outer} style={layout ? { height: layout.height } : undefined}>
+    <div ref={outer} data-pinned={layout?.touch ? "" : undefined} style={layout ? { height: layout.height } : undefined}>
       <div ref={pin} className={layout ? "sticky" : undefined} style={layout ? { top: layout.top } : undefined}>
         {head}
         <ul ref={list} className={`${className ?? ""} ${layout ? "!snap-none touch-pan-y" : ""}`}>

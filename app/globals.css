@@ -37,8 +37,8 @@ body {
   background: #fff;
   color: #393c41;
   font-family: "Avenir LT Pro:55 Roman", "Avenir Roman Fallback", Arial, sans-serif;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14px * var(--ts));
+  line-height: calc(20px * var(--ts));
   -webkit-font-smoothing: antialiased;
 }
 
@@ -59,7 +59,7 @@ body {
     padding: 0 24px;
     border-radius: 4px;
     font-family: "Avenir LT Pro:85 Heavy", "Avenir Heavy Fallback", Arial, sans-serif;
-    font-size: 14px;
+    font-size: calc(14px * var(--ts));
     line-height: 1;
     white-space: nowrap;
     transition: background-color 0.25s, color 0.25s;
@@ -356,7 +356,18 @@ html[data-rtl] :is(a, button, span) { unicode-bidi: plaintext; }
 /* Celular: leitura. Cada texto pequeno sobe um nível (12/13 → 14, 14 → 15, 15 → 16 px), sem tocar nas classes das páginas.
    O tamanho de exibição e de fonte do aparelho e o zoom do navegador continuam valendo por cima (WCAG 1.4.4 e 1.4.10). */
 @media (max-width: 639px) {
-  .text-\[12px\], .text-\[13px\] { font-size: 14px; }
-  .text-\[14px\], [class^="text-[clamp(14px"], [class*=" text-[clamp(14px"] { font-size: 15px; }
-  .text-\[15px\], [class^="text-[clamp(15px"], [class*=" text-[clamp(15px"] { font-size: 16px; }
+  .text-\[12px\], .text-\[13px\] { font-size: calc(14px * var(--ts)); }
+  .text-\[14px\], [class^="text-[clamp(14px"], [class*=" text-[clamp(14px"] { font-size: calc(15px * var(--ts)); }
+  .text-\[15px\], [class^="text-[clamp(15px"], [class*=" text-[clamp(15px"] { font-size: calc(16px * var(--ts)); }
 }
+
+/* Tamanho da letra definido no celular (Android: env; iPhone: --os, lido no layout). Aplicado pelo tailwind.config.ts.
+   Nunca menor que o tamanho do site, e até 1,5×: acima disso a pessoa ainda amplia com os dois dedos. --tl = títulos. */
+:root { --ts: 1; --tl: 1; }
+@media (max-width: 1023px) {
+  :root { --ts: clamp(1, calc(env(preferred-text-scale, 1) * var(--os, 1)), 1.5); --tl: calc(1 + (var(--ts) - 1) * 0.4); }
+}
+/* letra grande em tela estreita: palavra comprida quebra em vez de empurrar a página para o lado */
+@media (max-width: 639px) { main, footer { overflow-wrap: break-word; } }
+@media (max-width: 639px) { .btn-row > .whitespace-nowrap, [data-hero-btns] .whitespace-nowrap { white-space: normal; text-align: center; max-width: 100%; } }
+@media (max-width: 639px) { main .grid > * { min-width: 0; } }

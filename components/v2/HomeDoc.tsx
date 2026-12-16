@@ -30,7 +30,7 @@ function Buttons({ primary, secondary, light = false }: { primary?: L; secondary
   return (
     <div className="mt-[24px] btn-row flex flex-wrap gap-[12px]">
       {primary && (
-        <A href={primary.href} className={btnBlue}>
+        <A href={primary.href} className={primary.label.length > 24 ? btnBlue.replace("whitespace-nowrap", "text-center sm:whitespace-nowrap") : btnBlue}>
           {primary.label}
           <Icon name="arrow" size={18} />
         </A>
@@ -203,11 +203,11 @@ export async function S04({ id, secondary }: { id?: string; secondary?: L } = {}
     <section id={id} aria-labelledby="t04" className={`${wrap} ${sec} scroll-mt-[80px]`}>
       <ProblemSolution steps={t.steps} titleId="t04" h2={h2} lead={lead}>
           {/* celular: os dois preços lado a lado e mais compactos; computador como antes */}
-          <dl className="mt-[16px] grid grid-cols-2 gap-[8px] sm:mt-[20px] sm:flex sm:flex-wrap sm:gap-[12px]">
+          <dl className="mt-[16px] grid grid-cols-[repeat(auto-fit,minmax(calc(125px*var(--ts)),1fr))] gap-[8px] sm:mt-[20px] sm:flex sm:flex-wrap sm:gap-[12px]">
             {t.offer.map((o) => (
               <div key={o.label} className="rounded-[12px] border border-v-line bg-white px-[12px] py-[8px] sm:px-[18px] sm:py-[12px]">
                 <dt className="text-[12px] text-v-muted sm:text-[13px]">{o.label} · {t.product}</dt>
-                <dd className="font-heavy text-[18px] leading-[24px] text-v-ink sm:text-[22px] sm:leading-[28px]">{o.value}{o.note && <span className="block text-[12px] font-normal leading-[16px] text-v-muted sm:ml-[6px] sm:inline sm:text-[13px]">{o.note}</span>}</dd>
+                <dd className="font-heavy text-[18px] max-[340px]:text-[16px] leading-[24px] text-v-ink sm:text-[22px] sm:leading-[28px]">{o.value}{o.note && <span className="block text-[12px] font-normal leading-[16px] text-v-muted sm:ml-[6px] sm:inline sm:text-[13px]">{o.note}</span>}</dd>
               </div>
             ))}
           </dl>

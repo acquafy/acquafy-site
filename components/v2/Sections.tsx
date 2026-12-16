@@ -377,12 +377,12 @@ export async function Footer() {
               ))}
             </ul>
           </div>
-          <div className="grid max-md:divide-y max-md:divide-v-line md:grid-cols-4 md:gap-[clamp(20px,2.4vw,40px)]">
+          <div className="grid max-md:gap-[10px] md:grid-cols-4 md:gap-[clamp(20px,2.4vw,40px)]">
             {f.cols.map((c) => (
               <FooterCol key={c.title} title={c.title}>
-                <ul className="flex flex-col gap-[12px]">
+                <ul className="grid gap-[10px] max-md:grid-cols-[repeat(auto-fit,minmax(calc(125px*var(--ts)),1fr))] md:flex md:flex-col md:gap-[12px]">
                   {c.links.map((l) => (
-                    <li key={l.label}><A href={l.href} className="text-[15px] leading-[22px] text-v-text transition-colors hover:text-azul">{l.label}</A></li>
+                    <li key={l.label} className="max-md:last:odd:col-span-full"><A href={l.href} className="text-[15px] leading-[22px] text-v-text transition-colors hover:text-azul max-md:flex max-md:h-full max-md:min-h-[64px] max-md:items-center max-md:justify-center max-md:rounded-[14px] max-md:bg-white max-md:p-[10px] max-md:text-center max-md:leading-[1.25] max-md:text-v-ink">{l.label}</A></li>
                   ))}
                 </ul>
               </FooterCol>

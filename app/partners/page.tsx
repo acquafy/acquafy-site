@@ -36,7 +36,7 @@ export default async function Parceiros() {
       {/* 1 · Modelos de parceria: 3 cartões grandes lado a lado */}
       <section id="models" aria-labelledby="pa-tiers" className={`${wrap} ${sec} scroll-mt-[80px]`}>
         <Head id="pa-tiers" title={P.tiers.title} accent={P.tiers.accent} text={P.tiers.text} />
-        <ul className="mt-[clamp(24px,3vw,40px)] grid gap-[clamp(12px,1.6vw,24px)] lg:grid-cols-3">
+        <ul className="mt-[clamp(24px,3vw,40px)] grid grid-cols-[minmax(0,1fr)] gap-[clamp(12px,1.6vw,24px)] lg:grid-cols-3">
           {P.tiers.items.map((t) => (
             // estrutura dos cartões do site atual: selo + nome numa linha, itens num bloco branco que ocupa a altura toda
             // (os três cartões com a mesma altura, itens distribuídos), frase do nível embaixo e o botão
@@ -57,7 +57,7 @@ export default async function Parceiros() {
                 ))}
               </ul>
               <p className="text-center font-heavy text-[16px] leading-[1.4] text-azul">{t.footer}</p>
-              <A href={P.cta.secondary.href} className={`${btnBlue} w-full`}>{t.cta}<Icon name="arrow" size={18} stroke={2} /></A>
+              <A href={P.cta.secondary.href} className={`${btnBlue} w-full max-sm:whitespace-normal max-sm:text-center`}>{t.cta}<Icon name="arrow" size={18} stroke={2} /></A>
             </li>
           ))}
         </ul>

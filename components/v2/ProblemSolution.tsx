@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useT } from "./LangProvider";
 import { dragX } from "@/lib/drag-x";
+import { settle } from "@/lib/settle";
 
 /** pos: enquadramento da foto (object-position); no celular a foto é quadrada e corta as laterais. */
 export type PSStep = { label: string; img: string; alt: string; title: string; text: string; pos?: string };
@@ -10,11 +11,14 @@ export type PSStep = { label: string; img: string; alt: string; title: string; t
 /**
  * Bloco problema > solução: a foto e o texto trocam juntos (o texto diz o que a foto mostra).
  * Computador: com o bloco inteiro na tela, a página para (nada some em cima nem embaixo) e a roda troca do problema
- * para a solução (3 giros em cada). Celular: troca sozinho enquanto visível, o problema rápido e a solução mais tempo.
+ * para a solução (3 giros em cada). Celular: o bloco fica parado na tela e rolar para baixo com o dedo troca do problema
+ * para a solução; voltar para cima volta ao problema. Fora desses dois casos, troca sozinho enquanto visível.
  * Os dois botões sobre a foto escolhem a etapa; arrastar o bloco para o lado (dedo ou mouse) também troca.
  */
 const HEADER = 56; // cabeçalho fixo
 const NOTCH = 300; // 3 giros da roda: tempo em cada etapa (padrão do site)
+const STEP = 120; // dedo: quanto se rola em cada etapa
+const TOP = HEADER + 12; // dedo: onde o bloco para
 
 export default function ProblemSolution({ steps: steps0, ms = [3000, 7000], titleId, h2, lead, top, children }: {
   steps: [PSStep, PSStep]; ms?: [number, number]; titleId: string; h2: string; lead: string; top?: ReactNode; children?: ReactNode;
@@ -29,6 +33,44 @@ export default function ProblemSolution({ steps: steps0, ms = [3000, 7000], titl
   const [tick, setTick] = useState(0);
   const reduced = useRef(false);
   const go = (i: number) => { kRef.current = i; setK(i); };
+  const outer = useRef<HTMLDivElement>(null);
+  const [pin, setPin] = useState(0); // celular: altura do trecho em que o bloco fica parado (0 = não fica)
+  // escolheu a etapa (botão ou arraste): a página vai para o ponto dela, sem o bloco se mexer
+  const seek = (i: number) => {
+    const o = outer.current;
+    if (!o || !o.style.height) return;
+    const at = window.scrollY + o.getBoundingClientRect().top - TOP;
+    if (window.scrollY > at - 8 && window.scrollY < at + STEP * 2 + 8) window.scrollTo({ top: at + STEP * i, behavior: "instant" });
+  };
+
+  // celular: a rolagem do dedo conduz a troca
+  useEffect(() => {
+    const o = outer.current, b = box.current;
+    if (!o || !b) return;
+    const mq = window.matchMedia("(max-width: 1023px) and (pointer: coarse)");
+    let last = -1;
+    const measure = () => {
+      if (!mq.matches) return setPin(0);
+      // altura com a solução aberta (a maior das duas etapas)
+      const more = b.querySelector<HTMLElement>("[data-ps-more]");
+      const full = b.offsetHeight - (more?.offsetHeight ?? 0) + (more?.firstElementChild?.scrollHeight ?? 0);
+      setPin((old) => (Math.abs(old - full - STEP * 2) < 2 ? old : full + STEP * 2));
+    };
+    const onScroll = () => {
+      if (!mq.matches) return;
+      const i = TOP - o.getBoundingClientRect().top >= STEP / 2 ? 1 : 0;
+      if (i !== last) { last = i; go(i); }
+    };
+    measure();
+    onScroll();
+    const ro = new ResizeObserver(measure);
+    ro.observe(b);
+    // ao soltar o dedo, a página para em uma das duas etapas
+    const offSettle = settle(() => { const at = window.scrollY + o.getBoundingClientRect().top - TOP; return mq.matches ? [at, at + STEP] : []; });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    mq.addEventListener("change", measure);
+    return () => { ro.disconnect(); offSettle(); window.removeEventListener("scroll", onScroll); mq.removeEventListener("change", measure); };
+  }, []);
 
   // computador: com o bloco inteiro na tela, a página fica parada (o que está em cima e embaixo continua no lugar)
   // e os giros da roda trocam a etapa: 3 giros no problema, 3 na solução, e então a página volta a rolar.
@@ -58,6 +100,7 @@ export default function ProblemSolution({ steps: steps0, ms = [3000, 7000], titl
     };
     // fora da tela: passou para baixo = solução vista; voltou para cima = começa no problema
     const onScroll = () => {
+      if (!mq.matches) return;
       const r = b.getBoundingClientRect();
       if (r.bottom < HEADER) go(1);
       else if (r.top > window.innerHeight) go(0);
@@ -71,21 +114,21 @@ export default function ProblemSolution({ steps: steps0, ms = [3000, 7000], titl
   // celular: começa pelo problema ao entrar na tela e troca sozinho só enquanto visível
   useEffect(() => {
     const el = box.current;
-    if (!el || wheel) { setRun(false); return; }
+    if (!el || wheel || pin) { setRun(false); return; }
     if (reduced.current) { go(1); return; }
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) setRun(true); else { setRun(false); go(0); setTick((t) => t + 1); }
     }, { threshold: 0.35 });
     io.observe(el);
     return () => io.disconnect();
-  }, [wheel]);
+  }, [wheel, pin]);
   useEffect(() => {
     if (!run || wheel) return;
     const t = setTimeout(() => { go(1 - kRef.current); setTick((n) => n + 1); }, ms[k]);
     return () => clearTimeout(t);
   }, [run, wheel, k, tick, ms]);
 
-  const pick = (i: number) => { go(i); setTick((n) => n + 1); };
+  const pick = (i: number) => { go(i); seek(i); setTick((n) => n + 1); };
 
   useEffect(() => {
     const b = box.current;
@@ -94,13 +137,15 @@ export default function ProblemSolution({ steps: steps0, ms = [3000, 7000], titl
       end: (dx, v) => {
         if (Math.abs(dx) < 40 && Math.abs(v) < 0.3) return;
         go(dx < 0 ? 1 : 0);
+        seek(dx < 0 ? 1 : 0);
         setTick((n) => n + 1);
       },
     });
   }, []);
 
   return (
-    <div ref={box} className="touch-pan-y grid overflow-hidden rounded-[1rem] bg-[#f3f6fb] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+    <div ref={outer} data-pinned={pin ? "" : undefined} style={pin ? { height: pin } : undefined}>
+    <div ref={box} style={pin ? { position: "sticky", top: TOP } : undefined} className="touch-pan-y grid overflow-hidden rounded-[1rem] bg-[#f3f6fb] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       <div className="flex flex-col justify-center p-[clamp(1.5rem,3vw,2.5rem)]">
         {top}
         {/* os dois textos ocupam o mesmo lugar: a altura é a do maior e nada pula ao trocar */}
@@ -114,7 +159,7 @@ export default function ProblemSolution({ steps: steps0, ms = [3000, 7000], titl
         </div>
         {/* oferta e botões são a resposta: só aparecem com a solução. Computador: o espaço fica reservado (nada pula).
             Celular: começa fechado (sem espaço vazio) e, logo depois da troca da foto, abre e empurra a foto para baixo. */}
-        <div className={`grid grid-rows-[1fr] transition-[grid-template-rows] duration-500 motion-reduce:transition-none ${k === 1 ? "max-lg:delay-300" : "max-lg:grid-rows-[0fr]"}`}>
+        <div data-ps-more className={`grid grid-rows-[1fr] transition-[grid-template-rows] duration-500 motion-reduce:transition-none ${k === 1 ? "max-lg:delay-300" : "max-lg:grid-rows-[0fr]"}`}>
           <div inert={k !== 1} className={`min-h-0 transition-[opacity,transform] duration-500 motion-reduce:transition-none max-lg:overflow-hidden ${k === 1 ? "translate-y-0 opacity-100 max-lg:delay-500" : "translate-y-[8px] opacity-0"}`}>
             {children}
           </div>
@@ -138,6 +183,7 @@ export default function ProblemSolution({ steps: steps0, ms = [3000, 7000], titl
           ))}
         </div>
       </div>
+    </div>
     </div>
   );
 }

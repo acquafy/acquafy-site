@@ -1837,8 +1837,8 @@ export default function CheckinProduct({ slug }: { slug: string }) {
           </div>
         </div>
         {/* Right: same width as the sidebar panel */}
-        <div className="w-full md:w-[400px] xl:w-[440px] shrink-0 px-[24px] py-[16px] md:py-[20px] flex items-center gap-[16px]">
-          <div className="flex-1 flex flex-col gap-[4px] min-w-0">
+        <div className="w-full md:w-[400px] xl:w-[440px] shrink-0 px-[24px] py-[16px] md:py-[20px] flex flex-wrap items-center gap-x-[16px] gap-y-[10px]">
+          <div className="flex-auto flex flex-col gap-[4px] min-w-0">
             <span
               className="font-heavy text-[20px] leading-none text-[#0b1d4a]"
             >
@@ -1851,7 +1851,7 @@ export default function CheckinProduct({ slug }: { slug: string }) {
           <a
             href={orderHref}
             onClick={barOrder}
-            className="h-[48px] min-w-[160px] justify-center px-[16px] rounded-[10px] bg-[#0233c3] hover:bg-[#002ba8] font-heavy text-[14px] text-white shrink-0 transition-colors flex items-center gap-[8px]"
+            className="h-[48px] min-w-[160px] max-md:min-w-[130px] max-md:flex-1 md:shrink-0 justify-center whitespace-nowrap px-[16px] rounded-[10px] bg-[#0233c3] hover:bg-[#002ba8] font-heavy text-[14px] text-white shrink-0 transition-colors flex items-center gap-[8px]"
           >
             {PLACE_ORDER[lang]}
           </a>

@@ -309,7 +309,9 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
         const te0 = t.bottom - r.top + SAFE - t.height;
         // altura do banner = altura da tela menos o cabeçalho (56), igual em todos os slides (como no computador).
         // O produto fica no tamanho de `phone.w` (cena na largura) ou menor, se precisar caber entre o texto e os botões.
-        const H = Math.max(480, Math.round(document.documentElement.clientHeight - 56));
+        // Letra muito grande em tela pequena: o banner passa da tela para a cena nunca virar uma miniatura (mínimo de 120 px).
+        const teMax = te0 + Math.max(t.height, ...hs);
+        const H = Math.max(480, Math.round(document.documentElement.clientHeight - 56), Math.round(teMax + bt + 120));
         sec.style.minHeight = `${H}px`;
         sec.style.maxHeight = `${H}px`;
         const tes = shots.map((_, k) => te0 + (hs[k] ?? t.height));
@@ -549,12 +551,12 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
             <h1 className={`mt-[16px] font-heavy text-[clamp(34px,3.8vw,60px)] max-lg:text-[clamp(27.2px,3.04vw,48px)] leading-[1.06] tracking-[-0.03em] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""} ${photo && s.light ? "lg:text-white" : ""}`}>{s.title}</h1>
             <p className={`mx-auto mt-[16px] max-w-[600px] lg:mx-0 lg:max-w-[var(--tw,600px)] font-mid text-[clamp(15px,1.2vw,19px)] leading-[1.45] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""} ${photo && s.light ? "lg:text-white" : ""}`}>{s.text}</p>
             {s.offer && (
-              <dl className="mt-[16px] grid grid-cols-2 gap-[8px] sm:mt-[20px] sm:inline-flex sm:flex-wrap sm:gap-[12px]">
+              <dl className="mt-[16px] grid grid-cols-[repeat(auto-fit,minmax(calc(125px*var(--ts)),1fr))] gap-[8px] sm:mt-[20px] sm:inline-flex sm:flex-wrap sm:gap-[12px]">
                 {s.offer.map((o) => (
                   // ofertas lado a lado, todas no mesmo cartão branco (destaque em azul parecia botão)
                   <div key={o.label} className="rounded-[12px] border border-v-line bg-white px-[12px] py-[8px] text-left sm:px-[18px] sm:py-[12px]">
                     <dt className="text-[12px] text-v-muted sm:text-[13px]">{o.label}</dt>
-                    <dd className={`font-heavy text-[18px] leading-[24px] text-v-ink sm:text-[22px] sm:leading-[28px]`}>{o.value}{o.note && <span className={`block text-[12px] font-normal leading-[16px] sm:ml-[6px] sm:inline sm:text-[13px] text-v-muted`}>{o.note}</span>}</dd>
+                    <dd className={`font-heavy text-[18px] max-[340px]:text-[16px] leading-[24px] text-v-ink sm:text-[22px] sm:leading-[28px]`}>{o.value}{o.note && <span className={`block text-[12px] font-normal leading-[16px] sm:ml-[6px] sm:inline sm:text-[13px] text-v-muted`}>{o.note}</span>}</dd>
                   </div>
                 ))}
               </dl>
