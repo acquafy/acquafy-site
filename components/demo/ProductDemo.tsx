@@ -203,7 +203,7 @@ export default function ProductDemo({ products: raw, children }: { products: Dem
 
       <main className="relative z-10" aria-live="polite">
         {/* Abertura: nome no alto, botões embaixo, produto no meio */}
-        <section data-shot="hero" data-key="hero" className="relative flex h-screen min-h-[560px] flex-col items-center justify-between px-[16px] pb-[48px] pt-[140px] text-center">
+        <section data-shot="hero" data-key="hero" className="relative flex h-svh min-h-[560px] flex-col items-center justify-between px-[16px] pb-[48px] pt-[140px] text-center">
           <div data-hero-top>
             <h1 className="font-heavy text-[clamp(40px,4.45vw,64px)] leading-[1.1] text-t-title">{v.name}</h1>
             <p className="mt-[4px] text-[14px] leading-[20px] text-t-text sm:text-[17px] sm:leading-[24px]">{p.subtitle}</p>
@@ -260,7 +260,7 @@ export default function ProductDemo({ products: raw, children }: { products: Dem
 function Chapter({ c, side, on, children }: { c: DemoChapter; side: "left" | "right"; on: boolean; children?: React.ReactNode }) {
   return (
     <section data-shot={c.kind} data-side={side} data-key={c.id} aria-labelledby={`cap-${c.id}`} className="relative h-[210vh] max-[820px]:h-[190vh]">
-      <div className={`t-gutter sticky top-0 flex h-screen items-center pt-[124px] max-[820px]:items-end max-[820px]:pb-[24px] ${side === "right" ? "min-[821px]:justify-end" : ""}`}>
+      <div className={`t-gutter sticky top-0 flex h-svh items-center pt-[124px] max-[820px]:items-end max-[820px]:pb-[24px] ${side === "right" ? "min-[821px]:justify-end" : ""}`}>
         <div
           className={`w-full rounded-[8px] transition-[opacity,transform] duration-500 motion-reduce:transition-none min-[821px]:max-w-[420px] max-[820px]:bg-white/90 max-[820px]:p-[20px] max-[820px]:backdrop-blur-md ${
             on ? "translate-y-0 opacity-100" : "translate-y-[16px] opacity-0"
@@ -333,7 +333,7 @@ function Versions({ p, vi, onPick }: { p: DemoProduct; vi: number; onPick: (k: n
   const c = p.chapters.find((x) => x.kind === "versoes")!;
   const v = p.variants[vi];
   return (
-    <section data-shot="versoes" data-side="left" data-key={c.id} aria-labelledby="cap-versoes" className="t-gutter relative flex h-screen min-h-[640px] items-center pt-[108px] max-[820px]:items-end max-[820px]:pb-[24px]">
+    <section data-shot="versoes" data-side="left" data-key={c.id} aria-labelledby="cap-versoes" className="t-gutter relative flex h-svh min-h-[640px] items-center pt-[108px] max-[820px]:items-end max-[820px]:pb-[24px]">
       <div className="w-full rounded-[8px] min-[821px]:max-w-[440px] max-[820px]:bg-white/90 max-[820px]:p-[20px] max-[820px]:backdrop-blur-md">
         <p className="text-[14px] leading-[20px] text-t-muted">{c.eyebrow}</p>
         <h2 id="cap-versoes" className={`${h2} mt-[4px]`}>{c.title}</h2>

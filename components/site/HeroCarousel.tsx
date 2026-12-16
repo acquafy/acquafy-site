@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useSwipe } from "@/lib/use-swipe";
 import { HERO, type HeroSlide } from "@/lib/home";
 import { model3d } from "@/lib/models3d";
 import Product3D from "./Product3D";
@@ -24,10 +25,12 @@ export default function HeroCarousel({ slides = HERO, label = "Destaques" }: { s
     setAuto(false);
     setI(((k % n) + n) % n);
   };
+  const box = useRef<HTMLElement>(null);
+  useSwipe(box, (d) => go(i + d), n < 2);
   const s = HERO_[i];
 
   return (
-    <section aria-roledescription="carrossel" aria-label={label} className="relative flex h-[clamp(540px,73.3vh,760px)] w-full flex-col overflow-hidden bg-t-card">
+    <section ref={box} aria-roledescription="carrossel" aria-label={label} className="relative flex h-[clamp(540px,73.3vh,760px)] w-full flex-col overflow-hidden bg-t-card">
       {HERO_.map((h, k) => (
         <img key={h.title} alt="" src={h.bg} aria-hidden className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${k === i ? "opacity-100" : "opacity-0"}`} />
       ))}

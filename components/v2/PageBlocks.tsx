@@ -207,7 +207,7 @@ export function CtaBand({ title, accent, text, action, secondary, icon = "cart" 
           <h2 className="font-heavy text-[clamp(24px,2.4vw,36px)] leading-[1.15]">{a}{accent && <span className="text-[#8fb4ff]">{accent}</span>}{b}</h2>
           {text && <p className="mt-[8px] text-[15px] leading-[22px] text-white/85">{text}</p>}
         </div>
-        <div className="flex flex-wrap gap-[12px]">
+        <div className="btn-row flex flex-wrap gap-[12px]">
           <A href={action.href} className="inline-flex items-center gap-[10px] whitespace-nowrap rounded-[10px] bg-azul px-[24px] py-[14px] font-heavy text-[15px] text-white shadow-[0_8px_24px_rgba(2,51,195,.45)] hover:bg-[#1d4ee0]">
             {icon && <Icon name={icon} size={20} />}
             {action.label}

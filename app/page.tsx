@@ -5,6 +5,7 @@ import Header from "@/components/v2/Header";
 import Hero from "@/components/v2/Hero";
 import { HIGHLIGHTS } from "@/lib/home-v2";
 import { Footer } from "@/components/v2/Sections";
+import WaterQuality from "@/components/v2/WaterQuality";
 import SnapSections from "@/components/v2/SnapSections";
 import { S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12, S13 } from "@/components/v2/HomeDoc";
 
@@ -41,6 +42,8 @@ export default async function Page() {
         <S08 />
         {/* 09 · Tecnologia de filtragem */}
         <S09 />
+        {/* Benefícios universais dos filtros (o mesmo bloco da página Filtragem) */}
+        <WaterQuality intro />
         {/* 10 · Acquafy Corporate Media */}
         <S10 />
         {/* 11 · Acquafy Global Network */}

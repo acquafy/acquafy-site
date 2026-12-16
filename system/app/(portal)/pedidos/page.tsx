@@ -1,4 +1,4 @@
-import { Package, Plus, ShoppingBag } from "lucide-react";
+import { Plus, ShoppingBag } from "lucide-react";
 import { context, money, date } from "@/lib/live/data";
 import { orderStageCounts, userEmails } from "@/lib/live/admin";
 import { orderStages, pageNumber, stageFor } from "@/lib/live/admin-view";
@@ -9,12 +9,13 @@ import { Notice } from "@/components/live/Notice";
 import { PageHeader } from "@/components/live/PageHeader";
 import { Pager } from "@/components/live/PortalPage";
 import { StatusPill, statusLabel } from "@/components/live/StatusPill";
-import { ButtonLink } from "@/components/ui/Button";
+import { ButtonLink, buttonClass } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { DefinitionList, type DefinitionRow } from "@/components/ui/DefinitionList";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { cn } from "@/lib/cn";
+import { orderImage } from "@/config/order-images";
 import { buyNow } from "@/lib/flags";
 import { orderAction } from "@/lib/orders/actions";
 import { formatMinor, type OrderCurrency } from "@/lib/orders/pricing";
@@ -26,13 +27,16 @@ import { OrderPaymentMethod } from "@/components/sections/OrderPaymentMethod";
 type Payment = { id: string; order_id: string; kind: "fee" | "balance"; status: string; amount_minor: number; paid_minor: number | null; discount_minor: number };
 const PAYMENT_STATUS: Record<string, string> = {
   open: "a pagar",
-  failed: "pagamento recusado · tente de novo",
+  failed: "recusado · tente de novo",
   paid: "pago",
   refunding: "reembolso solicitado",
   refunded: "reembolsado",
-  void: "cancelada",
+  void: "cancelado",
   review: "em análise",
 };
+
+/** Product lines of the website (app/page.tsx at the repository root), where a new order starts. */
+const CHOOSE_PRODUCT = "/#t03";
 
 export const metadata = { title: "Pedidos" };
 
@@ -69,14 +73,22 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
     <>
       <PageHeader
         title={admin ? "Gestão de pedidos" : "Meus pedidos"}
-        subtitle="Acompanhe propostas, pagamento, entrega e instalação de cada pedido."
+        subtitle={admin ? "Acompanhe propostas, pagamento, entrega e instalação de cada pedido." : "Acompanhe o pagamento, a entrega e a instalação de cada pedido."}
         action={
-          canOrder && (
+          canOrder &&
+          (admin ? (
             <ButtonLink href="/pedido">
               <Plus className="size-5" aria-hidden="true" />
               Novo pedido
             </ButtonLink>
-          )
+          ) : (
+            /* Customers order on the website's product page: steps 1 (configuration) and 2 (order) are there, one below the other. */
+            // eslint-disable-next-line @next/next/no-html-link-for-pages -- website page, outside the portal basePath
+            <a href={CHOOSE_PRODUCT} className={buttonClass()}>
+              <Plus className="size-5" aria-hidden="true" />
+              Novo pedido
+            </a>
+          ))
         }
       />
       {admin && (
@@ -97,9 +109,9 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
         <Card>
           <EmptyState
             icon={ShoppingBag}
-            title={stage ? "Nenhum pedido nesta etapa" : "Nenhum pedido recebido"}
-            description={admin ? "Pedidos de todas as contas aparecem aqui com cada etapa." : "Quando você pedir um produto ou solicitar uma locação, ele aparece aqui com cada etapa."}
-            action={canOrder && !admin ? <ButtonLink href="/pedido">Fazer um pedido</ButtonLink> : undefined}
+            title={stage ? "Nenhum pedido nesta etapa" : admin ? "Nenhum pedido recebido" : "Você ainda não tem pedidos"}
+            description={admin ? "Pedidos de todas as contas aparecem aqui com cada etapa." : "Quando você encomendar ou alugar um produto, ele aparece aqui com cada etapa."}
+            action={canOrder && !admin ? <a href={CHOOSE_PRODUCT} className={buttonClass()}>Escolher um produto</a> : undefined}
           />
         </Card>
       )}
@@ -129,13 +141,12 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
           ...(o.tracking_reference ? [{ label: "Transportadora / rastreamento", value: o.tracking_reference }] : []),
         ];
         return (
-          <Card key={o.id} title={`Pedido ${o.id.slice(0, 8).toUpperCase()}`} action={<StatusPill status={o.status} />}>
+          <Card key={o.id} title={`Pedido ${o.id.slice(0, 8).toUpperCase()}`} action={<StatusPill status={o.status} label={statusLabel(o.status, o.kind)} />}>
             <ul className="mb-3 grid gap-2">
-              {(o.items as { title: string; quantity: number; color?: string }[]).map((i, n) => (
+              {(o.items as { product?: string; title: string; quantity: number; color?: string }[]).map((i, n) => (
                 <li key={n} className="flex items-center gap-3 rounded-xl bg-canvas/60 p-3">
-                  <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand">
-                    <Package className="size-5" strokeWidth={1.75} />
-                  </span>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- website product image outside the portal basePath */}
+                  <img src={orderImage(i.product, undefined, i.color)} alt="" loading="lazy" className="h-16 w-14 shrink-0 object-contain" />
                   <span className="min-w-0 flex-1 text-[15px] font-bold text-ink">
                     {i.title}
                     {i.color && <span className="font-medium text-ink-soft"> · {i.color}</span>}
@@ -155,7 +166,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
                 </p>
                 <dl className="mt-2 grid gap-1 text-[14.5px]">
                   {[
-                    { label: "Taxa do pedido", payment: fee },
+                    { label: "Taxa de pedido", payment: fee },
                     ...(o.kind === "purchase" ? [{ label: "Saldo", payment: balance }] : []),
                   ].map(({ label, payment }) => (
                     <div key={label} className="flex flex-wrap justify-between gap-x-4">
@@ -163,7 +174,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
                       <dd className="tabular font-semibold text-ink">
                         {payment
                           ? `${formatMinor(payment.amount_minor, currency)} · ${PAYMENT_STATUS[payment.status] ?? payment.status}${payment.discount_minor > 0 && payment.paid_minor !== null ? ` (pago ${formatMinor(payment.paid_minor, currency)} com cupom)` : ""}`
-                          : `${formatMinor(o.total_minor - (o.fee_minor ?? 0) - (o.trade_in_minor ?? 0), currency)} · após a confirmação`}
+                          : `${formatMinor(o.total_minor - (o.fee_minor ?? fee?.amount_minor ?? 0) - (o.trade_in_minor ?? 0), currency)} · após a confirmação`}
                       </dd>
                     </div>
                   ))}
@@ -198,7 +209,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
                         {!last && <span aria-hidden="true" className="absolute top-4 bottom-0 left-[0.4375rem] w-px bg-line" />}
                         <span aria-hidden="true" className={cn("mt-1 size-3.5 shrink-0 rounded-full", last ? "bg-brand ring-4 ring-brand-soft" : "bg-ink-mute/40")} />
                         <span className="min-w-0 text-[14.5px]">
-                          <span className={cn("block", last ? "font-bold text-ink" : "text-ink-soft")}>{statusLabel(e.status)}</span>
+                          <span className={cn("block", last ? "font-bold text-ink" : "text-ink-soft")}>{statusLabel(e.status, o.kind)}</span>
                           <span className="block text-[13px] text-ink-mute">{date(e.created_at)}</span>
                         </span>
                       </li>
@@ -211,7 +222,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
             {o.accepted_at && (
               <Notice tone="success" className="mt-4" title={fixed ? "Termos do pedido aceitos" : "Proposta aceita"}>
                 Aceita por {o.signer} em {date(o.accepted_at)}.
-                <span className="mt-1 block text-[12.5px] text-ink-soft">Evidência: {o.evidence_hash}</span>
+                <span className="mt-1 block text-[12.5px] text-ink-soft">Código de registro: {o.evidence_hash}</span>
               </Notice>
             )}
 
@@ -257,7 +268,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
                 </ActionDialog>
               )}
               {mine && fixed && fee && o.status === "awaiting_fee" && (
-                <ActionDialog action={orderAction} title="Pagar taxa do pedido" trigger="Pagar taxa do pedido" submit="Abrir pagamento seguro Stripe" triggerVariant="primary" triggerSize="md" size="sm" description="A taxa confirma seu pedido. Você será levado ao Stripe para pagar com cartão.">
+                <ActionDialog action={orderAction} title="Pagar taxa de pedido" trigger="Pagar taxa de pedido" submit="Abrir pagamento seguro Stripe" triggerVariant="primary" triggerSize="md" size="sm" description="A taxa confirma seu pedido. Você será levado ao Stripe para pagar com cartão.">
                   <input type="hidden" name="action" value="pay" />
                   <input type="hidden" name="payment_id" value={fee.id} />
                   <p className="text-[14px] text-ink-soft">Taxa de {formatMinor(fee.amount_minor, currency)}, abatida do total.</p>

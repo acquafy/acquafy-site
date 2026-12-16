@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import StreamVideo from "./StreamVideo";
 import { useT } from "./LangProvider";
+import { useSwipe } from "@/lib/use-swipe";
 
 // Tela 09: texto | cartões de transição dos estágios (referência: carrossel "Rise - Motion UI Design"). O cartão
 // ativo fica grande na frente (filtro em 3D + descrição); os vizinhos, menores, atrás à esquerda e à direita. Na troca
@@ -100,6 +101,9 @@ export default function FilterStages({ stages, head }: { stages: Stage[]; head: 
     } else setStep(target);
   };
 
+  const deck = useRef<HTMLDivElement>(null);
+  useSwipe(deck, (d) => { const to = steps[step + d]; if (to) go(to.si, to.fi); });
+
   // posição de cada cartão em relação ao ativo: 0 na frente, ±1 atrás dos lados, o resto escondido atrás
   const place = (d: number) => {
     const a = Math.abs(d), sg = Math.sign(d);
@@ -116,12 +120,13 @@ export default function FilterStages({ stages, head }: { stages: Stage[]; head: 
       >
         {/* fundo: vídeo de água (960 × 540, ~370 KB, sem som, em loop), carregado só perto da seção; a foto é o 1º quadro.
             Véu branco do lado do texto para a leitura. */}
-        {vid && <StreamVideo aria-hidden src="/site/v/agua-fundo" poster="/site/filtros/agua-fundo.webp" autoPlay muted loop playsInline className="absolute inset-0 -z-10 size-full object-cover" />}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(255,255,255,.82)_0%,rgba(255,255,255,.55)_40%,rgba(255,255,255,0)_75%)]" />
+        {vid && <StreamVideo aria-hidden src="/site/v/agua-fundo" poster="/site/filtros/agua-fundo.webp" autoPlay muted loop playsInline className="absolute -inset-px -z-10 size-[calc(100%+2px)] max-w-none object-cover" />}
+        {/* 1 px além do bloco: a altura não é um número inteiro e o arredondamento deixava o fundo aparecer como uma linha na borda */}
+        <div aria-hidden className="absolute -inset-px -z-10 bg-[linear-gradient(90deg,rgba(255,255,255,.82)_0%,rgba(255,255,255,.55)_40%,rgba(255,255,255,0)_75%)]" />
         <div>{head}</div>
 
         {/* cartões de transição */}
-        <div className="relative h-[clamp(470px,40vw,540px)]">
+        <div ref={deck} className="relative h-[clamp(470px,40vw,540px)]">
           {stages.map((s, k) => {
             const d = k - si, on = d === 0;
             const cur = on ? s.filters[fi] : s.filters[0];

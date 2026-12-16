@@ -9,10 +9,10 @@ const BASE =
 
 const VARIANTS = {
   primary: "bg-brand-gradient text-white enabled:hover:brightness-110 enabled:active:brightness-95",
-  outline: "border border-brand/40 bg-card text-brand enabled:hover:bg-brand-soft",
+  outline: "btn-outline border border-brand/40 bg-card text-brand enabled:hover:bg-brand-soft",
   soft: "bg-brand-soft text-brand enabled:hover:bg-brand/20",
   ghost: "text-ink-soft enabled:hover:bg-brand-soft enabled:hover:text-brand",
-  danger: "border border-danger/30 bg-card text-danger enabled:hover:bg-danger-soft",
+  danger: "btn-danger border border-danger/30 bg-card text-danger enabled:hover:bg-danger-soft",
 } as const;
 
 const SIZES = {

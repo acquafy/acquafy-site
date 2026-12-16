@@ -77,7 +77,7 @@ export function OrderSummary({
           </dd>
         </div>
         {!compact && <div className="flex items-baseline justify-between gap-4 rounded-xl bg-brand-soft px-3 py-2.5">
-          <dt className="font-semibold text-ink">Taxa do pedido · paga agora</dt>
+          <dt className="font-semibold text-ink">Taxa de pedido · paga agora</dt>
           <dd className="tabular font-extrabold whitespace-nowrap text-brand">{money(fee)}</dd>
         </div>}
         {!lease && (

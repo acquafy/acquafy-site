@@ -32,7 +32,7 @@ export default async function Leases() {
     <>
       <PageHeader
         title="Locações"
-        subtitle="Locação mensal recorrente em USD, sem transferência de propriedade. Cancelamento no fim do período pago. A instalação é confirmada pela equipe após pagamento."
+        subtitle={admin ? "Acordo, mensalidade e instalação das locações de todas as contas." : "Acompanhe o acordo, a mensalidade e a instalação de cada locação."}
         action={
           admin && (
             <FormDialog trigger="Publicar locação" icon={<Plus className="size-5" aria-hidden="true" />} title="Publicar locação aprovada" description="A locação fica disponível para a conta do cliente aceitar e pagar." dialogSize="lg">
@@ -63,7 +63,7 @@ export default async function Leases() {
       )}
       {!leases.data.length && !admin && (
         <Card>
-          <EmptyState icon={Repeat} title="Nenhuma locação por aqui" description="Quando uma proposta de locação for aprovada pela equipe, o acordo, o pagamento e a instalação aparecem nesta tela." />
+          <EmptyState icon={Repeat} title="Nenhuma locação por aqui" description="Depois que a Acquafy confirmar sua locação, o acordo, o pagamento e a instalação aparecem aqui." />
         </Card>
       )}
       {leases.data.map((l) => {
@@ -86,7 +86,7 @@ export default async function Leases() {
             {l.accepted_at && (
               <Notice tone="success" className="mt-3" title="Acordo aceito">
                 Aceito por {l.signer} em {date(l.accepted_at)}.
-                <span className="mt-1 block text-[12.5px] text-ink-soft">Evidência SHA-256: {l.evidence_hash}</span>
+                <span className="mt-1 block text-[12.5px] text-ink-soft">Código de registro: {l.evidence_hash}</span>
               </Notice>
             )}
             {l.cancel_at_period_end && (
@@ -97,8 +97,8 @@ export default async function Leases() {
 
             <LeaseActions lease={l} allocated={allocated} admin={admin} units={units.data} />
 
-            <section aria-label="Recebimentos" className="mt-4">
-              <h3 className="mb-1 text-[15.5px] font-extrabold tracking-tight text-ink">Recebimentos</h3>
+            <section aria-label={admin ? "Recebimentos" : "Pagamentos"} className="mt-4">
+              <h3 className="mb-1 text-[15.5px] font-extrabold tracking-tight text-ink">{admin ? "Recebimentos" : "Pagamentos"}</h3>
               {rows.length ? (
                 <DefinitionList
                   rows={rows.map((r) => ({

@@ -68,6 +68,7 @@ export const FILTRAGEM = {
   },
   quality: {
     title: "Qualidade em cada gota",
+    text: "Conheça os benefícios dos filtros Acquafy, presentes em todos os purificadores.", // só na Home: na página Filtragem o assunto já está dado
     items: [
       { icon: "drop", title: "Água natural tratada", text: "Pura, com minerais e excelente sabor." },
       { icon: "filters", title: "4 filtros de alta performance", text: "Retém vírus, bactérias e toxinas em 4 estágios de tratamento." },

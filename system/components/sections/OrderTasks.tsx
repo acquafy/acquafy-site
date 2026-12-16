@@ -96,7 +96,7 @@ export function OrderTasks({
         );
       case "app":
         return task.state === "todo" ? (
-          <a href="/app-ai-iot" className="text-[14px] font-semibold text-brand hover:underline">
+          <a href="/plataforma" className="text-[14px] font-semibold text-brand hover:underline">
             Como configurar o app
           </a>
         ) : null;
@@ -166,7 +166,7 @@ function InstallationPicker({ orderId, windows, rebook }: { orderId: string; win
           <label
             key={w.id}
             className={cn(
-              "flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-line bg-white px-3 py-2.5 text-[14px] has-checked:border-brand has-checked:bg-brand-soft",
+              "flex cursor-pointer items-center justify-between gap-3 rounded-xl bg-canvas px-3 py-2.5 text-[14px] has-checked:ring-2 has-checked:ring-brand",
               w.free <= 0 && "cursor-not-allowed opacity-50",
             )}
           >

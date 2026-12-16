@@ -78,14 +78,14 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
 
   return (
     <FlowShell
-      step={4}
+      step={o.status === "awaiting_fee" ? 3 : 4}
       account={{ email: ctx.user.email ?? "" }}
       nav={liveNavigation(admin ? "admin" : "customer")
         .filter((item) => ["/pedidos", "/locacoes", "/suporte", "/perfil"].includes(item.href))
         .map(({ href, label }) => ({ href, label }))}
       stage={
         <FlowStage
-          image={orderImage(first?.product, undefined)}
+          image={orderImage(first?.product, undefined, first?.color)}
           title={first ? `${first.title}${o.items.length > 1 ? ` + ${o.items.length - 1}` : ""}` : "Pedido"}
           detail={[
             first?.color,
@@ -104,7 +104,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-[26px] leading-tight font-black tracking-tight text-ink">Pedido {number}</h1>
-        <StatusPill status={o.status} />
+        <StatusPill status={o.status} label={statusLabel(o.status, o.kind)} />
       </div>
 
       {fixed && (
@@ -132,7 +132,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
               .sort((a, b) => (a.kind === "fee" ? -1 : b.kind === "fee" ? 1 : 0))
               .map((p) => (
                 <div key={p.id} className="flex flex-wrap justify-between gap-x-4">
-                  <dt className="text-ink-soft">{p.kind === "fee" ? "Taxa do pedido" : "Saldo"}</dt>
+                  <dt className="text-ink-soft">{p.kind === "fee" ? "Taxa de pedido" : "Saldo"}</dt>
                   <dd className="tabular font-semibold text-ink">
                     {formatMinor(p.amount_minor, currency)} · {PAYMENT_STATUS[p.status] ?? p.status}
                     {p.discount_minor > 0 && p.paid_minor !== null ? ` (pago ${formatMinor(p.paid_minor, currency)} com cupom)` : ""}
@@ -187,7 +187,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
                   {!last && <span aria-hidden="true" className="absolute top-4 bottom-0 left-[0.4375rem] w-px bg-line" />}
                   <span aria-hidden="true" className={cn("mt-1 size-3.5 shrink-0 rounded-full", last ? "bg-brand ring-4 ring-brand-soft" : "bg-ink-mute/40")} />
                   <span className="min-w-0 text-[14px]">
-                    <span className={cn("block", last ? "font-bold text-ink" : "text-ink-soft")}>{statusLabel(e.status)}</span>
+                    <span className={cn("block", last ? "font-bold text-ink" : "text-ink-soft")}>{statusLabel(e.status, o.kind)}</span>
                     <span className="block text-[12.5px] text-ink-mute">{date(e.created_at)}</span>
                   </span>
                 </li>

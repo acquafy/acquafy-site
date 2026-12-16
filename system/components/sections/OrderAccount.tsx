@@ -32,7 +32,7 @@ export function OrderAccount({ next }: { next: string }) {
             label={
               <span>
                 Li e aceito a{" "}
-                <a className="font-semibold text-brand hover:underline" href="/privacy-policy" target="_blank" rel="noreferrer">
+                <a className="font-semibold text-brand hover:underline" href="/politicas-privacidade" target="_blank" rel="noreferrer">
                   Política de Privacidade
                 </a>
                 .

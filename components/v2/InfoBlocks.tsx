@@ -35,7 +35,7 @@ export function Head({ id, title, accent, text, center = false }: { id?: string;
 export function Actions({ primary, secondary, className = "" }: { primary?: L; secondary?: L; className?: string }) {
   if (!primary && !secondary) return null;
   return (
-    <div className={`mt-[28px] flex flex-wrap gap-[12px] ${className}`}>
+    <div className={`mt-[28px] btn-row flex flex-wrap gap-[12px] ${className}`}>
       {primary && <A href={primary.href} className={btnBlue}>{primary.label}<Icon name="arrow" size={18} stroke={2} /></A>}
       {secondary && <A href={secondary.href} className={btnLine}>{secondary.label}</A>}
     </div>
@@ -171,12 +171,15 @@ export function Numbers({ id, title, accent, text, stats, note, dark = false }: 
             </header>
           ) : <Head id={hid} title={title} accent={accent} text={text} />
         )}
-        <ul className={`mt-[clamp(24px,3vw,40px)] grid gap-y-[28px] ${cols}`}>
+        <ul className={`mt-[clamp(24px,3vw,40px)] grid ${dark ? "max-sm:mt-[12px] sm:gap-y-[28px]" : "gap-y-[28px]"} ${cols}`}>
           {stats.map((s, k) => (
-            <li key={s.label} className={`sm:px-[clamp(0px,1.6vw,28px)] sm:first:pl-0 ${k > 0 ? (dark ? "sm:border-l sm:border-white/20" : "sm:border-l sm:border-v-line") : ""}`}>
-              <p className={`font-heavy text-[clamp(36px,3.6vw,56px)] leading-[1] tracking-[-0.02em] ${dark ? "text-white" : "text-azul"}`}>{s.value}</p>
-              <p className={`mt-[10px] font-heavy text-[16px] leading-[1.35] ${dark ? "text-white" : "text-v-ink"}`}>{s.label}</p>
+            <li key={s.label} className={`${dark ? "max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-[16px] max-sm:py-[16px] max-sm:last:pb-0" : ""} ${dark && k > 0 ? "max-sm:border-t max-sm:border-white/20" : ""} sm:px-[clamp(0px,1.6vw,28px)] sm:first:pl-0 ${k > 0 ? (dark ? "sm:border-l sm:border-white/20" : "sm:border-l sm:border-v-line") : ""}`}>
+              <p className={`font-heavy text-[clamp(36px,3.6vw,56px)] leading-[1] tracking-[-0.02em] ${dark ? "whitespace-nowrap text-white max-sm:text-[32px]" : "text-azul"}`}>{s.value}</p>
+              {/* celular, bloco azul: número à esquerda e legenda à direita, preenchendo a linha */}
+              <div className={dark ? "max-sm:text-balance max-sm:text-right" : ""}>
+              <p className={`font-heavy text-[16px] leading-[1.35] ${dark ? "text-white sm:mt-[10px]" : "mt-[10px] text-v-ink"}`}>{s.label}</p>
               {s.text && <p className={`mt-[4px] text-[15px] leading-[1.45] ${dark ? "text-white/80" : "text-v-text"}`}>{s.text}</p>}
+              </div>
             </li>
           ))}
         </ul>

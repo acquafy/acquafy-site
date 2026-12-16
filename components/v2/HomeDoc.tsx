@@ -28,7 +28,7 @@ const btnLine = "inline-flex items-center gap-[8px] whitespace-nowrap rounded-[1
 
 function Buttons({ primary, secondary, light = false }: { primary?: L; secondary?: L; light?: boolean }) {
   return (
-    <div className="mt-[24px] flex flex-wrap gap-[12px]">
+    <div className="mt-[24px] btn-row flex flex-wrap gap-[12px]">
       {primary && (
         <A href={primary.href} className={btnBlue}>
           {primary.label}
@@ -125,11 +125,13 @@ async function PhotoCard({ c, hd, bare = false, tag = false }: { c: Card & { foc
       ) : (
         <img alt={c.name} src={c.product} loading="lazy" className="absolute -z-10 object-contain object-bottom max-md:inset-x-[18%] max-md:top-[13%] max-md:h-[46%] max-md:w-[64%] md:bottom-[8%] md:right-[4%] md:h-[74%] md:w-[40%]" />
       )}
-      <p className={tag ? "absolute left-[clamp(20px,2.2vw,32px)] top-[clamp(18px,2vw,28px)] rounded-full bg-white px-[14px] py-[6px] font-heavy text-[15px] leading-[20px] text-v-ink" : `absolute left-[clamp(20px,2.2vw,32px)] top-[clamp(18px,2vw,28px)] max-w-[60%] text-[16px] ${photo ? "" : "md:max-w-[52%]"} leading-[22px] ${white ? "text-white" : "text-v-ink"}`}>{c.call}</p>
+      <p className={tag ? "absolute left-[clamp(20px,2.2vw,32px)] top-[clamp(18px,2vw,28px)] rounded-full bg-white px-[14px] py-[6px] font-heavy text-[15px] leading-[20px] text-v-ink" : `absolute left-[clamp(20px,2.2vw,32px)] top-[clamp(18px,2vw,28px)] max-w-[60%] text-[16px] max-md:hidden ${photo ? "" : "md:max-w-[52%]"} leading-[22px] ${white ? "text-white" : "text-v-ink"}`}>{c.call}</p>
       <div className="absolute inset-x-[clamp(20px,2.2vw,32px)] bottom-[clamp(20px,2.2vw,32px)]">
         <h3 className={`font-heavy text-[clamp(30px,2.8vw,44px)] leading-[1.05] tracking-[-0.02em] ${white ? "text-white" : "text-v-ink"}`}>{c.name}</h3>
+        {/* celular: a frase fica embaixo do título (a etiqueta de local continua no alto) */}
+        {!tag && <p className={`mt-[6px] text-[16px] leading-[22px] md:hidden ${white ? "text-white" : "text-v-ink"}`}>{c.call}</p>}
         {!bare && <p className={`mt-[6px] text-[16px] ${white ? "text-white" : "text-azul"}`}>{c.price}</p>}
-        {!bare && <div className="mt-[16px] flex flex-wrap gap-[10px]">
+        {!bare && <div className="mt-[16px] btn-row flex flex-wrap gap-[10px]">
           <A href={c.buy} className={`${btnBlue} justify-center px-[18px] py-[10px] text-[14px] max-sm:flex-1`}>{T("Faça seu pedido")}</A>
           <A href={c.more} className="inline-flex items-center justify-center whitespace-nowrap rounded-[10px] border border-v-line bg-white px-[18px] py-[9px] font-heavy text-[14px] text-v-ink transition-colors hover:bg-v-sky max-sm:flex-1">{T("Saiba mais")}</A>
         </div>}
@@ -320,10 +322,10 @@ export async function S08() {
               {t.types.map((w) => (
                 <li key={w.main} className="overflow-hidden rounded-[12px] bg-white/90 text-center backdrop-blur">
                   <img alt="" src={w.img} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-                  {/* temperaturas levam o nome ao lado; os demais, só o nome */}
-                  <span className="block whitespace-nowrap px-[8px] py-[10px] font-heavy text-[16px] leading-[22px] text-v-ink">
-                    {w.main.includes("°C") ? `${w.sub} ${w.main}` : w.main}
-                  </span>
+                  <p className="px-[8px] pb-[12px] pt-[10px]">
+                    <span className="block font-heavy text-[16px] leading-[20px] text-v-ink">{w.main}</span>
+                    <span className="mt-[2px] block text-[14px] leading-[18px] text-v-muted">{w.sub}</span>
+                  </p>
                 </li>
               ))}
             </ul>
@@ -359,15 +361,15 @@ export async function S10() {
   return (
     <section aria-labelledby="t10" className={`${wrap} ${sec}`}>
       <MediaScenes scenes={t.scenes} ads={t.ads}>
-        <div className="relative flex h-full max-w-[640px] flex-col justify-center p-[clamp(24px,3.4vw,56px)] text-white sm:max-w-[min(640px,calc(100%-var(--h)*0.61))]">
+        <div className="relative flex h-full max-w-[640px] flex-col justify-center p-[clamp(24px,3.4vw,56px)] text-white max-sm:h-auto max-sm:p-[20px] max-sm:[&_.btn-row]:mt-[16px] max-sm:[&_.btn-row]:gap-[8px] sm:max-w-[min(640px,calc(100%-var(--h)*0.61))]">
           <p className={`${eyebrowCls} text-white after:bg-[#8fb4ff]`}>{t.eyebrow}</p>
-          <h2 id="t10" className={`${h2} mt-[14px] text-white`}>{t.title}</h2>
-          <p className="mt-[10px] text-[clamp(15px,1.15vw,18px)] leading-[1.5] text-white">{t.text}</p>
+          <h2 id="t10" className={`${h2} mt-[14px] text-white max-sm:mt-[10px] max-sm:text-[22px]`}>{t.title}</h2>
+          <p className="mt-[10px] text-[clamp(15px,1.15vw,18px)] leading-[1.5] text-white max-sm:mt-[6px]">{t.text}</p>
           {/* blocos de vidro claro sobre a foto escurecida (mesmos da página Corporate Media, sem contorno) */}
-          <ul className="mt-[clamp(20px,2.4vw,32px)] grid grid-cols-2 gap-[clamp(8px,1vw,14px)]">
+          <ul className="mt-[clamp(20px,2.4vw,32px)] grid grid-cols-2 gap-[clamp(8px,1vw,14px)] max-sm:mt-[14px]">
             {t.benefits.map((b) => (
-              <li key={b.title} className="flex min-h-[clamp(56px,5vw,72px)] items-center gap-[clamp(10px,1vw,14px)] rounded-[12px] bg-white/10 px-[clamp(12px,1.4vw,20px)] py-[12px] font-heavy text-[clamp(14px,1.2vw,18px)] leading-[1.25] backdrop-blur-[6px]">
-                <Icon name={b.icon} size={30} stroke={1.4} className="shrink-0 text-[#8fb4ff]" />
+              <li key={b.title} className="flex min-h-[clamp(56px,5vw,72px)] items-center gap-[clamp(10px,1vw,14px)] rounded-[12px] bg-white/10 px-[clamp(12px,1.4vw,20px)] py-[12px] font-heavy text-[clamp(14px,1.2vw,18px)] leading-[1.25] backdrop-blur-[6px] max-sm:min-h-[48px] max-sm:py-[4px] max-sm:leading-[20px]">
+                <Icon name={b.icon} size={30} stroke={1.4} className="shrink-0 text-[#8fb4ff] max-sm:size-[24px]" />
                 {b.title}
               </li>
             ))}
@@ -391,9 +393,9 @@ export async function S11() {
             <p className={eyebrowCls}>{t.eyebrow}</p>
             <h2 id="t11" className={`${h2} mt-[14px]`}>{t.title}</h2>
             <p className={lead}>{t.text}</p>
-            <Buttons primary={t.primary} secondary={t.secondary} />
           </>
         }
+        actions={<Buttons primary={t.primary} secondary={t.secondary} />}
       />
     </section>
   );
@@ -432,7 +434,7 @@ export async function S13() {
               </li>
             ))}
           </ul>
-          <A href={p.cta.href} className={`${btnBlue} shrink-0 self-start lg:self-auto`}>{p.cta.label}<Icon name="arrow" size={18} /></A>
+          <A href={p.cta.href} className={`${btnBlue} shrink-0 self-start max-sm:w-full max-sm:justify-center lg:self-auto`}>{p.cta.label}<Icon name="arrow" size={18} /></A>
         </div>
       </section>
 

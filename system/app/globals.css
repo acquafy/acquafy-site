@@ -127,7 +127,7 @@ body {
 /* Purchase flow (product page → order → payment → tracking): the same layout system as the website's product pages.
    Avenir from the website (same origin: /fonts), the website's colours, light only. `.flow` re-points the portal tokens,
    so every kit component inside it (Card, Button, Field, Badge…) takes this look. Website source: app/globals.css and
-   components/flow/FlowHeader.tsx at the repository root; keep both in step. */
+   components/checkin/FlowHeader.tsx at the repository root; keep both in step. */
 @font-face {
   font-family: "Acquafy Avenir";
   src: url("/fonts/avenir-lt-pro-roman.woff2") format("woff2");
@@ -148,82 +148,123 @@ body {
 }
 .flow {
   color-scheme: light;
-  --color-ink: #1f2e91;
-  --color-ink-soft: #4b5563;
-  --color-ink-mute: #8a8f97;
-  --color-line: #e8ecf4;
-  --color-canvas: #f6f9fe;
+  --color-ink: #0b1d4a;
+  --color-ink-soft: #46506a;
+  --color-ink-mute: #6b7591;
+  --color-line: #dfe7f3;
+  --color-canvas: #f3f6fb;
   --color-card: #ffffff;
   --color-page: #ffffff;
   --color-brand: #0233c3;
-  --color-brand-soft: #eef2ff;
-  --color-violet: #6e0cc3;
-  --color-violet-soft: #f3ecff;
-  --color-ok: #2a9a50;
-  --color-ok-soft: #e6f6ec;
-  --color-warn: #b45309;
-  --color-warn-soft: #fff4e0;
-  --color-danger: #dc2626;
+  --color-brand-soft: #eaf0fc;
+  --color-violet: #0233c3;
+  --color-violet-soft: #eaf0fc;
+  --color-ok: #1f7d40;
+  --color-ok-soft: #e3f4e9;
+  --color-warn: #9a4708;
+  --color-warn-soft: #fff0d9;
+  --color-danger: #c81e1e;
   --color-danger-soft: #fdecec;
-  --flow-gradient: linear-gradient(135deg, #0233c3, #0569ff);
   font-family: "Acquafy Avenir", Arial, sans-serif;
   color: var(--color-ink);
   background: #ffffff;
 }
-/* Main buttons take the website's blue gradient and 14px radius. */
+/* Blocks: light blue-grey fill, no outline (a block of a different colour never takes a border); what sits inside is white. */
+.flow .card {
+  --color-canvas: #ffffff;
+  --color-brand-soft: #ffffff;
+  background: #f3f6fb;
+  border: 0;
+  border-radius: 16px;
+  padding: clamp(18px, 1.8vw, 24px);
+}
+.flow .card :where(.bg-canvas\/60, .bg-canvas\/70) {
+  background: #ffffff;
+}
+/* Pills and the dialogs opened from inside a block keep the light blue. */
+.flow .card :where(span.rounded-full, dialog) {
+  --color-brand-soft: #e1eafb;
+  --color-violet-soft: #e1eafb;
+  --color-canvas: #f3f6fb;
+}
+.flow dialog .card {
+  padding: 0;
+  background: none;
+}
+/* Buttons: solid blue, 10px corners; the secondary one is filled light grey, without outline. */
 .flow .bg-brand-gradient {
-  background-image: var(--flow-gradient);
+  background-image: none;
+  background-color: var(--color-brand);
+}
+.flow .bg-brand-gradient:is(button, a):hover {
+  background-color: #002ba8;
+  filter: none;
 }
 .flow :where(button, a).rounded-lg {
-  border-radius: 14px;
+  border-radius: 10px;
 }
-/* Type scale of the website's purchase flow (components/CheckinProduct.tsx, measured on the product page): Black 26 page
-   titles, Heavy 18 section titles, Heavy 14 labels and item names, Roman 13 body, Roman 12 captions, normal letter
-   spacing. The kit components use half-pixel sizes (12.5, 13.5, 14.5, 15.5); they snap to those sizes here. Text gets the
-   website's vertical trim (app/globals.css: "Corte Vertical") on every text element, like the site. Scoped to .flow: the
-   rest of the portal keeps Inter. */
+.flow .btn-outline {
+  border-color: transparent;
+  background: #e4eaf5;
+  color: var(--color-ink);
+}
+.flow .btn-outline:hover {
+  background: #d9e2f1;
+}
+.flow .btn-danger {
+  border-color: transparent;
+  background: var(--color-danger-soft);
+}
+.flow :is(button, a).rounded-lg.py-2 {
+  padding-block: 11px;
+}
+/* Label / value rows: the label keeps its width on phones, the value wraps. */
+.flow dl > div.grid {
+  grid-template-columns: minmax(0, auto) minmax(55%, 1fr);
+}
+.flow dl > div.grid > dd {
+  justify-self: end;
+}
+.flow h1 + p {
+  margin-top: 4px;
+}
+/* Type: the website's scale (Heavy titles, 15px text, never under 14px). */
 .flow h1 {
-  font-size: 26px;
-  line-height: 1.1;
-  font-weight: 900;
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.15;
+  font-weight: 800;
+}
+.flow .font-black {
+  font-weight: 800;
 }
 .flow :where(h1, h2, h3, h4, h5, h6) {
   letter-spacing: normal;
 }
-.flow :where(p, h1, h2, h3, h4, h5, h6, span, a, li, label, button) {
-  text-box-trim: trim-both;
-  text-box-edge: text;
-}
-.flow .text-\[12\.5px\] {
-  font-size: 12px;
-}
-.flow :is(.text-\[13px\], .text-\[13\.5px\]) {
-  font-size: 13px;
+.flow :is(.text-\[12\.5px\], .text-\[13px\], .text-\[13\.5px\]) {
+  font-size: 14px;
+  line-height: 20px;
 }
 .flow :is(.text-\[14\.5px\], .text-\[15px\], .text-\[15\.5px\]) {
-  font-size: 14px;
+  font-size: 15px;
 }
 
-/* The order form inside the website's product page: the colours of that panel (components/checkin/CheckinProduct.tsx). */
+/* The order form inside the website's product page (step 2, below the configuration: components/checkin/OrderStep.tsx):
+   that panel is light blue, so here the blocks are white. */
 html:has(.flow-embed),
 html:has(.flow-embed) body {
   background: #f6f9fe;
   overflow: hidden;
 }
 .flow-embed {
-  --color-ink: #0b1d4a;
-  --color-ink-soft: #46506a;
-  --color-ink-mute: #6b7591;
-  --color-line: #dfe7f3;
-  --color-brand-soft: #eef4fd;
-  --flow-gradient: linear-gradient(#0233c3, #0233c3);
   background: #f6f9fe;
 }
 .flow-embed .card {
-  border-radius: 16px;
+  --color-canvas: #f3f6fb;
+  --color-brand-soft: #eaf0fc;
+  background: #ffffff;
 }
-.flow-embed :is(.text-\[12\.5px\], .text-\[13px\], .text-\[13\.5px\]) {
-  font-size: 14px;
+.flow-embed .card :where(.bg-canvas\/60, .bg-canvas\/70) {
+  background: #f3f6fb;
 }
 
 /* Receipts and other `Modal printable` dialogs: print only the dialog, without its action buttons. */

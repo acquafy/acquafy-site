@@ -4,6 +4,7 @@ import type React from "react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import ScreenSlides, { type Quad } from "./ScreenSlides";
 import { useT } from "./LangProvider";
+import { useSwipe } from "@/lib/use-swipe";
 
 // Bloco do Corporate Media: os locais (shopping, aeroporto, academia) trocam com a rolagem da página e os
 // anúncios na tela do Neo Media trocam sozinhos. No computador o bloco fica parado na tela enquanto a
@@ -25,6 +26,7 @@ export default function MediaScenes({ scenes, ads, children }: { scenes: Scene[]
   const [layout, setLayout] = useState<{ height: number; top: number } | null>(null);
   const [cur, setCur] = useState(0);
   const [ad, setAd] = useState(0);
+  const manual = useRef(false); // local escolhido com o dedo: a rolagem só volta a trocar quando o bloco sai da tela
 
   useEffect(() => {
     const t = setInterval(() => setAd((k) => k + 1), AD_MS);
@@ -53,6 +55,8 @@ export default function MediaScenes({ scenes, ads, children }: { scenes: Scene[]
         k = Math.round(Math.min(dist, Math.max(0, done)) / STEP);
       } else {
         const vh = window.innerHeight; // fração do caminho do bloco pela tela
+        if (r.bottom < 0 || r.top > vh) manual.current = false;
+        if (manual.current) return;
         const f = Math.min(0.999, Math.max(0, (vh - r.top - r.height * 0.35) / (vh * 0.6)));
         k = Math.floor(f * n);
       }
@@ -73,17 +77,26 @@ export default function MediaScenes({ scenes, ads, children }: { scenes: Scene[]
     };
   }, [scenes.length]);
 
+  // dedo: arrastar para o lado troca o local; com o bloco fixo, a página vai para o ponto de rolagem desse local
+  useSwipe(pin, (d) => {
+    const k = Math.min(scenes.length - 1, Math.max(0, cur + d));
+    if (layout && outer.current) return window.scrollTo({ top: scrollY + outer.current.getBoundingClientRect().top - layout.top + SLACK + STEP * k, behavior: "instant" });
+    manual.current = true;
+    setCur(k);
+  });
+
   return (
     <div ref={outer} style={layout ? { height: layout.height } : undefined}>
       <div ref={pin} className={layout ? "sticky" : undefined} style={layout ? { top: layout.top } : undefined}>
-        <div className="relative isolate overflow-hidden rounded-[16px] bg-v-ink [--h:clamp(480px,72vw,760px)] sm:h-[var(--h)]">
-          <div className="relative aspect-[4/3] overflow-hidden sm:absolute sm:inset-0 sm:aspect-auto">
+        <div className="relative isolate overflow-hidden rounded-[16px] bg-v-ink [--h:clamp(480px,72vw,760px)] max-sm:flex max-sm:min-h-[min(calc(100svh-80px),740px)] max-sm:flex-col sm:h-[var(--h)]">
+          {/* celular: o bloco inteiro cabe na tela abaixo do menu; a foto fica com a altura que sobra do texto */}
+          <div className="relative overflow-hidden max-sm:min-h-[calc((100vw-32px)/1.79)] max-sm:flex-1 sm:absolute sm:inset-0">
             {scenes.map((c, k) => (
               <div
                 key={c.img}
                 aria-hidden={k !== cur}
-                style={{ "--s": c.s, "--t": c.t, "--r": c.r, "--ml": c.ml } as React.CSSProperties}
-                className={`absolute left-[var(--ml)] top-0 h-full w-[134.33%] transition-opacity duration-700 motion-reduce:transition-none sm:left-auto sm:right-[calc(var(--r)*var(--h))] sm:top-[calc(var(--t)*var(--h))] sm:h-[calc(var(--s)*var(--h))] sm:w-auto sm:aspect-[2400/1340] ${k === cur ? "opacity-100" : "opacity-0"}`}
+                style={{ "--s": c.s, "--t": c.t, "--r": c.r, "--f": `${(parseFloat(c.ml) / -34.33) * 100}%` } as React.CSSProperties}
+                className={`absolute left-[var(--f)] top-0 aspect-[2400/1340] h-full w-auto -translate-x-[var(--f)] transition-opacity duration-700 motion-reduce:transition-none sm:left-auto sm:translate-x-0 sm:right-[calc(var(--r)*var(--h))] sm:top-[calc(var(--t)*var(--h))] sm:h-[calc(var(--s)*var(--h))] ${k === cur ? "opacity-100" : "opacity-0"}`}
               >
                 <img alt={T(c.alt)} src={c.img} loading="lazy" className="absolute inset-0 size-full" />
                 <ScreenSlides srcs={ads} quad={c.screen} index={ad} />

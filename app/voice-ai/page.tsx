@@ -68,7 +68,7 @@ export default async function VoiceAI() {
           modules={V.integration.modules}
           shots={V.integration.shots}
           head={<><p className="inline-block font-heavy text-[clamp(14px,1.1vw,17px)] text-v-ink after:mt-[6px] after:block after:h-[3px] after:w-[40px] after:rounded-full after:bg-azul">{V.integration.eyebrow}</p><h2 id="va-int" className={`${h2} mt-[14px]`}>{V.integration.title} <span className="text-azul">{V.integration.accent}</span></h2><p className={lead}>{V.integration.text}</p></>}
-          actions={<div className="mt-[24px] flex flex-wrap gap-[12px]"><A href={V.integration.primary.href} className="inline-flex items-center gap-[8px] whitespace-nowrap rounded-[10px] bg-azul px-[20px] py-[12px] font-heavy text-[15px] text-white transition-colors hover:bg-azul-hover press">{V.integration.primary.label}<Icon name="arrow" size={18} /></A></div>}
+          actions={<div className="mt-[24px] btn-row flex flex-wrap gap-[12px]"><A href={V.integration.primary.href} className="inline-flex items-center gap-[8px] whitespace-nowrap rounded-[10px] bg-azul px-[20px] py-[12px] font-heavy text-[15px] text-white transition-colors hover:bg-azul-hover press">{V.integration.primary.label}<Icon name="arrow" size={18} /></A></div>}
         />
       </section>
 

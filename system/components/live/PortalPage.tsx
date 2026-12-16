@@ -148,12 +148,13 @@ export async function PortalPage({
     0,
     Math.min(100000, Number.parseInt(query.page || "0", 10) || 0),
   );
+  const customer = ctx.user.app_metadata.portal_role === "customer";
   return (
     <>
       <PageHeader
         title={titles[view]}
         subtitle={
-          account?.name ??
+          customer ? (view === "suporte" ? "Abra um chamado e acompanhe as respostas da equipe Acquafy." : "Dados da sua Acquafy Account.") : account?.name ??
           (ctx.staff === "admin"
             ? "Visão global · nenhuma conta aberta"
             : ctx.staff
@@ -165,7 +166,7 @@ export async function PortalPage({
       {toPanel && <ReplaceRoute href="/painel" />}
       {view === "perfil" ? (
         <>
-          <Card title="Identidade autenticada" action={<SignOutButton />}>
+          <Card title={customer ? "Seus dados" : "Identidade autenticada"} action={<SignOutButton />}>
             <DefinitionList
               rows={[
                 { label: "E-mail", value: ctx.user.email ?? "—" },
@@ -174,7 +175,7 @@ export async function PortalPage({
                   value: ctx.staff === "admin" ? "Equipe · Administração" : ctx.staff ? "Equipe · Atendimento" : ctx.user.app_metadata.portal_role === "customer" ? "Cliente" : "Parceiro",
                 },
                 {
-                  label: "Conta aberta",
+                  label: customer ? "Conta" : "Conta aberta",
                   value:
                     account?.name ??
                     (ctx.staff === "admin" ? "Visão global" : "Nenhuma conta vinculada"),
@@ -185,7 +186,9 @@ export async function PortalPage({
           <ProfileAccess />
           <Card title="Precisa alterar algo?">
             <p className="max-w-2xl text-[14.5px] text-ink-soft">
-              Perfil e dados bancários não são editáveis nesta versão. Para alterar dados ou recuperar acesso, abra um chamado. Não envie senhas nem números completos de contas bancárias.
+              {customer
+                ? "Para alterar seus dados ou recuperar o acesso, abra um chamado. Não envie senhas nem dados de cartão."
+                : "Perfil e dados bancários não são editáveis nesta versão. Para alterar dados ou recuperar acesso, abra um chamado. Não envie senhas nem números completos de contas bancárias."}
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <ButtonLink href={`/suporte?novo=1&assunto=${encodeURIComponent("Alteração de dados cadastrais")}`} variant="outline">

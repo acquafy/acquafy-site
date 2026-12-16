@@ -342,3 +342,8 @@ html[data-rtl] :is(a, button, span) { unicode-bidi: plaintext; }
   .wl-line { animation: none; stroke-dashoffset: 0; opacity: .4; }
   .wl-ring { animation: none; }
 }
+
+/* Fileira de botões no celular: dois na mesma linha dividem a largura; se um passar para baixo, cada um ocupa a linha toda. */
+@media (max-width: 639px) {
+  .btn-row > * { flex: 1 1 auto; justify-content: center; text-align: center; }
+}

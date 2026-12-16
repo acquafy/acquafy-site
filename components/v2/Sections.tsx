@@ -263,7 +263,7 @@ export async function Media() {
               </li>
             ))}
           </ul>
-          <div className="mt-[24px] flex flex-wrap gap-[12px]">
+          <div className="mt-[24px] btn-row flex flex-wrap gap-[12px]">
             <A href={m.primary.href} className={btnBlue}>{m.primary.label}<Arrow /></A>
             <A href={m.secondary.href} className={btnLine}>{m.secondary.label}</A>
           </div>
@@ -337,7 +337,7 @@ export async function Closing() {
     <section aria-labelledby="v-closing" className="mt-[clamp(24px,3vw,40px)] bg-[linear-gradient(90deg,#e3eefc_0%,#f6f9fe_40%,#e3eefc_100%)]">
       <div className={`${wrap} flex flex-col items-start gap-[20px] py-[clamp(24px,3vw,36px)] md:flex-row md:items-center md:justify-between`}>
         <h2 id="v-closing" className="max-w-[560px] font-heavy text-[clamp(22px,2vw,30px)] leading-[1.2] text-v-ink">{c.title}</h2>
-        <div className="flex flex-wrap gap-[12px]">
+        <div className="btn-row flex flex-wrap gap-[12px]">
           <A href={c.secondary.href} className={btnLine}>{c.secondary.label}</A>
           <A href={c.primary.href} className={btnBlue}>{c.primary.label}<Arrow /></A>
         </div>
@@ -356,8 +356,9 @@ export async function Footer() {
       <div className={`${wrap} pb-[clamp(20px,2vw,28px)] pt-[clamp(40px,4.4vw,72px)]`}>
         {/* marca e redes à esquerda; quatro grupos de links à direita (no celular, cada grupo abre e fecha) */}
         <div className="grid gap-[clamp(24px,4vw,72px)] lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
-          <div>
-            <a href="/" className="block w-[176px]">
+          {/* celular: marca, textos, redes, números e direitos centralizados */}
+          <div className="max-sm:text-center">
+            <a href="/" className="block w-[176px] max-sm:mx-auto">
               <img loading="lazy" alt="Acquafy" src="/site/logo-acquafy.svg" width={176} height={29} className="block h-auto w-[176px]" />
             </a>
             <p className="mt-[20px] font-heavy text-[clamp(20px,1.6vw,24px)] leading-[1.2] text-v-ink">{f.signature}</p>
@@ -366,7 +367,7 @@ export async function Footer() {
               {f.group.prefix} {f.group.brand}. {f.group.middle}{" "}
               <A href={f.group.href} target="_blank" rel="noreferrer" className="whitespace-nowrap font-heavy text-azul hover:underline">{f.group.linkLabel}</A>
             </p>
-            <ul className="mt-[20px] flex gap-[10px]" aria-label={T("Redes sociais")}>
+            <ul className="mt-[20px] flex gap-[10px] max-sm:justify-center" aria-label={T("Redes sociais")}>
               {f.social.map((s) => (
                 <li key={s.label}>
                   <A href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className="press block size-[44px] transition-opacity hover:opacity-80">
@@ -392,7 +393,7 @@ export async function Footer() {
         {/* números da operação + origem (bandeira no lugar do ícone); 5 por linha no computador, 3 + 2 no tablet, 2 + 2 + 1 no celular */}
         <ul className="mt-[clamp(28px,3.6vw,56px)] grid grid-cols-6 gap-[10px] lg:grid-cols-5 lg:gap-[12px]">
           {f.stats.map((s) => (
-            <li key={s.main} className="col-span-3 flex items-center gap-[14px] rounded-[16px] bg-white p-[clamp(14px,1.2vw,20px)] last:col-span-6 max-sm:flex-col max-sm:items-start max-sm:last:flex-row max-sm:last:items-center sm:col-span-2 sm:[&:nth-child(n+4)]:col-span-3 lg:!col-span-1 lg:max-xl:flex-col lg:max-xl:items-start">
+            <li key={s.main} className="col-span-3 flex items-center gap-[14px] rounded-[16px] bg-white p-[clamp(14px,1.2vw,20px)] last:col-span-6 max-sm:flex-col max-sm:text-center max-sm:last:flex-row max-sm:last:justify-center max-sm:last:text-left sm:col-span-2 sm:[&:nth-child(n+4)]:col-span-3 lg:!col-span-1 lg:max-xl:flex-col lg:max-xl:items-start">
               {s.flag ? <img loading="lazy" alt="" src={s.flag} className="size-[48px] shrink-0" /> : <span className="grid size-[48px] shrink-0 place-items-center rounded-[12px] bg-[#f4f7fb] text-azul"><Icon name={s.icon} size={28} /></span>}
               <span>
                 <span className="block text-[14px] leading-[20px] text-v-text">{s.sub}</span>
@@ -403,7 +404,7 @@ export async function Footer() {
         </ul>
 
         {/* o idioma fica no cabeçalho */}
-        <p className="mt-[clamp(20px,2vw,28px)] text-[14px] leading-[1.5] text-v-text">{f.copyright}</p>
+        <p className="mt-[clamp(20px,2vw,28px)] text-[14px] leading-[1.5] text-v-text max-sm:text-balance max-sm:text-center">{f.copyright}</p>
       </div>
     </footer>
   );

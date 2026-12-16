@@ -21,10 +21,10 @@ export default async function LoginPage({
   return (
     <main
       id="conteudo"
-      className="min-h-dvh lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
+      className="flow flow-auth min-h-dvh lg:grid lg:grid-cols-2"
     >
       <LoginBrandPanel />
-      <div className="relative z-10 -mt-8 flex justify-center rounded-t-2xl px-4 pt-0 pb-8 lg:mt-0 lg:items-center lg:px-10 lg:py-6">
+      <div className="flex justify-center px-4 pt-6 pb-10 lg:items-center lg:px-10 lg:py-10">
         <div>
           <LoginForm destination={destination} />
           {signup && (

@@ -29,7 +29,7 @@ export default function ContactForm({ t }: { t: Text }) {
         <label>{title(t.subject)}<input required value={f.subject} onChange={set("subject")} placeholder={t.subjectPh} className={field} /></label>
         <label className="md:col-span-2">{title(t.message)}<textarea required rows={5} value={f.message} onChange={set("message")} placeholder={t.messagePh} className={`${field} resize-y`} /></label>
       </div>
-      <div className="mt-[22px] flex flex-wrap gap-[12px]">
+      <div className="mt-[22px] btn-row flex flex-wrap gap-[12px]">
         <button type="submit" value="whatsapp" className={`${btn} bg-azul text-white hover:bg-azul-hover`}><Icon name="chat" size={20} />{t.whatsapp.title}</button>
         <button type="submit" value="email" className={`${btn} bg-[#e3eaf5] text-v-ink hover:bg-[#d7e1f0]`}><Icon name="send" size={20} />E-mail</button>
       </div>

@@ -16,7 +16,7 @@ export function saveLang(code: string) {
 /** Lista dos 16 idiomas, cada nome na própria língua. */
 export function Langs({ lang, pick }: { lang: string; pick: (code: string) => void }) {
   return (
-    <ul className="flex flex-col">
+    <ul className="flex flex-col gap-[4px]">
       {HEADER.languages.map((l) => {
         const on = l.code === lang;
         return (
@@ -25,7 +25,7 @@ export function Langs({ lang, pick }: { lang: string; pick: (code: string) => vo
               type="button"
               aria-pressed={on}
               onClick={() => pick(l.code)}
-              className={`flex w-full items-center gap-[10px] rounded-[10px] px-[10px] py-[7px] text-left text-[14px] leading-[20px] transition-colors hover:bg-v-sky ${on ? "bg-v-sky font-heavy text-v-ink" : "text-v-text"}`}
+              className={`flex w-full items-center gap-[10px] rounded-[10px] px-[12px] py-[8px] text-left text-[14px] leading-[20px] transition-colors hover:bg-v-sky ${on ? "bg-v-sky font-heavy text-v-ink" : "text-v-text"}`}
             >
               <img alt="" src={`/site/flags/${l.flag}.svg`} loading="lazy" width={20} height={20} className="size-[20px] shrink-0 rounded-full object-cover" />
               <span className="flex-1">{l.label}</span>

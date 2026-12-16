@@ -8,7 +8,7 @@ const STATUS: Record<string, { tone: BadgeTone; label: string; dot?: boolean; ic
   requested: { tone: "warn", label: "Aguardando proposta", dot: true },
   quoted: { tone: "violet", label: "Proposta disponível", dot: true },
   accepted: { tone: "brand", label: "Aceito · aguardando pagamento", dot: true },
-  awaiting_fee: { tone: "warn", label: "Aguardando taxa do pedido", dot: true },
+  awaiting_fee: { tone: "warn", label: "Aguardando taxa de pedido", dot: true },
   placed: { tone: "violet", label: "Pedido feito · em confirmação", dot: true },
   confirmed: { tone: "brand", label: "Confirmado · aguardando saldo", dot: true },
   paid: { tone: "ok", label: "Pagamento confirmado", dot: true },
@@ -45,4 +45,7 @@ export function StatusPill({ status, label }: { status: string; label?: string }
   );
 }
 
-export const statusLabel = (status: string) => STATUS[status]?.label ?? status;
+export const statusLabel = (status: string, kind?: string) => (kind === "lease" ? LEASE_ORDER_LABEL[status] : undefined) ?? STATUS[status]?.label ?? status;
+
+/** A lease has no balance: after the confirmation comes the lease agreement. */
+const LEASE_ORDER_LABEL: Record<string, string> = { confirmed: "Confirmado · aguardando acordo", accepted: "Acordo aceito · aguardando pagamento" };

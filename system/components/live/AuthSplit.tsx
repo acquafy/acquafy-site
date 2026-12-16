@@ -5,9 +5,9 @@ import { LoginBrandPanel } from "@/components/sections/LoginBrandPanel";
 /** The login's layout for every public sign-up screen: brand panel on the left, one card on the right (card on top of the panel on phones). */
 export function AuthSplit({ title, subtitle, children, footer }: { title: string; subtitle?: ReactNode; children: ReactNode; footer?: ReactNode }) {
   return (
-    <main id="conteudo" className="min-h-dvh lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+    <main id="conteudo" className="flow flow-auth min-h-dvh lg:grid lg:grid-cols-2">
       <LoginBrandPanel />
-      <div className="relative z-10 -mt-8 flex justify-center rounded-t-2xl px-4 pt-0 pb-8 lg:mt-0 lg:items-center lg:px-10 lg:py-10">
+      <div className="flex justify-center px-4 pt-6 pb-10 lg:items-center lg:px-10 lg:py-10">
         <div className="w-full max-w-[30rem]">
           <div className="card p-6 sm:p-7 lg:rounded-xl">
             <h2 className="text-[26px] leading-tight font-extrabold tracking-tight text-ink">{title}</h2>

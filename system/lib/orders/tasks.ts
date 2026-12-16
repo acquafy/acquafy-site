@@ -38,7 +38,7 @@ export function orderTasks(order: TaskOrder, payments: TaskPayment[], booking: T
   const lease = order.kind === "lease";
 
   const tasks: OrderTask[] = [
-    { key: "fee", title: "Pagar a taxa do pedido", state: settled("fee") ? "done" : "todo" },
+    { key: "fee", title: "Pagar a taxa de pedido", state: settled("fee") ? "done" : "todo" },
     {
       key: "address",
       title: "Confirmar endereço e contato",
@@ -49,12 +49,12 @@ export function orderTasks(order: TaskOrder, payments: TaskPayment[], booking: T
       key: "confirmation",
       title: "Confirmação da Acquafy",
       state: confirmed ? "done" : order.status === "placed" ? "waiting" : "later",
-      detail: order.delivery_estimate ? `Entrega prevista: ${order.delivery_estimate}` : "Confirmamos disponibilidade e data de entrega.",
+      detail: order.delivery_estimate ? `Entrega prevista: ${order.delivery_estimate}` : confirmed ? undefined : "Confirmamos disponibilidade e data de entrega.",
     },
     lease
       ? {
           key: "lease",
-          title: "Aceitar o acordo de locação e pagar a 1ª mensalidade",
+          title: "Aceitar o acordo e pagar a 1ª mensalidade",
           state: paidStage ? "done" : order.status === "accepted" || order.status === "confirmed" ? "todo" : "later",
           detail: "Em Locações, depois que a Acquafy reservar a unidade.",
         }

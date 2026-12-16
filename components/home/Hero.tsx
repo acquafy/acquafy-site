@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useSwipe } from "@/lib/use-swipe";
 import { BtnOutline, BtnSolid } from "@/components/ui";
 import { ROUTES, brl } from "@/lib/site";
 
@@ -59,9 +60,11 @@ export default function Hero() {
     setAuto(false);
     setI(k);
   };
+  const box = useRef<HTMLElement>(null);
+  useSwipe(box, (d) => pick((i + d + SLIDES.length) % SLIDES.length));
 
   return (
-    <section className="site-gutter relative flex h-[clamp(560px,46.875vw,900px)] w-full flex-col justify-center overflow-hidden py-[clamp(24px,2.6vw,50px)]">
+    <section ref={box} className="site-gutter relative flex h-[clamp(560px,46.875vw,900px)] w-full flex-col justify-center overflow-hidden py-[clamp(24px,2.6vw,50px)]">
       {SLIDES.map((s, k) => (
         <div key={s.title} aria-hidden={k !== i} className={`absolute inset-0 transition-opacity duration-700 ${k === i ? "opacity-100" : "opacity-0"}`}>
           <img alt="" src={s.bg} className="pointer-events-none absolute inset-0 size-full max-w-none object-cover" style={{ objectPosition: s.bgPosition }} />

@@ -539,7 +539,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
                 ))}
               </dl>
             )}
-            <div className={`mt-[28px] flex flex-wrap justify-center gap-[14px] lg:justify-start ${photo ? "max-lg:hidden" : ""}`}>
+            <div className={`mt-[28px] btn-row flex flex-wrap justify-center gap-[14px] lg:justify-start ${photo ? "max-lg:hidden" : ""}`}>
               <A href={s.primary.href} className="press flex items-center gap-[10px] whitespace-nowrap rounded-[10px] bg-azul px-[22px] py-[13px] font-heavy text-[15px] text-white transition-colors hover:bg-azul-hover">
                 {s.primary.label}
                 <Icon name="arrow" size={18} stroke={2} />

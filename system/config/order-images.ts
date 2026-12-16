@@ -28,7 +28,35 @@ export const ORDER_PRODUCT_IMAGES: Record<string, string> = {
 /** The image the customer was looking at on the product page (colour and angle), when it is a website product image. */
 const PRODUCT_IMAGE = /^\/(images\/checkin|figma-assets)\/[a-z0-9\-/]+\.webp$/;
 
-export function orderImage(product: string | undefined, fromLink: string | undefined) {
+/** Product photos of the website's check-in (public/images/checkin/<family>/<product>/<colour>/01.webp): front view, no background. */
+const CHECKIN_FAMILY: Record<string, string> = {
+  "neo-up": "neo-up",
+  "neo-fit": "neo-essentials",
+  "neo-touch": "neo-essentials",
+  "neo-plus": "neo-essentials",
+  "neo-smart-h2": "neo-essentials",
+  "neo-ultra": "neo-ultra",
+  "neo-ultra-spark": "neo-ultra",
+  "neo-ultra-spark-h2": "neo-ultra",
+  "neo-max": "neo-max",
+  "neo-max-spark": "neo-max",
+  "neo-max-spark-h2": "neo-max",
+  "neo-infinity": "neo-infinity",
+  "neo-infinity-spark": "neo-infinity",
+  "neo-infinity-spark-h2": "neo-infinity",
+  "neo-prime": "neo-prime",
+  "neo-prime-spark": "neo-prime",
+  "neo-prime-spark-h2": "neo-prime",
+};
+/** Colour names as saved in the order (lib/checkin.ts at the repository root) → folder of the photos. */
+const COLOUR_FOLDER: Record<string, string> = { "Azul Petróleo": "ap", "Cinza Metrópole": "cm", Cinza: "cz", "Branco Glacial": "bg", Branco: "wt", Metalizado: "wt", Inox: "wt" };
+
+/** The picture of an order: the one chosen on the product page, else the product in the ordered colour, else the catalog. */
+export function orderImage(product: string | undefined, fromLink: string | undefined, colour?: string) {
   if (fromLink && PRODUCT_IMAGE.test(fromLink) && !fromLink.includes("..")) return fromLink;
+  const family = product && CHECKIN_FAMILY[product];
+  const onlyWhite = family === "neo-infinity" || family === "neo-prime";
+  const folder = onlyWhite ? "wt" : colour && COLOUR_FOLDER[colour];
+  if (family && folder) return `/images/checkin/${family}/${product}/${folder}/01.webp`;
   return (product && ORDER_PRODUCT_IMAGES[product]) || "/figma-assets/product-purifier.webp";
 }

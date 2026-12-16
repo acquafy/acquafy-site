@@ -44,7 +44,7 @@ export default async function Order({ searchParams }: { searchParams: Promise<Qu
   const order = previewOrder(linesFromQuery(q), products, kind, currency, settings.data as OrderSettings);
   // The picture the customer configured on the product page (colour and angle); the catalog image otherwise.
   const first = order.lines[0];
-  const image = orderImage(first?.product, q.image);
+  const image = orderImage(first?.product, q.image, first?.color);
   const items = order.lines.map(({ product, quantity, color }) => ({ product, quantity, ...(color ? { color } : {}) }));
   const href = (extra: Record<string, string>) =>
     "/pedido?" + new URLSearchParams({ mode: kind, currency, items: JSON.stringify(items), ...(image ? { image } : {}), ...extra, ...(q.pay === "gpay" ? { pay: "gpay" } : {}), ...(embed ? { embed: "1" } : {}) }).toString();
@@ -72,7 +72,7 @@ export default async function Order({ searchParams }: { searchParams: Promise<Qu
 
   const details = [
     kind === "lease" ? `Mensalidade de ${formatMinor(order.total, currency)} por 36 meses. Começa só depois do acordo de locação.` : `Preço total de ${formatMinor(order.total, currency)}. A taxa é abatida do total.`,
-    kind === "lease" ? "A taxa do pedido reserva sua locação." : `O saldo de ${formatMinor(order.balance, currency)} só é cobrado quando a Acquafy confirmar a data de entrega.`,
+    kind === "lease" ? "A taxa de pedido reserva sua locação." : `O saldo de ${formatMinor(order.balance, currency)} só é cobrado quando a Acquafy confirmar a data de entrega.`,
     "Frete grátis. Entrega e instalação são acompanhadas na sua Acquafy Account.",
     "O pagamento é feito na página segura do Stripe.",
   ];
@@ -164,7 +164,7 @@ export default async function Order({ searchParams }: { searchParams: Promise<Qu
     >
       <PageHeader
         title={kind === "lease" ? "Sua locação" : "Seu pedido"}
-        subtitle="Preço fixo de catálogo. Você paga a taxa do pedido agora e acompanha entrega e instalação na sua Acquafy Account."
+        subtitle="Preço fixo de catálogo. Você paga a taxa de pedido agora e acompanha entrega e instalação na sua Acquafy Account."
       />
 
       {body}

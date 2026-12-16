@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useT } from "./LangProvider";
+import { useSwipe } from "@/lib/use-swipe";
 
 export type ProductSlide = { name: string; text: string; img: string; href: string };
 
@@ -11,24 +12,19 @@ export default function ProductSlides({ items, label, ms = 4000, className = "" 
   const T = useT();
   const [k, setK] = useState(0);
   const [hold, setHold] = useState(false);
-  const x0 = useRef<number | null>(null);
+  const box = useRef<HTMLDivElement>(null);
   const n = items.length;
+  useSwipe(box, (d) => setK((i) => (i + d + n) % n));
   useEffect(() => {
     if (hold || n < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setTimeout(() => setK((i) => (i + 1) % n), ms);
     return () => clearTimeout(t);
   }, [k, hold, n, ms]);
   return (
-    <div role="region" aria-roledescription={T("carrossel")} aria-label={T(label)} className={`relative min-w-0 overflow-hidden ${className}`}
+    <div ref={box} role="region" aria-roledescription={T("carrossel")} aria-label={T(label)} className={`relative min-w-0 overflow-hidden ${className}`}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHold(true)} onPointerLeave={() => setHold(false)}
-      onFocus={(e) => e.target.matches(":focus-visible") && setHold(true)} onBlur={() => setHold(false)}
-      onTouchStart={(e) => { x0.current = e.touches[0].clientX; }}
-      onTouchEnd={(e) => {
-        const d = x0.current === null ? 0 : e.changedTouches[0].clientX - x0.current;
-        x0.current = null;
-        if (Math.abs(d) > 40) setK((i) => (i + (d < 0 ? 1 : n - 1)) % n);
-      }}>
-      <ul className="flex h-full touch-pan-y transition-transform duration-[900ms] ease-[cubic-bezier(.65,0,.25,1)] motion-reduce:transition-none" style={{ transform: `translateX(-${k * 100}%)` }}>
+      onFocus={(e) => e.target.matches(":focus-visible") && setHold(true)} onBlur={() => setHold(false)}>
+      <ul className="flex h-full transition-transform duration-[900ms] ease-[cubic-bezier(.65,0,.25,1)] motion-reduce:transition-none" style={{ transform: `translateX(-${k * 100}%)` }}>
         {items.map((p, i) => (
           <li key={p.name} aria-hidden={i !== k} className="relative h-full w-full shrink-0">
             <Link href={p.href} tabIndex={i === k ? 0 : -1} draggable={false} className="absolute inset-0 block">

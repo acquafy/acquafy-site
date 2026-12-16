@@ -29,7 +29,7 @@ export async function paymentCheckoutUrl(payment: Payment): Promise<string | nul
   if (session && (session.status !== "open" || payment.status === "failed")) session = null;
   if (!session) {
     const metadata = { integration: "acquafy_order_payment", payment_id: payment.id, order_id: payment.order_id };
-    const label = payment.kind === "fee" ? "Taxa do pedido" : "Saldo do pedido";
+    const label = payment.kind === "fee" ? "Taxa de pedido" : "Saldo do pedido";
     session = await stripe.checkout.sessions.create(
       {
         mode: "payment",

@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperti
 import type { Group, Line, MeetFrame, Model } from "@/lib/lines-v2";
 import { specRows, stats } from "@/lib/lines-v2";
 import { alignTop, holdSnap } from "@/lib/align-top";
+import { useSwipe, useTabInView } from "@/lib/use-swipe";
 import PanelShow from "./PanelShow";
 import AdShow, { FramedAds } from "./AdShow";
 import Icon from "./Icon";
@@ -129,8 +130,10 @@ export function Meet({ line }: { line: Pick<Line, "meet"> }) {
 
 /** Abas segmentadas (Tesla: "Model 3 · Premium · Performance"): fundo cinza-azulado e a escolhida em branco. */
 function Seg({ items, active, onPick, label, small = false, col = false }: { items: string[]; active: number; onPick: (k: number) => void; label: string; small?: boolean; col?: boolean }) {
+  const list = useRef<HTMLDivElement>(null);
+  useTabInView(list, active);
   return (
-    <div role="tablist" aria-label={label} className={`no-scrollbar mx-auto flex max-w-full overflow-x-auto rounded-[10px] bg-v-sky p-[3px] ${col ? "lg:mx-0 lg:w-full lg:flex-col" : ""}`}>
+    <div ref={list} role="tablist" aria-label={label} className={`no-scrollbar mx-auto flex max-w-full overflow-x-auto rounded-[10px] bg-v-sky p-[3px] ${col ? "lg:mx-0 lg:w-full lg:flex-col" : ""}`}>
       {items.map((t, k) => (
         <button
           key={t}
@@ -138,7 +141,7 @@ function Seg({ items, active, onPick, label, small = false, col = false }: { ite
           role="tab"
           aria-selected={k === active}
           onClick={() => onPick(k)}
-          className={`shrink-0 whitespace-nowrap rounded-[8px] transition-colors ${small ? "min-w-[96px] px-[14px] py-[6px] text-[13px]" : "min-w-[clamp(110px,11vw,164px)] px-[18px] py-[9px] text-[14px]"} ${k === active ? "bg-white font-heavy text-v-ink shadow-[0_1px_4px_rgba(11,29,74,.10)]" : "text-v-text hover:text-v-ink"}`}
+          className={`shrink-0 whitespace-nowrap rounded-[8px] transition-colors ${small ? "min-w-[96px] px-[14px] py-[6px] text-[13px]" : "min-w-[clamp(110px,11vw,164px)] px-[18px] py-[9px] text-[14px]"} ${items.length > 3 ? "max-sm:min-w-[92px]" : ""} ${k === active ? "bg-white font-heavy text-v-ink shadow-[0_1px_4px_rgba(11,29,74,.10)]" : "text-v-text hover:text-v-ink"}`}
         >
           {t}
         </button>
@@ -420,6 +423,9 @@ export function Features({ line, p }: { line: Line; p: Picker }) {
   );
   // celular: cada item é um toggle (abre e fecha) com a foto dentro, e o item tocado vai para o topo da tela
   const [shut, setShut] = useState(false);
+  // dedo: arrastar a foto do item aberto passa as etapas dele (tipos de água)
+  const items = useRef<HTMLUListElement>(null);
+  useSwipe(items, (d) => { if (f.items[k].steps?.[j + d]) setK(s + d); }, big);
   const dense = n > 8; // só o modelo com muitos itens fica compacto; com menos itens (ex.: Neo Media) volta ao tamanho padrão
   const toggle = (i: number, li: HTMLElement | null) => {
     if (big) return goTo(i);
@@ -449,7 +455,7 @@ export function Features({ line, p }: { line: Line; p: Picker }) {
           </div>
           </div>
           {/* lista longa (Platinum, 11 itens): no computador os botões ficam mais baixos, para caber na altura da foto */}
-          <ul className="flex flex-col">
+          <ul ref={items} className="flex flex-col">
             {f.items.map((it, i) => (
               <li key={it.title} className="border-b border-v-line last:border-b-0">
                 <button type="button" aria-expanded={i === k && !(shut && !big)} onClick={(e) => toggle(i, e.currentTarget.closest("li"))} className={`flex w-full items-center gap-[14px] py-[14px] text-left ${dense ? "lg:gap-[12px] lg:py-[clamp(3px,0.6vh,12px)]" : ""}`}>
@@ -503,7 +509,7 @@ export function Connected({ line }: { line: Line }) {
         modules={t7.modules}
         head={<><h2 id="app-t" className={h2}>{a.title}</h2><p className={lead}>{a.text}</p></>}
         actions={
-          <div className="mt-[24px] flex flex-wrap gap-[12px]">
+          <div className="mt-[24px] btn-row flex flex-wrap gap-[12px]">
             <A href={t7.primary.href} className={btnBlue}>{t7.primary.label}<Icon name="arrow" size={18} /></A>
             <A href={t7.secondary.href} className={btnLine}>{t7.secondary.label}</A>
           </div>
@@ -536,7 +542,7 @@ export function Filtration({ line, p }: { line: Line; p?: Picker }) {
         head={<>
           <h2 id="filt-t" className={h2}>{line.filters.title}</h2>
           <p className={lead}>{text}</p>
-          <div className="mt-[24px] flex flex-wrap gap-[12px]">
+          <div className="mt-[24px] btn-row flex flex-wrap gap-[12px]">
             <A href={t.primary.href} className={btnBlue}>{t.primary.label}<Icon name="arrow" size={18} /></A>
             <A href={t.secondary.href} className={btnLine}>{t.secondary.label}</A>
           </div>

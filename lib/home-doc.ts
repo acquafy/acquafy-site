@@ -119,18 +119,19 @@ export const T07 = {
 /* Tela 08 — Experiência com a água */
 export const T08 = {
   title: "A água perfeita para cada momento.",
-  text: "Uma experiência diferente para cada rotina, conforme os recursos do seu Acquafy.",
+  text: "Água na temperatura certa para cada rotina, do leite ao café, conforme os recursos do seu Acquafy.",
   primary: { label: "Conheça os modelos", href: ESS },
   // imagens de cada tipo de água: Figma "Acquafy - SITE V2" (nó 4274:27825)
+  // o aparelho serve água: a linha de cima é a água e a temperatura; a bebida entra só como uso
   types: [
-    { main: "Natural", sub: "Em todos os modelos", img: "/site/agua/natural.webp" },
-    { main: "Gelada", sub: "Nos modelos confirmados", img: "/site/agua/gelada.webp" },
-    { main: "45 °C", sub: "Leite", img: "/site/agua/leite.webp" },
-    { main: "65 °C", sub: "Chá", img: "/site/agua/cha.webp" },
-    { main: "85 °C", sub: "Café", img: "/site/agua/cafe.webp" },
-    { main: "100 °C", sub: "Quente", img: "/site/agua/quente.webp" },
-    { main: "SPARK", sub: "Água com gás", img: "/site/agua/gas.webp" },
-    { main: "H₂", sub: "Água hidrogenada", img: "/site/agua/hidrogenada.webp" },
+    { main: "Água natural", sub: "Temperatura ambiente", img: "/site/agua/natural.webp" },
+    { main: "Água gelada", sub: "Para se refrescar", img: "/site/agua/gelada.webp" },
+    { main: "Água a 45 °C", sub: "Ideal para leite", img: "/site/agua/leite.webp" },
+    { main: "Água a 65 °C", sub: "Ideal para chá", img: "/site/agua/cha.webp" },
+    { main: "Água a 85 °C", sub: "Ideal para café", img: "/site/agua/cafe.webp" },
+    { main: "Água a 100 °C", sub: "Para preparos quentes", img: "/site/agua/quente.webp" },
+    { main: "Água com gás", sub: "SPARK", img: "/site/agua/gas.webp" },
+    { main: "Água hidrogenada", sub: "H₂", img: "/site/agua/hidrogenada.webp" },
   ],
   img: "",
 };

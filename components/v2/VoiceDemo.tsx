@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { centerBlock } from "@/lib/align-top";
 import { playStep } from "@/lib/voice-sounds";
+import { useSwipe } from "@/lib/use-swipe";
 import { useT } from "./LangProvider";
 import Icon from "./Icon";
 
@@ -27,6 +28,8 @@ export default function VoiceDemo({ head, video: V }: Props) {
   const [sound, setSound] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const audio = useRef<AudioContext | null>(null);
+  const scene = useRef<HTMLDivElement>(null);
+  useSwipe(scene, (d) => { setK((i) => (i + d + MS.length) % MS.length); setRun((r) => r + 1); });
 
   // só anda (e só toca) enquanto o bloco está na tela e a aba está aberta
   useEffect(() => {
@@ -69,7 +72,7 @@ export default function VoiceDemo({ head, video: V }: Props) {
       <div className="p-[clamp(20px,2.4vw,36px)] lg:pb-0">{head}</div>
 
       {/* a cena */}
-      <div className="relative overflow-hidden bg-[#e6ddd3] [container-type:size] max-lg:aspect-[4/3] lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <div ref={scene} className="relative overflow-hidden bg-[#e6ddd3] [container-type:size] max-lg:aspect-[4/3] lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <div className="absolute aspect-video" style={photoBox}>
           <img alt={T("Mulher pede água por voz ao Neo TOUCH, pelo celular, na cozinha")} src={V.poster} className="absolute inset-0 size-full" />
           <svg viewBox="0 0 1920 1080" aria-hidden className="absolute inset-0 size-full">

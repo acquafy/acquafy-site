@@ -5,11 +5,12 @@ import { useEffect } from "react";
 // Encaixe da rolagem em todas as seções das páginas V2 (o mesmo do "Explore a Linha"): ao parar perto de uma seção,
 // a página puxa e encaixa ("proximity": no meio de uma seção longa a rolagem fica livre).
 // - A seção cabe na tela (abaixo do cabeçalho e, nas páginas de linha, da tarja) → fica centralizada.
-// - Não cabe → o topo dela encosta logo abaixo do cabeçalho/tarja.
-// O respiro de cima e de baixo da seção (padding) não conta: o que se alinha é o conteúdo.
+// - Não cabe → alinha pelo topo da seção, com o respiro (padding) dela: o conteúdo nunca cola no cabeçalho.
+// Para saber se cabe e para centralizar, o padding não conta; sobra pelo menos GAP em cima e embaixo.
 // Seções = filhos diretos do <main>.
 
 const HEADER = 56;
+const GAP = 12; // folga mínima entre a seção centralizada e as bordas da tela
 const BAR = 48; // tarja das páginas de linha (Bar), quando existe
 
 export default function SnapSections() {
@@ -32,14 +33,19 @@ export default function SnapSections() {
         const pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0;
         const h = el.offsetHeight - pt - pb;
         if (h < 120) continue;
-        el.style.scrollSnapAlign = h <= avail ? "center" : "start";
-        // a área de encaixe é só o conteúdo (margens negativas tiram o respiro de cima e de baixo)
-        el.style.scrollMarginTop = `${-pt}px`;
+        const fits = h + GAP * 2 <= avail;
+        el.style.scrollSnapAlign = fits ? "center" : "start";
+        // cabe: a área de encaixe é só o conteúdo (margens negativas tiram o respiro). Não cabe: começa na borda da seção
+        el.style.scrollMarginTop = fits ? `${-pt}px` : "0px";
         // seção maior que a tela: a área de encaixe é só o topo (uma tela de altura), senão o navegador deixa rolar
         // livre dentro dela e o topo nunca encaixa
-        el.style.scrollMarginBottom = `${-pb - Math.max(0, h - avail)}px`;
+        el.style.scrollMarginBottom = `${-pb - (fits ? 0 : Math.max(0, pt + h - avail))}px`;
       }
     };
+
+    // dedo: o rodapé também é ponto de encaixe; sem ele, a última seção puxava a página de volta e o fim não aparecia
+    const foot = matchMedia("(pointer: coarse)").matches ? document.querySelector<HTMLElement>("footer") : null;
+    if (foot) foot.style.scrollSnapAlign = "end";
 
     measure();
     const ro = new ResizeObserver(measure);

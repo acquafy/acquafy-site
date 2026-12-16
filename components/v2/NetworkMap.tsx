@@ -58,7 +58,7 @@ const bounds = (ps: Point[]) => {
   return [[Math.min(...lng), Math.min(...lat)], [Math.max(...lng), Math.max(...lat)]];
 };
 
-export default function NetworkMap({ footer }: { footer?: ReactNode }) {
+export default function NetworkMap({ footer, actions }: { footer?: ReactNode; actions?: ReactNode }) {
   const T = useT();
   const CATS = T(CATS_PT);
   // só os textos visíveis (o campo `cat` é identificador e não pode ser traduzido)
@@ -188,7 +188,7 @@ export default function NetworkMap({ footer }: { footer?: ReactNode }) {
             </ul>
           )}
         </div>
-        <div className="no-scrollbar -mx-[16px] flex max-w-[calc(100%+32px)] gap-[8px] overflow-x-auto px-[16px] md:mx-0 md:max-w-full md:px-0">
+        <div className="no-scrollbar -mx-[16px] flex max-w-[calc(100%+32px)] gap-[8px] overflow-x-auto px-[16px] lg:mx-0 lg:max-w-full lg:px-0">
           <Chips on={on} setOn={setOn} count={count} />
         </div>
       </div>
@@ -262,9 +262,10 @@ export default function NetworkMap({ footer }: { footer?: ReactNode }) {
       </div>
 
       {/* texto + números */}
-      <div className="grid gap-[24px] px-[clamp(4px,2.4vw,40px)] pt-[clamp(24px,2.6vw,36px)] lg:grid-cols-[1fr_auto] lg:items-end">
-        <div>{footer}</div>
-        <dl className="grid grid-cols-3 gap-[20px] sm:flex sm:gap-[clamp(20px,3vw,48px)]">
+      <div className="grid gap-x-[24px] px-[clamp(4px,2.4vw,40px)] pt-[clamp(24px,2.6vw,36px)] lg:grid-cols-[1fr_auto] lg:items-end">
+        {/* no celular os números ficam entre o texto e os botões */}
+        <div className="lg:self-start">{footer}</div>
+        <dl className="mt-[24px] grid grid-cols-[auto_auto_auto] justify-between lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 gap-[16px] sm:flex sm:gap-[clamp(20px,3vw,48px)]">
           {[
             { n: POINTS.length, l: T("Locais na rede") },
             { n: countries, l: T("Países") },
@@ -277,6 +278,7 @@ export default function NetworkMap({ footer }: { footer?: ReactNode }) {
             </div>
           ))}
         </dl>
+        {actions && <div>{actions}</div>}
       </div>
     </div>
   );

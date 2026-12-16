@@ -1,6 +1,6 @@
 // Arrastar para o lado com o dedo ou o mouse (fileiras e blocos que trocam). Só começa quando o movimento é mais
 // horizontal que vertical, então rolar a página e clicar nos botões continuam iguais. Para o dedo, o elemento precisa de
-// touch-action: pan-y (o navegador cuida da rolagem vertical e entrega o arraste lateral aqui).
+// touch-action: pan-y (o navegador cuida da rolagem vertical e entrega o arraste lateral aqui). O 3D que gira com o dedo (canvas com touch-action próprio) fica de fora.
 type Drag = {
   /** false = este toque não é meu (ex.: o dedo já arrasta a lista pelo próprio navegador). */
   accept?: (e: PointerEvent) => boolean;
@@ -15,7 +15,7 @@ export function dragX(el: HTMLElement, { accept, start, move, end }: Drag) {
 
   const down = (e: PointerEvent) => {
     dragged = false;
-    if (!e.isPrimary || e.button || (e.target as Element).closest("canvas, input, select, textarea") || (accept && !accept(e))) return;
+    if (!e.isPrimary || e.button || (e.target as Element).closest("canvas[style*=touch-action], input, select, textarea") || (accept && !accept(e))) return;
     id = e.pointerId;
     x0 = lastX = e.clientX;
     y0 = e.clientY;

@@ -7,6 +7,7 @@ import { model3d, panelFor } from "@/lib/models3d";
 import { ORDER_FEE_BRL, leaseBRL, lineOf } from "@/lib/checkin";
 import { checkinFamily, formatPrice, type CheckinColor, type CheckinFamily } from "./data";
 import Gallery from "./Gallery";
+import { usePanTo } from "@/lib/use-swipe";
 import OrderStep from "./OrderStep";
 import { useLang } from "@/components/v2/LangProvider";
 import type { Lang } from "@/lib/i18n";
@@ -1354,10 +1355,9 @@ export default function CheckinProduct({ slug }: { slug: string }) {
   const orderHref = "/app/pedido?" + orderSearch;
 
   // Step 2 is on this page, below the configuration: it opens under the payment buttons when one of them is pressed
-  // (normal links, so they still work in a new tab or without script). While it is on screen the header marks step 2 and
-  // the bottom bar shows only what is paid today; the bar leaves whenever the payment or "place order" buttons are in view.
+  // (normal links, so they still work in a new tab or without script). While it is on screen the header marks step 2.
+  // The bottom bar always shows only what is paid today, with the purchase type; the bar leaves whenever the payment or "place order" buttons are in view.
   const [orderOpen, setOrderOpen] = useState(false);
-  const [orderVisible, setOrderVisible] = useState(false);
   const [payVisible, setPayVisible] = useState(false);
   const orderRef = useRef<HTMLDivElement>(null);
   const payTop = useRef(Infinity);
@@ -1381,6 +1381,20 @@ export default function CheckinProduct({ slug }: { slug: string }) {
     setOrderOpen(true);
     toOrder();
   };
+  // header steps ("checkin-go"): 1 goes back to the configuration, 2 opens the order; "#pedido" in the address does the same on arrival
+  const goStep = useRef<(n: number) => void>(() => {});
+  goStep.current = (n) => {
+    if (n === 1) return scrollRef.current?.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    goingToOrder.current = !orderOpen;
+    setOrderOpen(true);
+    toOrder();
+  };
+  useEffect(() => {
+    const on = (e: Event) => goStep.current((e as CustomEvent<number>).detail);
+    window.addEventListener("checkin-go", on);
+    const t = location.hash === "#pedido" ? setTimeout(() => goStep.current(2), 600) : undefined;
+    return () => { window.removeEventListener("checkin-go", on); clearTimeout(t); };
+  }, []);
   // bottom bar: to the payment buttons first; with the form open, to its "place order"
   const closeRef = useRef<HTMLDivElement>(null);
   const barOrder = (e: React.MouseEvent) => {
@@ -1393,7 +1407,6 @@ export default function CheckinProduct({ slug }: { slug: string }) {
     const el = orderRef.current;
     if (!el) return;
     const seen = new IntersectionObserver(([entry]) => {
-      setOrderVisible(entry.isIntersecting);
       window.dispatchEvent(new CustomEvent("checkin-step", { detail: entry.isIntersecting ? 2 : 1 }));
     }, { root: scrollRef.current, rootMargin: "0px 0px -45% 0px" });
     seen.observe(el);
@@ -1474,6 +1487,8 @@ export default function CheckinProduct({ slug }: { slug: string }) {
     setActiveSection(!atEnd && at("filtros") < clientHeight * 0.5 && at("valores") > clientHeight * 0.5 ? "filtros" : "produto");
   }, []);
 
+  const photoRef = useRef<HTMLDivElement>(null);
+  usePanTo(photoRef, scrollRef); // finger over the photo scrolls the panel, like the mouse wheel does
   const handleLeftWheel = useCallback((e: React.WheelEvent) => {
     if (!scrollRef.current) return;
     scrollRef.current.scrollTop += e.deltaY;
@@ -1488,7 +1503,7 @@ export default function CheckinProduct({ slug }: { slug: string }) {
     <div className="flex flex-col md:flex-row w-full h-[calc(100svh-56px)] overflow-hidden">
 
       {/* ── LEFT: Sticky image ───────────────────────────────────────────── */}
-      <div className="shrink-0 h-[260px] md:h-auto md:flex-1 bg-white flex flex-col md:justify-center md:items-center overflow-hidden relative" onWheel={handleLeftWheel}>
+      <div ref={photoRef} className="shrink-0 h-[260px] md:h-auto md:flex-1 bg-white flex flex-col md:justify-center md:items-center overflow-hidden relative" onWheel={handleLeftWheel}>
 
         {/* ── FILTROS / GARANTIAS: filter banner (fills full outer container) ── */}
         <div className={`absolute inset-0 transition-opacity duration-500 z-10 ${filterScene ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
@@ -1935,24 +1950,18 @@ export default function CheckinProduct({ slug }: { slug: string }) {
             <span
               className="font-heavy text-[20px] leading-none text-[#0b1d4a]"
             >
-              {orderVisible ? formatPrice(ORDER_FEE_BRL, lang) : tabPrice(activeVariant)}
+              {formatPrice(ORDER_FEE_BRL, lang)}
             </span>
-            {orderVisible ? (
-              <span className="font-sans text-[14px] text-[#6b7591] leading-none">
-                {lb.dueTodayTitle}
-              </span>
-            ) : payTab === "financiar" && (
-              <span className="font-sans text-[14px] text-[#6b7591] leading-none">
-                {lb.parcelaDesc}
-              </span>
-            )}
+            <span className="font-sans text-[14px] text-[#6b7591] leading-[18px]">
+              {lb.dueTodayTitle} · {orderLabel}
+            </span>
           </div>
           <a
             href={orderHref}
             onClick={barOrder}
             className="h-[48px] min-w-[160px] justify-center px-[16px] rounded-[10px] bg-[#0233c3] hover:bg-[#002ba8] font-heavy text-[14px] text-white shrink-0 transition-colors flex items-center gap-[8px]"
           >
-            {orderVisible ? PLACE_ORDER[lang] : orderLabel}
+            {PLACE_ORDER[lang]}
           </a>
         </div>
       </div>

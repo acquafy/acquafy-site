@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useT } from "@/components/v2/LangProvider";
 import { TXT } from "@/lib/checkin";
+import { useSwipe } from "@/lib/use-swipe";
 
 /** Fotos da versão/cor: setas, bolinhas e zoom (clique amplia; o mouse ou o dedo escolhe a parte; novo clique volta). */
 export default function Gallery({ lead, images, name, slide, setSlide, tall, hidden }: { lead?: React.ReactNode; images: string[]; name: string; slide: number; setSlide: (n: number) => void; tall: boolean; hidden: boolean }) {
@@ -19,8 +20,10 @@ export default function Gallery({ lead, images, name, slide, setSlide, tall, hid
     setOrigin(`${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`);
   };
   useEffect(() => setZoom(false), [slide]);
+  const box = useRef<HTMLDivElement>(null);
+  useSwipe(box, (d) => setSlide((slide + d + n) % n), zoom || n < 2);
   return (
-    <div className={`absolute inset-0 transition-opacity duration-500 ${hidden ? "pointer-events-none opacity-0" : "opacity-100"}`}>
+    <div ref={box} className={`absolute inset-0 transition-opacity duration-500 ${hidden ? "pointer-events-none opacity-0" : "opacity-100"}`}>
       <div
         className={`absolute inset-0 overflow-hidden ${zoom ? "cursor-zoom-out" : "cursor-zoom-in"}`}
         style={{ touchAction: zoom ? "none" : "pan-y" }}
@@ -53,7 +56,7 @@ export default function Gallery({ lead, images, name, slide, setSlide, tall, hid
           {/* o 3D ocupa a mesma altura das fotos: o quadro é o delas; a folga de 20% é para a sombra e o giro (fill = 1/1,2 no 3D) */}
           <div className={`pointer-events-none absolute inset-0 m-auto p-[clamp(16px,4vw,48px)] ${tall ? "" : "min-[900px]:max-h-[640px]"}`}>
             <div className="flex size-full items-center [container-type:size]">
-              <div className="pointer-events-auto w-full shrink-0" style={{ height: `calc(min(100cqh, 100cqw / ${ratio}) * 1.2)` }}>{lead}</div>
+              <div className={`w-full shrink-0 ${slide === 0 ? "pointer-events-auto" : ""}`} style={{ height: `calc(min(100cqh, 100cqw / ${ratio}) * 1.2)` }}>{lead}</div>
             </div>
           </div>
         </div>

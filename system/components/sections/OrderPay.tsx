@@ -30,7 +30,7 @@ export function OrderPay({ fee, details, verified, gpay }: { fee: string; detail
       <div className="flex items-baseline justify-between gap-4 text-[20px] font-extrabold text-ink">
         <span>
           Devido hoje
-          <span className="block text-[14px] font-normal text-ink-soft">Taxa de pedido não reembolsável</span>
+          <span className="block text-[14px] font-normal text-ink-soft">Taxa de pedido, não reembolsável</span>
         </span>
         <span className="tabular whitespace-nowrap">{fee}</span>
       </div>

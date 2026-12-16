@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useSwipe } from "@/lib/use-swipe";
 
 // Telas do painel em sequência, como no site atual (components/LinhaPremium.tsx → PanelSlideshow):
 // clique na tela passa para a próxima, as bolinhas escolhem uma, e o botão de tela cheia abre a tela grande com setas.
@@ -10,6 +11,8 @@ export default function PanelSlides({ srcs, alt, className = "" }: { srcs: strin
   const n = srcs.length;
   const next = () => setI((k) => (k + 1) % n);
   const prev = () => setI((k) => (k - 1 + n) % n);
+  const box = useRef<HTMLDivElement>(null);
+  useSwipe(box, (d) => (d > 0 ? next() : prev()));
 
   useEffect(() => {
     if (!open) return;
@@ -30,7 +33,7 @@ export default function PanelSlides({ srcs, alt, className = "" }: { srcs: strin
   );
 
   return (
-    <div className={`flex flex-col items-center gap-[12px] ${className}`}>
+    <div ref={box} className={`flex flex-col items-center gap-[12px] ${className}`}>
       <div className="relative h-full min-h-0">
         <button
           type="button"

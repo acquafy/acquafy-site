@@ -2,46 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import type React from "react";
 import { HEADER as HEADER_PT, NAV as NAV_PT, type NavItem } from "@/lib/home-v2";
 import { useLang, useT } from "./LangProvider";
 import { isLive } from "./A";
+import { L, bare, hasLive } from "./NavLink";
+import MobileMenu from "./MobileMenu";
 import Icon from "./Icon";
 import { Langs, saveLang } from "./LangSelect";
 
 // Cabeçalho no padrão do site salvo no backup (ACQUAFY > TESLA): barra branca de 56, logo à esquerda, menu no centro,
 // utilidades à direita. Conteúdo do documento v2.0, seção 02: os menus das linhas abrem um painel com as fotos das
 // famílias ("Conheça" e "Faça seu pedido"); os outros abrem a lista de destinos. À direita: suporte, país/idioma/moeda
-// (escolhas independentes) e conta. No celular, listas que expandem, sem depender de passar o mouse.
-
-const hasLive = (n: NavItem) => isLive(n.href) || !!n.links?.some((l) => isLive(l.href)) || !!n.more?.some((l) => isLive(l.href)) || !!n.products?.some((p) => isLive(p.more) || isLive(p.buy));
-const bare = (n: NavItem) => !n.links?.length && !n.products?.length && !n.more?.length; // item sem painel
-
-/** Link do cabeçalho: com página, link normal; sem página ainda, mesmo visual dos outros, sem clique e sem hover. */
-function L({ href, className = "", children, target, rel, onPick }: { href?: string; className?: string; children: React.ReactNode; target?: string; rel?: string; onPick?: () => void }) {
-  // produto do menu na própria página da linha (?modelo=…): troca o modelo sem recarregar e vai até o Explore
-  const samePage = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!href || !href.includes("?modelo=") || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    const u = new URL(href, location.href);
-    if (u.pathname !== location.pathname) return;
-    e.preventDefault();
-    history.replaceState(null, "", u.pathname + u.search + u.hash);
-    dispatchEvent(new Event("acquafy-modelo"));
-    onPick?.();
-    document.getElementById(u.hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
-  };
-  if (isLive(href))
-    return (
-      <a href={href} className={className} target={target} rel={rel} onClick={samePage}>
-        {children}
-      </a>
-    );
-  return (
-    <span aria-disabled="true" className={`${className.replace(/\S*hover:\S+/g, "")} cursor-default select-none`}>
-      {children}
-    </span>
-  );
-}
+// (escolhas independentes) e conta. No celular, menu em dois níveis (MobileMenu).
 
 export default function Header() {
   const T = useT();
@@ -210,7 +182,7 @@ export default function Header() {
 
         {/* Idiomas: os mesmos do site atual, na identidade V2 (a escolha fica no cookie "acquafy-lang") */}
         {open === "@region" && (
-          <div className="t-pop absolute right-[calc(max(0px,(100%-1440px)/2)+clamp(16px,3vw,40px)+36px)] top-[64px] hidden w-[300px] rounded-[16px] border border-v-line bg-white p-[12px] shadow-[0_16px_40px_rgba(11,29,74,.12)] min-[1024px]:block" onMouseEnter={() => show("@region")}>
+          <div className="t-pop absolute right-[calc(max(0px,(100%-1440px)/2)+clamp(16px,3vw,40px)+36px)] top-[64px] hidden max-h-[calc(100svh-80px)] w-[300px] overflow-y-auto overscroll-contain rounded-[16px] border border-v-line bg-white p-[12px] shadow-[0_16px_40px_rgba(11,29,74,.12)] min-[1024px]:block" onMouseEnter={() => show("@region")}>
             <Langs lang={lang} pick={pick} />
           </div>
         )}
@@ -232,67 +204,8 @@ export default function Header() {
       {/* A página atrás desfoca enquanto um painel está aberto */}
       {open && <div className="fixed inset-0 top-[56px] z-40 hidden bg-black/20 backdrop-blur-[6px] min-[1024px]:block" onClick={() => setOpen(null)} />}
 
-      {/* Celular: listas que expandem */}
-      {mobile && (
-        <div className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-white min-[1024px]:hidden">
-          <div className="flex h-[56px] shrink-0 items-center justify-end px-[16px]">
-            <button type="button" aria-label={T("Fechar menu")} onClick={() => setMobile(false)} className="grid size-[32px] place-items-center rounded-[4px] text-t-title hover:bg-black/5">
-              <Icon name="close" size={22} />
-            </button>
-          </div>
-          <nav aria-label={T("Menu")} className="flex flex-col px-[16px] pb-[32px]">
-            {NAV.map((n) =>
-              bare(n) && isLive(n.href) ? (
-                <a key={n.label} href={n.href} className="border-b border-t-line px-[8px] py-[14px] font-heavy text-[17px] text-t-title">
-                  {n.label}
-                </a>
-              ) : hasLive(n) ? (
-                <details key={n.label} className="border-b border-t-line">
-                  <summary className="flex cursor-pointer list-none items-center justify-between px-[8px] py-[14px] font-heavy text-[17px] text-t-title">
-                    {n.label}
-                    <Icon name="chevron" size={18} />
-                  </summary>
-                  <ul className="flex flex-col pb-[12px] pl-[16px]">
-                    {n.products?.map((p) => (
-                      <li key={p.name} className="flex items-center gap-[12px] py-[6px]">
-                        <img alt="" src={p.img} loading="lazy" className="h-[44px] w-[44px] object-contain" />
-                        <span className="flex-1">
-                          <L href={p.more} onPick={closeAll} className="block font-heavy text-[15px] text-t-title">{p.name}</L>
-                          {p.sub && <span className="block text-[12px] text-t-muted">{p.sub}</span>}
-                        </span>
-                        <L href={p.buy} className="shrink-0 rounded-[10px] bg-azul px-[12px] py-[6px] font-heavy text-[13px] text-white">{T("Faça seu pedido")}</L>
-                      </li>
-                    ))}
-                    {[...(n.more ?? []), ...(n.links ?? [])].map((l) => (
-                      <li key={l.label}>
-                        <L href={l.href} className="block py-[8px] text-[15px] text-t-text">{l.label}</L>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              ) : (
-                <span key={n.label} aria-disabled="true" className="cursor-default select-none border-b border-t-line px-[8px] py-[14px] font-heavy text-[17px] text-t-title">
-                  {n.label}
-                </span>
-              ),
-            )}
-            <div className="mt-[16px] flex flex-col gap-[4px]">
-              <a href={HEADER.support.href} className="flex items-center gap-[10px] px-[8px] py-[10px] text-[15px] text-t-text"><Icon name="help" size={20} />{HEADER.support.label}</a>
-              <details>
-                <summary className="flex cursor-pointer list-none items-center gap-[10px] px-[8px] py-[10px] text-[15px] text-t-text">
-                  <img alt="" src={`/site/flags/${HEADER.languages.find((l) => l.code === lang)?.flag ?? "br"}.svg`} width={20} height={20} className="size-[20px] shrink-0 rounded-full object-cover" />
-                  {HEADER.languages.find((l) => l.code === lang)?.label}
-                  <Icon name="chevron" size={18} className="ml-auto" />
-                </summary>
-                <div className="px-[8px] pb-[8px]"><Langs lang={lang} pick={pick} /></div>
-              </details>
-              {HEADER.account.map((l) => (
-                <L key={l.label} href={l.href} className="flex items-center gap-[10px] px-[8px] py-[10px] text-[15px] text-t-text"><Icon name="account" size={20} />{l.label}</L>
-              ))}
-            </div>
-          </nav>
-        </div>
-      )}
+      {/* Celular: menu em dois níveis (Tesla) */}
+      {mobile && <MobileMenu nav={NAV} support={HEADER.support} account={HEADER.account} lang={lang} pick={pick} close={closeAll} />}
     </>
   );
 }

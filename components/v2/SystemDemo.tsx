@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { centerBlock } from "@/lib/align-top";
 import { tx } from "@/lib/i18n";
+import { useSwipe, useTabInView } from "@/lib/use-swipe";
 import { useT } from "./LangProvider";
 
 // Portal Acquafy de verdade (capturas do sistema no computador, 1440 × 900): as telas passam sozinhas e o menu
@@ -24,6 +25,10 @@ export default function SystemDemo({ ms = 4200 }: { ms?: number }) {
   const [hover, setHover] = useState(false);
   const [seen, setSeen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
+  const screen = useRef<HTMLDivElement>(null);
+  const tabs = useRef<HTMLDivElement>(null);
+  useSwipe(screen, (d) => { setAuto(false); setK((i) => (i + d + SCREENS.length) % SCREENS.length); });
+  useTabInView(tabs, k);
 
   // só começa a trocar quando aparece na tela
   useEffect(() => {
@@ -46,7 +51,7 @@ export default function SystemDemo({ ms = 4200 }: { ms?: number }) {
   return (
     <div ref={box} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} className="mx-auto w-full max-w-[min(1040px,calc((100svh-280px)*1.6))]">
       <div className="overflow-hidden rounded-[14px] bg-white shadow-[0_24px_60px_-28px_rgba(11,29,74,.35)]">
-        <div className="relative aspect-[16/10] w-full">
+        <div ref={screen} className="relative aspect-[16/10] w-full">
           {SCREENS.map((s, i) => (
             <img key={s.id} alt={i === k ? T("Portal Acquafy: {tela}").replace("{tela}", T(s.label)) : ""} aria-hidden={i !== k} src={T(`/site/sistema/desk-${s.id}.webp`)} loading={i === 1 ? undefined : "lazy"}
               className={`absolute inset-0 size-full object-cover transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${i === k ? "translate-y-0 opacity-100" : "translate-y-[10px] opacity-0"}`} />
@@ -60,7 +65,7 @@ export default function SystemDemo({ ms = 4200 }: { ms?: number }) {
         </div>
       </div>
       {/* abas embaixo: mostram a tela da vez e o tempo até a próxima */}
-      <div role="tablist" aria-label={T("Telas do portal")} className="mt-[16px] flex flex-wrap justify-center gap-[6px] max-sm:no-scrollbar max-sm:flex-nowrap max-sm:justify-start max-sm:overflow-x-auto">
+      <div ref={tabs} role="tablist" aria-label={T("Telas do portal")} className="mt-[16px] flex flex-wrap justify-center gap-[6px] max-sm:no-scrollbar max-sm:flex-nowrap max-sm:justify-start max-sm:overflow-x-auto">
         {SCREENS.map((s, i) => (
           <button key={s.id} type="button" role="tab" aria-selected={i === k} onClick={() => go(i)}
             className={`relative shrink-0 overflow-hidden whitespace-nowrap rounded-full px-[14px] py-[7px] font-heavy text-[14px] transition-colors ${i === k ? "bg-white text-v-ink" : "text-v-text hover:text-v-ink"}`}>

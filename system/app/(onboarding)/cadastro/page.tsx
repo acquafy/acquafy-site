@@ -14,7 +14,7 @@ export default async function Signup({ searchParams }: { searchParams: Promise<{
   return (
     <AuthSplit
       title="Criar Acquafy Account"
-      subtitle="Acompanhe pedidos, entrega, instalação e locações com sua própria conta."
+      subtitle="Acompanhe pedidos, entregas, instalações e locações em um só lugar."
       footer={
         <Link className={AUTH_LINK} href={"/login?next=" + encodeURIComponent(next)}>
           Já tenho conta · Entrar
@@ -27,7 +27,7 @@ export default async function Signup({ searchParams }: { searchParams: Promise<{
         <Field name="password" label="Senha" type="password" minLength={12} maxLength={128} autoComplete="new-password" hint="De 12 a 128 caracteres." />
         <Consent name="consent">
           Li e aceito a{" "}
-          <a className="font-semibold text-brand hover:underline" href="/privacy-policy" target="_blank" rel="noreferrer">
+          <a className="font-semibold text-brand hover:underline" href="/politicas-privacidade" target="_blank" rel="noreferrer">
             Política de Privacidade
           </a>
           .
