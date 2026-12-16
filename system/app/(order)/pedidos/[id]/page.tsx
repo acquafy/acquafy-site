@@ -12,6 +12,8 @@ import { Card } from "@/components/ui/Card";
 import { DefinitionList } from "@/components/ui/DefinitionList";
 import { cn } from "@/lib/cn";
 import { orderAction } from "@/lib/orders/actions";
+import { isIntentRef } from "@/lib/orders/checkout";
+import { reconcilePaymentIntent } from "@/lib/orders/payments";
 import { tradeInAction } from "@/lib/orders/followup";
 import { Select } from "@/components/live/Fields";
 import { formatMinor, type OrderCurrency } from "@/lib/orders/pricing";
@@ -37,7 +39,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const ctx = await context();
   const admin = ctx.staff === "admin";
-  const { data: o } = await ctx.db.from("product_orders").select("*").eq("id", id).maybeSingle();
+  let { data: o } = await ctx.db.from("product_orders").select("*").eq("id", id).maybeSingle();
   if (!o) notFound();
   const owner = o.user_id === ctx.user.id;
   // Rendered per request; the 48-hour and withdrawal windows are measured from now.
@@ -45,6 +47,13 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   const now = Date.now();
   // Installation windows are published per Brazilian UF; addresses elsewhere (a US "PA" is not Pará) get none.
   const region = (o.delivery?.country_code ?? "BR") === "BR" ? String(o.delivery?.state ?? "").toUpperCase() : "";
+
+  // Back from the card form or from the bank's check: record a deposit that went through before showing the order.
+  if (owner && o.status === "awaiting_fee") {
+    const fee = await ctx.db.from("order_payments").select("checkout_id").eq("order_id", id).eq("kind", "fee").maybeSingle();
+    if (isIntentRef(fee.data?.checkout_id ?? null) && (await reconcilePaymentIntent(fee.data!.checkout_id).catch(() => false)))
+      o = (await ctx.db.from("product_orders").select("*").eq("id", id).maybeSingle()).data ?? o;
+  }
 
   const [events, paymentRows, booking, settings, open, reserved] = await Promise.all([
     ctx.db.from("order_events").select("*").eq("order_id", id).order("created_at", { ascending: true }),

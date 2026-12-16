@@ -9,6 +9,8 @@ import { checkinFamily, formatPrice, type CheckinColor, type CheckinFamily } fro
 import Gallery from "./Gallery";
 import { usePanTo } from "@/lib/use-swipe";
 import OrderStep from "./OrderStep";
+import DeliveryZip from "./DeliveryZip";
+import type { ZipAddress } from "./zip";
 import { useLang } from "@/components/v2/LangProvider";
 import type { Lang } from "@/lib/i18n";
 
@@ -148,7 +150,7 @@ const LABELS: Record<Lang, {
     garantias: "Garantias", detalhesContaTitle: "Detalhes de sua conta",
     navProduto: "Produto", navCores: "Cores", navFiltros: "Filtros", navGarantias: "Garantias", navCep: "Entrega", navConta: "Conta",
     nomeLabel: "Nome Completo", emailLabel: "Endereço de Email", email2Label: "Confirme Endereço de Email", telLabel: "Número de Telefone",
-    cepTitle: "Adicione seu CEP", calcular: "Calcular",
+    cepTitle: "Digite o CEP de entrega", calcular: "Calcular",
     consentText: "Ao prosseguir, autorizo a Acquafy a entrar em contato comigo sobre esta solicitação e a me enviar informações sobre produtos e serviços. Posso cancelar a qualquer momento.",
     liAceito: "Li e aceito os", termosDeUso: "Termos de Uso",
     payCash: "À vista", payLease: "Locação", payFinance: "Financiar",
@@ -183,7 +185,7 @@ const LABELS: Record<Lang, {
     garantias: "Garantias", detalhesContaTitle: "Detalhes da sua conta",
     navProduto: "Produto", navCores: "Cores", navFiltros: "Filtros", navGarantias: "Garantias", navCep: "Entrega", navConta: "Conta",
     nomeLabel: "Nome Completo", emailLabel: "Endereço de Email", email2Label: "Confirme Endereço de Email", telLabel: "Número de Telefone",
-    cepTitle: "Introduza o seu código postal", calcular: "Calcular",
+    cepTitle: "Introduza o código postal de entrega", calcular: "Calcular",
     consentText: "Ao prosseguir, autorizo a Acquafy a contactar-me sobre este pedido e a enviar-me informações sobre produtos e serviços. Posso cancelar a qualquer momento.",
     liAceito: "Li e aceito os", termosDeUso: "Termos de Utilização",
     payCash: "A pronto", payLease: "Aluguer", payFinance: "Financiar",
@@ -218,7 +220,7 @@ const LABELS: Record<Lang, {
     garantias: "Warranties", detalhesContaTitle: "Account details",
     navProduto: "Product", navCores: "Colors", navFiltros: "Filters", navGarantias: "Warranty", navCep: "Delivery", navConta: "Account",
     nomeLabel: "Full Name", emailLabel: "Email Address", email2Label: "Confirm Email Address", telLabel: "Phone Number",
-    cepTitle: "Enter your ZIP code", calcular: "Calculate",
+    cepTitle: "Enter Delivery ZIP", calcular: "Calculate",
     consentText: "By proceeding, I authorize Acquafy to contact me about this request and to send me information about products and services. I can unsubscribe at any time.",
     liAceito: "I have read and accept the", termosDeUso: "Terms of Use",
     payCash: "Cash", payLease: "Lease", payFinance: "Finance",
@@ -253,7 +255,7 @@ const LABELS: Record<Lang, {
     garantias: "Warranties", detalhesContaTitle: "Account details",
     navProduto: "Product", navCores: "Colours", navFiltros: "Filters", navGarantias: "Warranty", navCep: "Delivery", navConta: "Account",
     nomeLabel: "Full Name", emailLabel: "Email Address", email2Label: "Confirm Email Address", telLabel: "Phone Number",
-    cepTitle: "Enter your postcode", calcular: "Calculate",
+    cepTitle: "Enter delivery postcode", calcular: "Calculate",
     consentText: "By proceeding, I authorise Acquafy to contact me about this request and send me information about products and services. I can unsubscribe at any time.",
     liAceito: "I have read and accept the", termosDeUso: "Terms of Use",
     payCash: "Cash", payLease: "Lease", payFinance: "Finance",
@@ -288,7 +290,7 @@ const LABELS: Record<Lang, {
     garantias: "Garantías", detalhesContaTitle: "Detalles de tu cuenta",
     navProduto: "Producto", navCores: "Colores", navFiltros: "Filtros", navGarantias: "Garantía", navCep: "Entrega", navConta: "Cuenta",
     nomeLabel: "Nombre Completo", emailLabel: "Correo Electrónico", email2Label: "Confirma Correo Electrónico", telLabel: "Número de Teléfono",
-    cepTitle: "Ingresa tu código postal", calcular: "Calcular",
+    cepTitle: "Introduce el código postal de entrega", calcular: "Calcular",
     consentText: "Al continuar, autorizo a Acquafy a contactarme sobre esta solicitud y enviarme información sobre productos y servicios. Puedo cancelar en cualquier momento.",
     liAceito: "He leído y acepto los", termosDeUso: "Términos de Uso",
     payCash: "Al contado", payLease: "Alquiler", payFinance: "Financiar",
@@ -323,7 +325,7 @@ const LABELS: Record<Lang, {
     garantias: "Garanties", detalhesContaTitle: "Détails du compte",
     navProduto: "Produit", navCores: "Couleurs", navFiltros: "Filtres", navGarantias: "Garantie", navCep: "Livraison", navConta: "Compte",
     nomeLabel: "Nom Complet", emailLabel: "Adresse Email", email2Label: "Confirmer l'adresse Email", telLabel: "Numéro de Téléphone",
-    cepTitle: "Entrez votre code postal", calcular: "Calculer",
+    cepTitle: "Saisissez le code postal de livraison", calcular: "Calculer",
     consentText: "En continuant, j'autorise Acquafy à me contacter au sujet de cette demande et à m'envoyer des informations sur les produits et services. Je peux me désinscrire à tout moment.",
     liAceito: "J'ai lu et j'accepte les", termosDeUso: "Conditions d'utilisation",
     payCash: "Comptant", payLease: "Location", payFinance: "Financer",
@@ -358,7 +360,7 @@ const LABELS: Record<Lang, {
     garantias: "Garantien", detalhesContaTitle: "Kontodetails",
     navProduto: "Produkt", navCores: "Farben", navFiltros: "Filter", navGarantias: "Garantie", navCep: "Lieferung", navConta: "Konto",
     nomeLabel: "Vollständiger Name", emailLabel: "E-Mail-Adresse", email2Label: "E-Mail-Adresse bestätigen", telLabel: "Telefonnummer",
-    cepTitle: "Postleitzahl eingeben", calcular: "Berechnen",
+    cepTitle: "PLZ der Lieferung eingeben", calcular: "Berechnen",
     consentText: "Durch Fortfahren erteile ich Acquafy die Erlaubnis, mich bezüglich dieser Anfrage zu kontaktieren und mir Informationen über Produkte und Dienstleistungen zu senden. Ich kann mich jederzeit abmelden.",
     liAceito: "Ich habe die gelesen und akzeptiere die", termosDeUso: "Nutzungsbedingungen",
     payCash: "Barkauf", payLease: "Leasing", payFinance: "Finanzieren",
@@ -393,7 +395,7 @@ const LABELS: Record<Lang, {
     garantias: "Garanzie", detalhesContaTitle: "Dettagli dell'account",
     navProduto: "Prodotto", navCores: "Colori", navFiltros: "Filtri", navGarantias: "Garanzia", navCep: "Consegna", navConta: "Account",
     nomeLabel: "Nome Completo", emailLabel: "Indirizzo Email", email2Label: "Conferma Indirizzo Email", telLabel: "Numero di Telefono",
-    cepTitle: "Inserisci il tuo CAP", calcular: "Calcola",
+    cepTitle: "Inserisci il CAP di consegna", calcular: "Calcola",
     consentText: "Procedendo, autorizzo Acquafy a contattarmi in merito a questa richiesta e a inviarmi informazioni su prodotti e servizi. Posso annullare in qualsiasi momento.",
     liAceito: "Ho letto e accetto i", termosDeUso: "Termini di Utilizzo",
     payCash: "Contanti", payLease: "Noleggio", payFinance: "Finanziare",
@@ -428,7 +430,7 @@ const LABELS: Record<Lang, {
     garantias: "保修", detalhesContaTitle: "账户详情",
     navProduto: "产品", navCores: "颜色", navFiltros: "过滤", navGarantias: "保修", navCep: "配送", navConta: "账户",
     nomeLabel: "全名", emailLabel: "电子邮箱", email2Label: "确认电子邮箱", telLabel: "电话号码",
-    cepTitle: "请输入邮政编码", calcular: "计算",
+    cepTitle: "输入收货邮政编码", calcular: "计算",
     consentText: "继续操作即表示我授权Acquafy就本请求与我联系，并向我发送有关产品和服务的信息。我可随时取消。",
     liAceito: "我已阅读并接受", termosDeUso: "使用条款",
     payCash: "全款", payLease: "租赁", payFinance: "分期",
@@ -463,7 +465,7 @@ const LABELS: Record<Lang, {
     garantias: "保証", detalhesContaTitle: "アカウントの詳細",
     navProduto: "製品", navCores: "カラー", navFiltros: "フィルター", navGarantias: "保証", navCep: "配送", navConta: "アカウント",
     nomeLabel: "氏名", emailLabel: "メールアドレス", email2Label: "メールアドレス確認", telLabel: "電話番号",
-    cepTitle: "郵便番号を入力", calcular: "計算する",
+    cepTitle: "お届け先の郵便番号を入力", calcular: "計算する",
     consentText: "続行することで、Acquafyがこのリクエストについて私に連絡し、製品・サービスに関する情報を送信することを許可します。いつでも解除できます。",
     liAceito: "利用規約を読み、同意します", termosDeUso: "利用規約",
     payCash: "一括購入", payLease: "リース", payFinance: "分割払い",
@@ -498,7 +500,7 @@ const LABELS: Record<Lang, {
     garantias: "보증", detalhesContaTitle: "계정 세부 정보",
     navProduto: "제품", navCores: "색상", navFiltros: "필터", navGarantias: "보증", navCep: "배송", navConta: "계정",
     nomeLabel: "성명", emailLabel: "이메일 주소", email2Label: "이메일 주소 확인", telLabel: "전화번호",
-    cepTitle: "우편번호를 입력하세요", calcular: "계산",
+    cepTitle: "배송지 우편번호 입력", calcular: "계산",
     consentText: "계속 진행하면 Acquafy가 이 요청에 대해 저에게 연락하고 제품 및 서비스 정보를 보내는 것을 허용합니다. 언제든지 취소할 수 있습니다.",
     liAceito: "읽고 동의합니다", termosDeUso: "이용 약관",
     payCash: "일시불", payLease: "리스", payFinance: "할부",
@@ -533,7 +535,7 @@ const LABELS: Record<Lang, {
     garantias: "Garantier", detalhesContaTitle: "Kontodetaljer",
     navProduto: "Produkt", navCores: "Färger", navFiltros: "Filter", navGarantias: "Garanti", navCep: "Leverans", navConta: "Konto",
     nomeLabel: "Fullständigt Namn", emailLabel: "E-postadress", email2Label: "Bekräfta E-postadress", telLabel: "Telefonnummer",
-    cepTitle: "Ange ditt postnummer", calcular: "Beräkna",
+    cepTitle: "Ange postnummer för leverans", calcular: "Beräkna",
     consentText: "Genom att fortsätta ger jag Acquafy tillstånd att kontakta mig angående denna förfrågan och skicka information om produkter och tjänster. Jag kan avregistrera mig när som helst.",
     liAceito: "Jag har läst och accepterar", termosDeUso: "Användarvillkor",
     payCash: "Kontant", payLease: "Leasing", payFinance: "Finansiera",
@@ -568,7 +570,7 @@ const LABELS: Record<Lang, {
     garantias: "Takuut", detalhesContaTitle: "Tilin tiedot",
     navProduto: "Tuote", navCores: "Värit", navFiltros: "Suodattimet", navGarantias: "Takuu", navCep: "Toimitus", navConta: "Tili",
     nomeLabel: "Koko Nimi", emailLabel: "Sähköpostiosoite", email2Label: "Vahvista Sähköpostiosoite", telLabel: "Puhelinnumero",
-    cepTitle: "Anna postinumerosi", calcular: "Laske",
+    cepTitle: "Anna toimituksen postinumero", calcular: "Laske",
     consentText: "Jatkamalla valtuutan Acquafyn ottamaan minuun yhteyttä tästä pyynnöstä ja lähettämään tietoja tuotteista ja palveluista. Voin peruuttaa milloin tahansa.",
     liAceito: "Olen lukenut ja hyväksyn", termosDeUso: "Käyttöehdot",
     payCash: "Käteinen", payLease: "Leasing", payFinance: "Rahoittaa",
@@ -603,7 +605,7 @@ const LABELS: Record<Lang, {
     garantias: "Гарантии", detalhesContaTitle: "Данные аккаунта",
     navProduto: "Продукт", navCores: "Цвета", navFiltros: "Фильтры", navGarantias: "Гарантия", navCep: "Доставка", navConta: "Аккаунт",
     nomeLabel: "Полное имя", emailLabel: "Адрес электронной почты", email2Label: "Подтвердите Email", telLabel: "Номер телефона",
-    cepTitle: "Введите почтовый индекс", calcular: "Рассчитать",
+    cepTitle: "Введите индекс доставки", calcular: "Рассчитать",
     consentText: "Продолжая, я разрешаю Acquafy связаться со мной по данному запросу и направлять мне информацию о продуктах и услугах. Я могу отписаться в любое время.",
     liAceito: "Я прочитал и принимаю", termosDeUso: "Условия использования",
     payCash: "Полная оплата", payLease: "Лизинг", payFinance: "Кредит",
@@ -638,7 +640,7 @@ const LABELS: Record<Lang, {
     garantias: "Garantii", detalhesContaTitle: "Detalii cont",
     navProduto: "Produs", navCores: "Culori", navFiltros: "Filtre", navGarantias: "Garantie", navCep: "Livrare", navConta: "Cont",
     nomeLabel: "Nume Complet", emailLabel: "Adresa de Email", email2Label: "Confirma Adresa de Email", telLabel: "Numar de Telefon",
-    cepTitle: "Adauga codul postal", calcular: "Calculeaza",
+    cepTitle: "Introdu codul poștal de livrare", calcular: "Calculeaza",
     consentText: "Continuand, autorizez Acquafy sa ma contacteze cu privire la aceasta solicitare si sa imi trimita informatii despre produse si servicii. Pot anula oricand.",
     liAceito: "Am citit si accept", termosDeUso: "Termenii de Utilizare",
     payCash: "Plată integrală", payLease: "Închiriere", payFinance: "Finanțare",
@@ -673,7 +675,7 @@ const LABELS: Record<Lang, {
     garantias: "אחריות", detalhesContaTitle: "פרטי החשבון",
     navProduto: "מוצר", navCores: "צבעים", navFiltros: "מסננים", navGarantias: "אחריות", navCep: "משלוח", navConta: "חשבון",
     nomeLabel: "שם מלא", emailLabel: "כתובת אימייל", email2Label: "אשר כתובת אימייל", telLabel: "מספר טלפון",
-    cepTitle: "הוסף את המיקוד שלך", calcular: "חשב",
+    cepTitle: "הזינו מיקוד למשלוח", calcular: "חשב",
     consentText: "בהמשך, אני מאשר לAcquafy ליצור איתי קשר בנוגע לבקשה זו ולשלוח לי מידע על מוצרים ושירותים. אני יכול לבטל בכל עת.",
     liAceito: "קראתי ומסכים ל", termosDeUso: "תנאי שימוש",
     payCash: "תשלום מלא", payLease: "ליסינג", payFinance: "מימון",
@@ -1286,51 +1288,8 @@ export default function CheckinProduct({ slug }: { slug: string }) {
   const filterScene = displaySection === "filtros" || displaySection === "garantias";
 
 
-  // Form state
-  const [fv, setFv] = useState<Record<string, string>>({ cep: "", nome: "", email: "", email2: "", tel: "", zipDelivery: "", zipBilling: "" });
-  const [ft, setFt] = useState<Record<string, boolean>>({});
-  const [freteResult, setFreteResult] = useState<
-    null | { state: "loading" } | { state: "ok"; city: string; uf: string } | { state: "err"; message: string }
-  >(null);
-
-  const setField = (key: string, value: string) => setFv(v => ({ ...v, [key]: value }));
-  const touchField = (key: string) => setFt(t => ({ ...t, [key]: true }));
-
-  const fieldError = (key: string): string => {
-    if (!ft[key]) return "";
-    const val = fv[key] ?? "";
-    switch (key) {
-      case "cep":    return /^\d{5}-\d{3}$/.test(val) ? "" : "CEP inválido — formato esperado: 00000-000";
-      case "nome":   return val.trim().split(/\s+/).length >= 2 ? "" : lb.errNome;
-      case "email":  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) ? "" : lb.errEmail;
-      case "email2": return val === fv.email ? "" : lb.errEmail2;
-      case "tel":    return val.replace(/\D/g, "").length >= 8 ? "" : lb.errTel;
-      default: return "";
-    }
-  };
-
-  const handleCEPChange = (raw: string) => {
-    const d = raw.replace(/\D/g, "").slice(0, 8);
-    setField("cep", d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d);
-    setFreteResult(null);
-  };
-
-  const handleCalcularFrete = async () => {
-    const digits = fv.cep.replace(/\D/g, "");
-    if (digits.length !== 8) { touchField("cep"); return; }
-    setFreteResult({ state: "loading" });
-    try {
-      const res = await fetch(`https://viacep.com.br/ws/${digits}/json/`);
-      const data = await res.json();
-      if (data.erro) {
-        setFreteResult({ state: "err", message: lb.cepNaoEncontrado });
-      } else {
-        setFreteResult({ state: "ok", city: data.localidade ?? "", uf: data.uf ?? "" });
-      }
-    } catch {
-      setFreteResult({ state: "err", message: lb.erroCep });
-    }
-  };
+  // Delivery postal code, typed above the prices; the order form starts with the address it finds.
+  const [address, setAddress] = useState<ZipAddress | null>(null);
 
   const lang = useLang() as Lang;
   const lb = LABELS[lang];
@@ -1355,6 +1314,7 @@ export default function CheckinProduct({ slug }: { slug: string }) {
   const orderLb = ORDER_LABELS[lang];
   const orderColor = family.colors || !family.isPremium ? colorOptions[activeColorIdx] : undefined;
   const orderSearch = new URLSearchParams({
+    lang,
     product: activeVariant.id,
     mode: payTab === "financiar" ? "lease" : "purchase",
     currency: lang === "pt" || lang === "pt-pt" ? "brl" : "usd",
@@ -1368,22 +1328,20 @@ export default function CheckinProduct({ slug }: { slug: string }) {
   // Step 2 is on this page, below the configuration: it opens under the payment buttons when one of them is pressed
   // (normal links, so they still work in a new tab or without script). While it is on screen the header marks step 2.
   // The bottom bar shows the price of the chosen plan (Tesla) and changes to what is paid today once that line is on
-  // screen; it leaves whenever the payment or "place order" buttons are in view.
+  // screen; from the payment buttons down it leaves and does not come back.
   const [orderOpen, setOrderOpen] = useState(false);
   const [payVisible, setPayVisible] = useState(false);
   const [dueSeen, setDueSeen] = useState(false);
   const dueRef = useRef<HTMLDivElement>(null);
   const orderRef = useRef<HTMLDivElement>(null);
-  const payTop = useRef(Infinity);
   const goingToOrder = useRef(false);
-  const toOrder = (offset = 0) => {
+  const toOrder = () => {
     const box = scrollRef.current, el = orderRef.current;
     if (!box || !el) return;
-    const top = box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - 60 + offset;
+    const top = box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - 60;
     box.scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
-  const onOrderSize = (top: number) => {
-    payTop.current = top;
+  const onOrderSize = () => {
     if (goingToOrder.current) { goingToOrder.current = false; toOrder(); }
     handleScroll();
   };
@@ -1407,13 +1365,12 @@ export default function CheckinProduct({ slug }: { slug: string }) {
     const t = setTimeout(() => openForm.current(), 600);
     return () => clearTimeout(t);
   }, []);
-  // bottom bar: to the payment buttons first; with the form open, to its "place order"
+  // bottom bar: to the payment buttons
   const closeRef = useRef<HTMLDivElement>(null);
   const barOrder = (e: React.MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault();
-    if (orderOpen && Number.isFinite(payTop.current)) toOrder(payTop.current);
-    else closeRef.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "end" });
+    closeRef.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "end" });
   };
 
   // Stock available now (Tesla's inventory), from the portal on the same origin. Without an answer the page simply
@@ -1471,9 +1428,8 @@ export default function CheckinProduct({ slug }: { slug: string }) {
     // The filter scene comes in as soon as the filters block reaches the upper half of the panel and stays until the
     // prices (end of the page), when the product comes back.
     const at = (key: string) => (sectionRefs.current[key]?.getBoundingClientRect().top ?? Infinity) - containerTop;
-    const form = orderRef.current?.getBoundingClientRect().top ?? Infinity;
     const close = closeRef.current?.getBoundingClientRect();
-    setPayVisible(form + payTop.current < containerTop + clientHeight - 120 || (!!close && close.bottom > containerTop + 60 && close.bottom - 60 < containerTop + clientHeight));
+    setPayVisible(!!close && close.bottom - 60 < containerTop + clientHeight); // gone from the payment buttons down
     setDueSeen((dueRef.current?.getBoundingClientRect().bottom ?? Infinity) < containerTop + clientHeight);
     const atEnd = scrollTop + clientHeight >= container.scrollHeight - 4;
     setActiveSection(!atEnd && at("filtros") < clientHeight * 0.5 && at("valores") > clientHeight * 0.5 ? "filtros" : "produto");
@@ -1790,62 +1746,6 @@ export default function CheckinProduct({ slug }: { slug: string }) {
               </div>
             </div>
 
-            <div className="hidden"
-              ref={(el) => { sectionRefs.current["cep"] = el; }}
-              onMouseEnter={() => setHoverSection("cep")}
-              onMouseLeave={() => setHoverSection(null)}>
-              <SectionTitle>{lb.cepTitle}</SectionTitle>
-              <div className="flex flex-col gap-[6px]">
-                <div className="flex gap-[8px]">
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="postal-code"
-                    placeholder="00000-000"
-                    maxLength={9}
-                    value={fv.cep}
-                    onChange={(e) => handleCEPChange(e.target.value)}
-                    onBlur={() => touchField("cep")}
-                    className={`flex-1 h-[44px] px-[14px] rounded-[10px] bg-[#f6f9fe] font-sans text-[14px] text-[#0b1d4a] placeholder:text-[#6b7591] outline-none border transition-colors ${fieldError("cep") ? "border-[#ef4444]" : "border-[#dfe7f3] focus:border-[#0233c3]"}`}
-                  />
-                  <button
-                    onClick={handleCalcularFrete}
-                    disabled={freteResult?.state === "loading"}
-                    className="h-[44px] px-[20px] rounded-[10px] font-heavy text-[14px] text-white shrink-0 transition-opacity hover:opacity-90 disabled:opacity-60 flex items-center gap-[6px]"
-                    style={{ background: "#0233c3" }}>
-                    {freteResult?.state === "loading" && (
-                      <span className="size-[13px] border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    )}
-                    {lb.calcular}
-                  </button>
-                </div>
-                {fieldError("cep") && (
-                  <p className="font-sans text-[14px] text-[#ef4444] flex items-center gap-[4px]">
-                    <span>⚠</span> {fieldError("cep")}
-                  </p>
-                )}
-                {freteResult?.state === "ok" && (
-                  <div className="flex flex-col gap-[4px] pt-[2px]">
-                    <p className="font-sans text-[14px] text-[#6b7591]">
-                      {freteResult.city}, {freteResult.uf}
-                    </p>
-                    <p className="font-heavy text-[14px] flex items-center gap-[5px]" style={{ color: "#16a34a" }}>
-                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                        <circle cx="7" cy="7" r="6.5" stroke="#16a34a" strokeWidth="1"/>
-                        <path d="M4 7l2.5 2.5L10 4.5" stroke="#16a34a" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                      {lb.freteGratis}
-                    </p>
-                  </div>
-                )}
-                {freteResult?.state === "err" && (
-                  <p className="font-sans text-[14px] text-[#ef4444] flex items-center gap-[4px]">
-                    <span>⚠</span> {freteResult.message}
-                  </p>
-                )}
-              </div>
-            </div>
-
             <Sep />
 
             {/* ── Availability, prices, what is due today, terms and payment buttons (Tesla) ── */}
@@ -1853,6 +1753,7 @@ export default function CheckinProduct({ slug }: { slug: string }) {
               ref={(el) => { sectionRefs.current["valores"] = el; }}
               onMouseEnter={() => setHoverSection("produto")}
               onMouseLeave={() => setHoverSection(null)}>
+              <DeliveryZip lang={lang} lb={lb} onAddress={setAddress} />
               <p className="font-heavy text-[20px] leading-snug text-[#0b1d4a]">
                 {availabilityText ?? lb.disponivelEm}
               </p>
@@ -1896,7 +1797,7 @@ export default function CheckinProduct({ slug }: { slug: string }) {
             <div ref={orderRef}
               onMouseEnter={() => setHoverSection("produto")}
               onMouseLeave={() => setHoverSection(null)}>
-              {orderOpen && <OrderStep search={orderSearch} title={orderLb.title} failed={orderLb.failed} open={orderLb.open} onSize={onOrderSize} />}
+              {orderOpen && <OrderStep search={orderSearch} address={address} title={orderLb.title} failed={orderLb.failed} open={orderLb.open} onSize={onOrderSize} />}
             </div>
 
             <div className="h-[12px]" />

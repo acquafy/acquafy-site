@@ -70,3 +70,38 @@ export function deliveryFromForm(f: FormData): { delivery: Delivery } | { error:
         [parts.street, parts.complement, parts.city, `${parts.state} ${parts.postal_code}`.trim(), parts.country];
   return { delivery: { ...parts, address: [company, ...address].filter((part) => part.replace(/[\s,-]/g, "")).join(", ") } };
 }
+
+export type ZipDelivery = { name: string; phone: string; iso: string; postal_code: string; street?: string; district?: string; city?: string; state?: string };
+
+/**
+ * Delivery of the order form, which asks only for the postal code (Tesla): street, district, city and state come from it
+ * when the lookup knows them. The customer completes the rest on the order page, before Acquafy confirms (addressMissing).
+ */
+export function deliveryFromZip(d: ZipDelivery): { delivery: Delivery } | { error: "postal" | "name" } {
+  const clean = (v: unknown, max = 160) => String(v ?? "").trim().slice(0, max);
+  const country_code: CountryCode = d.iso === "BR" || d.iso === "US" ? d.iso : "OTHER";
+  const postal = normalizePostal(country_code, clean(d.postal_code, 20));
+  if (!postal) return { error: "postal" };
+  const name = clean(d.name);
+  if (name.length < 3) return { error: "name" };
+  const state = country_code === "OTHER" ? clean(d.state, 40) : clean(d.state, 40).toUpperCase();
+  const parts = {
+    name,
+    phone: d.phone,
+    country_code,
+    postal_code: postal,
+    street: clean(d.street),
+    number: "",
+    complement: "",
+    district: country_code === "BR" ? clean(d.district, 80) : "",
+    city: clean(d.city, 80),
+    state: validState(country_code, state) ? state : "",
+    country: country_code === "OTHER" ? (/^[A-Z]{2}$/.test(d.iso) ? (new Intl.DisplayNames(["pt"], { type: "region" }).of(d.iso) ?? d.iso) : "") : COUNTRY_NAME[country_code],
+  };
+  const address = [parts.street, parts.district, [parts.city, parts.state].filter(Boolean).join(" - "), postal, parts.country].filter(Boolean).join(", ");
+  return { delivery: { ...parts, address } };
+}
+
+/** Whether the order still has only what the postal code gave: no street, or no number in Brazil. */
+export const addressMissing = (d: Record<string, unknown> | null | undefined) =>
+  !!d && "postal_code" in d && (!d.street || ((d.country_code ?? "BR") === "BR" && !d.number));

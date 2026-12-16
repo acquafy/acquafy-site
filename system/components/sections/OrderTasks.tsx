@@ -5,6 +5,7 @@ import { Field } from "@/components/live/Fields";
 import { OrderAddress, OrderPhone } from "@/components/sections/OrderAddress";
 import { OrderPaymentMethod } from "@/components/sections/OrderPaymentMethod";
 import { parceladoAvailable } from "@/lib/orders/checkout";
+import { addressMissing } from "@/lib/orders/delivery";
 import { storedCountry } from "@/lib/orders/address-formats";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -59,7 +60,7 @@ export function OrderTasks({
         ) : null;
       case "address":
         return task.state === "todo" ? (
-          <ActionDialog action={updateDelivery} title="Endereço e contato" trigger="Corrigir endereço" submit="Salvar" triggerVariant="outline" triggerSize="sm" size="lg">
+          <ActionDialog action={updateDelivery} title="Endereço e contato" trigger={addressMissing(delivery) ? "Completar endereço" : "Corrigir endereço"} submit="Salvar" triggerVariant="outline" triggerSize="sm" size="lg">
             <input type="hidden" name="order_id" value={orderId} />
             <Field name="name" label="Nome completo" autoComplete="name" defaultValue={delivery.name} />
             <Field name="company" label="Empresa (opcional)" required={false} maxLength={120} autoComplete="organization" defaultValue={delivery.company} />

@@ -1,12 +1,13 @@
 "use client";
 
+import type { ZipAddress } from "./zip";
 import { useEffect, useRef, useState } from "react";
 
 // Etapa 2 (Pedido) dentro do check-in, logo abaixo da configuração, como na Tesla. O formulário é o da Acquafy Account
-// (/app/pedido, mesma origem), sem cabeçalho nem foto (embed=1): conta por código, endereço e taxa continuam lá.
+// (/app/pedido, mesma origem), sem cabeçalho nem foto (embed=1): dados da conta, cartão e CEP de entrega estão lá.
 // A página avisa a altura dela; trocar modelo, cor ou tipo de compra atualiza o pedido sem apagar o que foi digitado.
-// `onSize`: distância do fechamento (Devido hoje e botões) até o topo do formulário, para a barra de baixo sair quando ele aparece.
-export default function OrderStep({ search, title, failed, open, onSize }: { search: string; title: string; failed: string; open: string; onSize: (payTop: number) => void }) {
+// `onSize`: o formulário abriu ou mudou de altura.
+export default function OrderStep({ search, address, title, failed, open, onSize }: { search: string; address: ZipAddress | null; title: string; failed: string; open: string; onSize: () => void }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [src] = useState(() => `/app/pedido?${search}&embed=1`);
   const sent = useRef(search);
@@ -14,12 +15,19 @@ export default function OrderStep({ search, title, failed, open, onSize }: { sea
   const [error, setError] = useState(false);
   const size = useRef(onSize);
   useEffect(() => { size.current = onSize; });
-  const pay = useRef(0);
+
+  // address found by the postal code above the prices: sent when it changes and whenever the form (re)opens and asks for it
+  const sendAddress = useRef(() => {});
+  useEffect(() => {
+    sendAddress.current = () => { if (address) frame.current?.contentWindow?.postMessage({ type: "acquafy-order-address", address }, location.origin); };
+    sendAddress.current();
+  }, [address]);
 
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
-      if (e.origin !== location.origin || e.source !== frame.current?.contentWindow || e.data?.type !== "acquafy-order-height") return;
-      pay.current = Number(e.data.pay) || 0;
+      if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return;
+      if (e.data?.type === "acquafy-order-address-request") return sendAddress.current();
+      if (e.data?.type !== "acquafy-order-height") return;
       setHeight(Math.ceil(Number(e.data.height) || 0));
     };
     window.addEventListener("message", onMessage);
@@ -32,7 +40,7 @@ export default function OrderStep({ search, title, failed, open, onSize }: { sea
     frame.current?.contentWindow?.postMessage({ type: "acquafy-order-config", search }, location.origin);
   }, [search, height]);
 
-  useEffect(() => { if (height) size.current(pay.current); }, [height]);
+  useEffect(() => { if (height) size.current(); }, [height]);
 
   // página do pedido fora do ar (ou desligada): mostra o link em vez de um quadro vazio
   const onLoad = () => {

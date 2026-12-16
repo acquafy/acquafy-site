@@ -1,6 +1,8 @@
 // The customer's task list for a fixed-price order (Tesla-style "next steps"), derived from what is already stored:
 // order status, payments, the installation booking. No task state of its own.
 
+import { addressMissing } from "./delivery";
+
 export type TaskState = "done" | "todo" | "waiting" | "later";
 export type TaskKey = "fee" | "address" | "confirmation" | "balance" | "lease" | "trade_in" | "installation" | "installed" | "app";
 export type OrderTask = { key: TaskKey; title: string; state: TaskState; detail?: string };
@@ -12,6 +14,7 @@ export type TaskOrder = {
   placed_at: string | null;
   /** declared → received | missing (the technician's check at installation); null when there is no trade-in. */
   trade_in_status?: string | null;
+  delivery?: Record<string, unknown> | null;
 };
 export type TaskPayment = { kind: "fee" | "balance"; status: string };
 export type TaskBooking = { starts_at: string; ends_at: string } | null;
@@ -36,14 +39,15 @@ export function orderTasks(order: TaskOrder, payments: TaskPayment[], booking: T
   const installed = ["installed", "completed"].includes(order.status);
   const confirmed = r >= rank("confirmed");
   const lease = order.kind === "lease";
+  const missing = !confirmed && addressMissing(order.delivery);
 
   const tasks: OrderTask[] = [
     { key: "fee", title: "Pagar o depósito do pedido", state: settled("fee") ? "done" : "todo" },
     {
       key: "address",
-      title: "Confirmar endereço e contato",
+      title: missing ? "Completar o endereço de entrega" : "Confirmar endereço e contato",
       state: confirmed ? "done" : settled("fee") ? "todo" : "later",
-      detail: confirmed ? undefined : "Você pode corrigir até a Acquafy confirmar o pedido.",
+      detail: confirmed ? undefined : missing ? "Falta o endereço completo: rua, número e complemento. Sem ele, a entrega não pode ser confirmada." : "Você pode corrigir até a Acquafy confirmar o pedido.",
     },
     {
       key: "confirmation",

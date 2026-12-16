@@ -14,11 +14,7 @@ export function OrderEmbed({ quantity, children }: { quantity: number; children:
   useEffect(() => {
     const el = root.current;
     if (!el || window.parent === window) return;
-    const payTop = () => {
-      const pay = document.getElementById("pagar");
-      return pay ? pay.getBoundingClientRect().top - el.getBoundingClientRect().top : el.offsetHeight;
-    };
-    const tell = () => window.parent.postMessage({ type: "acquafy-order-height", height: el.offsetHeight, pay: payTop() }, window.location.origin);
+    const tell = () => window.parent.postMessage({ type: "acquafy-order-height", height: el.offsetHeight }, window.location.origin);
     const observer = new ResizeObserver(tell);
     observer.observe(el);
     return () => observer.disconnect();

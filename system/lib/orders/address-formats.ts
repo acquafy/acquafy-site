@@ -101,3 +101,14 @@ export function storedCountry(delivery: { country_code?: string; country?: strin
   if (/^(us|usa|u\.s\.a?\.?|united states( of america)?|estados unidos( da américa)?|eua)$/.test(name)) return "US";
   return "OTHER";
 }
+
+/** Calling codes offered by the order form: Brazil, the US and the countries of the website's languages. */
+export const DIAL: Record<string, string> = { BR: "55", US: "1", PT: "351", GB: "44", ES: "34", FR: "33", DE: "49", IT: "39", SE: "46", FI: "358", RO: "40", RU: "7", JP: "81", KR: "82", CN: "86", IL: "972" };
+
+/** Number typed next to its country, in international format, or null. Italy keeps the leading zero; elsewhere it is only for calls inside the country. */
+export function phoneOf(iso: string, raw: string): string | null {
+  if (raw.trim().startsWith("+")) return normalizePhone("OTHER", raw);
+  if (iso === "BR" || iso === "US") return normalizePhone(iso, raw);
+  const digits = raw.replace(/\D/g, "");
+  return DIAL[iso] ? normalizePhone("OTHER", `+${DIAL[iso]}${iso === "IT" ? digits : digits.replace(/^0+/, "")}`) : null;
+}

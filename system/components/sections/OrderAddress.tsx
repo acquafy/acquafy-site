@@ -1,14 +1,14 @@
 "use client";
 import { useState, useTransition } from "react";
 import { Select, TextField } from "@/components/ui/Field";
-import { lookupCep } from "@/lib/orders/account";
+import { lookupPostal } from "@/lib/orders/account";
 import { ADDRESS_COUNTRIES, BR_STATES, PHONE_COUNTRIES, US_STATES, asCountry, storedCountry, type CountryCode, type PhoneCountry } from "@/lib/orders/address-formats";
 
 type Initial = Partial<Record<"country_code" | "postal_code" | "street" | "number" | "complement" | "district" | "city" | "state" | "country" | "phone", string>>;
 
 /**
- * Delivery address of the order form, in the format of the customer's country: Brazil (CEP that fills street,
- * district, city and UF through ViaCEP), the United States (address lines, city, state, ZIP code) or any other
+ * Full delivery address, completed on the order page, in the format of the customer's country: Brazil (CEP that fills street,
+ * district, city and UF through ViaCEP), the United States (ZIP code that fills city and state) or any other
  * country. The server checks the same rules (lib/orders/delivery.ts).
  */
 export function OrderAddress({ defaultCountry, initial }: { defaultCountry: CountryCode; initial?: Initial }) {
@@ -18,6 +18,8 @@ export function OrderAddress({ defaultCountry, initial }: { defaultCountry: Coun
   // Older addresses kept the street number apart; outside Brazil it belongs in line 1 ("123 Main St").
   const legacyStreet = !initial?.country_code && start !== "BR" && initial?.number ? `${initial.number} ${initial.street ?? ""}`.trim() : initial?.street;
   const [address, setAddress] = useState({ street: legacyStreet ?? "", district: initial?.district ?? "", city: initial?.city ?? "", state: initial?.state ?? "" });
+  const [postal, setPostal] = useState(initial?.postal_code ?? "");
+  const [countryName, setCountryName] = useState(initial?.country ?? "");
   const [notice, setNotice] = useState<string | null>(null);
   const [looking, startLookup] = useTransition();
   const set = (key: keyof typeof address) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setAddress((a) => ({ ...a, [key]: e.target.value }));
@@ -25,15 +27,16 @@ export function OrderAddress({ defaultCountry, initial }: { defaultCountry: Coun
   function changeCountry(next: CountryCode) {
     setCountry(next);
     setNotice(null);
+    setPostal("");
     // A Brazilian UF is not a US state (PA, MA, SC… exist in both): pick the state again.
     setAddress((a) => ({ ...a, state: "", district: next === "BR" ? a.district : "" }));
   }
 
-  function fill(cep: string) {
-    if (country !== "BR" || cep.replace(/\D/g, "").length !== 8) return;
+  function fill(code: string) {
+    if (country === "OTHER" || code.replace(/\D/g, "").length < (country === "BR" ? 8 : 5)) return;
     startLookup(async () => {
-      const found = await lookupCep(cep);
-      if (!found) return setNotice("CEP não encontrado. Preencha o endereço abaixo.");
+      const found = await lookupPostal(country, code);
+      if (!found) return setNotice(`${country === "BR" ? "CEP" : "ZIP code"} não encontrado. Preencha o endereço abaixo.`);
       setNotice(null);
       setAddress((a) => ({
         street: found.street || a.street,
@@ -56,23 +59,22 @@ export function OrderAddress({ defaultCountry, initial }: { defaultCountry: Coun
         onChange={(e) => changeCountry(asCountry(e.target.value))}
         options={ADDRESS_COUNTRIES.map((c) => ({ value: c.code, label: c.label }))}
       />
-      {country === "OTHER" && <TextField name="country" label="Nome do país" required maxLength={80} autoComplete="country-name" defaultValue={initial?.country} />}
+      {country === "OTHER" && <TextField name="country" label="Nome do país" required maxLength={80} autoComplete="country-name" value={countryName} onChange={(e) => setCountryName(e.target.value)} />}
 
-      {brazil && (
-        <TextField
-          key="cep"
-          name="postal_code"
-          label="CEP"
-          required
-          maxLength={9}
-          autoComplete="postal-code"
-          inputMode="numeric"
-          placeholder="00000-000"
-          defaultValue={initial?.postal_code}
-          hint={looking ? "Buscando endereço…" : (notice ?? undefined)}
-          onBlur={(e) => fill(e.target.value)}
-        />
-      )}
+      {/* The postal code comes first: it fills most of the address. */}
+      <TextField
+        name="postal_code"
+        label={brazil ? "CEP" : us ? "ZIP code" : "Código postal (se houver)"}
+        required={brazil || us}
+        maxLength={brazil ? 9 : us ? 10 : 12}
+        autoComplete="postal-code"
+        inputMode={brazil || us ? "numeric" : undefined}
+        placeholder={brazil ? "00000-000" : us ? "78701" : undefined}
+        value={postal}
+        onChange={(e) => setPostal(e.target.value)}
+        hint={looking ? "Buscando endereço…" : (notice ?? undefined)}
+        onBlur={(e) => fill(e.target.value)}
+      />
 
       <TextField
         name="street"
@@ -120,19 +122,6 @@ export function OrderAddress({ defaultCountry, initial }: { defaultCountry: Coun
           <TextField name="state" label="Estado / província" maxLength={40} autoComplete="address-level1" value={address.state} onChange={set("state")} />
         )}
       </div>
-      {!brazil && (
-        <TextField
-          key={`postal-${country}`}
-          name="postal_code"
-          label={us ? "ZIP code" : "Código postal (se houver)"}
-          required={us}
-          maxLength={us ? 10 : 12}
-          autoComplete="postal-code"
-          inputMode={us ? "numeric" : undefined}
-          placeholder={us ? "78701" : undefined}
-          defaultValue={start === country ? initial?.postal_code : undefined}
-        />
-      )}
     </fieldset>
   );
 }

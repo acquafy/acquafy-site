@@ -8,7 +8,6 @@ import {
 import { usdToMinor } from "@/lib/enrollment/validation";
 import { customerDestination } from "./destination";
 import { expireCheckout, PARCELADO_OPEN, PAYMENT_IN_PROGRESS, parceladoCheckoutUrl, paymentCheckoutUrl, settleCancelledPayments } from "./checkout";
-import { deliveryFromForm } from "./delivery";
 import { sendPendingNotifications } from "./notifications";
 import { after } from "next/server";
 import { revalidatePath } from "next/cache";
@@ -71,47 +70,6 @@ export async function orderAction(
     ),
   ) as Record<string, unknown>;
   try {
-    if (action === "place") {
-      // A ticked trade-in must be valid before anything is placed (same rules as order_trade_in), so it never
-      // silently disappears from the order.
-      const tradeIn = f.get("trade_in") === "yes";
-      const tradeInBrand = String(f.get("trade_in_brand") ?? "").trim();
-      const tradeInYears = Number(f.get("trade_in_years") || 0);
-      if (tradeIn && (tradeInBrand.length < 2 || tradeInBrand.length > 80 || !Number.isInteger(tradeInYears) || tradeInYears < 0 || tradeInYears > 50))
-        return { error: "Para o desconto do purificador antigo, informe a marca e os anos de uso (0 a 50). Ou desmarque a opção." };
-      // Fixed price: the order is created at the catalog price and the customer goes straight to the order fee.
-      const items = JSON.parse(String(f.get("items") ?? "[]"));
-      if (!Array.isArray(items) || items.length < 1 || items.length > 30) throw Error();
-      const quantity = Number(f.get("quantity"));
-      // The page sends the quantity inside `items`; a separate field, when there is one, wins (a missing one is not zero).
-      if (items.length === 1 && f.get("quantity") && Number.isInteger(quantity)) items[0].quantity = quantity;
-      const parsed = deliveryFromForm(f);
-      if ("error" in parsed) return { error: parsed.error };
-      const delivery = parsed.delivery;
-      const placed = await ctx.db.rpc("order_command", {
-        action: "place",
-        payload: { kind: payload.kind, currency: payload.currency, terms: payload.terms, items, delivery },
-      });
-      if (placed.error || !placed.data) throw Error();
-      if (tradeIn) {
-        const declared = await ctx.db.rpc("order_trade_in", {
-          action: "declare",
-          payload: { order_id: placed.data, brand: tradeInBrand, model: String(f.get("trade_in_model") ?? "").trim(), years: tradeInYears },
-        });
-        // The order exists but the credit could not be added: stop before payment so the customer sees it.
-        if (declared.error)
-          return {
-            error: "Seu pedido foi criado, mas o desconto do purificador antigo não pôde ser adicionado. Abra o pedido em Meus pedidos para adicioná-lo e pagar o depósito.",
-          };
-      }
-      const fee = await ctx.db.from("order_payments").select("*").eq("order_id", placed.data).eq("kind", "fee").single();
-      if (fee.error || !fee.data) throw Error();
-      const url = await paymentCheckoutUrl(fee.data);
-      if (!url) throw Error();
-      // Inside the website's product page (embed) the payment page must take the whole window, not the frame.
-      if (f.get("embed") === "1") return { leave: url };
-      redirect(url);
-    }
     if (action === "pay") {
       // Order fee (retry) or balance of a fixed-price order, paid by its owner.
       const pay = await ctx.db.from("order_payments").select("*").eq("id", String(f.get("payment_id"))).single();

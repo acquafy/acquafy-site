@@ -14,6 +14,7 @@ export async function processOrderEvent(event: Stripe.Event) {
       "checkout.session.completed",
       "checkout.session.async_payment_succeeded",
       "checkout.session.async_payment_failed",
+      "payment_intent.succeeded",
       "charge.refunded",
       "charge.dispute.created",
     ].includes(event.type)
@@ -25,6 +26,15 @@ export async function processOrderEvent(event: Stripe.Event) {
   const check = (r: { error: unknown }) => {
     if (r.error) throw Error("Order payment update failed");
   };
+  if (event.type === "payment_intent.succeeded") {
+    const intent = event.data.object as Stripe.PaymentIntent;
+    if (intent.metadata?.integration !== "acquafy_order_payment") return;
+    // Checkout pages have an intent of their own, recorded by checkout.session.completed: only the ones the order form made count here.
+    const own = await db.from("order_payment_attempts").select("ref").eq("ref", intent.id).maybeSingle();
+    if (own.error) throw Error("Order payment mismatch");
+    if (own.data) await reconcilePaymentIntent(intent.id);
+    return;
+  }
   if (event.type.startsWith("checkout.session.")) {
     const input = event.data.object as Stripe.Checkout.Session;
     if (input.metadata?.integration === "acquafy_order_payment")
@@ -191,6 +201,38 @@ export async function reconcilePaymentSession(sessionId: string, type = "checkou
     },
   });
   if (result.error) throw Error("Order payment update failed");
+}
+
+/**
+ * The card charge of the order form (a PaymentIntent bound to the payment, lib/orders/checkout.ts depositIntent): records it
+ * once Stripe says it went through. Called after the customer pays, when the order opens, and by the webhook.
+ * Returns whether it is paid.
+ */
+export async function reconcilePaymentIntent(intentId: string): Promise<boolean> {
+  const intent = await stripeClient().paymentIntents.retrieve(intentId, { expand: ["latest_charge"] });
+  if (intent.livemode !== ((process.env.STRIPE_ENVIRONMENT ?? "test") === "live")) throw Error("Environment mismatch");
+  const paymentId = intent.metadata?.payment_id;
+  if (intent.metadata?.integration !== "acquafy_order_payment" || !paymentId) throw Error("Order payment mismatch");
+  if (intent.status !== "succeeded") return false;
+  const charge = typeof intent.latest_charge === "object" ? intent.latest_charge : null;
+  const state = charge?.disputed ? "disputed" : charge && charge.amount_refunded > 0 ? "refunded" : "paid";
+  if (state === "paid" && (await strayAttempt(paymentId, intent.id))) return true;
+  const result = await serviceClient().rpc("order_payment_event", {
+    payload: {
+      payment_id: paymentId,
+      state,
+      session_id: intent.id,
+      currency: intent.currency,
+      subtotal_minor: intent.amount,
+      paid_minor: intent.amount_received,
+      discount_minor: 0,
+      promotion: null,
+      payment_intent_id: intent.id,
+      full: charge?.refunded ? "yes" : "no",
+    },
+  });
+  if (result.error) throw Error("Order payment update failed");
+  return true;
 }
 
 /**

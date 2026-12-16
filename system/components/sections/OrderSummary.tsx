@@ -19,7 +19,6 @@ export function OrderSummary({
   balance,
   quantityHref,
   availability,
-  compact = false,
 }: {
   kind: OrderKind;
   currency: OrderCurrency;
@@ -30,8 +29,6 @@ export function OrderSummary({
   quantityHref?: (quantity: number) => string;
   /** "Disponível agora · entrega em até 3 dias" or the made-to-order estimate (purchases). */
   availability?: string;
-  /** Inside the product page, which already shows the price, the fee and its terms: only the product, quantity and total. */
-  compact?: boolean;
 }) {
   const money = (minor: number) => formatMinor(minor, currency);
   const lease = kind === "lease";
@@ -76,10 +73,10 @@ export function OrderSummary({
             {lease && <span className="text-[14px] font-semibold text-ink-soft">/mês</span>}
           </dd>
         </div>
-        {!compact && <div className="flex items-baseline justify-between gap-4 rounded-xl bg-brand-soft px-3 py-2.5">
+        <div className="flex items-baseline justify-between gap-4 rounded-xl bg-brand-soft px-3 py-2.5">
           <dt className="font-semibold text-ink">Depósito do pedido · pago agora</dt>
           <dd className="tabular font-extrabold whitespace-nowrap text-brand">{money(fee)}</dd>
-        </div>}
+        </div>
         {!lease && (
           <div className="flex items-baseline justify-between gap-4 px-3">
             <dt className="text-ink-soft">Saldo · pago antes da entrega</dt>
@@ -88,7 +85,7 @@ export function OrderSummary({
         )}
       </dl>
 
-      {!compact && <ul className="mt-4 grid gap-1.5 text-[13.5px] text-ink-soft">
+      <ul className="mt-4 grid gap-1.5 text-[13.5px] text-ink-soft">
         <li className="flex items-center gap-2">
           <Truck className="size-4 shrink-0 text-ok" aria-hidden="true" />
           {availability ? `${availability}. Frete grátis.` : "Frete grátis. A Acquafy confirma a data de entrega depois do pedido."}
@@ -98,7 +95,7 @@ export function OrderSummary({
             ? "O depósito reserva sua locação e não é reembolsável. A mensalidade começa com o acordo de locação, depois da confirmação."
             : "O depósito reserva seu produto, é abatido do total e não é reembolsável."}
         </li>
-      </ul>}
+      </ul>
     </Card>
   );
 }
