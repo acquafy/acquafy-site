@@ -699,7 +699,7 @@
  "Filtros com duração de 12 meses.": "Filters last 12 months.",
  "Resumo do pedido": "Order summary",
  "Taxa do pedido · paga hoje": "Order fee · paid today",
- "A taxa de reserva de {v} é cobrada agora para confirmar a sua encomenda e não é reembolsável.": "The reservation fee of {v} is charged now to confirm your order and is non-refundable.",
+ "O depósito do pedido de {v} é cobrado agora para reservar seu produto e não é reembolsável.": "The order deposit of {v} is charged now to reserve your product and is non-refundable.",
  "Compartilhar": "Share",
  "Link copiado": "Link copied",
  "Imagem anterior": "Previous image",
@@ -1619,9 +1619,9 @@
  "Mais possibilidades de lucro.": "More profit opportunities.",
  "Disponível em: ~{w} semanas": "Available in: ~{w} weeks",
  "Valor estimado de compra": "Estimated purchase value",
- "Incluso Valor do Produto e Taxa de Pedido": "Includes Product Value and Order Fee",
+ "Inclui o valor do produto e o depósito do pedido": "Includes the product price and the order deposit",
  "Parcela estimada": "Est. Lease Payment",
  "Devido hoje": "Due Today",
- "Taxa de Pedido": "Order Fee",
- "Taxa de pedido não reembolsável": "Non-refundable order fee"
+ "Depósito do pedido": "Order deposit",
+ "Depósito do pedido, não reembolsável": "Non-refundable order deposit"
 }

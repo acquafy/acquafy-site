@@ -27,7 +27,7 @@ export default async function Stock() {
     <>
       <PageHeader
         title="Estoque"
-        subtitle="Unidades disponíveis agora por modelo e cor. O site mostra “Disponível agora” enquanto houver unidade; quando a taxa do pedido é paga, a unidade fica reservada, e volta ao estoque se o pedido for cancelado."
+        subtitle="Unidades disponíveis agora por modelo e cor. O site mostra “Disponível agora” enquanto houver unidade; quando o depósito do pedido é pago, a unidade fica reservada, e volta ao estoque se o pedido for cancelado."
       />
       <ActionForm action={stockAction} title="Atualizar estoque" submit="Salvar">
         <input type="hidden" name="action" value="set" />

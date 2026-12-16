@@ -77,7 +77,7 @@ export function OrderSummary({
           </dd>
         </div>
         {!compact && <div className="flex items-baseline justify-between gap-4 rounded-xl bg-brand-soft px-3 py-2.5">
-          <dt className="font-semibold text-ink">Taxa de pedido · paga agora</dt>
+          <dt className="font-semibold text-ink">Depósito do pedido · pago agora</dt>
           <dd className="tabular font-extrabold whitespace-nowrap text-brand">{money(fee)}</dd>
         </div>}
         {!lease && (
@@ -95,8 +95,8 @@ export function OrderSummary({
         </li>
         <li>
           {lease
-            ? "A taxa reserva sua locação e não é reembolsável. A mensalidade começa com o acordo de locação, depois da confirmação."
-            : "A taxa é abatida do total e não é reembolsável."}
+            ? "O depósito reserva sua locação e não é reembolsável. A mensalidade começa com o acordo de locação, depois da confirmação."
+            : "O depósito reserva seu produto, é abatido do total e não é reembolsável."}
         </li>
       </ul>}
     </Card>

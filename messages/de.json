@@ -699,7 +699,7 @@
  "Filtros com duração de 12 meses.": "Filter mit einer Lebensdauer von 12 Monaten.",
  "Resumo do pedido": "Bestellübersicht",
  "Taxa do pedido · paga hoje": "Bestellgebühr · heute zu zahlen",
- "A taxa de reserva de {v} é cobrada agora para confirmar a sua encomenda e não é reembolsável.": "Die Reservierungsgebühr von {v} wird jetzt zur Bestätigung Ihrer Bestellung berechnet und ist nicht erstattungsfähig.",
+ "O depósito do pedido de {v} é cobrado agora para reservar seu produto e não é reembolsável.": "Die Bestellanzahlung von {v} wird jetzt berechnet, um Ihr Produkt zu reservieren, und ist nicht erstattungsfähig.",
  "Compartilhar": "Teilen",
  "Link copiado": "Link kopiert",
  "Imagem anterior": "Vorheriges Bild",
@@ -1617,9 +1617,9 @@
  "Mais possibilidades de lucro.": "Mehr Gewinnmöglichkeiten.",
  "Disponível em: ~{w} semanas": "Verfügbar in: ~{w} Wochen",
  "Valor estimado de compra": "Geschätzter Kaufpreis",
- "Incluso Valor do Produto e Taxa de Pedido": "Inkl. Produktwert und Bestellgebühr",
+ "Inclui o valor do produto e o depósito do pedido": "Inkl. Produktpreis und Bestellanzahlung",
  "Parcela estimada": "Gesch. Monatsrate",
  "Devido hoje": "Heute fällig",
- "Taxa de Pedido": "Bestellgebühr",
- "Taxa de pedido não reembolsável": "Nicht erstattungsfähige Bestellgebühr"
+ "Depósito do pedido": "Bestellanzahlung",
+ "Depósito do pedido, não reembolsável": "Nicht erstattungsfähige Bestellanzahlung"
 }

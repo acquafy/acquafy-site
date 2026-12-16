@@ -699,7 +699,7 @@
  "Filtros com duração de 12 meses.": "Срок службы фильтров — 12 месяцев.",
  "Resumo do pedido": "Сводка заказа",
  "Taxa do pedido · paga hoje": "Сбор за заказ · оплата сегодня",
- "A taxa de reserva de {v} é cobrada agora para confirmar a sua encomenda e não é reembolsável.": "Резервационный сбор в размере {v} взимается сейчас для подтверждения заказа и не возвращается.",
+ "O depósito do pedido de {v} é cobrado agora para reservar seu produto e não é reembolsável.": "Депозит за заказ в размере {v} взимается сейчас, чтобы зарезервировать продукт, и не возвращается.",
  "Compartilhar": "Поделиться",
  "Link copiado": "Ссылка скопирована",
  "Imagem anterior": "Предыдущее изображение",
@@ -1617,9 +1617,9 @@
  "Mais possibilidades de lucro.": "Больше возможностей для прибыли.",
  "Disponível em: ~{w} semanas": "Доступно через: ~{w} недель",
  "Valor estimado de compra": "Ориентировочная стоимость",
- "Incluso Valor do Produto e Taxa de Pedido": "Включает стоимость товара и сбор за заказ",
+ "Inclui o valor do produto e o depósito do pedido": "Включает стоимость товара и депозит за заказ",
  "Parcela estimada": "Ориентировочный платёж",
  "Devido hoje": "К оплате сегодня",
- "Taxa de Pedido": "Сбор за заказ",
- "Taxa de pedido não reembolsável": "Невозвратный сбор за заказ"
+ "Depósito do pedido": "Депозит за заказ",
+ "Depósito do pedido, não reembolsável": "Невозвратный депозит за заказ"
 }

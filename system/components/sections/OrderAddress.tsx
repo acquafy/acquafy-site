@@ -138,7 +138,7 @@ export function OrderAddress({ defaultCountry, initial }: { defaultCountry: Coun
 }
 
 /** Phone with its country: Brazil (DDD + number), US (10 digits) or another country (international format). */
-export function OrderPhone({ defaultCountry, initial }: { defaultCountry: CountryCode; initial?: string }) {
+export function OrderPhone({ defaultCountry, initial, label = "Telefone" }: { defaultCountry: CountryCode; initial?: string; label?: string }) {
   // Stored numbers are international (+55…, +1…); older orders may hold a national number ("(11) 99999-9999"),
   // which belongs to the address's country.
   const saved = initial?.trim() ?? "";
@@ -157,7 +157,7 @@ export function OrderPhone({ defaultCountry, initial }: { defaultCountry: Countr
       <TextField
         name="phone"
         type="tel"
-        label="Telefone"
+        label={label}
         required
         maxLength={24}
         autoComplete={country === "OTHER" ? "tel" : "tel-national"}

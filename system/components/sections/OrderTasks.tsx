@@ -52,7 +52,7 @@ export function OrderTasks({
     if (!owner) return null;
     switch (task.key) {
       case "fee":
-        return task.state === "todo" && fee ? <PayForm paymentId={fee.id} label={`Pagar taxa de ${formatMinor(fee.amount_minor, currency)}`} /> : null;
+        return task.state === "todo" && fee ? <PayForm paymentId={fee.id} label={`Pagar depósito de ${formatMinor(fee.amount_minor, currency)}`} /> : null;
       case "balance":
         return task.state === "todo" && balance && ["open", "failed"].includes(balance.status) ? (
           <PayForm paymentId={balance.id} label={`Pagar saldo de ${formatMinor(balance.amount_minor, currency)}`} installments={parceladoAvailable({ kind: "balance", currency })} />
@@ -61,7 +61,8 @@ export function OrderTasks({
         return task.state === "todo" ? (
           <ActionDialog action={updateDelivery} title="Endereço e contato" trigger="Corrigir endereço" submit="Salvar" triggerVariant="outline" triggerSize="sm" size="lg">
             <input type="hidden" name="order_id" value={orderId} />
-            <Field name="name" label="Nome completo / Razão social" autoComplete="name" defaultValue={delivery.name} />
+            <Field name="name" label="Nome completo" autoComplete="name" defaultValue={delivery.name} />
+            <Field name="company" label="Empresa (opcional)" required={false} maxLength={120} autoComplete="organization" defaultValue={delivery.company} />
             <OrderPhone defaultCountry={storedCountry(delivery) ?? (currency === "brl" ? "BR" : "US")} initial={delivery.phone} />
             <OrderAddress defaultCountry={currency === "brl" ? "BR" : "US"} initial={delivery} />
           </ActionDialog>

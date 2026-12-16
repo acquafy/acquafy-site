@@ -699,7 +699,7 @@
  "Filtros com duração de 12 meses.": "Filtres d’une durée de 12 mois.",
  "Resumo do pedido": "Récapitulatif de commande",
  "Taxa do pedido · paga hoje": "Frais de commande · payés aujourd'hui",
- "A taxa de reserva de {v} é cobrada agora para confirmar a sua encomenda e não é reembolsável.": "Les frais de réservation de {v} sont prélevés maintenant pour confirmer votre commande et ne sont pas remboursables.",
+ "O depósito do pedido de {v} é cobrado agora para reservar seu produto e não é reembolsável.": "L'acompte de commande de {v} est prélevé maintenant pour réserver votre produit et n'est pas remboursable.",
  "Compartilhar": "Partager",
  "Link copiado": "Lien copié",
  "Imagem anterior": "Image précédente",
@@ -1617,9 +1617,9 @@
  "Mais possibilidades de lucro.": "Plus d'opportunités de profit.",
  "Disponível em: ~{w} semanas": "Disponible en: ~{w} semaines",
  "Valor estimado de compra": "Valeur estimée d'achat",
- "Incluso Valor do Produto e Taxa de Pedido": "Inclut la valeur du produit et les frais de commande",
+ "Inclui o valor do produto e o depósito do pedido": "Inclut la valeur du produit et l'acompte de commande",
  "Parcela estimada": "Mensualité estimée",
  "Devido hoje": "À payer aujourd'hui",
- "Taxa de Pedido": "Frais de commande",
- "Taxa de pedido não reembolsável": "Frais de commande non remboursables"
+ "Depósito do pedido": "Acompte de commande",
+ "Depósito do pedido, não reembolsável": "Acompte de commande non remboursable"
 }

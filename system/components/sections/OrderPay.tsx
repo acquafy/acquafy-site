@@ -32,7 +32,7 @@ export function OrderPay({ fee, details, verified, gpay }: { fee: string; detail
           Devido hoje
           <span className="tabular whitespace-nowrap">{fee}</span>
         </p>
-        <p className="mt-1 text-[14px] leading-[20px] text-ink-soft">Taxa de pedido, não reembolsável</p>
+        <p className="mt-1 text-[14px] leading-[20px] text-ink-soft">Depósito do pedido, não reembolsável</p>
       </div>
       <div className="grid gap-3 text-[14px] leading-[1.55] text-ink-soft">
         {/* eslint-disable @next/next/no-html-link-for-pages -- website pages, outside the portal basePath */}
@@ -49,7 +49,7 @@ export function OrderPay({ fee, details, verified, gpay }: { fee: string; detail
           </ul>
         </details>
       </div>
-      {missing && !verified && <Notice tone="danger">Confirme seu e-mail em “Sua Acquafy Account” para fazer o pedido.</Notice>}
+      {missing && !verified && <Notice tone="danger">Preencha “Dados da conta” e confirme seu e-mail para fazer o pedido.</Notice>}
       <button type="submit" disabled={pending} aria-busy={pending || undefined} onClick={guard} aria-label={gpay ? "Fazer pedido com Google Pay" : undefined} className={button + (gpay ? " bg-black" : " bg-brand")}>
         {pending ? (
           <>

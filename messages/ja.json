@@ -699,7 +699,7 @@
  "Filtros com duração de 12 meses.": "フィルターの寿命は12か月。",
  "Resumo do pedido": "ご注文の概要",
  "Taxa do pedido · paga hoje": "注文手数料 · 本日お支払い",
- "A taxa de reserva de {v} é cobrada agora para confirmar a sua encomenda e não é reembolsável.": "予約手数料 {v} はご注文確認のために今すぐ請求され、返金不可です。",
+ "O depósito do pedido de {v} é cobrado agora para reservar seu produto e não é reembolsável.": "注文デポジット{v}は製品を確保するために今お支払いいただくもので、返金不可です。",
  "Compartilhar": "共有",
  "Link copiado": "リンクをコピーしました",
  "Imagem anterior": "前の画像",
@@ -1617,9 +1617,9 @@
  "Mais possibilidades de lucro.": "より多くの利益機会。",
  "Disponível em: ~{w} semanas": "お届けまで：約{w}週間",
  "Valor estimado de compra": "購入予定金額",
- "Incluso Valor do Produto e Taxa de Pedido": "商品代金と注文手数料を含む",
+ "Inclui o valor do produto e o depósito do pedido": "商品代金と注文デポジットを含む",
  "Parcela estimada": "月々の概算支払額",
  "Devido hoje": "本日のお支払い",
- "Taxa de Pedido": "注文手数料",
- "Taxa de pedido não reembolsável": "返金不可の注文手数料"
+ "Depósito do pedido": "注文デポジット",
+ "Depósito do pedido, não reembolsável": "注文デポジット（返金不可）"
 }

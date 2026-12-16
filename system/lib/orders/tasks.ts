@@ -38,7 +38,7 @@ export function orderTasks(order: TaskOrder, payments: TaskPayment[], booking: T
   const lease = order.kind === "lease";
 
   const tasks: OrderTask[] = [
-    { key: "fee", title: "Pagar a taxa de pedido", state: settled("fee") ? "done" : "todo" },
+    { key: "fee", title: "Pagar o depósito do pedido", state: settled("fee") ? "done" : "todo" },
     {
       key: "address",
       title: "Confirmar endereço e contato",
@@ -71,6 +71,14 @@ export function orderTasks(order: TaskOrder, payments: TaskPayment[], booking: T
   ];
   return tasks;
 }
+
+/** What the customer is told before cancelling: the order fee is a reservation and is not refunded; a paid balance is. */
+export const cancelNote = (status: string) =>
+  status === "awaiting_fee"
+    ? "O pedido será encerrado. Nenhuma cobrança foi feita."
+    : status === "paid"
+      ? "O pedido será encerrado. O saldo pago volta para o cartão usado. O depósito do pedido não é reembolsável."
+      : "O pedido será encerrado. O depósito do pedido já pago não é reembolsável.";
 
 /** Same rule as order_command 'cancel' for fixed-price orders: until preparation starts (a lease, until its first charge). */
 export function canCancel(

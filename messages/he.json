@@ -699,7 +699,7 @@
  "Filtros com duração de 12 meses.": "מסננים לשימוש של 12 חודשים.",
  "Resumo do pedido": "סיכום ההזמנה",
  "Taxa do pedido · paga hoje": "דמי הזמנה · משולמים היום",
- "A taxa de reserva de {v} é cobrada agora para confirmar a sua encomenda e não é reembolsável.": "דמי ההזמנה של {v} נגבים כעת לאישור הזמנתך ואינם ניתנים להחזר.",
+ "O depósito do pedido de {v} é cobrado agora para reservar seu produto e não é reembolsável.": "המקדמה להזמנה בסך {v} נגבית כעת כדי לשריין את המוצר ואינה ניתנת להחזר.",
  "Compartilhar": "שיתוף",
  "Link copiado": "הקישור הועתק",
  "Imagem anterior": "התמונה הקודמת",
@@ -1617,9 +1617,9 @@
  "Mais possibilidades de lucro.": "יותר הזדמנויות לרווח.",
  "Disponível em: ~{w} semanas": "זמין בעוד: ~{w} שבועות",
  "Valor estimado de compra": "ערך רכישה משוער",
- "Incluso Valor do Produto e Taxa de Pedido": "כולל ערך המוצר ודמי הזמנה",
+ "Inclui o valor do produto e o depósito do pedido": "כולל את מחיר המוצר והמקדמה להזמנה",
  "Parcela estimada": "תשלום חודשי משוער",
  "Devido hoje": "לתשלום היום",
- "Taxa de Pedido": "עמלת הזמנה",
- "Taxa de pedido não reembolsável": "עמלת הזמנה שאינה ניתנת להחזר"
+ "Depósito do pedido": "מקדמה להזמנה",
+ "Depósito do pedido, não reembolsável": "מקדמה להזמנה, לא ניתנת להחזר"
 }

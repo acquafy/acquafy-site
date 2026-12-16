@@ -699,7 +699,7 @@
  "Filtros com duração de 12 meses.": "필터 수명 12개월.",
  "Resumo do pedido": "주문 요약",
  "Taxa do pedido · paga hoje": "주문 수수료 · 오늘 결제",
- "A taxa de reserva de {v} é cobrada agora para confirmar a sua encomenda e não é reembolsável.": "예약 수수료 {v} 는 지금 주문 확인을 위해 청구되며 환불되지 않습니다.",
+ "O depósito do pedido de {v} é cobrado agora para reservar seu produto e não é reembolsável.": "주문 보증금 {v}은 제품 예약을 위해 지금 청구되며 환불되지 않습니다.",
  "Compartilhar": "공유",
  "Link copiado": "링크가 복사되었습니다",
  "Imagem anterior": "이전 이미지",
@@ -1617,9 +1617,9 @@
  "Mais possibilidades de lucro.": "더 많은 수익 기회.",
  "Disponível em: ~{w} semanas": "배송 예정: ~{w}주",
  "Valor estimado de compra": "예상 구매 금액",
- "Incluso Valor do Produto e Taxa de Pedido": "제품 금액 및 주문 수수료 포함",
+ "Inclui o valor do produto e o depósito do pedido": "제품 금액 및 주문 보증금 포함",
  "Parcela estimada": "예상 월 납부액",
  "Devido hoje": "오늘 결제 금액",
- "Taxa de Pedido": "주문 수수료",
- "Taxa de pedido não reembolsável": "환불 불가 주문 수수료"
+ "Depósito do pedido": "주문 보증금",
+ "Depósito do pedido, não reembolsável": "환불 불가 주문 보증금"
 }

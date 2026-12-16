@@ -27,7 +27,7 @@ function copy(kind: NotificationKind, o: EmailOrder, pt: boolean, booking?: { st
   if (pt)
     switch (kind) {
       case "placed":
-        return { subject: "Recebemos seu pedido", lead: `A taxa de ${money(o.fee_minor ?? 0)} foi paga e seu pedido está feito. Agora confirmamos a disponibilidade e a data de entrega.` };
+        return { subject: "Recebemos seu pedido", lead: `O depósito de ${money(o.fee_minor ?? 0)} foi pago e reserva seu pedido. Agora confirmamos a disponibilidade e a data de entrega.` };
       case "confirmed":
         return {
           subject: "Pedido confirmado",
@@ -44,13 +44,13 @@ function copy(kind: NotificationKind, o: EmailOrder, pt: boolean, booking?: { st
       case "installed":
         return { subject: "Purificador instalado", lead: "Seu purificador está instalado. Configure o app Acquafy para acompanhar filtros e consumo." };
       case "cancelled":
-        return { subject: "Pedido cancelado", lead: "Seu pedido foi cancelado. Se houve pagamento, o reembolso vai para o cartão usado." };
+        return { subject: "Pedido cancelado", lead: "Seu pedido foi cancelado. Se o saldo já foi pago, ele volta para o cartão usado. O depósito do pedido não é reembolsável." };
       case "refunded":
         return { subject: "Reembolso feito", lead: "O reembolso foi feito no cartão usado. Ele aparece na fatura em alguns dias, conforme o banco." };
     }
   switch (kind) {
     case "placed":
-      return { subject: "We received your order", lead: `The ${money(o.fee_minor ?? 0)} order fee is paid and your order is placed. We'll now confirm availability and the delivery date.` };
+      return { subject: "We received your order", lead: `The ${money(o.fee_minor ?? 0)} order deposit is paid and reserves your order. We'll now confirm availability and the delivery date.` };
     case "confirmed":
       return {
         subject: "Order confirmed",
@@ -67,7 +67,7 @@ function copy(kind: NotificationKind, o: EmailOrder, pt: boolean, booking?: { st
     case "installed":
       return { subject: "Purifier installed", lead: "Your purifier is installed. Set up the Acquafy app to follow filters and usage." };
     case "cancelled":
-      return { subject: "Order cancelled", lead: "Your order is cancelled. Anything you paid goes back to the card you used." };
+      return { subject: "Order cancelled", lead: "Your order is cancelled. If you already paid the balance, it goes back to the card you used. The order deposit is non-refundable." };
     case "refunded":
       return { subject: "Refund issued", lead: "The refund was issued to the card you used. Your bank shows it within a few days." };
   }

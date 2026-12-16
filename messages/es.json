@@ -699,7 +699,7 @@
  "Filtros com duração de 12 meses.": "Filtros con una duración de 12 meses.",
  "Resumo do pedido": "Resumen del pedido",
  "Taxa do pedido · paga hoje": "Cargo del pedido · se paga hoy",
- "A taxa de reserva de {v} é cobrada agora para confirmar a sua encomenda e não é reembolsável.": "La tarifa de reserva de {v} se cobra ahora para confirmar tu pedido y no es reembolsable.",
+ "O depósito do pedido de {v} é cobrado agora para reservar seu produto e não é reembolsável.": "El depósito del pedido de {v} se cobra ahora para reservar tu producto y no es reembolsable.",
  "Compartilhar": "Compartir",
  "Link copiado": "Enlace copiado",
  "Imagem anterior": "Imagen anterior",
@@ -1617,9 +1617,9 @@
  "Mais possibilidades de lucro.": "Más posibilidades de ganancia.",
  "Disponível em: ~{w} semanas": "Disponible en: ~{w} semanas",
  "Valor estimado de compra": "Valor estimado de compra",
- "Incluso Valor do Produto e Taxa de Pedido": "Incluye Valor del Producto y Tarifa de Pedido",
+ "Inclui o valor do produto e o depósito do pedido": "Incluye el valor del producto y el depósito del pedido",
  "Parcela estimada": "Cuota estimada",
  "Devido hoje": "A pagar hoy",
- "Taxa de Pedido": "Tarifa de Pedido",
- "Taxa de pedido não reembolsável": "Tarifa de pedido no reembolsable"
+ "Depósito do pedido": "Depósito del pedido",
+ "Depósito do pedido, não reembolsável": "Depósito del pedido, no reembolsable"
 }

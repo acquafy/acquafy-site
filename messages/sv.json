@@ -699,7 +699,7 @@
  "Filtros com duração de 12 meses.": "Filter med en livslängd på 12 månader.",
  "Resumo do pedido": "Beställningssammanfattning",
  "Taxa do pedido · paga hoje": "Beställningsavgift · betalas i dag",
- "A taxa de reserva de {v} é cobrada agora para confirmar a sua encomenda e não é reembolsável.": "Reservationsavgiften på {v} debiteras nu för att bekräfta din beställning och är inte återbetalningsbar.",
+ "O depósito do pedido de {v} é cobrado agora para reservar seu produto e não é reembolsável.": "Orderdepositionen på {v} debiteras nu för att reservera din produkt och återbetalas inte.",
  "Compartilhar": "Dela",
  "Link copiado": "Länken har kopierats",
  "Imagem anterior": "Föregående bild",
@@ -1617,9 +1617,9 @@
  "Mais possibilidades de lucro.": "Fler vinstmöjligheter.",
  "Disponível em: ~{w} semanas": "Tillgänglig om: ~{w} veckor",
  "Valor estimado de compra": "Uppskattat inköpsvärde",
- "Incluso Valor do Produto e Taxa de Pedido": "Inkluderar produktvärde och orderavgift",
+ "Inclui o valor do produto e o depósito do pedido": "Inkluderar produktpris och orderdeposition",
  "Parcela estimada": "Beräknad månadsbetalning",
  "Devido hoje": "Att betala idag",
- "Taxa de Pedido": "Orderavgift",
- "Taxa de pedido não reembolsável": "Icke-återbetalningsbar orderavgift"
+ "Depósito do pedido": "Orderdeposition",
+ "Depósito do pedido, não reembolsável": "Orderdeposition, återbetalas inte"
 }

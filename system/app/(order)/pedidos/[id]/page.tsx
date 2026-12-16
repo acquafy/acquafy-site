@@ -16,7 +16,7 @@ import { tradeInAction } from "@/lib/orders/followup";
 import { Select } from "@/components/live/Fields";
 import { formatMinor, type OrderCurrency } from "@/lib/orders/pricing";
 import { formatPhone } from "@/lib/orders/address-formats";
-import { canCancel, orderTasks, type TaskPayment } from "@/lib/orders/tasks";
+import { cancelNote, canCancel, orderTasks, type TaskPayment } from "@/lib/orders/tasks";
 
 export const metadata = { title: "Pedido" };
 
@@ -132,7 +132,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
               .sort((a, b) => (a.kind === "fee" ? -1 : b.kind === "fee" ? 1 : 0))
               .map((p) => (
                 <div key={p.id} className="flex flex-wrap justify-between gap-x-4">
-                  <dt className="text-ink-soft">{p.kind === "fee" ? "Taxa de pedido" : "Saldo"}</dt>
+                  <dt className="text-ink-soft">{p.kind === "fee" ? "Depósito do pedido" : "Saldo"}</dt>
                   <dd className="tabular font-semibold text-ink">
                     {formatMinor(p.amount_minor, currency)} · {PAYMENT_STATUS[p.status] ?? p.status}
                     {p.discount_minor > 0 && p.paid_minor !== null ? ` (pago ${formatMinor(p.paid_minor, currency)} com cupom)` : ""}
@@ -201,13 +201,13 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
         <ActionDialog
           action={orderAction}
           title="Cancelar este pedido?"
-          trigger={o.status === "awaiting_fee" ? "Cancelar pedido" : "Cancelar e receber reembolso"}
+          trigger="Cancelar pedido"
           submit="Cancelar pedido"
           danger
           triggerVariant="ghost"
           triggerSize="sm"
           size="sm"
-          description={o.status === "awaiting_fee" ? "O pedido será encerrado. Nenhuma cobrança foi feita." : "O pedido será encerrado e tudo o que foi pago volta para o cartão usado."}
+          description={cancelNote(o.status)}
         >
           <input type="hidden" name="action" value="cancel" />
           <input type="hidden" name="order_id" value={o.id} />

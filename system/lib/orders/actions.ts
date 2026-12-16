@@ -7,7 +7,7 @@ import {
 } from "@/lib/enrollment/server";
 import { usdToMinor } from "@/lib/enrollment/validation";
 import { customerDestination } from "./destination";
-import { expireCheckout, PARCELADO_OPEN, PAYMENT_IN_PROGRESS, parceladoCheckoutUrl, paymentCheckoutUrl, refundPayment } from "./checkout";
+import { expireCheckout, PARCELADO_OPEN, PAYMENT_IN_PROGRESS, parceladoCheckoutUrl, paymentCheckoutUrl, settleCancelledPayments } from "./checkout";
 import { deliveryFromForm } from "./delivery";
 import { sendPendingNotifications } from "./notifications";
 import { after } from "next/server";
@@ -101,7 +101,7 @@ export async function orderAction(
         // The order exists but the credit could not be added: stop before payment so the customer sees it.
         if (declared.error)
           return {
-            error: "Seu pedido foi criado, mas o desconto do purificador antigo não pôde ser adicionado. Abra o pedido em Meus pedidos para adicioná-lo e pagar a taxa.",
+            error: "Seu pedido foi criado, mas o desconto do purificador antigo não pôde ser adicionado. Abra o pedido em Meus pedidos para adicioná-lo e pagar o depósito.",
           };
       }
       const fee = await ctx.db.from("order_payments").select("*").eq("order_id", placed.data).eq("kind", "fee").single();
@@ -155,12 +155,9 @@ export async function orderAction(
         if (cancelled.error) throw Error();
         after(() => sendPendingNotifications().catch(() => undefined));
         revalidatePath("/pedidos");
-        const refunds = await serviceClient().from("order_payments").select("id,payment_intent_id").eq("order_id", o.id).eq("status", "refunding");
-        // Every refund is attempted; ParceladoUSA payments (and any that fail) are refunded by staff.
-        let manual = false;
-        for (const p of refunds.data ?? []) await refundPayment(p).catch(() => (manual = true));
-        if (manual) return { success: "Pedido cancelado. O reembolso será concluído pela nossa equipe." };
-        return { success: refunds.data?.length ? "Pedido cancelado. O reembolso foi solicitado ao cartão usado." : "Pedido cancelado." };
+        const { refunded, manual } = await settleCancelledPayments(o.id);
+        if (manual) return { success: "Pedido cancelado. O reembolso do saldo será concluído pela nossa equipe." };
+        return { success: refunded ? "Pedido cancelado. O reembolso do saldo foi solicitado ao cartão usado." : "Pedido cancelado." };
       }
     }
     if (action === "request") {

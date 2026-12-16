@@ -699,7 +699,7 @@
  "Filtros com duração de 12 meses.": "Suodattimien käyttöikä on 12 kuukautta.",
  "Resumo do pedido": "Tilauksen yhteenveto",
  "Taxa do pedido · paga hoje": "Tilausmaksu · maksetaan tänään",
- "A taxa de reserva de {v} é cobrada agora para confirmar a sua encomenda e não é reembolsável.": "Varausmaksu {v} peritään nyt tilauksen vahvistamiseksi, eikä sitä palauteta.",
+ "O depósito do pedido de {v} é cobrado agora para reservar seu produto e não é reembolsável.": "Tilauksen ennakkomaksu {v} peritään nyt tuotteen varaamiseksi, eikä sitä palauteta.",
  "Compartilhar": "Jaa",
  "Link copiado": "Linkki kopioitu",
  "Imagem anterior": "Edellinen kuva",
@@ -1617,9 +1617,9 @@
  "Mais possibilidades de lucro.": "Enemmän voittomahdollisuuksia.",
  "Disponível em: ~{w} semanas": "Saatavilla: ~{w} viikossa",
  "Valor estimado de compra": "Arvioitu ostosumma",
- "Incluso Valor do Produto e Taxa de Pedido": "Sisältää tuotteen hinnan ja tilausmaksun",
+ "Inclui o valor do produto e o depósito do pedido": "Sisältää tuotteen hinnan ja tilauksen ennakkomaksun",
  "Parcela estimada": "Arvioitu kuukausierä",
  "Devido hoje": "Maksettava tänään",
- "Taxa de Pedido": "Tilausmaksu",
- "Taxa de pedido não reembolsável": "Palautuskelvoton tilausmaksu"
+ "Depósito do pedido": "Tilauksen ennakkomaksu",
+ "Depósito do pedido, não reembolsável": "Tilauksen ennakkomaksu, ei palauteta"
 }

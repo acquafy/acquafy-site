@@ -6,6 +6,8 @@ import { asCountry, normalizePhone, normalizePostal, validState, type CountryCod
 
 export type Delivery = {
   name: string;
+  /** Company that receives the order, when it is not a person; also leads the one-line address. */
+  company?: string;
   phone: string;
   country_code: CountryCode;
   postal_code: string;
@@ -27,7 +29,10 @@ export function deliveryFromForm(f: FormData): { delivery: Delivery } | { error:
   const country_code = asCountry(f.get("country_code"));
   const phoneCountry = (["BR", "US", "OTHER"].includes(String(f.get("phone_country"))) ? f.get("phone_country") : country_code) as PhoneCountry;
   const phone = normalizePhone(phoneCountry, field("phone", 40));
-  if (field("name").length < 3) return { error: "Informe o nome completo." };
+  // The order form asks first and last name (Tesla); the edit form keeps one field.
+  const name = field("name") || `${field("first_name", 80)} ${field("last_name", 80)}`.trim();
+  const company = field("company", 120);
+  if (name.length < 3) return { error: "Informe o nome completo." };
   if (!phone)
     return {
       error:
@@ -42,7 +47,8 @@ export function deliveryFromForm(f: FormData): { delivery: Delivery } | { error:
   const state = country_code === "OTHER" ? field("state", 40) : field("state", 40).toUpperCase();
   if (!validState(country_code, state)) return { error: country_code === "BR" ? "Escolha a UF." : country_code === "US" ? "Escolha o estado (state)." : "Estado ou província inválido." };
   const parts = {
-    name: field("name"),
+    name,
+    ...(company ? { company } : {}),
     phone,
     country_code,
     postal_code: postal,
@@ -62,5 +68,5 @@ export function deliveryFromForm(f: FormData): { delivery: Delivery } | { error:
       ? [`${parts.street}, ${parts.number}${parts.complement ? " - " + parts.complement : ""}`, parts.district, `${parts.city} - ${parts.state}`, parts.postal_code, parts.country]
       : // US style: "123 Main St, Apt 4, Austin, TX 78701, United States"
         [parts.street, parts.complement, parts.city, `${parts.state} ${parts.postal_code}`.trim(), parts.country];
-  return { delivery: { ...parts, address: address.filter((part) => part.replace(/[\s,-]/g, "")).join(", ") } };
+  return { delivery: { ...parts, address: [company, ...address].filter((part) => part.replace(/[\s,-]/g, "")).join(", ") } };
 }

@@ -20,7 +20,7 @@ import { buyNow } from "@/lib/flags";
 import { orderAction } from "@/lib/orders/actions";
 import { formatMinor, type OrderCurrency } from "@/lib/orders/pricing";
 import { formatPhone } from "@/lib/orders/address-formats";
-import { canCancel } from "@/lib/orders/tasks";
+import { canCancel, cancelNote } from "@/lib/orders/tasks";
 import { parceladoAvailable } from "@/lib/orders/checkout";
 import { OrderPaymentMethod } from "@/components/sections/OrderPaymentMethod";
 
@@ -166,7 +166,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
                 </p>
                 <dl className="mt-2 grid gap-1 text-[14.5px]">
                   {[
-                    { label: "Taxa de pedido", payment: fee },
+                    { label: "Depósito do pedido", payment: fee },
                     ...(o.kind === "purchase" ? [{ label: "Saldo", payment: balance }] : []),
                   ].map(({ label, payment }) => (
                     <div key={label} className="flex flex-wrap justify-between gap-x-4">
@@ -268,10 +268,10 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
                 </ActionDialog>
               )}
               {mine && fixed && fee && o.status === "awaiting_fee" && (
-                <ActionDialog action={orderAction} title="Pagar taxa de pedido" trigger="Pagar taxa de pedido" submit="Abrir pagamento seguro Stripe" triggerVariant="primary" triggerSize="md" size="sm" description="A taxa confirma seu pedido. Você será levado ao Stripe para pagar com cartão.">
+                <ActionDialog action={orderAction} title="Pagar depósito do pedido" trigger="Pagar depósito do pedido" submit="Abrir pagamento seguro Stripe" triggerVariant="primary" triggerSize="md" size="sm" description="A taxa confirma seu pedido. Você será levado ao Stripe para pagar com cartão.">
                   <input type="hidden" name="action" value="pay" />
                   <input type="hidden" name="payment_id" value={fee.id} />
-                  <p className="text-[14px] text-ink-soft">Taxa de {formatMinor(fee.amount_minor, currency)}, abatida do total.</p>
+                  <p className="text-[14px] text-ink-soft">Depósito de {formatMinor(fee.amount_minor, currency)}, abatido do total.</p>
                 </ActionDialog>
               )}
               {mine && fixed && balance && o.status === "confirmed" && ["open", "failed"].includes(balance.status) && (
@@ -295,7 +295,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
                 </ActionDialog>
               )}
               {(customerCancel || adminCancel) && (
-                <ActionDialog action={orderAction} title="Cancelar este pedido?" trigger={o.status === "awaiting_fee" ? "Cancelar pedido" : "Cancelar e receber reembolso"} submit="Cancelar pedido" danger triggerSize="md" size="sm" description={o.status === "awaiting_fee" ? "O pedido será encerrado. Nenhuma cobrança foi feita." : "O pedido será encerrado e tudo o que foi pago (taxa e saldo) volta para o cartão usado."}>
+                <ActionDialog action={orderAction} title="Cancelar este pedido?" trigger="Cancelar pedido" submit="Cancelar pedido" danger triggerSize="md" size="sm" description={cancelNote(o.status)}>
                   <input type="hidden" name="action" value="cancel" />
                   <input type="hidden" name="order_id" value={o.id} />
                 </ActionDialog>

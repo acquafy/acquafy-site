@@ -23,7 +23,7 @@ export const metadata = { title: "Seu pedido" };
 
 type Query = { product?: string; mode?: string; color?: string; items?: string; quantity?: string; currency?: string; image?: string; embed?: string; pay?: string };
 
-/** The order page (Tesla-style): summary at the catalog price, account by e-mail code, delivery address, order fee. */
+/** The order page (Tesla-style): summary at the catalog price, account details and e-mail code, delivery address, order deposit. */
 export default async function Order({ searchParams }: { searchParams: Promise<Query> }) {
   await requireFeature(buyNow);
   const q = await searchParams;
@@ -53,6 +53,8 @@ export default async function Order({ searchParams }: { searchParams: Promise<Qu
     ? (n: number) => href({ items: JSON.stringify([{ ...items[0], quantity: Math.min(Math.max(n, 1), 20) }]) })
     : undefined;
   const verified = !!user?.email_confirmed_at;
+  // Typed when the account was created: fills the order, and the customer can still change it.
+  const account = Object.fromEntries(["first_name", "last_name", "phone"].map((k) => [k, typeof user?.user_metadata?.[k] === "string" ? (user.user_metadata[k] as string) : ""]));
   // Trade-in ("Seu purificador antigo vale um UP"): offered on purchases that include an eligible product.
   const tradeInCredit =
     kind === "purchase" && items.some((i) => (settings.data.trade_in_products as string[]).includes(i.product))
@@ -71,8 +73,8 @@ export default async function Order({ searchParams }: { searchParams: Promise<Qu
   const backHref = first?.product ? `/buy/checkin-${first.product}` : "/";
 
   const details = [
-    kind === "lease" ? `Mensalidade de ${formatMinor(order.total, currency)} por 36 meses. Começa só depois do acordo de locação.` : `Preço total de ${formatMinor(order.total, currency)}. A taxa é abatida do total.`,
-    kind === "lease" ? "A taxa de pedido reserva sua locação." : `O saldo de ${formatMinor(order.balance, currency)} só é cobrado quando a Acquafy confirmar a data de entrega.`,
+    kind === "lease" ? `Mensalidade de ${formatMinor(order.total, currency)} por 36 meses. Começa só depois do acordo de locação.` : `Preço total de ${formatMinor(order.total, currency)}. O depósito reserva seu produto e é abatido do total.`,
+    kind === "lease" ? "O depósito do pedido reserva sua locação." : `O saldo de ${formatMinor(order.balance, currency)} só é cobrado quando a Acquafy confirmar a data de entrega.`,
     "Frete grátis. Entrega e instalação são acompanhadas na sua Acquafy Account.",
     "O pagamento é feito na página segura do Stripe.",
   ];
@@ -110,8 +112,8 @@ export default async function Order({ searchParams }: { searchParams: Promise<Qu
         />
 
         {/* The whole form is on the page from the start (Tesla); the e-mail must be confirmed before ordering. */}
-        {!verified && <OrderAccount next={href({})} />}
-        <ActionForm action={orderAction} title="2 · Entrega e pagamento" footer={<OrderPay fee={formatMinor(order.fee, currency)} details={details} verified={verified} gpay={q.pay === "gpay"} />}>
+        {!verified && <OrderAccount next={href({})} defaultCountry={currency === "brl" ? "BR" : "US"} />}
+        <ActionForm action={orderAction} title={verified ? "Entrega e pagamento" : "2 · Entrega e pagamento"} footer={<OrderPay fee={formatMinor(order.fee, currency)} details={details} verified={verified} gpay={q.pay === "gpay"} />}>
             <input type="hidden" name="action" value="place" />
             {embed && <input type="hidden" name="embed" value="1" />}
             <input type="hidden" name="kind" value={kind} />
@@ -122,10 +124,16 @@ export default async function Order({ searchParams }: { searchParams: Promise<Qu
                 Conectado como <strong className="text-ink [overflow-wrap:anywhere]">{user.email}</strong>.
               </p>
             )}
-            <div className="grid gap-3.5">
-              <Field name="name" label="Nome completo / Razão social" autoComplete="name" />
-              <OrderPhone defaultCountry={currency === "brl" ? "BR" : "US"} />
-            </div>
+            {verified && (
+              <div className="grid gap-3.5">
+                <div className="grid gap-3.5 @md:grid-cols-2">
+                  <Field name="first_name" label="Nome" maxLength={80} autoComplete="given-name" defaultValue={account.first_name} />
+                  <Field name="last_name" label="Sobrenome" maxLength={80} autoComplete="family-name" defaultValue={account.last_name} />
+                </div>
+                <OrderPhone label="Celular" defaultCountry={currency === "brl" ? "BR" : "US"} initial={account.phone} />
+              </div>
+            )}
+            <Field name="company" label="Empresa (opcional)" required={false} maxLength={120} autoComplete="organization" />
             {/* The address follows where the customer lives, not the currency: BRL orders default to Brazil, USD to the US. */}
             <OrderAddress defaultCountry={currency === "brl" ? "BR" : "US"} />
             {tradeInCredit && (
@@ -164,7 +172,7 @@ export default async function Order({ searchParams }: { searchParams: Promise<Qu
     >
       <PageHeader
         title={kind === "lease" ? "Sua locação" : "Seu pedido"}
-        subtitle="Preço fixo de catálogo. Você paga a taxa de pedido agora e acompanha entrega e instalação na sua Acquafy Account."
+        subtitle="Preço fixo de catálogo. O depósito do pedido reserva seu produto; você acompanha entrega e instalação na sua Acquafy Account."
       />
 
       {body}

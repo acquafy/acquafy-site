@@ -170,9 +170,9 @@ const LABELS: Record<Lang, {
     buscarPais: "Buscar país...", cepNaoEncontrado: "CEP não encontrado.", erroCep: "Erro ao consultar CEP. Tente novamente.",
     zipDeliveryLabel: "ZIP Code de Entrega", zipBillingLabel: "ZIP Code de Cobrança",
     disponivelEm: "Disponível em: ~10 semanas", entregaPrefix: "Entrega",
-    valorEstimadoTitle: "Valor estimado de compra", valorEstimadoDesc: "Incluso Valor do Produto e Taxa de Pedido",
-    taxaPedidoTitle: "Taxa de Pedido", taxaPedidoDesc: "Taxa de pedido não reembolsável",
-    pagamentoTitle: "Pagamento", taxaReservaPrefix: "A taxa de reserva de", taxaReservaSuffix: "é cobrada agora para confirmar a sua encomenda e não é reembolsável.",
+    valorEstimadoTitle: "Valor estimado de compra", valorEstimadoDesc: "Inclui o valor do produto e o depósito do pedido",
+    taxaPedidoTitle: "Depósito do pedido", taxaPedidoDesc: "Depósito do pedido, não reembolsável",
+    pagamentoTitle: "Pagamento", taxaReservaPrefix: "O depósito do pedido de", taxaReservaSuffix: "é cobrado agora para reservar seu produto e não é reembolsável.",
   },
   "pt-pt": {
     formato: "Formato", dimMoldura: "Moldura (A×L)", dimAltura: "Altura", dimAlturaBaseCopo: "Altura da base do copo", dimLargura: "Largura", dimProfundidade: "Profundidade", dimensoes: "Dimensões (A×L×P)", filtragem: "Sistema de Filtragem", temperaturas: "Temperaturas",
@@ -205,9 +205,9 @@ const LABELS: Record<Lang, {
     buscarPais: "Pesquisar país...", cepNaoEncontrado: "Código postal não encontrado.", erroCep: "Erro ao consultar o código postal. Tente novamente.",
     zipDeliveryLabel: "Código Postal de Entrega", zipBillingLabel: "Código Postal de Faturação",
     disponivelEm: "Disponível em: ~10 semanas", entregaPrefix: "Entrega",
-    valorEstimadoTitle: "Valor estimado de compra", valorEstimadoDesc: "Incluso Valor do Produto e Taxa de Pedido",
-    taxaPedidoTitle: "Taxa de Pedido", taxaPedidoDesc: "Taxa de pedido não reembolsável",
-    pagamentoTitle: "Pagamento", taxaReservaPrefix: "A taxa de reserva de", taxaReservaSuffix: "é cobrada agora para confirmar a sua encomenda e não é reembolsável.",
+    valorEstimadoTitle: "Valor estimado de compra", valorEstimadoDesc: "Inclui o valor do produto e o depósito da encomenda",
+    taxaPedidoTitle: "Depósito da encomenda", taxaPedidoDesc: "Depósito da encomenda, não reembolsável",
+    pagamentoTitle: "Pagamento", taxaReservaPrefix: "O depósito da encomenda de", taxaReservaSuffix: "é cobrado agora para reservar o seu produto e não é reembolsável.",
   },
   en: {
     formato: "Format", dimMoldura: "Frame (H×W)", dimAltura: "Height", dimAlturaBaseCopo: "Cup base height", dimLargura: "Width", dimProfundidade: "Depth", dimensoes: "Dimensions (H×W×D)", filtragem: "Filtration System", temperaturas: "Temperatures",
@@ -240,9 +240,9 @@ const LABELS: Record<Lang, {
     buscarPais: "Search country...", cepNaoEncontrado: "ZIP code not found.", erroCep: "Error looking up ZIP code. Please try again.",
     zipDeliveryLabel: "Delivery ZIP Code", zipBillingLabel: "Billing ZIP Code",
     disponivelEm: "Available in: ~10 weeks", entregaPrefix: "Delivery",
-    valorEstimadoTitle: "Estimated purchase value", valorEstimadoDesc: "Includes Product Value and Order Fee",
-    taxaPedidoTitle: "Order Fee", taxaPedidoDesc: "Non-refundable order fee",
-    pagamentoTitle: "Payment", taxaReservaPrefix: "The reservation fee of", taxaReservaSuffix: "is charged now to confirm your order and is non-refundable.",
+    valorEstimadoTitle: "Estimated purchase value", valorEstimadoDesc: "Includes the product price and the order deposit",
+    taxaPedidoTitle: "Order deposit", taxaPedidoDesc: "Non-refundable order deposit",
+    pagamentoTitle: "Payment", taxaReservaPrefix: "The order deposit of", taxaReservaSuffix: "is charged now to reserve your product and is non-refundable.",
   },
   "en-gb": {
     formato: "Format", dimMoldura: "Frame (H×W)", dimAltura: "Height", dimAlturaBaseCopo: "Cup base height", dimLargura: "Width", dimProfundidade: "Depth", dimensoes: "Dimensions (H×W×D)", filtragem: "Filtration System", temperaturas: "Temperatures",
@@ -275,9 +275,9 @@ const LABELS: Record<Lang, {
     buscarPais: "Search country...", cepNaoEncontrado: "Postcode not found.", erroCep: "Error looking up postcode. Please try again.",
     zipDeliveryLabel: "Delivery Postcode", zipBillingLabel: "Billing Postcode",
     disponivelEm: "Available in: ~10 weeks", entregaPrefix: "Delivery",
-    valorEstimadoTitle: "Estimated purchase value", valorEstimadoDesc: "Includes Product Value and Order Fee",
-    taxaPedidoTitle: "Order Fee", taxaPedidoDesc: "Non-refundable order fee",
-    pagamentoTitle: "Payment", taxaReservaPrefix: "The reservation fee of", taxaReservaSuffix: "is charged now to confirm your order and is non-refundable.",
+    valorEstimadoTitle: "Estimated purchase value", valorEstimadoDesc: "Includes the product price and the order deposit",
+    taxaPedidoTitle: "Order deposit", taxaPedidoDesc: "Non-refundable order deposit",
+    pagamentoTitle: "Payment", taxaReservaPrefix: "The order deposit of", taxaReservaSuffix: "is charged now to reserve your product and is non-refundable.",
   },
   es: {
     formato: "Formato", dimMoldura: "Marco (A×An)", dimAltura: "Altura", dimAlturaBaseCopo: "Altura de la base del vaso", dimLargura: "Ancho", dimProfundidade: "Profundidad", dimensoes: "Dimensiones (A×An×P)", filtragem: "Sistema de Filtración", temperaturas: "Temperaturas",
@@ -310,9 +310,9 @@ const LABELS: Record<Lang, {
     buscarPais: "Buscar país...", cepNaoEncontrado: "Código postal no encontrado.", erroCep: "Error al consultar el código postal. Inténtalo de nuevo.",
     zipDeliveryLabel: "Código Postal de Envío", zipBillingLabel: "Código Postal de Facturación",
     disponivelEm: "Disponible en: ~10 semanas", entregaPrefix: "Entrega",
-    valorEstimadoTitle: "Valor estimado de compra", valorEstimadoDesc: "Incluye Valor del Producto y Tarifa de Pedido",
-    taxaPedidoTitle: "Tarifa de Pedido", taxaPedidoDesc: "Tarifa de pedido no reembolsable",
-    pagamentoTitle: "Pago", taxaReservaPrefix: "La tarifa de reserva de", taxaReservaSuffix: "se cobra ahora para confirmar tu pedido y no es reembolsable.",
+    valorEstimadoTitle: "Valor estimado de compra", valorEstimadoDesc: "Incluye el valor del producto y el depósito del pedido",
+    taxaPedidoTitle: "Depósito del pedido", taxaPedidoDesc: "Depósito del pedido, no reembolsable",
+    pagamentoTitle: "Pago", taxaReservaPrefix: "El depósito del pedido de", taxaReservaSuffix: "se cobra ahora para reservar tu producto y no es reembolsable.",
   },
   fr: {
     formato: "Format", dimMoldura: "Cadre (H×L)", dimAltura: "Hauteur", dimAlturaBaseCopo: "Hauteur de la base du verre", dimLargura: "Largeur", dimProfundidade: "Profondeur", dimensoes: "Dimensions (H×L×P)", filtragem: "Système de Filtration", temperaturas: "Températures",
@@ -345,9 +345,9 @@ const LABELS: Record<Lang, {
     buscarPais: "Rechercher un pays...", cepNaoEncontrado: "Code postal introuvable.", erroCep: "Erreur lors de la consultation du code postal. Réessayez.",
     zipDeliveryLabel: "Code Postal de Livraison", zipBillingLabel: "Code Postal de Facturation",
     disponivelEm: "Disponible en: ~10 semaines", entregaPrefix: "Livraison",
-    valorEstimadoTitle: "Valeur estimée d'achat", valorEstimadoDesc: "Inclut la valeur du produit et les frais de commande",
-    taxaPedidoTitle: "Frais de commande", taxaPedidoDesc: "Frais de commande non remboursables",
-    pagamentoTitle: "Paiement", taxaReservaPrefix: "Les frais de réservation de", taxaReservaSuffix: "sont prélevés maintenant pour confirmer votre commande et ne sont pas remboursables.",
+    valorEstimadoTitle: "Valeur estimée d'achat", valorEstimadoDesc: "Inclut la valeur du produit et l'acompte de commande",
+    taxaPedidoTitle: "Acompte de commande", taxaPedidoDesc: "Acompte de commande non remboursable",
+    pagamentoTitle: "Paiement", taxaReservaPrefix: "L'acompte de commande de", taxaReservaSuffix: "est prélevé maintenant pour réserver votre produit et n'est pas remboursable.",
   },
   de: {
     formato: "Format", dimMoldura: "Rahmen (H×B)", dimAltura: "Höhe", dimAlturaBaseCopo: "Höhe des Becherständers", dimLargura: "Breite", dimProfundidade: "Tiefe", dimensoes: "Maße (H×B×T)", filtragem: "Filtersystem", temperaturas: "Temperaturen",
@@ -380,9 +380,9 @@ const LABELS: Record<Lang, {
     buscarPais: "Land suchen...", cepNaoEncontrado: "Postleitzahl nicht gefunden.", erroCep: "Fehler bei der Postleitzahlenabfrage. Bitte erneut versuchen.",
     zipDeliveryLabel: "Lieferungs-PLZ", zipBillingLabel: "Rechnungs-PLZ",
     disponivelEm: "Verfügbar in: ~10 Wochen", entregaPrefix: "Lieferung",
-    valorEstimadoTitle: "Geschätzter Kaufpreis", valorEstimadoDesc: "Inkl. Produktwert und Bestellgebühr",
-    taxaPedidoTitle: "Bestellgebühr", taxaPedidoDesc: "Nicht erstattungsfähige Bestellgebühr",
-    pagamentoTitle: "Zahlung", taxaReservaPrefix: "Die Reservierungsgebühr von", taxaReservaSuffix: "wird jetzt zur Bestätigung Ihrer Bestellung berechnet und ist nicht erstattungsfähig.",
+    valorEstimadoTitle: "Geschätzter Kaufpreis", valorEstimadoDesc: "Inkl. Produktpreis und Bestellanzahlung",
+    taxaPedidoTitle: "Bestellanzahlung", taxaPedidoDesc: "Nicht erstattungsfähige Bestellanzahlung",
+    pagamentoTitle: "Zahlung", taxaReservaPrefix: "Die Bestellanzahlung von", taxaReservaSuffix: "wird jetzt berechnet, um Ihr Produkt zu reservieren, und ist nicht erstattungsfähig.",
   },
   it: {
     formato: "Formato", dimMoldura: "Cornice (A×L)", dimAltura: "Altezza", dimAlturaBaseCopo: "Altezza base bicchiere", dimLargura: "Larghezza", dimProfundidade: "Profondità", dimensoes: "Dimensioni (A×L×P)", filtragem: "Sistema di Filtrazione", temperaturas: "Temperature",
@@ -415,9 +415,9 @@ const LABELS: Record<Lang, {
     buscarPais: "Cerca paese...", cepNaoEncontrado: "CAP non trovato.", erroCep: "Errore durante la ricerca del CAP. Riprova.",
     zipDeliveryLabel: "CAP di Consegna", zipBillingLabel: "CAP di Fatturazione",
     disponivelEm: "Disponibile in: ~10 settimane", entregaPrefix: "Consegna",
-    valorEstimadoTitle: "Valore stimato d'acquisto", valorEstimadoDesc: "Include valore prodotto e commissione d'ordine",
-    taxaPedidoTitle: "Commissione d'ordine", taxaPedidoDesc: "Commissione d'ordine non rimborsabile",
-    pagamentoTitle: "Pagamento", taxaReservaPrefix: "La commissione di prenotazione di", taxaReservaSuffix: "viene addebitata ora per confermare il tuo ordine e non è rimborsabile.",
+    valorEstimadoTitle: "Valore stimato d'acquisto", valorEstimadoDesc: "Include il valore del prodotto e l'acconto sull'ordine",
+    taxaPedidoTitle: "Acconto sull'ordine", taxaPedidoDesc: "Acconto sull'ordine non rimborsabile",
+    pagamentoTitle: "Pagamento", taxaReservaPrefix: "L'acconto sull'ordine di", taxaReservaSuffix: "viene addebitato ora per riservare il prodotto e non è rimborsabile.",
   },
   zh: {
     formato: "形式", dimMoldura: "边框（高×宽）", dimAltura: "高度", dimAlturaBaseCopo: "杯座高度", dimLargura: "宽度", dimProfundidade: "深度", dimensoes: "尺寸（高×宽×深）", filtragem: "过滤系统", temperaturas: "温度",
@@ -450,9 +450,9 @@ const LABELS: Record<Lang, {
     buscarPais: "搜索国家...", cepNaoEncontrado: "未找到邮政编码。", erroCep: "查询邮政编码出错，请重试。",
     zipDeliveryLabel: "收货邮政编码", zipBillingLabel: "账单邮政编码",
     disponivelEm: "预计：~10周", entregaPrefix: "配送",
-    valorEstimadoTitle: "预估购买金额", valorEstimadoDesc: "包含产品价格及订单费用",
-    taxaPedidoTitle: "订单费用", taxaPedidoDesc: "不可退款的订单费用",
-    pagamentoTitle: "付款", taxaReservaPrefix: "预约费", taxaReservaSuffix: "现在收取以确认您的订单，不可退款。",
+    valorEstimadoTitle: "预估购买金额", valorEstimadoDesc: "包含产品价格及订单定金",
+    taxaPedidoTitle: "订单定金", taxaPedidoDesc: "订单定金，不可退款",
+    pagamentoTitle: "付款", taxaReservaPrefix: "订单定金", taxaReservaSuffix: "现在收取，用于预留您的产品，不可退款。",
   },
   ja: {
     formato: "形式", dimMoldura: "フレーム（高さ×幅）", dimAltura: "高さ", dimAlturaBaseCopo: "カップベースの高さ", dimLargura: "幅", dimProfundidade: "奥行き", dimensoes: "寸法（高さ×幅×奥行き）", filtragem: "浄水システム", temperaturas: "温度",
@@ -485,9 +485,9 @@ const LABELS: Record<Lang, {
     buscarPais: "国を検索...", cepNaoEncontrado: "郵便番号が見つかりません。", erroCep: "郵便番号の照会中にエラーが発生しました。もう一度お試しください。",
     zipDeliveryLabel: "配送先郵便番号", zipBillingLabel: "請求先郵便番号",
     disponivelEm: "お届けまで：約10週間", entregaPrefix: "配送",
-    valorEstimadoTitle: "購入予定金額", valorEstimadoDesc: "商品代金と注文手数料を含む",
-    taxaPedidoTitle: "注文手数料", taxaPedidoDesc: "返金不可の注文手数料",
-    pagamentoTitle: "お支払い", taxaReservaPrefix: "予約手数料", taxaReservaSuffix: "はご注文確認のために今すぐ請求され、返金不可です。",
+    valorEstimadoTitle: "購入予定金額", valorEstimadoDesc: "商品代金と注文デポジットを含む",
+    taxaPedidoTitle: "注文デポジット", taxaPedidoDesc: "注文デポジット（返金不可）",
+    pagamentoTitle: "お支払い", taxaReservaPrefix: "注文デポジット", taxaReservaSuffix: "は製品を確保するために今お支払いいただくもので、返金不可です。",
   },
   ko: {
     formato: "형식", dimMoldura: "프레임 (높이×너비)", dimAltura: "높이", dimAlturaBaseCopo: "컵 받침대 높이", dimLargura: "너비", dimProfundidade: "깊이", dimensoes: "치수 (높이×너비×깊이)", filtragem: "정수 시스템", temperaturas: "온도",
@@ -520,9 +520,9 @@ const LABELS: Record<Lang, {
     buscarPais: "국가 검색...", cepNaoEncontrado: "우편번호를 찾을 수 없습니다.", erroCep: "우편번호 조회 중 오류가 발생했습니다. 다시 시도해 주세요.",
     zipDeliveryLabel: "배송 우편번호", zipBillingLabel: "청구 우편번호",
     disponivelEm: "배송 예정: ~10주", entregaPrefix: "배송",
-    valorEstimadoTitle: "예상 구매 금액", valorEstimadoDesc: "제품 금액 및 주문 수수료 포함",
-    taxaPedidoTitle: "주문 수수료", taxaPedidoDesc: "환불 불가 주문 수수료",
-    pagamentoTitle: "결제", taxaReservaPrefix: "예약 수수료", taxaReservaSuffix: "는 지금 주문 확인을 위해 청구되며 환불되지 않습니다.",
+    valorEstimadoTitle: "예상 구매 금액", valorEstimadoDesc: "제품 금액 및 주문 보증금 포함",
+    taxaPedidoTitle: "주문 보증금", taxaPedidoDesc: "환불 불가 주문 보증금",
+    pagamentoTitle: "결제", taxaReservaPrefix: "주문 보증금", taxaReservaSuffix: "은 제품 예약을 위해 지금 청구되며 환불되지 않습니다.",
   },
   sv: {
     formato: "Format", dimMoldura: "Ram (H×B)", dimAltura: "Höjd", dimAlturaBaseCopo: "Kopphöjd", dimLargura: "Bredd", dimProfundidade: "Djup", dimensoes: "Mått (H×B×D)", filtragem: "Filtreringssystem", temperaturas: "Temperaturer",
@@ -555,9 +555,9 @@ const LABELS: Record<Lang, {
     buscarPais: "Sök land...", cepNaoEncontrado: "Postnummer hittades inte.", erroCep: "Fel vid postnummersökning. Försök igen.",
     zipDeliveryLabel: "Leveranspostnummer", zipBillingLabel: "Faktureringspostnummer",
     disponivelEm: "Tillgänglig om: ~10 veckor", entregaPrefix: "Leverans",
-    valorEstimadoTitle: "Uppskattat inköpsvärde", valorEstimadoDesc: "Inkluderar produktvärde och orderavgift",
-    taxaPedidoTitle: "Orderavgift", taxaPedidoDesc: "Icke-återbetalningsbar orderavgift",
-    pagamentoTitle: "Betalning", taxaReservaPrefix: "Reservationsavgiften på", taxaReservaSuffix: "debiteras nu för att bekräfta din beställning och är inte återbetalningsbar.",
+    valorEstimadoTitle: "Uppskattat inköpsvärde", valorEstimadoDesc: "Inkluderar produktpris och orderdeposition",
+    taxaPedidoTitle: "Orderdeposition", taxaPedidoDesc: "Orderdeposition, återbetalas inte",
+    pagamentoTitle: "Betalning", taxaReservaPrefix: "Orderdepositionen på", taxaReservaSuffix: "debiteras nu för att reservera din produkt och återbetalas inte.",
   },
   fi: {
     formato: "Muoto", dimMoldura: "Kehys (K×L)", dimAltura: "Korkeus", dimAlturaBaseCopo: "Kuppialustan korkeus", dimLargura: "Leveys", dimProfundidade: "Syvyys", dimensoes: "Mitat (K×L×S)", filtragem: "Suodatusjärjestelmä", temperaturas: "Lämpötilat",
@@ -590,9 +590,9 @@ const LABELS: Record<Lang, {
     buscarPais: "Etsi maata...", cepNaoEncontrado: "Postinumeroa ei löydy.", erroCep: "Virhe postinumeron haussa. Yritä uudelleen.",
     zipDeliveryLabel: "Toimituspostinumero", zipBillingLabel: "Laskutuspostinumero",
     disponivelEm: "Saatavilla: ~10 viikossa", entregaPrefix: "Toimitus",
-    valorEstimadoTitle: "Arvioitu ostosumma", valorEstimadoDesc: "Sisältää tuotteen hinnan ja tilausmaksun",
-    taxaPedidoTitle: "Tilausmaksu", taxaPedidoDesc: "Palautuskelvoton tilausmaksu",
-    pagamentoTitle: "Maksu", taxaReservaPrefix: "Varausmaksu", taxaReservaSuffix: "peritään nyt tilauksen vahvistamiseksi, eikä sitä palauteta.",
+    valorEstimadoTitle: "Arvioitu ostosumma", valorEstimadoDesc: "Sisältää tuotteen hinnan ja tilauksen ennakkomaksun",
+    taxaPedidoTitle: "Tilauksen ennakkomaksu", taxaPedidoDesc: "Tilauksen ennakkomaksu, ei palauteta",
+    pagamentoTitle: "Maksu", taxaReservaPrefix: "Tilauksen ennakkomaksu", taxaReservaSuffix: "peritään nyt tuotteen varaamiseksi, eikä sitä palauteta.",
   },
   ru: {
     formato: "Формат", dimMoldura: "Рамка (В×Ш)", dimAltura: "Высота", dimAlturaBaseCopo: "Высота подставки для стакана", dimLargura: "Ширина", dimProfundidade: "Глубина", dimensoes: "Размеры (В×Ш×Г)", filtragem: "Система фильтрации", temperaturas: "Температуры",
@@ -625,9 +625,9 @@ const LABELS: Record<Lang, {
     buscarPais: "Поиск страны...", cepNaoEncontrado: "Индекс не найден.", erroCep: "Ошибка при запросе индекса. Повторите попытку.",
     zipDeliveryLabel: "Индекс доставки", zipBillingLabel: "Платёжный индекс",
     disponivelEm: "Доступно через: ~10 недель", entregaPrefix: "Доставка",
-    valorEstimadoTitle: "Ориентировочная стоимость", valorEstimadoDesc: "Включает стоимость товара и сбор за заказ",
-    taxaPedidoTitle: "Сбор за заказ", taxaPedidoDesc: "Невозвратный сбор за заказ",
-    pagamentoTitle: "Оплата", taxaReservaPrefix: "Резервационный сбор в размере", taxaReservaSuffix: "взимается сейчас для подтверждения заказа и не возвращается.",
+    valorEstimadoTitle: "Ориентировочная стоимость", valorEstimadoDesc: "Включает стоимость товара и депозит за заказ",
+    taxaPedidoTitle: "Депозит за заказ", taxaPedidoDesc: "Невозвратный депозит за заказ",
+    pagamentoTitle: "Оплата", taxaReservaPrefix: "Депозит за заказ в размере", taxaReservaSuffix: "взимается сейчас, чтобы зарезервировать продукт, и не возвращается.",
   },
   ro: {
     formato: "Format", dimMoldura: "Rama (I×L)", dimAltura: "Inaltime", dimAlturaBaseCopo: "Inaltimea bazei paharului", dimLargura: "Latime", dimProfundidade: "Adancime", dimensoes: "Dimensiuni (Î×L×A)", filtragem: "Sistem de Filtrare", temperaturas: "Temperaturi",
@@ -660,9 +660,9 @@ const LABELS: Record<Lang, {
     buscarPais: "Cautare tara...", cepNaoEncontrado: "Codul postal nu a fost gasit.", erroCep: "Eroare la interogarea codului postal. Incercati din nou.",
     zipDeliveryLabel: "Cod Postal Livrare", zipBillingLabel: "Cod Postal Facturare",
     disponivelEm: "Disponibil în: ~10 săptămâni", entregaPrefix: "Livrare",
-    valorEstimadoTitle: "Valoare estimată de cumpărare", valorEstimadoDesc: "Include valoarea produsului și taxa de comandă",
-    taxaPedidoTitle: "Taxă de comandă", taxaPedidoDesc: "Taxă de comandă nerambursabilă",
-    pagamentoTitle: "Plată", taxaReservaPrefix: "Taxa de rezervare de", taxaReservaSuffix: "este percepută acum pentru a confirma comanda și nu este rambursabilă.",
+    valorEstimadoTitle: "Valoare estimată de cumpărare", valorEstimadoDesc: "Include prețul produsului și avansul pentru comandă",
+    taxaPedidoTitle: "Avans pentru comandă", taxaPedidoDesc: "Avans pentru comandă, nerambursabil",
+    pagamentoTitle: "Plată", taxaReservaPrefix: "Avansul pentru comandă de", taxaReservaSuffix: "este perceput acum pentru a rezerva produsul și nu este rambursabil.",
   },
   he: {
     formato: "פורמט", dimMoldura: "מסגרת (גובה×רוחב)", dimAltura: "גובה", dimAlturaBaseCopo: "גובה בסיס הכוס", dimLargura: "רוחב", dimProfundidade: "עומק", dimensoes: "מידות (גובה×רוחב×עומק)", filtragem: "מערכת סינון", temperaturas: "טמפרטורות",
@@ -695,9 +695,9 @@ const LABELS: Record<Lang, {
     buscarPais: "חפש מדינה...", cepNaoEncontrado: "מיקוד לא נמצא.", erroCep: "שגיאה בשאילתת המיקוד. נסה שוב.",
     zipDeliveryLabel: "מיקוד משלוח", zipBillingLabel: "מיקוד חיוב",
     disponivelEm: "זמין בעוד: ~10 שבועות", entregaPrefix: "משלוח",
-    valorEstimadoTitle: "ערך רכישה משוער", valorEstimadoDesc: "כולל ערך המוצר ודמי הזמנה",
-    taxaPedidoTitle: "עמלת הזמנה", taxaPedidoDesc: "עמלת הזמנה שאינה ניתנת להחזר",
-    pagamentoTitle: "תשלום", taxaReservaPrefix: "דמי ההזמנה של", taxaReservaSuffix: "נגבים כעת לאישור הזמנתך ואינם ניתנים להחזר.",
+    valorEstimadoTitle: "ערך רכישה משוער", valorEstimadoDesc: "כולל את מחיר המוצר והמקדמה להזמנה",
+    taxaPedidoTitle: "מקדמה להזמנה", taxaPedidoDesc: "מקדמה להזמנה, לא ניתנת להחזר",
+    pagamentoTitle: "תשלום", taxaReservaPrefix: "המקדמה להזמנה בסך", taxaReservaSuffix: "נגבית כעת כדי לשריין את המוצר ואינה ניתנת להחזר.",
   },
 };
 
@@ -1204,14 +1204,25 @@ const PLACE_ORDER: Record<Lang, string> = {
   zh: "提交订单", ja: "注文する", ko: "주문하기", sv: "Beställ", fi: "Tilaa", ru: "Оформить заказ", ro: "Plasează comanda", he: "ביצוע הזמנה",
 };
 
-// Copy for the order summary. Other languages fall back to English.
-type OrderLabels = { title: string; fee: string; purchase: string; lease: string; share: string; copied: string; failed: string; open: string; agree: [string, string, string, string, string]; more: string; gpay: string; card: string; inStock: (days: number) => string; madeToOrder: (weeks: number) => string };
-const ORDER_LABELS: Partial<Record<Lang, OrderLabels>> = {
-  pt:      { title: "Resumo do pedido", fee: "Taxa do pedido · paga hoje", purchase: "Na próxima etapa você cria sua Acquafy Account, informa o endereço e paga a taxa. Ela é abatida do total; o saldo é cobrado antes da entrega. Frete grátis. A taxa não é reembolsável.", lease: "Na próxima etapa você cria sua Acquafy Account, informa o endereço e paga a taxa, que reserva sua locação. A mensalidade começa com o acordo de locação. A taxa não é reembolsável.", share: "Compartilhar", copied: "Link copiado", failed: "O formulário não abriu aqui.", open: "Abrir o pedido", agree: ["Ao fazer este pedido, aceito os ", "Termos de Uso", " e a ", "Política de Privacidade", "."], more: "Ver informações adicionais", gpay: "Pedir com", card: "Pedir com cartão", inStock: (d) => `Disponível agora · entrega em até ${d} dias`, madeToOrder: (w) => `Sob encomenda · entrega em cerca de ${w} semanas` },
-  "pt-pt": { title: "Resumo da encomenda", fee: "Taxa da encomenda · paga hoje", purchase: "No passo seguinte cria a sua Acquafy Account, indica a morada e paga a taxa. Ela é descontada do total; o saldo é cobrado antes da entrega. Portes grátis. A taxa não é reembolsável.", lease: "No passo seguinte cria a sua Acquafy Account, indica a morada e paga a taxa, que reserva o aluguer. A mensalidade começa com o contrato de aluguer. A taxa não é reembolsável.", share: "Partilhar", copied: "Ligação copiada", failed: "O formulário não abriu aqui.", open: "Abrir a encomenda", agree: ["Ao fazer esta encomenda, aceito os ", "Termos de Utilização", " e a ", "Política de Privacidade", "."], more: "Ver informações adicionais", gpay: "Encomendar com", card: "Encomendar com cartão", inStock: (d) => `Disponível agora · entrega até ${d} dias`, madeToOrder: (w) => `Por encomenda · entrega em cerca de ${w} semanas` },
-  en:      { title: "Order summary", fee: "Order fee · due today", purchase: "Next you create your Acquafy Account, enter the delivery address and pay the order fee. It counts toward the total; the balance is charged before delivery. Free shipping. The order fee is non-refundable.", lease: "Next you create your Acquafy Account, enter the delivery address and pay the order fee, which reserves your lease. Monthly payments start with the lease agreement. The order fee is non-refundable.", share: "Share", copied: "Link copied", failed: "The form did not open here.", open: "Open the order", agree: ["By placing this order, I agree to the ", "Terms of Use", " and ", "Privacy Policy", "."], more: "View additional information", gpay: "Order with", card: "Order with card", inStock: (d) => `Available now · delivery within ${d} days`, madeToOrder: (w) => `Made to order · delivery in about ${w} weeks` },
-  "en-gb": { title: "Order summary", fee: "Order fee · due today", purchase: "Next you create your Acquafy Account, enter the delivery address and pay the order fee. It counts towards the total; the balance is charged before delivery. Free delivery. The order fee is non-refundable.", lease: "Next you create your Acquafy Account, enter the delivery address and pay the order fee, which reserves your lease. Monthly payments start with the lease agreement. The order fee is non-refundable.", share: "Share", copied: "Link copied", failed: "The form did not open here.", open: "Open the order", agree: ["By placing this order, I agree to the ", "Terms of Use", " and ", "Privacy Policy", "."], more: "View additional information", gpay: "Order with", card: "Order with card", inStock: (d) => `Available now · delivery within ${d} days`, madeToOrder: (w) => `Made to order · delivery in about ${w} weeks` },
-  es:      { title: "Resumen del pedido", fee: "Tasa del pedido · se paga hoy", purchase: "En el siguiente paso creas tu Acquafy Account, indicas la dirección y pagas la tasa. Se descuenta del total; el saldo se cobra antes de la entrega. Envío gratis. La tasa no es reembolsable.", lease: "En el siguiente paso creas tu Acquafy Account, indicas la dirección y pagas la tasa, que reserva tu alquiler. La cuota mensual empieza con el contrato. La tasa no es reembolsable.", share: "Compartir", copied: "Enlace copiado", failed: "El formulario no se abrió aquí.", open: "Abrir el pedido", agree: ["Al realizar este pedido, acepto los ", "Términos de Uso", " y la ", "Política de Privacidad", "."], more: "Ver información adicional", gpay: "Pedir con", card: "Pedir con tarjeta", inStock: (d) => `Disponible ahora · entrega en hasta ${d} días`, madeToOrder: (w) => `Bajo pedido · entrega en unas ${w} semanas` },
+// Copy for the order summary, in the 16 languages. The order deposit ("Order deposit") reserves the product and is never refunded.
+type OrderLabels = { title: string; purchase: string; lease: string; share: string; copied: string; failed: string; open: string; agree: [string, string, string, string, string]; more: string; gpay: string; card: string; inStock: (days: number) => string; madeToOrder: (weeks: number) => string };
+const ORDER_LABELS: Record<Lang, OrderLabels> = {
+  pt: { title: "Resumo do pedido", purchase: "Na próxima etapa você cria sua Acquafy Account, informa o endereço e paga o depósito do pedido, que reserva seu produto. Ele é abatido do total, e o saldo é cobrado antes da entrega. Frete grátis. O depósito não é reembolsável.", lease: "Na próxima etapa você cria sua Acquafy Account, informa o endereço e paga o depósito do pedido, que reserva sua locação. A mensalidade começa com o acordo de locação. O depósito não é reembolsável.", share: "Compartilhar", copied: "Link copiado", failed: "O formulário não abriu aqui.", open: "Abrir o pedido", agree: ["Ao fazer este pedido, aceito os ", "Termos de Uso", " e a ", "Política de Privacidade", "."], more: "Ver informações adicionais", gpay: "Pedir com", card: "Pedir com cartão", inStock: (d) => `Disponível agora · entrega em até ${d} dias`, madeToOrder: (w) => `Sob encomenda · entrega em cerca de ${w} semanas` },
+  "pt-pt": { title: "Resumo da encomenda", purchase: "No passo seguinte cria a sua Acquafy Account, indica a morada e paga o depósito da encomenda, que reserva o seu produto. É descontado do total, e o saldo é cobrado antes da entrega. Portes grátis. O depósito não é reembolsável.", lease: "No passo seguinte cria a sua Acquafy Account, indica a morada e paga o depósito da encomenda, que reserva o aluguer. A mensalidade começa com o contrato de aluguer. O depósito não é reembolsável.", share: "Partilhar", copied: "Ligação copiada", failed: "O formulário não abriu aqui.", open: "Abrir a encomenda", agree: ["Ao fazer esta encomenda, aceito os ", "Termos de Utilização", " e a ", "Política de Privacidade", "."], more: "Ver informações adicionais", gpay: "Encomendar com", card: "Encomendar com cartão", inStock: (d) => `Disponível agora · entrega até ${d} dias`, madeToOrder: (w) => `Por encomenda · entrega em cerca de ${w} semanas` },
+  en: { title: "Order summary", purchase: "Next you create your Acquafy Account, enter the delivery address and pay the order deposit, which reserves your product. It counts toward the total; the balance is charged before delivery. Free shipping. The order deposit is non-refundable.", lease: "Next you create your Acquafy Account, enter the delivery address and pay the order deposit, which reserves your lease. Monthly payments start with the lease agreement. The order deposit is non-refundable.", share: "Share", copied: "Link copied", failed: "The form did not open here.", open: "Open the order", agree: ["By placing this order, I agree to the ", "Terms of Use", " and ", "Privacy Policy", "."], more: "View additional information", gpay: "Order with", card: "Order with card", inStock: (d) => `Available now · delivery within ${d} days`, madeToOrder: (w) => `Made to order · delivery in about ${w} weeks` },
+  "en-gb": { title: "Order summary", purchase: "Next you create your Acquafy Account, enter the delivery address and pay the order deposit, which reserves your product. It counts towards the total; the balance is charged before delivery. Free delivery. The order deposit is non-refundable.", lease: "Next you create your Acquafy Account, enter the delivery address and pay the order deposit, which reserves your lease. Monthly payments start with the lease agreement. The order deposit is non-refundable.", share: "Share", copied: "Link copied", failed: "The form did not open here.", open: "Open the order", agree: ["By placing this order, I agree to the ", "Terms of Use", " and ", "Privacy Policy", "."], more: "View additional information", gpay: "Order with", card: "Order with card", inStock: (d) => `Available now · delivery within ${d} days`, madeToOrder: (w) => `Made to order · delivery in about ${w} weeks` },
+  es: { title: "Resumen del pedido", purchase: "En el siguiente paso creas tu Acquafy Account, indicas la dirección y pagas el depósito del pedido, que reserva tu producto. Se descuenta del total; el saldo se cobra antes de la entrega. Envío gratis. El depósito no es reembolsable.", lease: "En el siguiente paso creas tu Acquafy Account, indicas la dirección y pagas el depósito del pedido, que reserva tu alquiler. La cuota mensual empieza con el contrato. El depósito no es reembolsable.", share: "Compartir", copied: "Enlace copiado", failed: "El formulario no se abrió aquí.", open: "Abrir el pedido", agree: ["Al realizar este pedido, acepto los ", "Términos de Uso", " y la ", "Política de Privacidad", "."], more: "Ver información adicional", gpay: "Pedir con", card: "Pedir con tarjeta", inStock: (d) => `Disponible ahora · entrega en hasta ${d} días`, madeToOrder: (w) => `Por encargo · entrega en unas ${w} semanas` },
+  fr: { title: "Récapitulatif de la commande", purchase: "À l'étape suivante, vous créez votre Acquafy Account, indiquez l'adresse et payez l'acompte de commande, qui réserve votre produit. Il est déduit du total ; le solde est prélevé avant la livraison. Livraison gratuite. L'acompte n'est pas remboursable.", lease: "À l'étape suivante, vous créez votre Acquafy Account, indiquez l'adresse et payez l'acompte de commande, qui réserve votre location. Les mensualités commencent avec le contrat de location. L'acompte n'est pas remboursable.", share: "Partager", copied: "Lien copié", failed: "Le formulaire ne s'est pas ouvert ici.", open: "Ouvrir la commande", agree: ["En passant cette commande, j'accepte les ", "Conditions d'utilisation", " et la ", "Politique de confidentialité", "."], more: "Voir les informations complémentaires", gpay: "Commander avec", card: "Commander par carte", inStock: (d) => `Disponible maintenant · livraison sous ${d} jours`, madeToOrder: (w) => `Sur commande · livraison sous environ ${w} semaines` },
+  de: { title: "Bestellübersicht", purchase: "Im nächsten Schritt erstellen Sie Ihren Acquafy Account, geben die Adresse an und zahlen die Bestellanzahlung, die Ihr Produkt reserviert. Sie wird auf den Gesamtpreis angerechnet; der Restbetrag wird vor der Lieferung berechnet. Kostenloser Versand. Die Anzahlung ist nicht erstattungsfähig.", lease: "Im nächsten Schritt erstellen Sie Ihren Acquafy Account, geben die Adresse an und zahlen die Bestellanzahlung, die Ihre Miete reserviert. Die Monatsraten beginnen mit dem Mietvertrag. Die Anzahlung ist nicht erstattungsfähig.", share: "Teilen", copied: "Link kopiert", failed: "Das Formular wurde hier nicht geöffnet.", open: "Bestellung öffnen", agree: ["Mit dieser Bestellung akzeptiere ich die ", "Nutzungsbedingungen", " und die ", "Datenschutzerklärung", "."], more: "Weitere Informationen anzeigen", gpay: "Bestellen mit", card: "Mit Karte bestellen", inStock: (d) => `Jetzt verfügbar · Lieferung innerhalb von ${d} Tagen`, madeToOrder: (w) => `Auf Bestellung · Lieferung in etwa ${w} Wochen` },
+  it: { title: "Riepilogo dell'ordine", purchase: "Nel passaggio successivo crei il tuo Acquafy Account, inserisci l'indirizzo e paghi l'acconto sull'ordine, che riserva il prodotto. Viene detratto dal totale; il saldo viene addebitato prima della consegna. Spedizione gratuita. L'acconto non è rimborsabile.", lease: "Nel passaggio successivo crei il tuo Acquafy Account, inserisci l'indirizzo e paghi l'acconto sull'ordine, che riserva il noleggio. Il canone mensile inizia con il contratto di noleggio. L'acconto non è rimborsabile.", share: "Condividi", copied: "Link copiato", failed: "Il modulo non si è aperto qui.", open: "Apri l'ordine", agree: ["Effettuando questo ordine, accetto i ", "Termini di utilizzo", " e l'", "Informativa sulla privacy", "."], more: "Vedi informazioni aggiuntive", gpay: "Ordina con", card: "Ordina con carta", inStock: (d) => `Disponibile ora · consegna entro ${d} giorni`, madeToOrder: (w) => `Su ordinazione · consegna in circa ${w} settimane` },
+  zh: { title: "订单摘要", purchase: "下一步，您将创建 Acquafy Account、填写地址并支付订单定金，以预留您的产品。定金计入总价，余款在交货前收取。免运费。定金不可退款。", lease: "下一步，您将创建 Acquafy Account、填写地址并支付订单定金，以预留您的租赁。月租从签订租赁协议后开始。定金不可退款。", share: "分享", copied: "链接已复制", failed: "表单未能在此处打开。", open: "打开订单", agree: ["提交此订单即表示我同意", "使用条款", "和", "隐私政策", "。"], more: "查看更多信息", gpay: "订购方式：", card: "使用银行卡订购", inStock: (d) => `现货 · ${d} 天内送达`, madeToOrder: (w) => `按订单生产 · 约 ${w} 周送达` },
+  ja: { title: "ご注文内容", purchase: "次のステップで Acquafy Account を作成し、住所を入力して、製品を確保する注文デポジットをお支払いいただきます。デポジットは合計金額に充当され、残額は配送前に請求されます。送料無料。デポジットは返金できません。", lease: "次のステップで Acquafy Account を作成し、住所を入力して、レンタルを確保する注文デポジットをお支払いいただきます。月額料金はレンタル契約の締結後に始まります。デポジットは返金できません。", share: "共有", copied: "リンクをコピーしました", failed: "フォームを表示できませんでした。", open: "注文を開く", agree: ["注文することで、", "利用規約", "と", "プライバシーポリシー", "に同意します。"], more: "詳細を見る", gpay: "注文する：", card: "カードで注文", inStock: (d) => `在庫あり · ${d}日以内にお届け`, madeToOrder: (w) => `受注生産 · 約${w}週間でお届け` },
+  ko: { title: "주문 요약", purchase: "다음 단계에서 Acquafy Account를 만들고 주소를 입력한 뒤 제품을 예약하는 주문 보증금을 결제합니다. 보증금은 총액에서 차감되며 잔액은 배송 전에 청구됩니다. 무료 배송. 보증금은 환불되지 않습니다.", lease: "다음 단계에서 Acquafy Account를 만들고 주소를 입력한 뒤 렌탈을 예약하는 주문 보증금을 결제합니다. 월 요금은 렌탈 계약 체결 후 시작됩니다. 보증금은 환불되지 않습니다.", share: "공유", copied: "링크가 복사되었습니다", failed: "양식이 여기에서 열리지 않았습니다.", open: "주문 열기", agree: ["주문하면 ", "이용약관", " 및 ", "개인정보 처리방침", "에 동의하게 됩니다."], more: "추가 정보 보기", gpay: "주문하기:", card: "카드로 주문", inStock: (d) => `지금 구매 가능 · ${d}일 이내 배송`, madeToOrder: (w) => `주문 제작 · 약 ${w}주 후 배송` },
+  sv: { title: "Beställningsöversikt", purchase: "I nästa steg skapar du ditt Acquafy Account, anger adressen och betalar orderdepositionen som reserverar din produkt. Den räknas av från totalsumman och resten debiteras före leverans. Fri frakt. Depositionen återbetalas inte.", lease: "I nästa steg skapar du ditt Acquafy Account, anger adressen och betalar orderdepositionen som reserverar din hyra. Månadsavgiften börjar med hyresavtalet. Depositionen återbetalas inte.", share: "Dela", copied: "Länken kopierad", failed: "Formuläret öppnades inte här.", open: "Öppna beställningen", agree: ["Genom att beställa godkänner jag ", "användarvillkoren", " och ", "integritetspolicyn", "."], more: "Visa mer information", gpay: "Beställ med", card: "Beställ med kort", inStock: (d) => `Finns i lager · leverans inom ${d} dagar`, madeToOrder: (w) => `Tillverkas på beställning · leverans om cirka ${w} veckor` },
+  fi: { title: "Tilauksen yhteenveto", purchase: "Seuraavassa vaiheessa luot Acquafy Accountin, annat osoitteen ja maksat tilauksen ennakkomaksun, joka varaa tuotteesi. Se vähennetään kokonaissummasta, ja loppusumma veloitetaan ennen toimitusta. Ilmainen toimitus. Ennakkomaksua ei palauteta.", lease: "Seuraavassa vaiheessa luot Acquafy Accountin, annat osoitteen ja maksat tilauksen ennakkomaksun, joka varaa vuokrauksesi. Kuukausimaksu alkaa vuokrasopimuksesta. Ennakkomaksua ei palauteta.", share: "Jaa", copied: "Linkki kopioitu", failed: "Lomake ei avautunut tässä.", open: "Avaa tilaus", agree: ["Tekemällä tilauksen hyväksyn: ", "Käyttöehdot", " ja ", "Tietosuojakäytäntö", "."], more: "Näytä lisätiedot", gpay: "Tilaa:", card: "Tilaa kortilla", inStock: (d) => `Saatavilla nyt · toimitus ${d} päivän kuluessa`, madeToOrder: (w) => `Tilaustuote · toimitus noin ${w} viikossa` },
+  ru: { title: "Сводка заказа", purchase: "На следующем шаге вы создаёте Acquafy Account, указываете адрес и оплачиваете депозит за заказ, который резервирует продукт. Он засчитывается в общую сумму, остаток списывается до доставки. Бесплатная доставка. Депозит не возвращается.", lease: "На следующем шаге вы создаёте Acquafy Account, указываете адрес и оплачиваете депозит за заказ, который резервирует аренду. Ежемесячные платежи начинаются с договора аренды. Депозит не возвращается.", share: "Поделиться", copied: "Ссылка скопирована", failed: "Форма здесь не открылась.", open: "Открыть заказ", agree: ["Оформляя заказ, я принимаю ", "Условия использования", " и ", "Политику конфиденциальности", "."], more: "Дополнительная информация", gpay: "Заказать через", card: "Заказать картой", inStock: (d) => `В наличии · доставка в течение ${d} дн.`, madeToOrder: (w) => `Под заказ · доставка примерно через ${w} нед.` },
+  ro: { title: "Rezumatul comenzii", purchase: "La pasul următor creați contul Acquafy Account, introduceți adresa și plătiți avansul pentru comandă, care rezervă produsul. Acesta se scade din total, iar restul este perceput înainte de livrare. Livrare gratuită. Avansul nu este rambursabil.", lease: "La pasul următor creați contul Acquafy Account, introduceți adresa și plătiți avansul pentru comandă, care rezervă închirierea. Plata lunară începe odată cu contractul de închiriere. Avansul nu este rambursabil.", share: "Distribuie", copied: "Link copiat", failed: "Formularul nu s-a deschis aici.", open: "Deschide comanda", agree: ["Prin plasarea acestei comenzi, accept ", "Termenii de utilizare", " și ", "Politica de confidențialitate", "."], more: "Vezi informații suplimentare", gpay: "Comandă cu", card: "Comandă cu cardul", inStock: (d) => `Disponibil acum · livrare în cel mult ${d} zile`, madeToOrder: (w) => `La comandă · livrare în aproximativ ${w} săptămâni` },
+  he: { title: "סיכום ההזמנה", purchase: "בשלב הבא יוצרים Acquafy Account, מזינים כתובת ומשלמים את המקדמה להזמנה, שמשריינת את המוצר. היא מקוזזת מהסכום הכולל, והיתרה נגבית לפני האספקה. משלוח חינם. המקדמה אינה ניתנת להחזר.", lease: "בשלב הבא יוצרים Acquafy Account, מזינים כתובת ומשלמים את המקדמה להזמנה, שמשריינת את ההשכרה. התשלום החודשי מתחיל עם הסכם ההשכרה. המקדמה אינה ניתנת להחזר.", share: "שיתוף", copied: "הקישור הועתק", failed: "הטופס לא נפתח כאן.", open: "פתיחת ההזמנה", agree: ["בביצוע ההזמנה אני מאשר/ת את ", "תנאי השימוש", " ואת ", "מדיניות הפרטיות", "."], more: "מידע נוסף", gpay: "הזמנה עם", card: "הזמנה בכרטיס", inStock: (d) => `זמין עכשיו · אספקה בתוך ${d} ימים`, madeToOrder: (w) => `בהזמנה מיוחדת · אספקה בתוך כ-${w} שבועות` },
 };
 
 /** logos:google-icon (Iconify). */
@@ -1342,7 +1353,7 @@ export default function CheckinProduct({ slug }: { slug: string }) {
   // customer signs in, enters the address and pays the order fee. Portuguese pages order in BRL, the rest in USD,
   // matching the prices shown here.
   const [payWith, setPayWith] = useState<"gpay" | "card">("card");
-  const orderLb = ORDER_LABELS[lang] ?? ORDER_LABELS.en!;
+  const orderLb = ORDER_LABELS[lang];
   const orderColor = family.colors || !family.isPremium ? colorOptions[activeColorIdx] : undefined;
   const orderSearch = new URLSearchParams({
     product: activeVariant.id,

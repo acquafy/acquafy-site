@@ -699,7 +699,7 @@
  "Filtros com duração de 12 meses.": "Filtri con una durata di 12 mesi.",
  "Resumo do pedido": "Riepilogo dell'ordine",
  "Taxa do pedido · paga hoje": "Commissione d'ordine · pagata oggi",
- "A taxa de reserva de {v} é cobrada agora para confirmar a sua encomenda e não é reembolsável.": "La commissione di prenotazione di {v} viene addebitata ora per confermare il tuo ordine e non è rimborsabile.",
+ "O depósito do pedido de {v} é cobrado agora para reservar seu produto e não é reembolsável.": "L'acconto sull'ordine di {v} viene addebitato ora per riservare il prodotto e non è rimborsabile.",
  "Compartilhar": "Condividi",
  "Link copiado": "Link copiato",
  "Imagem anterior": "Immagine precedente",
@@ -1617,9 +1617,9 @@
  "Mais possibilidades de lucro.": "Più opportunità di profitto.",
  "Disponível em: ~{w} semanas": "Disponibile in: ~{w} settimane",
  "Valor estimado de compra": "Valore stimato d'acquisto",
- "Incluso Valor do Produto e Taxa de Pedido": "Include valore prodotto e commissione d'ordine",
+ "Inclui o valor do produto e o depósito do pedido": "Include il valore del prodotto e l'acconto sull'ordine",
  "Parcela estimada": "Rata mensile stimata",
  "Devido hoje": "Da pagare oggi",
- "Taxa de Pedido": "Commissione d'ordine",
- "Taxa de pedido não reembolsável": "Commissione d'ordine non rimborsabile"
+ "Depósito do pedido": "Acconto sull'ordine",
+ "Depósito do pedido, não reembolsável": "Acconto sull'ordine non rimborsabile"
 }

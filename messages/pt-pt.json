@@ -106,7 +106,7 @@
  "Filtros com duração de 12 meses.": "Filtros com duração de 12 meses.",
  "Resumo do pedido": "Resumo da encomenda",
  "Taxa do pedido · paga hoje": "Taxa da encomenda · paga hoje",
- "A taxa de reserva de {v} é cobrada agora para confirmar a sua encomenda e não é reembolsável.": "A taxa de reserva de {v} é cobrada agora para confirmar a sua encomenda e não é reembolsável.",
+ "O depósito do pedido de {v} é cobrado agora para reservar seu produto e não é reembolsável.": "O depósito da encomenda de {v} é cobrado agora para reservar o seu produto e não é reembolsável.",
  "Compartilhar": "Partilhar",
  "Leve água pura, prática e inteligente para sua casa com o modelo Acquafy WaaS. Escolha entre compra imediata ou Lease mensal, com tecnologia premium e mais comodidade para o dia a dia.": "Leve água pura, prática e inteligente para a sua casa com o modelo Acquafy WaaS. Escolha entre compra imediata ou Lease mensal, com tecnologia premium e mais comodidade para o dia a dia.",
  "Ponto de hidratação · Academia": "Ponto de hidratação · Ginásio",
@@ -292,10 +292,10 @@
  "Locação": "Aluguer",
  "Disponível em: ~{w} semanas": "Disponível em: ~{w} semanas",
  "Valor estimado de compra": "Valor estimado de compra",
- "Incluso Valor do Produto e Taxa de Pedido": "Incluso Valor do Produto e Taxa de Pedido",
+ "Inclui o valor do produto e o depósito do pedido": "Inclui o valor do produto e o depósito da encomenda",
  "Parcela estimada": "Prestação estimada",
  "Devido hoje": "A pagar hoje",
- "Taxa de Pedido": "Taxa de Pedido",
- "Taxa de pedido não reembolsável": "Taxa de pedido não reembolsável",
+ "Depósito do pedido": "Depósito da encomenda",
+ "Depósito do pedido, não reembolsável": "Depósito da encomenda, não reembolsável",
  "Pagamento": "Pagamento"
 }

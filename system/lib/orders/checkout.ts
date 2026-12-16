@@ -29,7 +29,8 @@ export async function paymentCheckoutUrl(payment: Payment): Promise<string | nul
   if (session && (session.status !== "open" || payment.status === "failed")) session = null;
   if (!session) {
     const metadata = { integration: "acquafy_order_payment", payment_id: payment.id, order_id: payment.order_id };
-    const label = payment.kind === "fee" ? "Taxa de pedido" : "Saldo do pedido";
+    const usd = payment.currency === "usd";
+    const label = payment.kind === "fee" ? (usd ? "Order deposit" : "Depósito do pedido") : usd ? "Order balance" : "Saldo do pedido";
     session = await stripe.checkout.sessions.create(
       {
         mode: "payment",
@@ -139,7 +140,24 @@ export async function expireCheckout(checkoutId: string | null) {
   if (session.status === "open") await stripe.checkout.sessions.expire(checkoutId);
 }
 
-/** Full refund of a paid order payment, after the order was cancelled (status 'refunding'). The webhook records it. */
+type Refundable = { id: string; kind: string; payment_intent_id: string | null };
+
+/**
+ * Settles what a cancelled order had paid. The order fee is a reservation and is never refunded: order_command 'cancel'
+ * marks every paid payment 'refunding', so the fee goes back to 'paid'. Only the balance is refunded.
+ */
+export async function settleCancelledPayments(orderId: string, refund: (p: Refundable) => Promise<unknown> = refundPayment) {
+  const db = serviceClient();
+  const kept = await db.from("order_payments").update({ status: "paid" }).eq("order_id", orderId).eq("kind", "fee").eq("status", "refunding").select("id");
+  if (kept.error) console.error("order fee left as refunding", orderId, kept.error.message);
+  const due = await db.from("order_payments").select("id,kind,payment_intent_id").eq("order_id", orderId).eq("kind", "balance").eq("status", "refunding");
+  // Every refund is attempted; ParceladoUSA payments (and any that fail) are refunded by staff.
+  let manual = !!due.error;
+  for (const p of (due.data ?? []) as Refundable[]) await refund(p).catch(() => (manual = true));
+  return { refunded: (due.data ?? []).length > 0, manual };
+}
+
+/** Full refund of a paid balance, after the order was cancelled (status 'refunding'). The webhook records it. */
 export async function refundPayment(payment: { id: string; payment_intent_id: string | null }) {
   if (!payment.payment_intent_id) throw Error("Payment reference missing");
   // ParceladoUSA refunds are made by staff in its dashboard; its callback then records the refund.

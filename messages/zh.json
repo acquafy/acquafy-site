@@ -699,7 +699,7 @@
  "Filtros com duração de 12 meses.": "滤芯使用寿命 12 个月。",
  "Resumo do pedido": "订单摘要",
  "Taxa do pedido · paga hoje": "订单费 · 今日支付",
- "A taxa de reserva de {v} é cobrada agora para confirmar a sua encomenda e não é reembolsável.": "预约费 {v} 现在收取以确认您的订单，不可退款。",
+ "O depósito do pedido de {v} é cobrado agora para reservar seu produto e não é reembolsável.": "订单定金{v}现在收取，用于预留您的产品，不可退款。",
  "Compartilhar": "分享",
  "Link copiado": "链接已复制",
  "Imagem anterior": "上一张图片",
@@ -1617,9 +1617,9 @@
  "Mais possibilidades de lucro.": "更多盈利机会。",
  "Disponível em: ~{w} semanas": "预计：~{w}周",
  "Valor estimado de compra": "预估购买金额",
- "Incluso Valor do Produto e Taxa de Pedido": "包含产品价格及订单费用",
+ "Inclui o valor do produto e o depósito do pedido": "包含产品价格及订单定金",
  "Parcela estimada": "预计月付金额",
  "Devido hoje": "今日应付",
- "Taxa de Pedido": "订单费用",
- "Taxa de pedido não reembolsável": "不可退款的订单费用"
+ "Depósito do pedido": "订单定金",
+ "Depósito do pedido, não reembolsável": "订单定金，不可退款"
 }
