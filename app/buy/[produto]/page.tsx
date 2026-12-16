@@ -37,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ produto: stri
   const T = await getT();
   return (
     <>
-      <FlowHeader step={1} />
+      <FlowHeader />
       <main className="pt-[56px]">
         <CheckinProduct key={slug} slug={slug} />
       </main>

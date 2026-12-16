@@ -26,7 +26,7 @@ export default async function PortalLayout({ children }: { children: React.React
   if (kind === "customer")
     return (
       <PortalProviders currency="USD">
-        <FlowShell step={4} account={{ email: ctx.user.email ?? "" }} nav={liveNavigation("customer").map(({ href, label }) => ({ href, label }))}>
+        <FlowShell account={{ email: ctx.user.email ?? "" }} nav={liveNavigation("customer").map(({ href, label }) => ({ href, label }))}>
           <ClearDemo />
           {children}
         </FlowShell>

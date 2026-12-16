@@ -78,7 +78,6 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
 
   return (
     <FlowShell
-      step={o.status === "awaiting_fee" ? 3 : 4}
       account={{ email: ctx.user.email ?? "" }}
       nav={liveNavigation(admin ? "admin" : "customer")
         .filter((item) => ["/pedidos", "/locacoes", "/suporte", "/perfil"].includes(item.href))

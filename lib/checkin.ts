@@ -253,4 +253,3 @@ export const orderHref = (o: { product: string; lease: boolean; image: string; c
       new URLSearchParams({ product: o.product, mode: o.lease ? "lease" : "purchase", currency: "brl", image: o.image, ...(o.color ? { color: o.color } : {}) }).toString(),
   );
 export const STOCK_URL = "/api/stock"; // app/api/stock/route.ts repassa o estoque do portal
-export const FLOW_LINKS = { outro: "/#t03", pedidos: "/app/pedidos", ajuda: "/central-de-suporte" };

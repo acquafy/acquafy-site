@@ -70,7 +70,6 @@ export default async function Order({ searchParams }: { searchParams: Promise<Qu
         : `A Acquafy confirma o prazo de entrega de ${items[0].quantity} unidades depois do pedido`
       : undefined;
 
-  const backHref = first?.product ? `/buy/checkin-${first.product}` : "/";
 
   const details = [
     kind === "lease" ? `Mensalidade de ${formatMinor(order.total, currency)} por 36 meses. Começa só depois do acordo de locação.` : `Preço total de ${formatMinor(order.total, currency)}. O depósito reserva seu produto e é abatido do total.`,
@@ -157,9 +156,7 @@ export default async function Order({ searchParams }: { searchParams: Promise<Qu
 
   return (
     <FlowShell
-      step={2}
       account={user?.email ? { email: user.email } : null}
-      stepHrefs={[backHref]}
       stage={
         first ? (
           <FlowStage

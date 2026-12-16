@@ -1,41 +1,28 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { cn } from "@/lib/cn";
 
-export type FlowStep = 1 | 2 | 3 | 4;
-/** Local environment only: every step opens its screen, with example orders, so the design can be reviewed. */
-const EXAMPLE_STEPS: (string | undefined)[] | undefined =
-  process.env.NODE_ENV === "development"
-    ? ["/buy/checkin-neo-essentials?modelo=neo-fit", "/buy/checkin-neo-essentials?modelo=neo-fit#pedido", "/app/pedidos/22222222-2222-4222-8222-222222222222", "/app/pedidos/55555555-2222-4222-8222-222222222222"]
-    : undefined;
-export const FLOW_STEPS = ["Configurar", "Pedido", "Pagamento", "Acompanhar"] as const;
 type NavItem = { href: string; label: string };
 const NAV_LINK = "block rounded-[4px] px-3 py-1.5 text-[14px] leading-5 font-semibold text-ink transition-colors hover:bg-canvas focus-visible:outline-2 focus-visible:outline-brand";
 const MENU_LINK = "block rounded-[10px] px-3 py-3 text-[15px] leading-5 font-semibold text-ink hover:bg-canvas focus-visible:outline-2 focus-visible:outline-brand";
 
 /**
  * Frame of every purchase-flow screen, shared with the website's product pages (components/checkin/FlowHeader.tsx at the
- * repository root): a 56px header with the logo, the four steps, Help and the account; then either the split
+ * repository root): a 56px header with the logo, Help and the account; then either the split
  * (product image on the left, a 400/440px panel on the right that scrolls on its own) or one centred column.
  * Everything inside takes the `.flow` theme (app/globals.css): Avenir and the website's colours, light only.
  */
 export function FlowShell({
-  step,
   account,
   nav,
   stage,
-  stepHrefs,
   children,
 }: {
-  step: FlowStep;
   /** Signed-in e-mail, or null for a visitor (shows "Entrar"). */
   account: { email: string } | null;
   /** Customer menu (orders, leases, support, account) on the screens after the order. */
   nav?: NavItem[];
   /** Left side of the split: the product being ordered. Without it the content is one centred column. */
   stage?: ReactNode;
-  /** Optional link for each step (index 0–3). When provided, the step label becomes a clickable link. */
-  stepHrefs?: (string | undefined)[];
   children: ReactNode;
 }) {
   return (
@@ -47,7 +34,6 @@ export function FlowShell({
           {/* eslint-disable-next-line @next/next/no-img-element -- website asset outside the portal basePath */}
           <img src="/site/logo-acquafy.svg" alt="Acquafy" width={158} height={26} className="block h-[26px] w-[158px]" />
         </a>
-        <FlowSteps step={step} stepHrefs={stepHrefs} />
         <nav aria-label="Conta" className="ml-auto flex shrink-0 items-center gap-1">
           {nav ? (
             <>
@@ -108,62 +94,6 @@ export function FlowShell({
         </main>
       )}
     </div>
-  );
-}
-
-/** The four steps of the purchase; the current one is marked, the ones before it are done. */
-export function FlowSteps({
-  step,
-  stepHrefs,
-}: {
-  step: FlowStep;
-  /** Optional link for each step (index 0–3). When provided, the step label becomes a clickable link. */
-  stepHrefs?: (string | undefined)[];
-}) {
-  return (
-    <>
-      <ol aria-label="Etapas da compra" className="mx-auto hidden items-center gap-2 text-[14px] min-[68.75rem]:flex">
-        {FLOW_STEPS.map((label, i) => {
-          const n = i + 1;
-          const state = n < step ? "done" : n === step ? "current" : "next";
-          const href = stepHrefs?.[i] ?? EXAMPLE_STEPS?.[i];
-          const inner = (
-            <span
-              aria-current={state === "current" ? "step" : undefined}
-              className={cn(
-                "flex items-center gap-1.5 font-semibold",
-                state === "next" ? "text-ink-mute" : "text-ink",
-              )}
-            >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "grid size-[22px] place-items-center rounded-full text-[12px]",
-                  state === "current" ? "bg-ink text-white" : "bg-canvas text-ink",
-                )}
-              >
-                {state === "done" ? "✓" : n}
-              </span>
-              {label}
-            </span>
-          );
-          return (
-            <li key={label} className="flex items-center gap-2">
-              {i > 0 && <span aria-hidden="true" className="h-px w-6 bg-line" />}
-              {href ? (
-                /* Use <a> (not Link) so basePath is not prepended — step hrefs may point to the website. */
-                <a href={href} className="rounded-md focus-visible:outline-2 focus-visible:outline-brand">
-                  {inner}
-                </a>
-              ) : inner}
-            </li>
-          );
-        })}
-      </ol>
-      <p className="mx-auto hidden text-[14px] font-semibold whitespace-nowrap text-ink sm:block min-[68.75rem]:hidden">
-        Etapa {step} de 4 · {FLOW_STEPS[step - 1]}
-      </p>
-    </>
   );
 }
 
