@@ -20,7 +20,7 @@ export const ROUTES = {
   sustentabilidade: "/sustentabilidade",
   acessorios: "/acessorios",
   compare: "/compare",
-  contato: "/contact",
+  contato: "/central-de-suporte#mensagem",
   suporte: "/central-de-suporte",
   termos: "/termos-de-uso",
   privacidade: "/politicas-privacidade",

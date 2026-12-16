@@ -2,641 +2,897 @@
  "pt": {
   "title": "Central de Suporte Acquafy",
   "subtitle": "Estamos aqui para ajudar.",
-  "body": "Nossa equipe e recursos estão prontos para oferecer a melhor experiência com os produtos e soluções Acquafy. Encontre respostas, tutoriais e suporte especializado sempre que precisar.",
+  "body": "Tire dúvidas sobre produtos, pedidos, instalação e app, ou fale direto com a nossa equipe.",
   "faqTitle": "Como podemos ajudar?",
   "faq": [
    {
     "question": "Produtos",
-    "answer": "A Linha Neo inclui purificadores com Painel LED Touch, App, UV LED e filtros UF premium nos modelos SMART H₂, TOUCH e outros. Consulte especificações, compatibilidade de filtros e compare os modelos disponíveis.",
+    "answer": "São três linhas: Neo Essentials, Neo Professional e Neo Platinum. A página de cada linha mostra os modelos, as funções, a filtragem e as dimensões.",
     "cta": "Ver Linha Neo"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "O App Acquafy (iOS e Android) conecta seu purificador via Wi-Fi para monitoramento em tempo real, alertas de troca de filtro e controle remoto com IA integrada. Acesse a página do App para ver todas as funcionalidades.",
+    "answer": "O App Acquafy conecta o purificador por Wi-Fi e mostra os dados de uso e os avisos de troca de filtro. Os recursos variam conforme o modelo.",
     "cta": "Conhecer o App"
    },
    {
     "question": "Corporate Media",
-    "answer": "O Acquafy Corporate Media é a plataforma multimídia integrada ao purificador que exibe conteúdos, anúncios e QR Codes na tela do equipamento, gerando receita recorrente para parceiros e distribuidores.",
+    "answer": "O Acquafy Corporate Media une hidratação e tela digital no mesmo equipamento. A tela exibe conteúdos, anúncios e QR Codes, atualizados à distância.",
     "cta": "Saiba mais"
    },
    {
     "question": "Parceiros",
-    "answer": "O Programa Acquafy Partner oferece suporte comercial, treinamento, materiais de marketing e comissões recorrentes. Para se tornar parceiro, preencha o formulário na página de parcerias.",
+    "answer": "O Programa Global de Parceiros tem os níveis Silver, Gold e Platinum. Veja como funciona na página de parceiros ou fale com a nossa equipe.",
     "cta": "Seja um Parceiro"
    },
    {
     "question": "Faturamento",
-    "answer": "Faturas, relatórios de comissão e histórico de pedidos são gerenciados no portal do parceiro. Para dúvidas sobre pagamentos, NFs ou comissões, entre em contato com nossa equipe de suporte.",
+    "answer": "Pedidos, pagamentos e locações ficam na sua Acquafy Account, em Meus pedidos. Para dúvidas sobre cobranças ou notas fiscais, abra um chamado em Suporte.",
     "cta": "Contate o suporte"
    },
    {
     "question": "Instalação e Manutenção",
-    "answer": "A instalação é feita por técnicos credenciados Acquafy. A manutenção preventiva — troca de filtros e verificação do UV LED — é monitorada automaticamente pelo App. Para agendar atendimento, fale com nossa equipe.",
+    "answer": "Você escolhe a data da instalação na página do pedido, depois do pagamento. O app avisa quando é hora de trocar os filtros. Para manutenção, fale com a nossa equipe.",
     "cta": "Falar com suporte"
    }
   ],
-  "team": "Fale com nossa equipe",
-  "teamSub": "Escolha o canal de atendimento ideal para você."
+  "links": [
+   {
+    "title": "Produtos",
+    "desc": "Conheça a linha completa de purificadores Neo."
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "Controle, automação e IA na palma da mão."
+   },
+   {
+    "title": "Fale conosco",
+    "desc": "Nossa equipe está pronta para ajudar você."
+   },
+   {
+    "title": "Políticas e termos",
+    "desc": "Consulte os Termos de Uso e a Política de Privacidade."
+   }
+  ]
  },
  "en": {
   "title": "Acquafy Support Center",
   "subtitle": "We are here to help.",
-  "body": "Our team and resources are ready to provide the best experience with Acquafy products and solutions. Find answers, tutorials, and specialized support whenever you need.",
-  "faqTitle": "How Can We Help You?",
+  "body": "Get answers about products, orders, installation and the app, or talk directly to our team.",
+  "faqTitle": "How can we help you?",
   "faq": [
    {
     "question": "Products",
-    "answer": "The Neo Line includes purifiers with LED Touch Panel, App, UV LED and premium UF filters in SMART H₂, TOUCH and other models. Check specifications, filter compatibility and compare available models.",
+    "answer": "There are three lines: Neo Essentials, Neo Professional and Neo Platinum. Each line page shows the models, features, filtration and dimensions.",
     "cta": "See Neo Line"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "The Acquafy App (iOS & Android) connects your purifier via Wi-Fi for real-time monitoring, filter replacement alerts and remote control with integrated AI. Visit the App page to see all features.",
+    "answer": "The Acquafy App connects the purifier over Wi-Fi and shows usage data and filter replacement alerts. Features vary by model.",
     "cta": "Explore the App"
    },
    {
     "question": "Corporate Media",
-    "answer": "Acquafy Corporate Media is the multimedia platform integrated into the purifier, displaying content, ads and QR Codes on the device screen, generating recurring revenue for Acquafy partners and distributors.",
+    "answer": "Acquafy Corporate Media combines hydration and a digital screen in one unit. The screen shows content, ads and QR codes, updated remotely.",
     "cta": "Learn more"
    },
    {
     "question": "Partners",
-    "answer": "The Acquafy Partner Program offers commercial support, training, marketing materials and recurring commissions. To become a partner, fill out the form on the partnerships page.",
+    "answer": "The Global Partner Program has Silver, Gold and Platinum levels. See how it works on the partners page or talk to our team.",
     "cta": "Become a Partner"
    },
    {
     "question": "Billing",
-    "answer": "Invoices, commission reports and order history are managed in the partner portal. For questions about payments, invoices or commissions, contact our support team.",
+    "answer": "Orders, payments and leases are in your Acquafy Account. For questions about charges or invoices, open a ticket in Support.",
     "cta": "Contact support"
    },
    {
     "question": "Installation & Maintenance",
-    "answer": "Installation is performed by Acquafy-certified technicians. Preventive maintenance — filter replacement and UV LED checks — is automatically monitored by the App. To schedule service, contact our team.",
+    "answer": "You choose the installation date on the order page, after payment. The app tells you when to replace the filters. For maintenance, talk to our team.",
     "cta": "Talk to support"
    }
   ],
-  "team": "Talk to Our Team",
-  "teamSub": "Choose the ideal support channel for you."
+  "links": [
+   {
+    "title": "Products",
+    "desc": "Explore the complete Neo purifier lineup."
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "Control, automation and AI in the palm of your hand."
+   },
+   {
+    "title": "Contact us",
+    "desc": "Our team is ready to help you."
+   },
+   {
+    "title": "Policies and terms",
+    "desc": "Read the Terms of Use and the Privacy Policy."
+   }
+  ]
  },
  "en-gb": {
   "title": "Acquafy Support Centre",
   "subtitle": "We are here to help.",
-  "body": "Our team and resources are ready to provide the best experience with Acquafy products and solutions. Find answers, tutorials, and specialised support whenever you need.",
-  "faqTitle": "How Can We Help You?",
+  "body": "Get answers about products, orders, installation and the app, or talk directly to our team.",
+  "faqTitle": "How can we help you?",
   "faq": [
    {
     "question": "Products",
-    "answer": "The Neo Line includes purifiers with LED Touch Panel, App, UV LED and premium UF filters in SMART H₂, TOUCH and other models. Check specifications, filter compatibility and compare available models.",
+    "answer": "There are three lines: Neo Essentials, Neo Professional and Neo Platinum. Each line page shows the models, features, filtration and dimensions.",
     "cta": "See Neo Line"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "The Acquafy App (iOS & Android) connects your purifier via Wi-Fi for real-time monitoring, filter replacement alerts and remote control with integrated AI. Visit the App page to see all features.",
+    "answer": "The Acquafy App connects the purifier over Wi-Fi and shows usage data and filter replacement alerts. Features vary by model.",
     "cta": "Explore the App"
    },
    {
     "question": "Corporate Media",
-    "answer": "Acquafy Corporate Media is the multimedia platform integrated into the purifier, displaying content, ads and QR Codes on the device screen, generating recurring revenue for Acquafy partners and distributors.",
+    "answer": "Acquafy Corporate Media combines hydration and a digital screen in one unit. The screen shows content, ads and QR codes, updated remotely.",
     "cta": "Learn more"
    },
    {
     "question": "Partners",
-    "answer": "The Acquafy Partner Programme offers commercial support, training, marketing materials and recurring commissions. To become a partner, fill in the form on the partnerships page.",
+    "answer": "The Global Partner Programme has Silver, Gold and Platinum levels. See how it works on the partners page or talk to our team.",
     "cta": "Become a Partner"
    },
    {
     "question": "Billing",
-    "answer": "Invoices, commission reports and order history are managed in the partner portal. For questions about payments, invoices or commissions, contact our support team.",
+    "answer": "Orders, payments and leases are in your Acquafy Account. For questions about charges or invoices, open a ticket in Support.",
     "cta": "Contact support"
    },
    {
     "question": "Installation & Maintenance",
-    "answer": "Installation is performed by Acquafy-certified technicians. Preventive maintenance — filter replacement and UV LED checks — is automatically monitored by the App. To arrange service, contact our team.",
+    "answer": "You choose the installation date on the order page, after payment. The app tells you when to replace the filters. For maintenance, talk to our team.",
     "cta": "Talk to support"
    }
   ],
-  "team": "Talk to Our Team",
-  "teamSub": "Choose the ideal support channel for you."
+  "links": [
+   {
+    "title": "Products",
+    "desc": "Explore the complete Neo purifier lineup."
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "Control, automation and AI in the palm of your hand."
+   },
+   {
+    "title": "Contact us",
+    "desc": "Our team is ready to help you."
+   },
+   {
+    "title": "Policies and terms",
+    "desc": "Read the Terms of Use and the Privacy Policy."
+   }
+  ]
  },
  "es": {
   "title": "Centro de Soporte Acquafy",
-  "subtitle": "Estamos aqui para ayudarte.",
-  "body": "Nuestro equipo y recursos están listos para ofrecer la mejor experiencia con los productos y soluciones Acquafy. Encuentra respuestas, tutoriales y soporte especializado siempre que lo necesites.",
-  "faqTitle": "Como Podemos Ayudarte?",
+  "subtitle": "Estamos aquí para ayudarte.",
+  "body": "Resuelve dudas sobre productos, pedidos, instalación y app, o habla directamente con nuestro equipo.",
+  "faqTitle": "¿Cómo podemos ayudarte?",
   "faq": [
    {
     "question": "Productos",
-    "answer": "La Línea Neo incluye purificadores con Panel LED Touch, App, UV LED y filtros UF premium en los modelos SMART H₂, TOUCH y otros. Consulta especificaciones, compatibilidad de filtros y compara modelos.",
+    "answer": "Son tres líneas: Neo Essentials, Neo Professional y Neo Platinum. La página de cada línea muestra los modelos, las funciones, la filtración y las dimensiones.",
     "cta": "Ver Línea Neo"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "La App Acquafy (iOS y Android) conecta tu purificador vía Wi-Fi para monitoreo en tiempo real, alertas de cambio de filtro y control remoto con IA integrada.",
+    "answer": "La App Acquafy conecta el purificador por Wi-Fi y muestra los datos de uso y los avisos de cambio de filtro. Las funciones varían según el modelo.",
     "cta": "Conocer la App"
    },
    {
     "question": "Corporate Media",
-    "answer": "Acquafy Corporate Media es la plataforma multimedia integrada al purificador que muestra contenidos, anuncios y QR Codes en la pantalla, generando ingresos recurrentes para socios y distribuidores.",
+    "answer": "Acquafy Corporate Media une hidratación y pantalla digital en un mismo equipo. La pantalla muestra contenidos, anuncios y códigos QR, actualizados a distancia.",
     "cta": "Saber más"
    },
    {
     "question": "Socios",
-    "answer": "El Programa Acquafy Partner ofrece soporte comercial, formación, materiales de marketing y comisiones recurrentes. Para convertirte en socio, rellena el formulario en la página de asociaciones.",
+    "answer": "El Programa Global de Socios tiene los niveles Silver, Gold y Platinum. Consulta cómo funciona en la página de socios o habla con nuestro equipo.",
     "cta": "Ser un Socio"
    },
    {
     "question": "Facturación",
-    "answer": "Facturas, informes de comisiones e historial de pedidos se gestionan en el portal del socio. Para dudas sobre pagos o comisiones, contacta a nuestro equipo de soporte.",
+    "answer": "Los pedidos, pagos y alquileres están en tu Acquafy Account. Para dudas sobre cobros o facturas, abre un ticket en Soporte.",
     "cta": "Contactar soporte"
    },
    {
     "question": "Instalación y Mantenimiento",
-    "answer": "La instalación la realizan técnicos certificados Acquafy. El mantenimiento preventivo — cambio de filtros y verificación UV LED — se monitoriza automáticamente por la App.",
+    "answer": "Eliges la fecha de instalación en la página del pedido, después del pago. La app avisa cuándo cambiar los filtros. Para mantenimiento, habla con nuestro equipo.",
     "cta": "Hablar con soporte"
    }
   ],
-  "team": "Habla con Nuestro Equipo",
-  "teamSub": "Elige el canal de atención ideal para ti."
+  "links": [
+   {
+    "title": "Productos",
+    "desc": "Conoce la línea completa de purificadores Neo."
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "Control, automatización e IA en la palma de tu mano."
+   },
+   {
+    "title": "Contáctanos",
+    "desc": "Nuestro equipo está listo para ayudarte."
+   },
+   {
+    "title": "Políticas y términos",
+    "desc": "Consulta los Términos de Uso y la Política de Privacidad."
+   }
+  ]
  },
  "fr": {
   "title": "Centre de Support Acquafy",
   "subtitle": "Nous sommes là pour vous aider.",
-  "body": "Notre équipe et nos ressources sont prêtes à offrir la meilleure expérience avec les produits et solutions Acquafy. Trouvez des réponses, des tutoriels et un support spécialisé quand vous en avez besoin.",
-  "faqTitle": "Comment Pouvons-Nous Vous Aider ?",
+  "body": "Trouvez des réponses sur les produits, les commandes, l'installation et l'application, ou parlez directement à notre équipe.",
+  "faqTitle": "Comment pouvons-nous vous aider ?",
   "faq": [
    {
     "question": "Produits",
-    "answer": "La Gamme Neo inclut des purificateurs avec panneau LED tactile, App, UV LED et filtres UF premium dans les modèles SMART H₂, TOUCH et autres. Consultez les spécifications et comparez les modèles.",
+    "answer": "Il existe trois gammes : Neo Essentials, Neo Professional et Neo Platinum. La page de chaque gamme présente les modèles, les fonctions, la filtration et les dimensions.",
     "cta": "Voir la Gamme Neo"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "L'App Acquafy (iOS et Android) connecte votre purificateur via Wi-Fi pour un monitoring en temps réel, des alertes de remplacement de filtre et un contrôle à distance avec IA intégrée.",
+    "answer": "L'App Acquafy connecte le purificateur en Wi-Fi et affiche les données d'utilisation et les alertes de remplacement des filtres. Les fonctions varient selon le modèle.",
     "cta": "Découvrir l'App"
    },
    {
     "question": "Corporate Media",
-    "answer": "Acquafy Corporate Media est la plateforme multimédia intégrée au purificateur qui affiche du contenu, des annonces et des QR Codes sur l'écran, générant des revenus récurrents pour les partenaires.",
+    "answer": "Acquafy Corporate Media réunit hydratation et écran numérique dans un même appareil. L'écran diffuse contenus, annonces et QR codes, mis à jour à distance.",
     "cta": "En savoir plus"
    },
    {
     "question": "Partenaires",
-    "answer": "Le Programme Acquafy Partner offre un soutien commercial, une formation, des matériaux marketing et des commissions récurrentes. Pour devenir partenaire, remplissez le formulaire sur la page partenariats.",
+    "answer": "Le Programme mondial de partenaires comprend les niveaux Silver, Gold et Platinum. Découvrez son fonctionnement sur la page partenaires ou parlez à notre équipe.",
     "cta": "Devenir Partenaire"
    },
    {
     "question": "Facturation",
-    "answer": "Les factures, rapports de commissions et historiques de commandes sont gérés dans le portail partenaire. Pour toute question sur les paiements ou commissions, contactez notre équipe de support.",
+    "answer": "Les commandes, paiements et locations se trouvent dans votre Acquafy Account. Pour toute question sur un paiement ou une facture, ouvrez un ticket dans Support.",
     "cta": "Contacter le support"
    },
    {
     "question": "Installation et Maintenance",
-    "answer": "L'installation est réalisée par des techniciens certifiés Acquafy. La maintenance préventive — remplacement de filtres et vérification UV LED — est automatiquement surveillée par l'App.",
+    "answer": "Vous choisissez la date d'installation sur la page de la commande, après le paiement. L'application vous prévient quand remplacer les filtres. Pour l'entretien, parlez à notre équipe.",
     "cta": "Parler au support"
    }
   ],
-  "team": "Parlez à Notre Équipe",
-  "teamSub": "Choisissez le canal d'assistance qui vous convient."
+  "links": [
+   {
+    "title": "Produits",
+    "desc": "Découvrez la gamme complète de purificateurs Neo."
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "Contrôle, automatisation et IA au bout des doigts."
+   },
+   {
+    "title": "Nous contacter",
+    "desc": "Notre équipe est prête à vous aider."
+   },
+   {
+    "title": "Politiques et conditions",
+    "desc": "Consultez les Conditions d'utilisation et la Politique de confidentialité."
+   }
+  ]
  },
  "de": {
   "title": "Acquafy Support-Center",
   "subtitle": "Wir sind hier, um Ihnen zu helfen.",
-  "body": "Unser Team und unsere Ressourcen sind bereit, das beste Erlebnis mit Acquafy-Produkten und -Lösungen zu bieten. Finden Sie Antworten, Tutorials und spezialisierten Support, wann immer Sie ihn benötigen.",
-  "faqTitle": "Wie Können Wir Ihnen Helfen?",
+  "body": "Finden Sie Antworten zu Produkten, Bestellungen, Installation und App oder sprechen Sie direkt mit unserem Team.",
+  "faqTitle": "Wie können wir Ihnen helfen?",
   "faq": [
    {
     "question": "Produkte",
-    "answer": "Die Neo-Linie umfasst Purifier mit LED-Touch-Panel, App, UV-LED und Premium-UF-Filtern in den Modellen SMART H₂, TOUCH und weiteren. Vergleichen Sie Spezifikationen und Filterkompatibilität.",
+    "answer": "Es gibt drei Linien: Neo Essentials, Neo Professional und Neo Platinum. Die Seite jeder Linie zeigt Modelle, Funktionen, Filtration und Maße.",
     "cta": "Neo-Linie ansehen"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "Die Acquafy-App (iOS und Android) verbindet Ihren Purifier über Wi-Fi für Echtzeit-Monitoring, Filterwechsel-Erinnerungen und Fernsteuerung mit integrierter KI.",
+    "answer": "Die Acquafy App verbindet den Wasserreiniger per WLAN und zeigt Nutzungsdaten und Hinweise zum Filterwechsel. Die Funktionen hängen vom Modell ab.",
     "cta": "App entdecken"
    },
    {
     "question": "Corporate Media",
-    "answer": "Acquafy Corporate Media ist die ins Gerät integrierte Multimedia-Plattform, die Inhalte, Anzeigen und QR-Codes auf dem Display anzeigt und so für Partner und Händler wiederkehrende Einnahmen generiert.",
+    "answer": "Acquafy Corporate Media vereint Trinkwasser und digitalen Bildschirm in einem Gerät. Der Bildschirm zeigt Inhalte, Anzeigen und QR-Codes, die aus der Ferne aktualisiert werden.",
     "cta": "Mehr erfahren"
    },
    {
     "question": "Partner",
-    "answer": "Das Acquafy-Partnerprogramm bietet kommerziellen Support, Schulungen, Marketingmaterialien und wiederkehrende Provisionen. Füllen Sie das Formular auf der Partnerseite aus, um Partner zu werden.",
+    "answer": "Das globale Partnerprogramm hat die Stufen Silver, Gold und Platinum. Wie es funktioniert, erfahren Sie auf der Partnerseite oder von unserem Team.",
     "cta": "Partner werden"
    },
    {
     "question": "Abrechnung",
-    "answer": "Rechnungen, Provisionsberichte und Bestellhistorie werden im Partnerportal verwaltet. Bei Fragen zu Zahlungen oder Provisionen wenden Sie sich bitte an unser Support-Team.",
+    "answer": "Bestellungen, Zahlungen und Mietverträge finden Sie in Ihrem Acquafy Account. Bei Fragen zu Abbuchungen oder Rechnungen öffnen Sie dort ein Support-Ticket.",
     "cta": "Support kontaktieren"
    },
    {
     "question": "Installation und Wartung",
-    "answer": "Die Installation erfolgt durch zertifizierte Acquafy-Techniker. Die vorbeugende Wartung — Filterwechsel und UV-LED-Überprüfung — wird automatisch von der App überwacht.",
+    "answer": "Den Installationstermin wählen Sie nach der Zahlung auf der Bestellseite. Die App meldet, wann die Filter gewechselt werden müssen. Für die Wartung sprechen Sie mit unserem Team.",
     "cta": "Support sprechen"
    }
   ],
-  "team": "Sprechen Sie mit Unserem Team",
-  "teamSub": "Wählen Sie den idealen Support-Kanal für Sie."
+  "links": [
+   {
+    "title": "Produkte",
+    "desc": "Entdecken Sie die vollständige Neo-Purifier-Reihe."
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "Steuerung, Automatisierung und KI in Ihrer Hand."
+   },
+   {
+    "title": "Kontakt aufnehmen",
+    "desc": "Unser Team ist bereit, Ihnen zu helfen."
+   },
+   {
+    "title": "Richtlinien und Bedingungen",
+    "desc": "Lesen Sie die Nutzungsbedingungen und die Datenschutzerklärung."
+   }
+  ]
  },
  "it": {
   "title": "Centro Supporto Acquafy",
   "subtitle": "Siamo qui per aiutarti.",
-  "body": "Il nostro team e le nostre risorse sono pronti a offrire la migliore esperienza con i prodotti e le soluzioni Acquafy. Trova risposte, tutorial e supporto specializzato ogni volta che ne hai bisogno.",
-  "faqTitle": "Come Possiamo Aiutarti?",
+  "body": "Trova risposte su prodotti, ordini, installazione e app, oppure parla direttamente con il nostro team.",
+  "faqTitle": "Come possiamo aiutarti?",
   "faq": [
    {
     "question": "Prodotti",
-    "answer": "La Linea Neo include purificatori con pannello LED Touch, App, UV LED e filtri UF premium nei modelli SMART H₂, TOUCH e altri. Consulta le specifiche e confronta i modelli disponibili.",
+    "answer": "Le linee sono tre: Neo Essentials, Neo Professional e Neo Platinum. La pagina di ogni linea mostra modelli, funzioni, filtrazione e dimensioni.",
     "cta": "Vedi la Linea Neo"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "L'App Acquafy (iOS e Android) collega il tuo purificatore via Wi-Fi per il monitoraggio in tempo reale, avvisi di sostituzione filtro e controllo remoto con IA integrata.",
+    "answer": "L'App Acquafy collega il purificatore tramite Wi-Fi e mostra i dati di utilizzo e gli avvisi di sostituzione dei filtri. Le funzioni variano in base al modello.",
     "cta": "Scopri l'App"
    },
    {
     "question": "Corporate Media",
-    "answer": "Acquafy Corporate Media è la piattaforma multimediale integrata nel purificatore che visualizza contenuti, annunci e QR Code sullo schermo, generando entrate ricorrenti per partner e distributori.",
+    "answer": "Acquafy Corporate Media unisce idratazione e schermo digitale in un unico apparecchio. Lo schermo mostra contenuti, annunci e codici QR, aggiornati a distanza.",
     "cta": "Scopri di più"
    },
    {
     "question": "Partner",
-    "answer": "Il Programma Acquafy Partner offre supporto commerciale, formazione, materiali di marketing e commissioni ricorrenti. Per diventare partner, compila il modulo nella pagina delle partnership.",
+    "answer": "Il Programma globale partner ha i livelli Silver, Gold e Platinum. Scopri come funziona nella pagina dei partner o parla con il nostro team.",
     "cta": "Diventa Partner"
    },
    {
     "question": "Fatturazione",
-    "answer": "Fatture, report sulle commissioni e cronologia degli ordini sono gestiti nel portale partner. Per domande su pagamenti o commissioni, contatta il nostro team di supporto.",
+    "answer": "Ordini, pagamenti e noleggi sono nel tuo Acquafy Account. Per domande su addebiti o fatture, apri un ticket nell'area Supporto.",
     "cta": "Contatta il supporto"
    },
    {
     "question": "Installazione e Manutenzione",
-    "answer": "L'installazione è eseguita da tecnici certificati Acquafy. La manutenzione preventiva — sostituzione filtri e verifica UV LED — è monitorata automaticamente dall'App.",
+    "answer": "Scegli la data di installazione nella pagina dell'ordine, dopo il pagamento. L'app avvisa quando sostituire i filtri. Per la manutenzione, parla con il nostro team.",
     "cta": "Parla con il supporto"
    }
   ],
-  "team": "Parla con il Nostro Team",
-  "teamSub": "Scegli il canale di assistenza ideale per te."
+  "links": [
+   {
+    "title": "Prodotti",
+    "desc": "Scopri la linea completa di purificatori Neo."
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "Controllo, automazione e IA nel palmo della mano."
+   },
+   {
+    "title": "Contattaci",
+    "desc": "Il nostro team è pronto ad aiutarti."
+   },
+   {
+    "title": "Politiche e termini",
+    "desc": "Consulta i Termini di utilizzo e l'Informativa sulla privacy."
+   }
+  ]
  },
  "zh": {
   "title": "Acquafy 支持中心",
   "subtitle": "我们随时为您提供帮助。",
-  "body": "我们的团队和资源随时准备为您提供最佳的 Acquafy 产品和解决方案体验。无论何时需要，均可获取解答、教程和专业支持。",
+  "body": "查找有关产品、订单、安装和应用的解答，或直接联系我们的团队。",
   "faqTitle": "我们如何为您提供帮助？",
   "faq": [
    {
     "question": "产品",
-    "answer": "Neo 系列包括配备 LED 触控面板、App、UV LED 和高级 UF 滤芯的净水器，提供 SMART H₂、TOUCH 等多种型号。查看规格、滤芯兼容性并比较可用型号。",
+    "answer": "共有三个系列：Neo Essentials、Neo Professional 和 Neo Platinum。每个系列的页面都介绍型号、功能、过滤和尺寸。",
     "cta": "查看 Neo 系列"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "Acquafy App（iOS 和 Android）通过 Wi-Fi 连接您的净水器，实现实时监控、滤芯更换提醒和集成 AI 的远程控制。",
+    "answer": "Acquafy App 通过 Wi-Fi 连接净水器，显示使用数据和滤芯更换提醒。功能因型号而异。",
     "cta": "了解 App"
    },
    {
     "question": "Corporate Media",
-    "answer": "Acquafy Corporate Media 是集成于净水器的多媒体平台，可在设备屏幕上显示内容、广告和二维码，为合作伙伴和经销商带来持续收入。",
+    "answer": "Acquafy Corporate Media 将饮水与数字屏幕集于一台设备。屏幕可展示内容、广告和二维码，并可远程更新。",
     "cta": "了解更多"
    },
    {
     "question": "合作伙伴",
-    "answer": "Acquafy 合作伙伴计划提供商业支持、培训、营销材料和持续佣金。如需成为合作伙伴，请在合作页面填写申请表。",
+    "answer": "全球合作伙伴计划分为 Silver、Gold 和 Platinum 三个级别。请在合作伙伴页面了解详情，或联系我们的团队。",
     "cta": "成为合作伙伴"
    },
    {
     "question": "账单",
-    "answer": "发票、佣金报告和订单历史记录均在合作伙伴门户中管理。如有付款或佣金方面的疑问，请联系我们的支持团队。",
+    "answer": "订单、付款和租赁信息均在您的 Acquafy Account 中。如对扣款或发票有疑问，请在支持中提交工单。",
     "cta": "联系支持"
    },
    {
     "question": "安装与维护",
-    "answer": "安装由 Acquafy 认证技术人员进行。预防性维护（滤芯更换和 UV LED 检查）由 App 自动监控。如需安排服务，请联系我们的团队。",
+    "answer": "付款后，您可在订单页面选择安装日期。应用会提醒您何时更换滤芯。如需维护，请联系我们的团队。",
     "cta": "联系支持"
    }
   ],
-  "team": "联系我们的团队",
-  "teamSub": "选择最适合您的支持渠道。"
+  "links": [
+   {
+    "title": "产品",
+    "desc": "探索完整的 Neo 净水器产品系列。"
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "掌控自动化与人工智能，尽在掌中。"
+   },
+   {
+    "title": "联系我们",
+    "desc": "我们的团队随时准备为您提供帮助。"
+   },
+   {
+    "title": "政策与条款",
+    "desc": "查看使用条款和隐私政策。"
+   }
+  ]
  },
  "ja": {
   "title": "Acquafy サポートセンター",
   "subtitle": "いつでもお手伝いします。",
-  "body": "私たちのチームとリソースは、Acquafy の製品とソリューションで最高のエクスペリエンスを提供する準備が整っています。必要なときにいつでも回答、チュートリアル、専門サポートをご利用いただけます。",
+  "body": "製品、ご注文、設置、アプリに関する疑問を解決できます。チームに直接お問い合わせいただくこともできます。",
   "faqTitle": "どのようにお役に立てますか？",
   "faq": [
    {
     "question": "製品",
-    "answer": "Neo ラインには、LED タッチパネル、App、UV LED、プレミアム UF フィルター搭載の浄水器が SMART H₂、TOUCH などのモデルで揃っています。仕様とフィルター互換性を確認し、モデルを比較してください。",
+    "answer": "Neo Essentials、Neo Professional、Neo Platinum の3つのラインがあります。各ラインのページで、モデル、機能、ろ過、寸法をご確認いただけます。",
     "cta": "Neo ラインを見る"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "Acquafy App（iOS・Android）は Wi-Fi 経由で浄水器に接続し、リアルタイム監視、フィルター交換アラート、AI 搭載のリモート操作を提供します。",
+    "answer": "Acquafy App は浄水器と Wi-Fi で接続し、使用データとフィルター交換のお知らせを表示します。機能はモデルにより異なります。",
     "cta": "App を見る"
    },
    {
     "question": "Corporate Media",
-    "answer": "Acquafy Corporate Media は浄水器に統合されたマルチメディアプラットフォームで、画面にコンテンツ、広告、QR コードを表示し、パートナーと販売代理店に継続収益をもたらします。",
+    "answer": "Acquafy Corporate Media は、給水とデジタル画面を1台にまとめた製品です。画面にはコンテンツ、広告、QRコードを表示でき、遠隔で更新できます。",
     "cta": "詳しく見る"
    },
    {
     "question": "パートナー",
-    "answer": "Acquafy パートナープログラムは、商業的サポート、トレーニング、マーケティング資料、継続的なコミッションを提供します。パートナーになるには、パートナーシップページのフォームにご記入ください。",
+    "answer": "グローバルパートナープログラムには Silver、Gold、Platinum のレベルがあります。詳しくはパートナーページをご覧いただくか、チームにお問い合わせください。",
     "cta": "パートナーになる"
    },
    {
     "question": "請求",
-    "answer": "請求書、コミッションレポート、注文履歴はパートナーポータルで管理されています。支払いやコミッションに関するご質問は、サポートチームにお問い合わせください。",
+    "answer": "ご注文、お支払い、レンタルは Acquafy Account でご確認いただけます。請求や請求書に関するご質問は、サポートからお問い合わせください。",
     "cta": "サポートに連絡"
    },
    {
     "question": "設置とメンテナンス",
-    "answer": "設置は Acquafy 認定技術者が行います。予防保守（フィルター交換と UV LED 確認）は App が自動的に監視します。サービスのご予約はチームにご連絡ください。",
+    "answer": "設置日は、お支払い後に注文ページで選択できます。フィルターの交換時期はアプリがお知らせします。メンテナンスについてはチームにお問い合わせください。",
     "cta": "サポートに相談"
    }
   ],
-  "team": "チームにお問い合わせ",
-  "teamSub": "ご希望のサポートチャネルをお選びください。"
+  "links": [
+   {
+    "title": "製品",
+    "desc": "Neo ピュリファイアーの完全なラインナップをご覧ください。"
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "制御、自動化、AIを手のひらで。"
+   },
+   {
+    "title": "お問い合わせ",
+    "desc": "私たちのチームがいつでもお手伝いします。"
+   },
+   {
+    "title": "ポリシーと規約",
+    "desc": "利用規約とプライバシーポリシーをご確認ください。"
+   }
+  ]
  },
  "ko": {
   "title": "Acquafy 고객 지원 센터",
   "subtitle": "언제든지 도움이 필요하시면 연락주세요.",
-  "body": "저희 팀과 리소스는 Acquafy 제품 및 솔루션으로 최고의 경험을 제공할 준비가 되어 있습니다. 필요할 때마다 답변, 튜토리얼, 전문 지원을 이용하세요.",
+  "body": "제품, 주문, 설치, 앱에 대한 답을 찾거나 저희 팀에 직접 문의하세요.",
   "faqTitle": "어떻게 도와드릴까요?",
   "faq": [
    {
     "question": "제품",
-    "answer": "Neo 라인에는 LED 터치 패널, App, UV LED, 프리미엄 UF 필터가 장착된 SMART H₂, TOUCH 등 다양한 모델의 정수기가 있습니다. 사양과 필터 호환성을 확인하고 모델을 비교하세요.",
+    "answer": "Neo Essentials, Neo Professional, Neo Platinum 세 가지 라인이 있습니다. 각 라인 페이지에서 모델, 기능, 여과 방식, 크기를 확인할 수 있습니다.",
     "cta": "Neo 라인 보기"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "Acquafy App(iOS 및 Android)은 Wi-Fi로 정수기에 연결하여 실시간 모니터링, 필터 교체 알림, AI 통합 원격 제어를 제공합니다.",
+    "answer": "Acquafy App은 정수기를 Wi-Fi로 연결해 사용 데이터와 필터 교체 알림을 보여 줍니다. 기능은 모델에 따라 다릅니다.",
     "cta": "App 보기"
    },
    {
     "question": "Corporate Media",
-    "answer": "Acquafy Corporate Media는 정수기에 통합된 멀티미디어 플랫폼으로, 화면에 콘텐츠, 광고, QR 코드를 표시하여 파트너와 유통업체에 지속적인 수익을 창출합니다.",
+    "answer": "Acquafy Corporate Media는 식수와 디지털 화면을 하나의 기기에 담았습니다. 화면에는 콘텐츠, 광고, QR 코드를 표시하고 원격으로 업데이트할 수 있습니다.",
     "cta": "자세히 알아보기"
    },
    {
     "question": "파트너",
-    "answer": "Acquafy 파트너 프로그램은 상업적 지원, 교육, 마케팅 자료 및 지속적인 커미션을 제공합니다. 파트너가 되려면 파트너십 페이지의 양식을 작성하세요.",
+    "answer": "글로벌 파트너 프로그램에는 Silver, Gold, Platinum 등급이 있습니다. 파트너 페이지에서 운영 방식을 확인하거나 저희 팀에 문의하세요.",
     "cta": "파트너 되기"
    },
    {
     "question": "청구",
-    "answer": "청구서, 커미션 보고서, 주문 내역은 파트너 포털에서 관리됩니다. 결제나 커미션에 관한 문의는 지원 팀에 연락하세요.",
+    "answer": "주문, 결제, 렌탈 내역은 Acquafy Account에서 확인할 수 있습니다. 청구나 송장에 대한 문의는 지원 메뉴에서 접수해 주세요.",
     "cta": "지원팀 연락"
    },
    {
     "question": "설치 및 유지보수",
-    "answer": "설치는 Acquafy 인증 기술자가 진행합니다. 예방적 유지보수(필터 교체 및 UV LED 점검)는 App이 자동으로 모니터링합니다.",
+    "answer": "결제 후 주문 페이지에서 설치 날짜를 선택할 수 있습니다. 필터 교체 시기는 앱이 알려 줍니다. 유지 보수는 저희 팀에 문의하세요.",
     "cta": "지원팀과 상담"
    }
   ],
-  "team": "우리 팀에 문의하기",
-  "teamSub": "가장 적합한 지원 채널을 선택하세요."
+  "links": [
+   {
+    "title": "제품",
+    "desc": "Neo 정수기 전체 라인업을 살펴보세요."
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "제어, 자동화, AI를 손안에서."
+   },
+   {
+    "title": "문의하기",
+    "desc": "저희 팀이 언제든지 도움을 드립니다."
+   },
+   {
+    "title": "정책 및 약관",
+    "desc": "이용약관과 개인정보 처리방침을 확인하세요."
+   }
+  ]
  },
  "sv": {
   "title": "Acquafy Supportcenter",
   "subtitle": "Vi finns här för att hjälpa dig.",
-  "body": "Vårt team och våra resurser är redo att ge dig den bästa upplevelsen med Acquafys produkter och lösningar. Hitta svar, guider och specialiserat stöd när du behöver det.",
-  "faqTitle": "Hur Kan Vi Hjälpa Dig?",
+  "body": "Få svar om produkter, beställningar, installation och appen, eller prata direkt med vårt team.",
+  "faqTitle": "Hur kan vi hjälpa dig?",
   "faq": [
    {
     "question": "Produkter",
-    "answer": "Neo-serien inkluderar vattenrenare med LED-touchpanel, App, UV LED och premium UF-filter i modellerna SMART H₂, TOUCH och andra. Kontrollera specifikationer, filterkompatibilitet och jämför tillgängliga modeller.",
+    "answer": "Det finns tre serier: Neo Essentials, Neo Professional och Neo Platinum. Varje series sida visar modeller, funktioner, filtrering och mått.",
     "cta": "Se Neo-serien"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "Acquafy App (iOS och Android) ansluter din vattenrenare via Wi-Fi för realtidsövervakning, filterbytesvarnare och fjärrstyrning med integrerad AI.",
+    "answer": "Acquafy App ansluter vattenrenaren via Wi-Fi och visar användningsdata och påminnelser om filterbyte. Funktionerna varierar mellan modellerna.",
     "cta": "Utforska appen"
    },
    {
     "question": "Corporate Media",
-    "answer": "Acquafy Corporate Media är multimediaplattformen integrerad i vattenrenaren som visar innehåll, annonser och QR-koder på enhetens skärm, och genererar återkommande intäkter för partners och distributörer.",
+    "answer": "Acquafy Corporate Media förenar dricksvatten och digital skärm i samma enhet. Skärmen visar innehåll, annonser och QR-koder som uppdateras på distans.",
     "cta": "Läs mer"
    },
    {
     "question": "Partners",
-    "answer": "Acquafy Partner-programmet erbjuder kommersiellt stöd, utbildning, marknadsföringsmaterial och återkommande provisioner. För att bli partner, fyll i formuläret på partnerskapssidan.",
+    "answer": "Det globala partnerprogrammet har nivåerna Silver, Gold och Platinum. Se hur det fungerar på partnersidan eller prata med vårt team.",
     "cta": "Bli partner"
    },
    {
     "question": "Fakturering",
-    "answer": "Fakturor, provisionsrapporter och orderhistorik hanteras i partnerportalen. Vid frågor om betalningar eller provisioner, kontakta vårt supportteam.",
+    "answer": "Beställningar, betalningar och hyresavtal finns i ditt Acquafy Account. Öppna ett ärende under Support om du har frågor om debiteringar eller fakturor.",
     "cta": "Kontakta support"
    },
    {
     "question": "Installation och underhåll",
-    "answer": "Installation utförs av Acquafy-certifierade tekniker. Förebyggande underhåll — filterbyte och UV LED-kontroll — övervakas automatiskt av appen.",
+    "answer": "Du väljer installationsdatum på beställningssidan efter betalningen. Appen meddelar när det är dags att byta filter. Prata med vårt team om underhåll.",
     "cta": "Prata med support"
    }
   ],
-  "team": "Prata med vårt team",
-  "teamSub": "Välj den ideala supportkanalen för dig."
+  "links": [
+   {
+    "title": "Produkter",
+    "desc": "Utforska hela Neo-sortimentet av vattenrenare."
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "Kontroll, automatisering och AI i din hand."
+   },
+   {
+    "title": "Kontakta oss",
+    "desc": "Vårt team är redo att hjälpa dig."
+   },
+   {
+    "title": "Policyer och villkor",
+    "desc": "Läs användarvillkoren och integritetspolicyn."
+   }
+  ]
  },
  "fi": {
   "title": "Acquafy Tukikeskus",
   "subtitle": "Olemme täällä auttamassa sinua.",
-  "body": "Tiimimme ja resurssimme ovat valmiita tarjoamaan parhaan kokemuksen Acquafyn tuotteiden ja ratkaisujen kanssa. Löydä vastauksia, oppaita ja erikoistunutta tukea aina tarvittaessa.",
-  "faqTitle": "Kuinka Voimme Auttaa Sinua?",
+  "body": "Löydä vastauksia tuotteista, tilauksista, asennuksesta ja sovelluksesta tai ota suoraan yhteyttä tiimiimme.",
+  "faqTitle": "Kuinka voimme auttaa sinua?",
   "faq": [
    {
     "question": "Tuotteet",
-    "answer": "Neo-sarja sisältää vedenpuhdistimia, joissa on LED-kosketuspaneeli, sovellus, UV LED ja premium UF -suodattimet malleissa SMART H₂, TOUCH ja muissa. Tarkista tekniset tiedot, suodatinyhteensopivuus ja vertaa saatavilla olevia malleja.",
+    "answer": "Sarjoja on kolme: Neo Essentials, Neo Professional ja Neo Platinum. Kunkin sarjan sivulla näkyvät mallit, toiminnot, suodatus ja mitat.",
     "cta": "Katso Neo-sarja"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "Acquafy-sovellus (iOS ja Android) yhdistää vedenpuhdistimesi Wi-Fi:n kautta reaaliaikaiseen seurantaan, suodattimen vaihtomuistutuksiin ja etähallintaan integroidulla tekoälyllä.",
+    "answer": "Acquafy App yhdistää vedenpuhdistimen Wi-Fi-verkkoon ja näyttää käyttötiedot ja suodattimen vaihtomuistutukset. Toiminnot vaihtelevat malleittain.",
     "cta": "Tutustu sovellukseen"
    },
    {
     "question": "Corporate Media",
-    "answer": "Acquafy Corporate Media on vedenpuhdistimeen integroitu multimediaplatform, joka näyttää sisältöä, mainoksia ja QR-koodeja laitteen näytöllä tuottaen toistuvia tuloja kumppaneille ja jakelijoille.",
+    "answer": "Acquafy Corporate Media yhdistää juomaveden ja digitaalisen näytön samaan laitteeseen. Näytöllä voi esittää sisältöä, mainoksia ja QR-koodeja, ja ne päivitetään etänä.",
     "cta": "Lue lisää"
    },
    {
     "question": "Kumppanit",
-    "answer": "Acquafy-kumppaniohjelma tarjoaa kaupallista tukea, koulutusta, markkinointimateriaalia ja toistuvia provisioita. Tullaksesi kumppaniksi täytä lomake kumppanuussivulla.",
+    "answer": "Maailmanlaajuisessa kumppaniohjelmassa on tasot Silver, Gold ja Platinum. Katso kumppanisivulta, miten se toimii, tai ota yhteyttä tiimiimme.",
     "cta": "Tule kumppaniksi"
    },
    {
     "question": "Laskutus",
-    "answer": "Laskut, provisioraportit ja tilaushistoria hallitaan kumppaniportaalissa. Maksuja tai provisioita koskeviin kysymyksiin voit ottaa yhteyttä tukitiimiimme.",
+    "answer": "Tilaukset, maksut ja vuokraukset löytyvät Acquafy Accountistasi. Jos sinulla on kysyttävää veloituksista tai laskuista, avaa tukipyyntö.",
     "cta": "Ota yhteyttä tukeen"
    },
    {
     "question": "Asennus ja huolto",
-    "answer": "Asennuksen suorittavat Acquafy-sertifioidut teknikot. Ehkäisevä huolto — suodattimen vaihto ja UV LED -tarkistus — seurataan automaattisesti sovelluksella.",
+    "answer": "Valitset asennuspäivän tilaussivulla maksun jälkeen. Sovellus ilmoittaa, milloin suodattimet on vaihdettava. Huoltoasioissa ota yhteyttä tiimiimme.",
     "cta": "Puhu tuen kanssa"
    }
   ],
-  "team": "Ota yhteyttä tiimiimme",
-  "teamSub": "Valitse sinulle sopiva tukikanava."
+  "links": [
+   {
+    "title": "Tuotteet",
+    "desc": "Tutustu Neo-vedenpuhdistimien koko valikoimaan."
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "Hallinta, automaatio ja tekoäly kämmenelläsi."
+   },
+   {
+    "title": "Ota yhteyttä",
+    "desc": "Tiimimme on valmis auttamaan sinua."
+   },
+   {
+    "title": "Käytännöt ja ehdot",
+    "desc": "Lue käyttöehdot ja tietosuojakäytäntö."
+   }
+  ]
  },
  "ru": {
   "title": "Acquafy Центр поддержки",
   "subtitle": "Мы здесь, чтобы помочь вам.",
-  "body": "Наша команда и ресурсы готовы обеспечить наилучший опыт использования продуктов и решений Acquafy. Найдите ответы, руководства и специализированную поддержку в любое время.",
-  "faqTitle": "Как Мы Можем Помочь Вам?",
+  "body": "Найдите ответы о продуктах, заказах, установке и приложении или обратитесь напрямую к нашей команде.",
+  "faqTitle": "Как мы можем помочь вам?",
   "faq": [
    {
     "question": "Продукты",
-    "answer": "Линейка Neo включает очистители с LED-сенсорной панелью, приложением, UV LED и премиальными UF-фильтрами в моделях SMART H₂, TOUCH и других. Ознакомьтесь со спецификациями, совместимостью фильтров и сравните доступные модели.",
+    "answer": "Есть три линейки: Neo Essentials, Neo Professional и Neo Platinum. На странице каждой линейки указаны модели, функции, фильтрация и размеры.",
     "cta": "Посмотреть линейку Neo"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "Приложение Acquafy (iOS и Android) подключает ваш очиститель через Wi-Fi для мониторинга в реальном времени, напоминаний о замене фильтра и дистанционного управления с интегрированным ИИ.",
+    "answer": "Приложение Acquafy подключает очиститель по Wi-Fi и показывает данные об использовании и напоминания о замене фильтров. Функции зависят от модели.",
     "cta": "Узнать о приложении"
    },
    {
     "question": "Corporate Media",
-    "answer": "Acquafy Corporate Media — это мультимедийная платформа, интегрированная в очиститель, которая отображает контент, рекламу и QR-коды на экране устройства, генерируя регулярный доход для партнёров и дистрибьюторов.",
+    "answer": "Acquafy Corporate Media объединяет питьевую воду и цифровой экран в одном устройстве. Экран показывает контент, рекламу и QR-коды, которые обновляются удалённо.",
     "cta": "Узнать больше"
    },
    {
     "question": "Партнёры",
-    "answer": "Партнёрская программа Acquafy предлагает коммерческую поддержку, обучение, маркетинговые материалы и регулярные комиссии. Чтобы стать партнёром, заполните форму на странице партнёрства.",
+    "answer": "В глобальной партнёрской программе есть уровни Silver, Gold и Platinum. Подробности — на странице для партнёров или у нашей команды.",
     "cta": "Стать партнёром"
    },
    {
     "question": "Выставление счетов",
-    "answer": "Счета, отчёты о комиссиях и история заказов управляются в партнёрском портале. По вопросам оплат или комиссий обращайтесь в нашу службу поддержки.",
+    "answer": "Заказы, платежи и аренда доступны в вашем Acquafy Account. По вопросам списаний или счетов создайте обращение в разделе поддержки.",
     "cta": "Связаться с поддержкой"
    },
    {
     "question": "Установка и обслуживание",
-    "answer": "Установку выполняют сертифицированные специалисты Acquafy. Профилактическое обслуживание — замена фильтров и проверка UV LED — автоматически контролируется приложением.",
+    "answer": "Дату установки вы выбираете на странице заказа после оплаты. Приложение сообщит, когда пора менять фильтры. По вопросам обслуживания обратитесь к нашей команде.",
     "cta": "Написать в поддержку"
    }
   ],
-  "team": "Свяжитесь с нашей командой",
-  "teamSub": "Выберите удобный канал поддержки."
+  "links": [
+   {
+    "title": "Продукты",
+    "desc": "Изучите полную линейку очистителей Neo."
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "Управление, автоматизация и ИИ на ладони."
+   },
+   {
+    "title": "Связаться с нами",
+    "desc": "Наша команда готова помочь вам."
+   },
+   {
+    "title": "Политики и условия",
+    "desc": "Ознакомьтесь с Условиями использования и Политикой конфиденциальности."
+   }
+  ]
  },
  "ro": {
   "title": "Acquafy Centrul de Suport",
-  "subtitle": "Suntem aici pentru a va ajuta.",
-  "body": "Echipa si resursele noastre sunt pregatite sa ofere cea mai buna experienta cu produsele si solutiile Acquafy. Gasiti raspunsuri, tutoriale si suport specializat oricand aveti nevoie.",
-  "faqTitle": "Cum Va Putem Ajuta?",
+  "subtitle": "Suntem aici pentru a vă ajuta.",
+  "body": "Găsiți răspunsuri despre produse, comenzi, instalare și aplicație sau vorbiți direct cu echipa noastră.",
+  "faqTitle": "Cum vă putem ajuta?",
   "faq": [
    {
     "question": "Produse",
-    "answer": "Linia Neo include purificatoare cu panou LED Touch, aplicatie, UV LED si filtre UF premium in modelele SMART H₂, TOUCH si altele. Verificati specificatiile, compatibilitatea filtrelor si comparati modelele disponibile.",
+    "answer": "Există trei linii: Neo Essentials, Neo Professional și Neo Platinum. Pagina fiecărei linii prezintă modelele, funcțiile, filtrarea și dimensiunile.",
     "cta": "Vezi Linia Neo"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "Aplicatia Acquafy (iOS si Android) conecteaza purificatorul dvs. prin Wi-Fi pentru monitorizare in timp real, alerte de schimbare a filtrului si control de la distanta cu IA integrata.",
-    "cta": "Descopera aplicatia"
+    "answer": "Aplicația Acquafy conectează purificatorul prin Wi-Fi și afișează datele de utilizare și alertele de înlocuire a filtrelor. Funcțiile diferă în funcție de model.",
+    "cta": "Descoperă aplicația"
    },
    {
     "question": "Corporate Media",
-    "answer": "Acquafy Corporate Media este platforma multimedia integrata in purificator care afiseaza continut, reclame si coduri QR pe ecranul dispozitivului, generand venituri recurente pentru parteneri si distribuitori.",
-    "cta": "Afla mai multe"
+    "answer": "Acquafy Corporate Media reunește hidratarea și ecranul digital într-un singur echipament. Ecranul afișează conținut, reclame și coduri QR, actualizate de la distanță.",
+    "cta": "Află mai multe"
    },
    {
     "question": "Parteneri",
-    "answer": "Programul Acquafy Partner ofera suport comercial, instruire, materiale de marketing si comisioane recurente. Pentru a deveni partener, completati formularul de pe pagina de parteneriate.",
+    "answer": "Programul global de parteneri are nivelurile Silver, Gold și Platinum. Aflați cum funcționează pe pagina partenerilor sau vorbiți cu echipa noastră.",
     "cta": "Devino partener"
    },
    {
     "question": "Facturare",
-    "answer": "Facturile, rapoartele de comisioane si istoricul comenzilor sunt gestionate in portalul partenerului. Pentru intrebari despre plati sau comisioane, contactati echipa noastra de suport.",
-    "cta": "Contactati suportul"
+    "answer": "Comenzile, plățile și închirierile se află în Acquafy Account. Pentru întrebări despre plăți sau facturi, deschideți o solicitare în Suport.",
+    "cta": "Contactați suportul"
    },
    {
-    "question": "Instalare si Intretinere",
-    "answer": "Instalarea este efectuata de tehnicieni certificati Acquafy. Intretinerea preventiva — schimbarea filtrelor si verificarea UV LED — este monitorizata automat de aplicatie.",
-    "cta": "Vorbiti cu suportul"
+    "question": "Instalare și întreținere",
+    "answer": "Alegeți data instalării pe pagina comenzii, după plată. Aplicația vă anunță când trebuie înlocuite filtrele. Pentru întreținere, vorbiți cu echipa noastră.",
+    "cta": "Vorbiți cu suportul"
    }
   ],
-  "team": "Vorbiti cu echipa noastra",
-  "teamSub": "Alege canalul de asistenta ideal pentru tine."
+  "links": [
+   {
+    "title": "Produse",
+    "desc": "Explorați gama completă de purificatoare Neo."
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "Control, automatizare și IA în palma mâinii."
+   },
+   {
+    "title": "Contactați-ne",
+    "desc": "Echipa noastră este pregătită să vă ajute."
+   },
+   {
+    "title": "Politici și termeni",
+    "desc": "Consultați Termenii de utilizare și Politica de confidențialitate."
+   }
+  ]
  },
  "he": {
   "title": "Acquafy מרכז התמיכה",
   "subtitle": "אנחנו כאן כדי לעזור לך.",
-  "body": "הצוות והמשאבים שלנו מוכנים לספק את החוויה הטובה ביותר עם מוצרי ופתרונות Acquafy. מצא תשובות, הדרכות ותמיכה מקצועית בכל עת שתזדקק לה.",
+  "body": "קבלו תשובות על מוצרים, הזמנות, התקנה והאפליקציה, או דברו ישירות עם הצוות שלנו.",
   "faqTitle": "כיצד נוכל לעזור לך?",
   "faq": [
    {
     "question": "מוצרים",
-    "answer": "סדרת Neo כוללת מטהרי מים עם לוח LED מגע, אפליקציה, UV LED ופילטרי UF פרמיום בדגמי SMART H₂, TOUCH ואחרים. בדוק מפרטים, תאימות פילטרים והשווה דגמים זמינים.",
+    "answer": "יש שלוש סדרות: Neo Essentials, ‏Neo Professional ו-Neo Platinum. בעמוד של כל סדרה מופיעים הדגמים, הפונקציות, הסינון והמידות.",
     "cta": "ראה סדרת Neo"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "אפליקציית Acquafy (iOS ו-Android) מחברת את המטהר שלך דרך Wi-Fi למעקב בזמן אמת, התראות החלפת פילטר ושליטה מרחוק עם בינה מלאכותית משולבת.",
+    "answer": "אפליקציית Acquafy מחברת את מטהר המים ב-Wi-Fi ומציגה נתוני שימוש והתראות על החלפת מסנן. הפונקציות משתנות לפי הדגם.",
     "cta": "גלה את האפליקציה"
    },
    {
     "question": "Corporate Media",
-    "answer": "Acquafy Corporate Media היא פלטפורמת המולטימדיה המשולבת במטהר, המציגה תכנים, מודעות וקודי QR על מסך המכשיר, ומייצרת הכנסה חוזרת לשותפים ולמפיצים.",
+    "answer": "Acquafy Corporate Media משלב מי שתייה ומסך דיגיטלי במכשיר אחד. המסך מציג תכנים, מודעות וקודי QR שמתעדכנים מרחוק.",
     "cta": "קרא עוד"
    },
    {
     "question": "שותפים",
-    "answer": "תוכנית Acquafy Partner מציעה תמיכה מסחרית, הכשרה, חומרי שיווק ועמלות חוזרות. כדי להפוך לשותף, מלא את הטופס בדף השותפויות.",
+    "answer": "בתוכנית השותפים העולמית יש רמות Silver, ‏Gold ו-Platinum. ראו איך זה עובד בעמוד השותפים או דברו עם הצוות שלנו.",
     "cta": "הפוך לשותף"
    },
    {
     "question": "חיוב",
-    "answer": "חשבוניות, דוחות עמלות והיסטוריית הזמנות מנוהלים בפורטל השותפים. לשאלות בנוגע לתשלומים או עמלות, צור קשר עם צוות התמיכה שלנו.",
+    "answer": "ההזמנות, התשלומים וההשכרות נמצאים ב-Acquafy Account שלכם. לשאלות על חיובים או חשבוניות, פתחו פנייה באזור התמיכה.",
     "cta": "צור קשר עם התמיכה"
    },
    {
     "question": "התקנה ותחזוקה",
-    "answer": "ההתקנה מבוצעת על ידי טכנאים מוסמכים של Acquafy. תחזוקה מונעת — החלפת פילטרים ובדיקת UV LED — מנוטרת אוטומטית על ידי האפליקציה.",
+    "answer": "בוחרים את תאריך ההתקנה בעמוד ההזמנה, לאחר התשלום. האפליקציה מודיעה מתי להחליף את המסננים. לתחזוקה, דברו עם הצוות שלנו.",
     "cta": "דבר עם התמיכה"
    }
   ],
-  "team": "daber im hatzevet shelanu",
-  "teamSub": "bechar et erets ha-tmicha hamutzemet bishvilcha."
+  "links": [
+   {
+    "title": "מוצרים",
+    "desc": "גלה את מגוון מטהרי Neo המלא."
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "שליטה, אוטומציה ובינה מלאכותית בכף ידך."
+   },
+   {
+    "title": "צור קשר",
+    "desc": "הצוות שלנו מוכן לעזור לך."
+   },
+   {
+    "title": "מדיניות ותנאים",
+    "desc": "עיינו בתנאי השימוש ובמדיניות הפרטיות."
+   }
+  ]
  },
  "pt-pt": {
   "title": "Central de Suporte Acquafy",
   "subtitle": "Estamos aqui para ajudar.",
-  "body": "A nossa equipa e recursos estão prontos para oferecer a melhor experiência com os produtos e soluções Acquafy. Encontre respostas, tutoriais e suporte especializado sempre que precisar.",
+  "body": "Esclareça dúvidas sobre produtos, encomendas, instalação e aplicação, ou fale diretamente com a nossa equipa.",
   "faqTitle": "Como podemos ajudar?",
   "faq": [
    {
     "question": "Produtos",
-    "answer": "A Linha Neo inclui purificadores com Painel LED Touch, Aplicação, UV LED e filtros UF premium nos modelos SMART H₂, TOUCH e outros. Consulte especificações, compatibilidade de filtros e compare os modelos disponíveis.",
+    "answer": "São três linhas: Neo Essentials, Neo Professional e Neo Platinum. A página de cada linha mostra os modelos, as funções, a filtragem e as dimensões.",
     "cta": "Ver Linha Neo"
    },
    {
     "question": "App + AI + IoT",
-    "answer": "A Aplicação Acquafy (iOS e Android) conecta o seu purificador via Wi-Fi para monitorização em tempo real, alertas de troca de filtro e controlo remoto com IA integrada.",
+    "answer": "A App Acquafy liga o purificador por Wi-Fi e mostra os dados de utilização e os avisos de troca de filtro. As funcionalidades variam consoante o modelo.",
     "cta": "Conhecer a Aplicação"
    },
    {
     "question": "Corporate Media",
-    "answer": "O Acquafy Corporate Media é a plataforma multimédia integrada ao purificador que exibe conteúdos, anúncios e QR Codes no ecrã do equipamento, gerando receita recorrente para parceiros e distribuidores.",
+    "answer": "O Acquafy Corporate Media junta hidratação e ecrã digital no mesmo equipamento. O ecrã mostra conteúdos, anúncios e códigos QR, atualizados à distância.",
     "cta": "Saber mais"
    },
    {
     "question": "Parceiros",
-    "answer": "O Programa Acquafy Partner oferece suporte comercial, formação, materiais de marketing e comissões recorrentes. Para se tornar parceiro, preencha o formulário na página de parcerias.",
+    "answer": "O Programa Global de Parceiros tem os níveis Silver, Gold e Platinum. Veja como funciona na página de parceiros ou fale com a nossa equipa.",
     "cta": "Seja um Parceiro"
    },
    {
     "question": "Faturação",
-    "answer": "Faturas, relatórios de comissão e histórico de encomendas são geridos no portal do parceiro. Para dúvidas sobre pagamentos ou comissões, entre em contacto com a nossa equipa de suporte.",
+    "answer": "Encomendas, pagamentos e alugueres ficam na sua Acquafy Account. Para dúvidas sobre cobranças ou faturas, abra um pedido em Suporte.",
     "cta": "Contactar suporte"
    },
    {
     "question": "Instalação e Manutenção",
-    "answer": "A instalação é realizada por técnicos credenciados Acquafy. A manutenção preventiva — troca de filtros e verificação do UV LED — é monitorizada automaticamente pela Aplicação.",
+    "answer": "Escolhe a data da instalação na página da encomenda, depois do pagamento. A aplicação avisa quando é altura de trocar os filtros. Para manutenção, fale com a nossa equipa.",
     "cta": "Falar com suporte"
    }
   ],
-  "team": "Fale com a nossa equipa",
-  "teamSub": "Escolha o canal de atendimento ideal para si."
+  "links": [
+   {
+    "title": "Produtos",
+    "desc": "Conheça a linha completa de purificadores Neo."
+   },
+   {
+    "title": "App + AI + IoT",
+    "desc": "Controlo, automatização e IA na palma da mão."
+   },
+   {
+    "title": "Fale connosco",
+    "desc": "A nossa equipa está pronta para ajudar."
+   },
+   {
+    "title": "Políticas e termos",
+    "desc": "Consulte os Termos de Utilização e a Política de Privacidade."
+   }
+  ]
  }
 }

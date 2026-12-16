@@ -322,10 +322,7 @@ export async function S08() {
               {t.types.map((w) => (
                 <li key={w.main} className="overflow-hidden rounded-[12px] bg-white/90 text-center backdrop-blur">
                   <img alt="" src={w.img} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-                  <p className="px-[8px] pb-[12px] pt-[10px]">
-                    <span className="block font-heavy text-[16px] leading-[20px] text-v-ink">{w.main}</span>
-                    <span className="mt-[2px] block text-[14px] leading-[18px] text-v-muted">{w.sub}</span>
-                  </p>
+                  <p className="px-[8px] py-[10px] font-heavy text-[15px] leading-[20px] text-v-ink">{w.main}</p>
                 </li>
               ))}
             </ul>

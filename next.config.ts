@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     const to = (destination: string, permanent: boolean, ...sources: string[]) => sources.map((source) => ({ source, destination, permanent }));
     return [
-      ...to("/contact", true, "/contato"),
+      ...to("/central-de-suporte#mensagem", true, "/contact", "/contato"),
       ...to("/central-de-suporte", true, "/support-center"),
       ...to("/termos-de-uso", true, "/terms-of-use"),
       ...to("/politicas-privacidade", true, "/privacy-policy"),

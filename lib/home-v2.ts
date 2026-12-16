@@ -355,7 +355,6 @@ export const FOOTER = {
       title: "Ajuda",
       links: [
         { label: "Central de Suporte", href: ROUTES.suporte },
-        { label: "Contatos", href: ROUTES.contato },
         { label: "Termos de Uso", href: ROUTES.termos },
         { label: "Políticas de Privacidade", href: ROUTES.privacidade },
       ],

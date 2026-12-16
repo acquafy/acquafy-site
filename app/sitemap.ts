@@ -16,7 +16,6 @@ const PAGES: { path: string; priority: number }[] = [
   { path: "/sobre", priority: 0.6 },
   { path: "/sustentabilidade", priority: 0.6 },
   { path: "/expansao-global", priority: 0.6 },
-  { path: "/contact", priority: 0.6 },
   { path: "/central-de-suporte", priority: 0.6 },
   { path: "/termos-de-uso", priority: 0.2 },
   { path: "/politicas-privacidade", priority: 0.2 },

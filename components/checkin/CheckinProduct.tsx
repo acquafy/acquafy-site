@@ -1331,8 +1331,9 @@ export default function CheckinProduct({ slug }: { slug: string }) {
   const activeColorImages = activeVariant.slides?.[activeColorIdx] ?? [];
   const images = activeColorImages.length > 0 ? activeColorImages : [activeVariant.img];
   useEffect(() => setSlideIdx(0), [familyIdx, activeVariantIdx]);
-  // 3D of the family's body (same as the line page); the screen changes with the version (Standard, SPARK, SPARK H2)
-  const base3d = family.variants[0].id;
+  // 3D of the model itself when it has one (Essentials: FIT; TOUCH, PLUS and SMART H2 use the N800 body), else of the family's
+  // body (same as the line page), where only the screen changes with the version (Standard, SPARK, SPARK H2)
+  const base3d = model3d(`/img/p/${activeVariant.id}.webp`) ? activeVariant.id : family.variants[0].id;
   const m0 = model3d(family.slug === "acquafy-media" ? "/site/acquafy-media-totem.webp" : `/img/p/${base3d}.webp`);
   const suf3d = activeVariant.id.slice(base3d.length);
   const m3 = m0 && { ...m0, screen: m0.screen?.includes("/panel-") ? panelFor(m0.screen, suf3d) : m0.screen && suf3d ? m0.screen.replace(".webp", `${suf3d}.webp`) : m0.screen };

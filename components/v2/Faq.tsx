@@ -8,7 +8,7 @@ const MS = 400; // abrir/fechar e rolagem andam juntos
 
 /** Perguntas frequentes (componente geral): uma aberta por vez; abrir e fechar animam a altura, e a página rola
  *  junto até centralizar o bloco (ou a pergunta clicada, se o bloco não couber na tela). */
-export default function Faq({ items, className = "" }: { items: { q: string; a: string }[]; className?: string }) {
+export default function Faq({ items, className = "" }: { items: { q: string; a: string; link?: { label: string; href: string } }[]; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const id = useId();
   const [open, setOpen] = useState<number | null>(null);
@@ -47,7 +47,10 @@ export default function Faq({ items, className = "" }: { items: { q: string; a: 
             {/* altura animada: a linha da grade vai de 0 ao tamanho da resposta */}
             <div id={`${id}-${k}`} role="region" className="grid transition-[grid-template-rows] ease-in-out motion-reduce:transition-none" style={{ gridTemplateRows: on ? "1fr" : "0fr", transitionDuration: `${MS}ms` }}>
               <div data-a className="min-h-0 overflow-hidden" aria-hidden={!on}>
-                <p className="max-w-[860px] pb-[clamp(16px,1.6vw,22px)] text-[15px] leading-[1.6] text-v-text">{f.a}</p>
+                <div className="pb-[clamp(16px,1.6vw,22px)]">
+                  <p className="max-w-[860px] text-[15px] leading-[1.6] text-v-text">{f.a}</p>
+                  {f.link && <a href={f.link.href} tabIndex={on ? undefined : -1} className="press mt-[12px] inline-block font-heavy text-[15px] leading-[1.4] text-azul underline-offset-4 hover:underline">{f.link.label}</a>}
+                </div>
               </div>
             </div>
           </div>

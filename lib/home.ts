@@ -42,7 +42,6 @@ export const NAV_SIDE: Cta[] = [
   { label: "Tecnologia & Sustentabilidade", href: ROUTES.tecnologia },
   { label: "Central de Suporte", href: ROUTES.suporte },
   { label: "Expansão Global", href: ROUTES.expansao },
-  { label: "Contatos", href: ROUTES.contato },
 ];
 
 export const ACCOUNT = { label: "Minha conta", href: old("/app/pedidos") };
@@ -196,7 +195,6 @@ export const FOOTER = {
       links: [
         { label: "Sobre Nós", href: ROUTES.sobre },
         { label: "Expansão Global", href: ROUTES.expansao },
-        { label: "Contatos", href: ROUTES.contato },
       ],
     },
   ],
