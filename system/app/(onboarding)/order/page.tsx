@@ -4,6 +4,7 @@ import { serverClient } from "@/lib/live/data";
 import { getI18n, titled } from "@/lib/i18n-server";
 import { isLang } from "@/lib/i18n";
 import { PageHeader } from "@/components/live/PageHeader";
+import { Notice } from "@/components/live/Notice";
 import { Card } from "@/components/ui/Card";
 import { IconTile } from "@/components/ui/KpiCard";
 import { PurifierIcon } from "@/components/ui/PurifierIcon";
@@ -69,13 +70,16 @@ export default async function Order({ searchParams }: { searchParams: Promise<Qu
       : undefined;
 
   const body =
-    order.lines.length === 0 ? (
+    order.lines.length === 0 && embed ? (
+      // Inside the check-in the product is already chosen there: never a product list, only the notice.
+      <Notice tone="warn">{T("Novos pedidos não estão disponíveis no momento.")}</Notice>
+    ) : order.lines.length === 0 ? (
       <Card title={T("Escolha um produto para continuar")}>
         <ul className="grid gap-2">
           {products.map((p) => (
             <li key={p.id}>
               <Link
-                href={"/order?" + new URLSearchParams({ product: p.id, mode: kind, currency, ...(embed ? { embed: "1" } : {}) })}
+                href={"/order?" + new URLSearchParams({ product: p.id, mode: kind, currency })}
                 className="flex items-center gap-3 rounded-xl bg-canvas/60 p-3 transition hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand"
               >
                 <IconTile icon={PurifierIcon} tone="blue" className="size-12" />
