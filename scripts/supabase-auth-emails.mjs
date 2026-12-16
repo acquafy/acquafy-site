@@ -1,13 +1,15 @@
-// Acquafy Account auth e-mails (pt-BR) and the Supabase Auth settings they depend on, kept as code.
+// Acquafy Account auth e-mails (pt-BR; the two with the access code in 16 languages, auth-email-texts.mjs) and the Supabase Auth settings they depend on, kept as code.
 //
 //   node scripts/supabase-auth-emails.mjs preview      writes the 13 HTML files to <os tmp>/acquafy-email-preview (open in a browser)
 //   node scripts/supabase-auth-emails.mjs apply        PATCHes subjects, templates, site_url and the 6-digit code length on the hosted project
+//   node scripts/supabase-auth-emails.mjs apply confirmation magic_link      only these templates, nothing else
 //
 // `apply` needs a Supabase management token in the file named by SUPABASE_ACCESS_TOKEN_FILE. Templates keep Supabase's
 // Go-template variables ({{ .ConfirmationURL }}, {{ .Token }}, ...). Nothing here touches SMTP credentials.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { pick, text } from "./auth-email-texts.mjs";
 
 const PROJECT = "zfxyprckbcwzscyttwyq";
 const SITE_URL = "https://www.acquafy.com";
@@ -20,13 +22,13 @@ const CANVAS = "#eaf3ff";
 const LINE = "#e2eafa";
 
 /** Shared shell: wordmark, white card on the portal's light-blue canvas, gradient button, quiet footer. */
-function layout({ title, body, button, note }) {
+function layout({ title, body, button, note, lang = "pt-BR", dir = "ltr", fallback = "Se o botão não abrir, copie e cole este endereço no navegador:", footer = "Mensagem automática da Acquafy Account. Não responda a este e-mail. Se você não reconhece esta ação, pode ignorá-lo com segurança." }) {
   const cta = button
     ? `<tr><td style="padding:8px 0 4px"><a href="${button.href}" style="display:inline-block;padding:14px 28px;border-radius:8px;background:${BRAND};background-image:linear-gradient(90deg,${BRAND},${VIOLET});color:#ffffff;font-weight:700;font-size:16px;text-decoration:none">${button.label}</a></td></tr>
-       <tr><td style="padding:16px 0 0;font-size:13px;line-height:1.5;color:${SOFT}">Se o botão não abrir, copie e cole este endereço no navegador:<br><a href="${button.href}" style="color:${BRAND};word-break:break-all">${button.href}</a></td></tr>`
+       <tr><td style="padding:16px 0 0;font-size:13px;line-height:1.5;color:${SOFT}">${fallback}<br><a href="${button.href}" style="color:${BRAND};word-break:break-all">${button.href}</a></td></tr>`
     : "";
   return `<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title></head>
+<html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title></head>
 <body style="margin:0;padding:0;background:${CANVAS};font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:${INK}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${CANVAS};padding:32px 12px"><tr><td align="center">
   <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%">
@@ -39,7 +41,7 @@ function layout({ title, body, button, note }) {
         ${note ? `<tr><td style="height:20px;line-height:20px;font-size:0">&nbsp;</td></tr><tr><td style="padding:16px 0 0;font-size:13px;line-height:1.5;color:${SOFT};border-top:1px solid ${LINE}">${note}</td></tr>` : ""}
       </table>
     </td></tr>
-    <tr><td style="padding:16px 4px 0;font-size:12px;line-height:1.5;color:${SOFT}">Mensagem automática da Acquafy Account. Não responda a este e-mail. Se você não reconhece esta ação, pode ignorá-lo com segurança.</td></tr>
+    <tr><td style="padding:16px 4px 0;font-size:12px;line-height:1.5;color:${SOFT}">${footer}</td></tr>
   </table>
 </td></tr></table></body></html>`;
 }
@@ -49,17 +51,15 @@ const SUPPORT = "Se você não fez esta alteração, redefina sua senha e fale c
 const url = "{{ .ConfirmationURL }}";
 // The order checkout signs customers in with a 6-digit code (verifyOtp) typed on the same page; the link is kept
 // for the other flows (portal login, investor invitations).
-const code = `<br><span style="display:inline-block;margin-top:16px;padding:12px 20px;border-radius:8px;background:${CANVAS};font-size:28px;font-weight:800;letter-spacing:8px;color:${INK}">{{ .Token }}</span><br><span style="display:inline-block;margin-top:8px;font-size:14px">Digite este código na página do pedido. Ou use o botão abaixo.</span>`;
+const code = `<br><span style="display:inline-block;margin-top:16px;padding:12px 20px;border-radius:8px;background:${CANVAS};font-size:28px;font-weight:800;letter-spacing:8px;color:${INK}">{{ .Token }}</span><br><span style="display:inline-block;margin-top:8px;font-size:14px">${text(8)}</span>`;
+// Language of the account (user_metadata.lang) for the two e-mails with the code.
+const LOCALE = { pt: "pt-BR", zh: "zh-CN" };
+const local = { lang: pick((l) => LOCALE[l] ?? l), dir: pick((l) => (l === "he" ? "rtl" : "ltr")), note: text(9), fallback: text(10), footer: text(11) };
 
 export const emails = {
   confirmation: {
-    subject: "{{ .Token }} é seu código da Acquafy Account",
-    html: layout({
-      title: "Confirme seu e-mail",
-      body: "Falta só um passo para ativar sua Acquafy Account e acompanhar pedidos, entrega, instalação e locações." + code,
-      button: { label: "Confirmar e-mail", href: url },
-      note: IGNORE,
-    }),
+    subject: text(0),
+    html: layout({ ...local, title: text(2), body: text(3) + code, button: { label: text(4), href: url } }),
   },
   invite: {
     subject: "Você foi convidado para a Acquafy Account",
@@ -71,13 +71,8 @@ export const emails = {
     }),
   },
   magic_link: {
-    subject: "{{ .Token }} é seu código de acesso à Acquafy Account",
-    html: layout({
-      title: "Seu código de acesso",
-      body: "Use o código abaixo para entrar na sua Acquafy Account. Ele é de uso único e expira em pouco tempo." + code,
-      button: { label: "Entrar na minha conta", href: url },
-      note: IGNORE,
-    }),
+    subject: text(1),
+    html: layout({ ...local, title: text(5), body: text(6) + code, button: { label: text(7), href: url } }),
   },
   recovery: {
     subject: "Redefina sua senha da Acquafy Account",
@@ -166,8 +161,13 @@ if (mode === "preview") {
   if (!tokenFile) throw new Error("Set SUPABASE_ACCESS_TOKEN_FILE to a file containing a Supabase management token");
   const token = fs.readFileSync(tokenFile, "utf8").trim();
   // The order checkout asks for a 6-digit code (OrderAccount.tsx / verifyOrderCode); keep the hosted length in step.
-  const body = { site_url: SITE_URL, mailer_otp_length: 6 };
-  for (const [name, { subject, html }] of Object.entries(emails)) {
+  // Names after `apply`: only those templates change.
+  const only = process.argv.slice(3);
+  const unknown = only.filter((name) => !(name in emails));
+  if (unknown.length) throw new Error(`Unknown template: ${unknown.join(", ")}`);
+  const chosen = Object.entries(emails).filter(([name]) => !only.length || only.includes(name));
+  const body = only.length ? {} : { site_url: SITE_URL, mailer_otp_length: 6 };
+  for (const [name, { subject, html }] of chosen) {
     body[`mailer_subjects_${name}`] = subject;
     body[`mailer_templates_${name}_content`] = html;
   }
@@ -177,7 +177,7 @@ if (mode === "preview") {
     body: JSON.stringify(body),
   });
   if (!response.ok) throw new Error(`Supabase rejected the update: ${response.status} ${(await response.text()).slice(0, 300)}`);
-  console.log(`Applied site_url and ${Object.keys(emails).length} e-mail templates to ${PROJECT}`);
+  console.log(`Applied ${only.length ? "" : "site_url and "}${chosen.length} e-mail templates to ${PROJECT}`);
 } else {
   console.error("Usage: node scripts/supabase-auth-emails.mjs preview|apply");
   process.exit(1);

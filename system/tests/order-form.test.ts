@@ -86,6 +86,13 @@ describe("deposit paid inside the order form", () => {
     expect(publishableKey()).toBeNull();
     vi.stubEnv("STRIPE_PUBLISHABLE_KEY", "pk_test_x");
     expect(publishableKey()).toBe("pk_test_x");
+    // The previous website's variable only counts for the same Stripe account as the secret key.
+    vi.stubEnv("STRIPE_PUBLISHABLE_KEY", "");
+    vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_51AAAAAAAAAAAAAAsecret");
+    vi.stubEnv("NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY", "pk_test_51BBBBBBBBBBBBBBpublic");
+    expect(publishableKey()).toBeNull();
+    vi.stubEnv("NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY", "pk_test_51AAAAAAAAAAAAAApublic");
+    expect(publishableKey()).toBe("pk_test_51AAAAAAAAAAAAAApublic");
   });
 });
 

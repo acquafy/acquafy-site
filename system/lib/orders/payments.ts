@@ -236,6 +236,18 @@ export async function reconcilePaymentIntent(intentId: string): Promise<boolean>
 }
 
 /**
+ * Deposits charged by the order form and still open here: the browser closed before the answer. Run by the cron, so they
+ * are recorded even when Stripe's webhook does not send payment_intent.succeeded.
+ */
+export async function reconcileOpenDeposits(limit = 20) {
+  const since = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
+  const open = await serviceClient().from("order_payments").select("checkout_id").eq("status", "open").like("checkout_id", "pi_%").gte("updated_at", since).order("updated_at", { ascending: false }).limit(limit);
+  let paid = 0;
+  for (const p of open.data ?? []) if (await reconcilePaymentIntent(p.checkout_id).catch(() => false)) paid++;
+  return paid;
+}
+
+/**
  * A session or ParceladoUSA order that is no longer the one bound to the payment (the customer opened another one
  * or switched method) was paid anyway: the payment and the order go to staff review instead of being rejected.
  * Returns true when `ref` is such a replaced attempt of this payment.

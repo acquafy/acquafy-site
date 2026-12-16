@@ -14,6 +14,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { ActionResult } from "@/lib/enrollment/types";
 import { buyNow } from "@/lib/flags";
+import { getI18n } from "@/lib/i18n-server";
 export async function customerSignup(
   _state: ActionResult,
   f: FormData,
@@ -38,7 +39,7 @@ export async function customerSignup(
     email,
     password,
     options: {
-      data: { signup_kind: "customer" },
+      data: { signup_kind: "customer", lang: (await getI18n()).lang },
       emailRedirectTo:
         publicOrigin() +
         "/app/auth/confirm?next=" +

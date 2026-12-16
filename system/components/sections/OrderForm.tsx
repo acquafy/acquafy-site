@@ -159,7 +159,7 @@ export function OrderForm({
     setFailure("");
     setBusy(true);
     try {
-      const details = { first_name: v.first, last_name: v.last, phone };
+      const details = { first_name: v.first, last_name: v.last, phone, lang };
       if (signed.current !== email) {
         if (!codeStep) {
           const sent = await sendOrderCode({ ...details, email, email_confirm: v.emailConfirm, next });

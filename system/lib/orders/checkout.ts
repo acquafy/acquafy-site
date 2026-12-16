@@ -71,8 +71,15 @@ export async function paymentCheckoutUrl(payment: Payment): Promise<string | nul
  * page instead. Also null without the webhook, which records a deposit whose browser closed before the answer.
  */
 export function publishableKey(): string | null {
-  const key = process.env.STRIPE_PUBLISHABLE_KEY ?? "";
+  const key = process.env.STRIPE_PUBLISHABLE_KEY || previousKey();
   return key.startsWith(`pk_${process.env.STRIPE_ENVIRONMENT ?? "test"}_`) && process.env.STRIPE_WEBHOOK_SECRET ? key : null;
+}
+
+/** The name the key had on the previous website; used only when it belongs to the same Stripe account as the secret key. */
+function previousKey() {
+  const key = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? "";
+  const account = (k = "") => /^(?:pk|sk|rk)_(?:test|live)_(51[A-Za-z0-9]{14})/.exec(k)?.[1];
+  return account(key) && account(key) === account(process.env.STRIPE_SECRET_KEY) ? key : "";
 }
 
 /** Whether a payment is bound to a card charge made by the order form (a Stripe PaymentIntent), not to a Stripe page. */

@@ -2,11 +2,13 @@
 import { serverClient } from "@/lib/live/data";
 import { buyNow } from "@/lib/flags";
 import { publicOrigin } from "@/lib/enrollment/server";
+import { isLang } from "@/lib/i18n";
+import { getI18n } from "@/lib/i18n-server";
 import { customerDestination } from "./destination";
 import { normalizePhone } from "./address-formats";
 
 /** What the customer types to open the account; kept in the account's own data and used to fill the next order. */
-export type AccountDetails = { first_name: string; last_name: string; phone: string };
+export type AccountDetails = { first_name: string; last_name: string; phone: string; /** Language of the form: the e-mail with the code goes out in it. */ lang?: string };
 export type AccountError = "name" | "email" | "email_confirm" | "phone" | "send" | "code" | "closed";
 
 const clean = (d: AccountDetails) => ({
@@ -16,6 +18,8 @@ const clean = (d: AccountDetails) => ({
   // The form says so above the card: by proceeding, the customer accepts contact about the order and product news.
   news: "yes",
 });
+/** Language kept in the account (the auth e-mails read it): the form's, else the visitor's. */
+const langOf = async (d: AccountDetails) => (isLang(d.lang) ? d.lang : (await getI18n()).lang);
 
 const validEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
 
@@ -35,7 +39,7 @@ export async function sendOrderCode(input: AccountDetails & { email: string; ema
     email,
     options: {
       shouldCreateUser: true,
-      data: { signup_kind: "customer", ...details },
+      data: { signup_kind: "customer", ...details, lang: await langOf(input) },
       // The e-mail carries the code and, with Supabase's default template, a link: both bring the customer back to this order.
       emailRedirectTo: publicOrigin() + "/app/auth/confirm?next=" + encodeURIComponent(customerDestination(String(input.next ?? "").replace(/&embed=1\b/, ""))),
     },
@@ -53,7 +57,7 @@ export async function verifyOrderCode(input: AccountDetails & { email: string; c
   if (error) return { error: "code" };
   // An account that already existed keeps its old data at sign-in: save what was typed now. Failing here only means typing it again.
   const details = clean(input);
-  if (details.first_name && details.phone) await auth.updateUser({ data: details }).catch(() => undefined);
+  if (details.first_name && details.phone) await auth.updateUser({ data: { ...details, lang: await langOf(input) } }).catch(() => undefined);
   return {};
 }
 
