@@ -27,12 +27,12 @@ export function OrderPay({ fee, details, verified, gpay }: { fee: string; detail
     <div id="pagar" className="mt-2 grid gap-4 border-t border-line pt-5">
       {/* Ordering is the acceptance: the sentence below sits right above the buttons. */}
       <input type="hidden" name="terms" value="yes" />
-      <div className="flex items-baseline justify-between gap-4 text-[20px] font-extrabold text-ink">
-        <span>
+      <div>
+        <p className="flex items-baseline justify-between gap-4 text-[20px] font-extrabold text-ink">
           Devido hoje
-          <span className="block text-[14px] font-normal text-ink-soft">Taxa de pedido, não reembolsável</span>
-        </span>
-        <span className="tabular whitespace-nowrap">{fee}</span>
+          <span className="tabular whitespace-nowrap">{fee}</span>
+        </p>
+        <p className="mt-1 text-[14px] leading-[20px] text-ink-soft">Taxa de pedido, não reembolsável</p>
       </div>
       <div className="grid gap-3 text-[14px] leading-[1.55] text-ink-soft">
         {/* eslint-disable @next/next/no-html-link-for-pages -- website pages, outside the portal basePath */}
