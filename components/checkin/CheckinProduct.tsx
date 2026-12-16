@@ -1535,7 +1535,7 @@ export default function CheckinProduct({ slug }: { slug: string }) {
                 const displayPrice = tabPrice(variant);
                 return (
                   <button key={variant.id} onClick={() => pick(k, i)}
-                    className="flex items-center justify-between gap-[10px] px-[14px] py-[12px] rounded-[12px] text-left transition-all"
+                    className="flex items-center justify-between gap-[10px] px-[14px] py-[12px] max-[335px]:gap-[4px] max-[335px]:px-[7px] max-[335px]:tracking-[-0.035em] rounded-[12px] text-left transition-all"
                     style={{
                       background: isActive ? "#eef4fd" : "#ffffff",
                       border: `1.5px solid ${isActive ? accent : "#dfe7f3"}`,
@@ -1851,7 +1851,7 @@ export default function CheckinProduct({ slug }: { slug: string }) {
           <a
             href={orderHref}
             onClick={barOrder}
-            className="h-[48px] min-w-[160px] max-md:min-w-[130px] max-md:flex-1 md:shrink-0 justify-center whitespace-nowrap px-[16px] rounded-[10px] bg-[#0233c3] hover:bg-[#002ba8] font-heavy text-[14px] text-white shrink-0 transition-colors flex items-center gap-[8px]"
+            className="h-[48px] min-w-[160px] max-md:min-w-fit max-md:flex-auto md:shrink-0 justify-center whitespace-nowrap px-[16px] rounded-[10px] bg-[#0233c3] hover:bg-[#002ba8] font-heavy text-[14px] text-white max-[335px]:!px-[12px] transition-colors flex items-center gap-[8px]"
           >
             {PLACE_ORDER[lang]}
           </a>

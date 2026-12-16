@@ -57,7 +57,7 @@ export default async function Parceiros() {
                 ))}
               </ul>
               <p className="text-center font-heavy text-[16px] leading-[1.4] text-azul">{t.footer}</p>
-              <A href={P.cta.secondary.href} className={`${btnBlue} w-full max-sm:whitespace-normal max-sm:text-center`}>{t.cta}<Icon name="arrow" size={18} stroke={2} /></A>
+              <A href={P.cta.secondary.href} className={`${btnBlue} w-full max-[335px]:!gap-[6px] max-[335px]:!px-[8px] max-sm:whitespace-normal max-sm:text-center`}>{t.cta}<Icon name="arrow" size={18} stroke={2} /></A>
             </li>
           ))}
         </ul>

@@ -369,7 +369,6 @@ html[data-rtl] :is(a, button, span) { unicode-bidi: plaintext; }
 }
 /* letra grande em tela estreita: palavra comprida quebra em vez de empurrar a página para o lado */
 @media (max-width: 639px) { main, footer { overflow-wrap: break-word; } }
-@media (max-width: 639px) { .btn-row > .whitespace-nowrap { white-space: normal; text-align: center; max-width: 100%; } }
 @media (max-width: 639px) { main .grid > * { min-width: 0; } }
 
 /* Tela pequena ("tamanho de exibição" grande ou aparelho pequeno): o aparelho já amplia tudo, então os textos do site se
@@ -388,3 +387,4 @@ html[data-rtl] :is(a, button, span) { unicode-bidi: plaintext; }
   [data-hero-text] > h1, [data-hero-measure] > div > div:nth-child(2) { margin-top: 10px; }
   [data-hero-pad] { padding-top: 18px; }
 }
+

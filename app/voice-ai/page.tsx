@@ -47,15 +47,15 @@ export default async function VoiceAI() {
         {/* 9 modelos pequenos (o foco da página é o Voice): uma fileira no computador, 5 + 4 no tablet, 3 × 3 no celular */}
         <ul className="mt-[clamp(24px,3vw,40px)] flex flex-wrap justify-center gap-[clamp(10px,1vw,16px)] [--g:clamp(10px,1vw,16px)]">
           {V.models.items.map((m) => (
-              <li key={m.name} className="w-[max(calc((100%-2*var(--g))/3),calc(88px*(1.5*var(--ts)-0.5)))] sm:w-[calc((100%-4*var(--g))/5)] lg:w-[calc((100%-8*var(--g))/9)]">
+              <li key={m.name} className="w-[max(calc((100%-2*var(--g))/3),calc(88px*(1.5*var(--ts)-0.5)))] max-[370px]:w-[calc((100%-var(--g))/2)] sm:w-[calc((100%-4*var(--g))/5)] lg:w-[calc((100%-8*var(--g))/9)]">
                 {/* o cartão inteiro é um botão (leva ao modelo na página da linha); foto parada e inteira (o 3D balança e abriria a porta do PRESTIGE e do PRIME) */}
                 <A href={m.href} aria-label={m.name} className={`${prodBg} press relative block h-[clamp(130px,11vw,170px)] rounded-[14px] transition-transform duration-300 hover:-translate-y-[3px]`}>
                   <img alt={m.name} src={baseColor(m.img)} loading="lazy" className="absolute inset-[16%] size-[68%] object-contain" />
                 </A>
                 <A href={m.href} className="mt-[8px] block text-center font-heavy text-[14px] leading-[1.25] text-v-ink hover:text-azul">{m.name}</A>
                 <div className="mt-[10px] grid gap-[6px]">
-                  <A href={m.href} className="press rounded-[8px] bg-[#eef1f6] whitespace-nowrap px-[2px] py-[7px] text-center max-sm:tracking-[-0.02em] sm:px-[8px] font-heavy text-[14px] text-v-ink transition-colors hover:bg-[#e2e7ef]">{T("Saiba mais")}</A>
-                  <A href={m.buy} className="press rounded-[8px] bg-azul whitespace-nowrap px-[2px] py-[7px] text-center max-sm:tracking-[-0.02em] sm:px-[8px] font-heavy text-[14px] text-white transition-colors hover:bg-azul-hover">{T("Encomendar")}</A>
+                  <A href={m.href} className="press rounded-[8px] bg-[#eef1f6] whitespace-nowrap px-[2px] py-[7px] text-center max-sm:tracking-[-0.02em] max-[335px]:tracking-[-0.04em] sm:px-[8px] font-heavy text-[14px] text-v-ink transition-colors hover:bg-[#e2e7ef]">{T("Saiba mais")}</A>
+                  <A href={m.buy} className="press rounded-[8px] bg-azul whitespace-nowrap px-[2px] py-[7px] text-center max-sm:tracking-[-0.02em] max-[335px]:tracking-[-0.04em] sm:px-[8px] font-heavy text-[14px] text-white transition-colors hover:bg-azul-hover">{T("Encomendar")}</A>
                 </div>
               </li>
           ))}

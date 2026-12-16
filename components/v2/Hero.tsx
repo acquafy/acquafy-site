@@ -309,9 +309,8 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
         const te0 = t.bottom - r.top + SAFE - t.height;
         // altura do banner = altura da tela menos o cabeçalho (56), igual em todos os slides (como no computador).
         // O produto fica no tamanho de `phone.w` (cena na largura) ou menor, se precisar caber entre o texto e os botões.
-        // Letra muito grande em tela pequena: o banner passa da tela para a cena nunca virar uma miniatura (mínimo de 60 px, mais os 30 de folga de cada lado).
-        const teMax = te0 + Math.max(t.height, ...hs);
-        const H = Math.max(480, Math.round(document.documentElement.clientHeight - 56), Math.round(teMax + bt + 60));
+        // Texto alto em tela pequena: o banner passa da tela o necessário para a cena ainda cobrir a largura inteira.
+        const H = Math.max(480, Math.round(document.documentElement.clientHeight - 56), ...slides.map((h, k) => (h.img && h.frame ? Math.round(te0 + (hs[k] ?? t.height) + bt + (W / (h.ratio ?? 2)) * ((h.phone?.bottom ?? 0.7) - (h.phone?.top ?? 0.2))) : 0)));
         sec.style.minHeight = `${H}px`;
         sec.style.maxHeight = `${H}px`;
         const tes = shots.map((_, k) => te0 + (hs[k] ?? t.height));
@@ -600,7 +599,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
         {/* celular e tablet, banner com foto: botões no pé do banner, sobre a foto */}
         {photo && (
           <div key={`b${i}`} data-hero-btns className="t-fade absolute inset-x-0 bottom-[56px] mx-auto flex max-w-[560px] flex-wrap gap-[12px] px-[16px] lg:hidden">
-            <A href={s.primary.href} className={`press flex flex-1 items-center justify-center gap-[10px] ${s.primary.label.length > 24 ? "text-center" : "whitespace-nowrap"} rounded-[10px] bg-azul px-[16px] py-[13px] font-heavy text-[15px] text-white transition-colors hover:bg-azul-hover`}>
+            <A href={s.primary.href} className={`press flex flex-1 items-center justify-center gap-[10px] ${s.primary.label.length > 24 ? "basis-full text-center max-[335px]:tracking-[-0.035em] max-[335px]:!gap-[6px] max-[335px]:!px-[8px]" : "whitespace-nowrap"} rounded-[10px] bg-azul px-[16px] py-[13px] font-heavy text-[15px] text-white transition-colors hover:bg-azul-hover`}>
               {s.primary.label}
               <Icon name="arrow" size={18} stroke={2} />
             </A>
