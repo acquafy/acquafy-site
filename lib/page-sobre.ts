@@ -112,14 +112,16 @@ export const SOBRE = {
   },
   impact: {
     // título dividido: a parte em azul fecha a frase (bloco Numbers)
-    title: "Transformamos tecnologia em",
+    title: "Nosso potencial de",
     accent: "impacto positivo para pessoas e para o planeta.",
+    // documento v2.0: projeções não podem aparecer como resultado alcançado
+    note: "Valores estimados com base no potencial de expansão da plataforma. Não representam resultados já alcançados.",
     stats: [
       { icon: "globe", label: "Alcance global", count: "180+", text: "países no alcance da plataforma" },
       { icon: "handshake", label: "Rede de parceiros", count: "150+", text: "parceiros distribuidores e integrados" },
-      { icon: "people", label: "Pessoas impactadas", count: "+50M", text: "soluções que melhoram vidas" },
-      { icon: "leaf", label: "Sustentabilidade", count: "Milhões", text: "de litros de água preservados" },
-      { icon: "chat", label: "Mídia inteligente", count: "+1Bi", text: "de interações de mídia geradas" },
+      { icon: "people", label: "Pessoas impactadas", count: "+50M", text: "pessoas que podem ser beneficiadas" },
+      { icon: "leaf", label: "Sustentabilidade", count: "Milhões", text: "de litros de água que podem ser preservados" },
+      { icon: "chat", label: "Mídia inteligente", count: "+1Bi", text: "de interações de mídia que podem ser geradas" },
     ],
   },
   cta: {

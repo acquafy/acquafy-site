@@ -3,7 +3,7 @@ import { getT } from "@/lib/i18n-server";
 import { pageMeta } from "@/lib/seo";
 import Page from "@/components/v2/Page";
 import Hero from "@/components/v2/Hero";
-import { Video } from "@/components/v2/HomeDoc";
+import VoiceDemo from "@/components/v2/VoiceDemo";
 import A from "@/components/v2/A";
 import { CtaBand } from "@/components/v2/PageBlocks";
 import { wrap } from "@/components/v2/Sections";
@@ -33,14 +33,9 @@ export default async function VoiceAI() {
         label={T("Acquafy Voice + AI")}
       />
 
-      {/* 1 · Vídeo: o mesmo bloco da Home (tela 02): texto à esquerda e o vídeo à direita, num cartão cinza-azulado */}
+      {/* 1 · Demonstração animada: título e etapas à esquerda; a cena acompanha cada etapa, com som opcional */}
       <section id="video" aria-labelledby="va-video" className={`${wrap} ${sec} scroll-mt-[80px]`}>
-        <div className="grid overflow-hidden rounded-[16px] bg-[#f3f6fb] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <div className="self-center p-[clamp(24px,3vw,40px)]">
-            <Head id="va-video" title={V.video.title} accent={V.video.accent} text={V.video.text} />
-          </div>
-          <Video flat label={T("Vídeo de demonstração do Voice + AI")} src={V.video.poster} className="aspect-video" />
-        </div>
+        <VoiceDemo video={V.video} head={<Head id="va-video" title={V.video.title} accent={V.video.accent} text={V.video.text} />} />
       </section>
 
       {/* 2 · Recursos: 6 cartões grandes (3 × 2) */}
@@ -55,7 +50,7 @@ export default async function VoiceAI() {
               <li key={m.name} className="w-[calc((100%-2*var(--g))/3)] sm:w-[calc((100%-4*var(--g))/5)] lg:w-[calc((100%-8*var(--g))/9)]">
                 {/* o cartão inteiro é um botão (leva ao modelo na página da linha); foto parada e inteira (o 3D balança e abriria a porta do PRESTIGE e do PRIME) */}
                 <A href={m.href} aria-label={m.name} className={`${prodBg} press relative block h-[clamp(130px,11vw,170px)] rounded-[14px] transition-transform duration-300 hover:-translate-y-[3px]`}>
-                  <img alt={m.name} src={baseColor(m.img)} loading="lazy" className="absolute inset-[8%] size-[84%] object-contain" />
+                  <img alt={m.name} src={baseColor(m.img)} loading="lazy" className="absolute inset-[16%] size-[68%] object-contain" />
                 </A>
                 <A href={m.href} className="mt-[8px] block text-center font-heavy text-[14px] leading-[1.25] text-v-ink hover:text-azul">{m.name}</A>
                 <div className="mt-[10px] grid gap-[6px]">

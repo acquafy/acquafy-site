@@ -10,6 +10,9 @@ import A from "./A";
 import StreamVideo from "./StreamVideo";
 import { useT } from "./LangProvider";
 import ScreenSlides from "./ScreenSlides";
+import ProductFilm from "./ProductFilm";
+import WaterBg from "./WaterBg";
+import WorldLinks from "./WorldLinks";
 
 type StripItem = { icon: string; title: string; text?: string };
 
@@ -31,7 +34,22 @@ const SAFE = 30; // espaço de segurança entre o produto e o texto / os botões
 // `frameH` = altura do bloco-base (fração da altura da foto): o bloco cabe inteiro também na altura do banner (em telas
 // mais baixas a foto não amplia além disso e mostra mais das laterais), sempre cobrindo o banner.
 const TEXT_RIGHT = "var(--tx, 0px)";
+// `scene` = começo e fim dos aparelhos/produtos na largura da foto: o conjunto cabe sempre inteiro na metade direita da
+// coluna de 1440 (com a margem lateral) e fica centralizado nela; o texto fica na outra metade. Se a foto, nesse tamanho,
+// não chegar ao topo/pé do banner (tela estreita e alta), a borda esfuma para `bg`, a mesma cor do fundo dela.
+const COL = "min(100cqw, 1440px)", PAD = "clamp(16px, 3vw, 40px)", TEXT_PART = 0.48;
+function sceneStyle(h: Slide): React.CSSProperties {
+  const { l, r } = h.scene!;
+  const ra = h.ratio ?? 2;
+  const w = `max(100cqw, min(${(ra * 100).toFixed(2)}cqh, calc((${COL} * ${1 - TEXT_PART} - ${PAD}) / ${(r - l).toFixed(4)})))`;
+  const center = `calc((100cqw - ${COL}) / 2 + (${COL} * ${1 + TEXT_PART} - ${PAD}) / 2)`;
+  const edge = `calc(max(0px, 100cqh - ${w} / ${ra}) * 1000)`; // 0 quando a foto cobre a altura; grande quando sobra
+  const soft = `min(14%, ${edge})`;
+  const mask = `linear-gradient(180deg, transparent 0, #000 ${soft}, #000 calc(100% - ${soft}), transparent 100%)`;
+  return { width: w, left: `clamp(calc(100cqw - ${w}), calc(${center} - ${((l + r) / 2).toFixed(4)} * ${w}), 0px)`, transform: "translateY(-50%)", maskImage: mask, WebkitMaskImage: mask };
+}
 function deskStyle(h: Slide): React.CSSProperties {
+  if (h.scene) return sceneStyle(h);
   const a = h.after;
   const r = h.ratio ?? 2;
   const need = a ? `, calc((${TEXT_RIGHT} + 32px) / ${a})` : "";
@@ -57,6 +75,7 @@ function deskStyle(h: Slide): React.CSSProperties {
 // texto não passa dela (com 8 px de folga), acompanhando a foto conforme a tela muda; mínimo de 340 px.
 // (usar `clear` ou `after`, não os dois: um depende do outro)
 function textMax(h: Slide): string | undefined {
+  if (h.scene) return `calc(${COL} * ${TEXT_PART} - ${PAD})`;
   if (!h.clear || !h.img || !h.frame) return undefined;
   const d = deskStyle(h);
   const col = "calc(max(0px, (100cqw - 1440px) / 2) + clamp(16px, 3vw, 40px))"; // início da coluna do texto
@@ -204,6 +223,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
   const [auto, setAuto] = useState(true);
   // pausa a troca automática enquanto o foco do teclado está dentro do banner (dá tempo de ler)
   const [hold, setHold] = useState(false);
+  const [landed, setLanded] = useState(false); // filme do produto terminou: o fundo de água passa a reagir
   const [tap, setTap] = useState(0); // clique no banner: pausa / continua / toca de novo o vídeo
   const [paused, setPaused] = useState(false); // vídeo pausado pelo clique: o banner não troca sozinho
   const n = slides.length;
@@ -435,14 +455,14 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
           setHint(false);
           go(i + (dx < 0 ? 1 : -1));
         }}
-        onClick={(e) => { if (s.video && !(e.target as HTMLElement).closest("a, button")) setTap((x) => x + 1); }} aria-roledescription={n > 1 ? T("carrossel") : undefined} aria-label={label} className={`relative min-h-0 flex-1 overflow-hidden bg-v-sky ${art && !photo ? "" : "max-lg:aspect-[4/5] max-lg:min-h-[500px] max-lg:max-h-[max(500px,calc(100svh-56px-260px))] sm:max-lg:max-h-[calc(100svh-56px-140px)] sm:max-lg:min-h-[min(600px,62vw)]"} lg:[container-type:size]`}>
+        onClick={(e) => { if (s.video && !(e.target as HTMLElement).closest("a, button")) setTap((x) => x + 1); }} aria-roledescription={n > 1 ? T("carrossel") : undefined} aria-label={label} className={`relative min-h-0 flex-1 overflow-hidden bg-v-sky ${(art && !photo) || s.film ? "" : "max-lg:aspect-[4/5] max-lg:min-h-[500px] max-lg:max-h-[max(500px,calc(100svh-56px-260px))] sm:max-lg:max-h-[calc(100svh-56px-140px)] sm:max-lg:min-h-[min(600px,62vw)]"} lg:[container-type:size]`}>
         {slides.map((h, k) => (
-          <div key={h.title} data-hero-slide={k} aria-hidden={k !== i} className={`absolute inset-0 overflow-hidden ${fade ? "transition-opacity duration-700" : ""} ${k === i && (placed || !h.img) ? "opacity-100" : "opacity-0"}`}>
+          <div key={h.title} data-hero-slide={k} aria-hidden={k !== i} style={h.scene && { background: h.scene.bg }} className={`absolute inset-0 overflow-hidden ${fade ? "transition-opacity duration-700" : ""} ${k === i && (placed || !h.img) ? "opacity-100" : "opacity-0"}`}>
             {h.img && h.frame ? (
               <>
                 {/* celular e tablet: a foto ocupa o banner inteiro, texto em cima e botões embaixo, sobre a foto */}
                 {/* a foto fica apoiada no pé do banner, na escala de `phone.w`% da largura; acima dela, a cor do topo da foto */}
-                <div className="absolute inset-0 [container-type:size] lg:hidden" style={{ background: h.phone?.fill ?? "#eef4fd" }}>
+                <div className="absolute inset-0 [container-type:size] lg:hidden" style={{ background: h.phone?.fillBot ? `linear-gradient(180deg, ${h.phone.fill} 50%, ${h.phone.fillBot} 50%)` : h.phone?.fill ?? "#eef4fd" }}>
                   {h.video ? (
                     <BannerVideo h={h} active={k === i} tap={tap} onEnd={() => setEnded(true)} onPause={(p) => { setPaused(p); if (!p) setEnded(false); }} poster={h.imgSm ?? h.img} className="absolute max-w-none object-cover" style={ph?.[k]?.height ? phonePlaced(ph[k]) : phoneStyle(h)} />
                   ) : (
@@ -455,6 +475,11 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
                     />
                   )}
                   {h.screen && h.ads && <div className="absolute" style={{ ...noMask(ph?.[k]?.height ? phonePlaced(ph[k]) : phoneStyle(h)), ...adMask(h) }}><HeroAds quad={h.screen} ads={h.ads} /></div>}
+                  {h.map && (
+                    <div className="absolute" style={{ ...noMask(ph?.[k]?.height ? phonePlaced(ph[k]) : phoneStyle(h)), left: 0, right: 0, width: "auto" }}>
+                      <WorldLinks className="absolute left-1/2 top-[53%] w-[min(94%,680px)] -translate-x-1/2 -translate-y-1/2" />
+                    </div>
+                  )}
                   {photoArt && k === 0 && <div className="absolute" style={{ ...noMask(ph?.[k]?.height ? phonePlaced(ph[k]) : phoneStyle(h)), left: "clamp(16px,3vw,40px)", right: "clamp(16px,3vw,40px)", width: "auto" }}>{photoArt.mobile}</div>}
                 </div>
                 {/* o bloco-base da foto (fração `frame` da largura) ocupa a coluna de 1440; as sobras aparecem em telas mais largas */}
@@ -469,6 +494,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
                     style={deskStyle(h)}
                   />
                 )}
+                {h.map && <WorldLinks className="absolute hidden -translate-y-1/2 lg:block" style={{ top: "41%", right: `calc((100cqw - ${COL}) / 2 + ${PAD})`, width: `min(calc(${COL} * 0.6), 148cqh)` }} />}
                 {h.screen && h.ads && (
                   <div className="absolute left-1/2 top-1/2 hidden max-w-none -translate-x-1/2 -translate-y-1/2 lg:block" style={{ ...deskStyle(h), height: "auto", aspectRatio: `${h.ratio ?? 2}`, ...adMask(h) }}>
                     <HeroAds quad={h.screen} ads={h.ads} />
@@ -476,7 +502,11 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
                 )}
               </>
             ) : (
-              <Slot src={h.img} label={T("Foto de ambiente do banner")} className="size-full" />
+              <>
+                <Slot src={h.img} label={T("Foto de ambiente do banner")} className="size-full" />
+                {/* filme de produto: fundo de água que segue o mouse, o mesmo da seção 3D das linhas */}
+                {h.film && k === i && <div className="absolute inset-0 bg-[#e5ecf0]"><div className={`absolute inset-0 transition-opacity duration-700 ${landed ? "opacity-100" : "opacity-0"}`}><WaterBg /></div></div>}
+              </>
             )}
           </div>
         ))}
@@ -493,8 +523,8 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
         </div>
         {/* mesma coluna e margem de segurança do cabeçalho: 1440 no máximo, 16–40 de respiro */}
         <div className={`relative mx-auto grid h-full w-full max-w-[1440px] items-center gap-[24px] px-[clamp(16px,3vw,40px)] py-[40px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] ${photo ? "max-lg:content-start max-lg:pt-[28px]" : ""}`}>
-          <div className={photo ? `hero-lift ${dark.top ? "hero-lift-dark" : ""} ${s.light ? "hero-lift-dark-lg" : ""} lg:justify-self-start` : ""}>
-          <div key={i} data-hero-text className={`t-fade mx-auto max-w-[600px] text-center lg:mx-0 lg:max-w-[min(600px,var(--tmax,600px))] lg:text-left`} style={textMax(s) ? ({ "--tmax": textMax(s) } as React.CSSProperties) : undefined}>
+          <div className={photo ? `${s.scene ? "relative" : "hero-lift"} ${dark.top ? "hero-lift-dark" : ""} ${s.light ? "hero-lift-dark-lg" : ""} lg:justify-self-start` : s.film ? "relative z-[1]" : ""}>
+          <div key={i} data-hero-text className={`t-fade mx-auto max-w-[600px] text-center lg:mx-0 lg:max-w-[min(600px,var(--tmax,600px))] lg:text-left ${s.map ? "lg:mb-[18cqh]" : ""}`} style={textMax(s) ? ({ "--tmax": textMax(s) } as React.CSSProperties) : undefined}>
             <p className={`inline-block font-heavy text-[clamp(15px,1.3vw,20px)] leading-[1.3] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""} ${photo && s.light ? "lg:text-white" : ""} after:mt-[8px] after:block after:h-[4px] after:w-[48px] after:mx-auto after:rounded-full after:bg-azul lg:after:mx-0`}>{s.eyebrow}</p>
             <h1 className={`mt-[16px] font-heavy text-[clamp(34px,3.8vw,60px)] max-lg:text-[clamp(27.2px,3.04vw,48px)] leading-[1.06] tracking-[-0.03em] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""} ${photo && s.light ? "lg:text-white" : ""}`}>{s.title}</h1>
             <p className={`mx-auto mt-[16px] max-w-[600px] lg:mx-0 lg:max-w-[var(--tw,600px)] text-[clamp(15px,1.2vw,19px)] leading-[1.45] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""} ${photo && s.light ? "lg:text-white" : ""}`}>{s.text}</p>
@@ -518,7 +548,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
             </div>
           </div>
           </div>
-          <div className={`relative ${photo ? `-mx-[clamp(16px,3vw,40px)] h-[min(90vw,560px)] max-lg:hidden ${photoArt ? "lg:h-[min(86%,640px)]" : "lg:h-[min(78%,560px)]"}` : art ? "h-[min(84vw,520px)] lg:h-[min(86%,620px)]" : "h-[clamp(260px,32vw,520px)] lg:h-[min(78%,560px)]"}`}>
+          <div className={`relative ${photo ? `-mx-[clamp(16px,3vw,40px)] h-[min(90vw,560px)] max-lg:hidden ${photoArt ? "lg:h-[min(86%,640px)]" : "lg:h-[min(78%,560px)]"}` : s.film ? "max-lg:-mx-[clamp(16px,3vw,40px)] h-[min(78vw,560px)] lg:h-[min(78%,560px)]" : art ? "h-[min(84vw,520px)] lg:h-[min(86%,620px)]" : "h-[clamp(260px,32vw,520px)] lg:h-[min(78%,560px)]"}`}>
             {photoArt && i === 0 && <div className="absolute inset-y-0 -left-[24px] right-[clamp(16px,3vw,40px)] hidden lg:block">{photoArt.desk}</div>}
             {art ? <div className="absolute inset-0">{art}</div> : slides.map((h, k) =>
               h.img && h.frame ? (
@@ -530,6 +560,8 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
                   style={{ objectPosition: h.focus ?? "50% 50%" }}
                   className={`absolute inset-0 size-full object-cover transition-opacity duration-500 lg:hidden ${k === i ? "opacity-100" : "opacity-0"}`}
                 />
+              ) : h.film ? (
+                <div key={h.title} className={`absolute inset-0 transition-opacity duration-500 ${k === i ? "opacity-100" : "opacity-0"}`}><ProductFilm {...h.film} onLand={() => setLanded(true)} alt={k === i ? h.title : ""} /></div>
               ) : h.product ? (
                 <img
                   key={h.title}

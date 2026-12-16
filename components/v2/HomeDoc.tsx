@@ -93,6 +93,7 @@ function framed(f: Frame, fit: number | "fit" = FRAME_HD): React.CSSProperties {
   return { "--wcap": `${wcap}vw`, "--wph": `${wcap * h}vw`, "--ph": h, "--mid": FRAME_B - FRAME_H / 2, "--k": (FRAME_H * (f.sm ?? 1)) / h, "--kd": hd / h, "--cx": f.cx, "--rx": f.anchor === "left" ? f.left : f.right, "--bt": f.bottom, "--a": a, "--B": FRAME_B, "--Bd": (1 + hd) / 2, "--xd": f.anchor === "left" ? BOX.l : BOX.r } as React.CSSProperties;
 }
 
+// tag: a frase do alto vira etiqueta branca (nome do local)
 // bare: só a foto, a frase e o nome (sem preço e botões), para outras páginas
 async function PhotoCard({ c, hd, bare = false, tag = false }: { c: Card & { focus?: string; light?: boolean; frame?: Frame }; hd?: number | "fit"; bare?: boolean; tag?: boolean }) {
   const T = await getT();
@@ -238,14 +239,7 @@ export async function S06() {
   return (
     <section aria-labelledby="t06" className={`${wrap} ${sec}`}>
       <WheelRow
-        head={
-          <Head id="t06" title={t.title} text={t.text}>
-            <A href={t.corporate.href} className="mt-[10px] inline-flex items-center gap-[6px] font-heavy text-[14px] text-azul underline underline-offset-4">
-              {t.corporate.label}
-              <Icon name="arrow" size={14} />
-            </A>
-          </Head>
-        }
+        head={<Head id="t06" title={t.title} text={t.text} />}
         className={row}
       >
         <PlatinumCards />
@@ -418,7 +412,7 @@ export async function S13() {
       <Numbers id="t13-global" title={T("Rede Global")} accent="Acquafy" text={g.text} dark stats={[
         { value: "180+", label: T("Preparado para + de 180 países") },
         { value: "16", label: T("Disponível em 16 idiomas") },
-        { value: "100%", label: T("Modelo de receita 100% recorrente") },
+        { value: T("Recorrente"), label: T("Modelo de receita") },
       ]} />
 
       <section aria-labelledby="t13" className={`${wrap} pt-[clamp(28px,3vw,44px)]`}>

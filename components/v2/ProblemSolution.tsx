@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useT } from "./LangProvider";
+import { dragX } from "@/lib/drag-x";
 
 /** pos: enquadramento da foto (object-position); no celular a foto é quadrada e corta as laterais. */
 export type PSStep = { label: string; img: string; alt: string; title: string; text: string; pos?: string };
@@ -10,7 +11,7 @@ export type PSStep = { label: string; img: string; alt: string; title: string; t
  * Bloco problema > solução: a foto e o texto trocam juntos (o texto diz o que a foto mostra).
  * Computador: com o bloco inteiro na tela, a página para (nada some em cima nem embaixo) e a roda troca do problema
  * para a solução (3 giros em cada). Celular: troca sozinho enquanto visível, o problema rápido e a solução mais tempo.
- * Os dois botões sobre a foto escolhem a etapa.
+ * Os dois botões sobre a foto escolhem a etapa; arrastar o bloco para o lado (dedo ou mouse) também troca.
  */
 const HEADER = 56; // cabeçalho fixo
 const NOTCH = 300; // 3 giros da roda: tempo em cada etapa (padrão do site)
@@ -86,8 +87,20 @@ export default function ProblemSolution({ steps: steps0, ms = [3000, 7000], titl
 
   const pick = (i: number) => { go(i); setTick((n) => n + 1); };
 
+  useEffect(() => {
+    const b = box.current;
+    if (!b) return;
+    return dragX(b, {
+      end: (dx, v) => {
+        if (Math.abs(dx) < 40 && Math.abs(v) < 0.3) return;
+        go(dx < 0 ? 1 : 0);
+        setTick((n) => n + 1);
+      },
+    });
+  }, []);
+
   return (
-    <div ref={box} className="grid overflow-hidden rounded-[1rem] bg-[#f3f6fb] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+    <div ref={box} className="touch-pan-y grid overflow-hidden rounded-[1rem] bg-[#f3f6fb] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       <div className="flex flex-col justify-center p-[clamp(1.5rem,3vw,2.5rem)]">
         {top}
         {/* os dois textos ocupam o mesmo lugar: a altura é a do maior e nada pula ao trocar */}

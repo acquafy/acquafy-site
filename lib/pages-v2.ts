@@ -616,7 +616,7 @@ export const WAAS = {
     text: "Valores de referência do modelo de entrada, o mais acessível da Acquafy. Os preços dos outros modelos aparecem logo abaixo.",
     product: "Neo UP",
     options: [
-      { icon: "cart", label: "Compra", value: "US$ 400", note: "", list: ["Pagamento único", "Escolha no pedido a modalidade Cash"] },
+      { icon: "cart", label: "Compra", value: "US$ 400", note: "", list: ["Pagamento único", "Escolha no pedido a modalidade Cash", "Frete grátis"] },
       { icon: "refresh", label: "WaaS", value: "US$ 40/mês", note: "por 36 meses", list: ["Uma simples mensalidade", "Filtros de reposição conforme o contrato", "Suporte conforme o contrato"] },
     ],
     cta: { label: "Faça seu pedido", href: buy("neo-up", "neo-up") },

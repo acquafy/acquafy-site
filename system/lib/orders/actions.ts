@@ -83,7 +83,8 @@ export async function orderAction(
       const items = JSON.parse(String(f.get("items") ?? "[]"));
       if (!Array.isArray(items) || items.length < 1 || items.length > 30) throw Error();
       const quantity = Number(f.get("quantity"));
-      if (items.length === 1 && Number.isInteger(quantity)) items[0].quantity = quantity;
+      // The page sends the quantity inside `items`; a separate field, when there is one, wins (a missing one is not zero).
+      if (items.length === 1 && f.get("quantity") && Number.isInteger(quantity)) items[0].quantity = quantity;
       const parsed = deliveryFromForm(f);
       if ("error" in parsed) return { error: parsed.error };
       const delivery = parsed.delivery;
@@ -107,6 +108,8 @@ export async function orderAction(
       if (fee.error || !fee.data) throw Error();
       const url = await paymentCheckoutUrl(fee.data);
       if (!url) throw Error();
+      // Inside the website's product page (embed) the payment page must take the whole window, not the frame.
+      if (f.get("embed") === "1") return { leave: url };
       redirect(url);
     }
     if (action === "pay") {

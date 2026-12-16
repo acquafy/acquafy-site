@@ -24,7 +24,7 @@ export async function sendOrderCode(_state: OrderCodeState, f: FormData): Promis
       shouldCreateUser: true,
       data: { signup_kind: "customer" },
       // The e-mail carries the code and, with Supabase's default template, a link: both bring the customer back to this order.
-      emailRedirectTo: publicOrigin() + "/app/auth/confirm?next=" + encodeURIComponent(customerDestination(String(f.get("next") ?? ""))),
+      emailRedirectTo: publicOrigin() + "/app/auth/confirm?next=" + encodeURIComponent(customerDestination(String(f.get("next") ?? "").replace(/&embed=1\b/, ""))),
     },
   });
   if (error) return { error: "Não foi possível enviar o código agora. Aguarde um minuto e tente novamente." };

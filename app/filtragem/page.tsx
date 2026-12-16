@@ -126,7 +126,7 @@ export default async function Filtragem() {
       {/* Reposição inteligente */}
       <section id="reposicao" aria-labelledby="f-rep" className={`${wrap} ${sec} scroll-mt-[80px]`}>
         <Head id="f-rep" title={F.refill.title} text={F.refill.text} />
-        {/* cartões à esquerda (2 colunas) e, ao lado, o celular com a tela de filtros do app Acquafy (a mesma da home) */}
+        {/* cartões à esquerda (2 colunas) e, ao lado, a tela dos filtros no app */}
         <div className="mt-[clamp(24px,3vw,40px)] grid gap-[clamp(12px,1.6vw,24px)] lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <ul className="grid gap-[clamp(12px,1.6vw,24px)] sm:grid-cols-2">
             {F.refill.items.map((t) => (
@@ -139,10 +139,9 @@ export default async function Filtragem() {
               </li>
             ))}
           </ul>
-          {/* o celular (corpo do aparelho, de 2,1% a 92,5% da altura da imagem e 94% da largura) ocupa a altura útil do bloco,
-              centralizado; o reflexo embaixo é complemento e pode passar para o respiro */}
-          <div className="relative min-h-[460px] overflow-hidden rounded-[16px] bg-[radial-gradient(120%_90%_at_80%_20%,#ffffff_0%,#eaf2fd_45%,#dce8f8_100%)] p-[clamp(20px,2.4vw,32px)] [container-type:size]">
-            <img alt={T("Filtros no app Acquafy")} src={T("/site/sistema/phone-purificadores.webp")} loading="lazy" style={{ height: "min(calc(100cqh / 0.904), calc(100cqw * 1920 / 1039 / 0.94))", top: "calc(50% - 0.473 * min(calc(100cqh / 0.904), calc(100cqw * 1920 / 1039 / 0.94)))" }} className="absolute left-1/2 aspect-[1039/1920] w-auto max-w-none -translate-x-1/2 drop-shadow-[0_16px_32px_rgba(11,29,74,.25)]" />
+          {/* Home do app: o sistema atual não tem tela de filtros. O corpo do aparelho vai de 2,1% a 92,5% da altura da imagem (o resto é reflexo) */}
+          <div className="relative overflow-hidden min-h-[560px] rounded-[16px] bg-[radial-gradient(120%_90%_at_80%_20%,#ffffff_0%,#eaf2fd_45%,#dce8f8_100%)] lg:min-h-[460px]">
+            <img src={T("/site/sistema/phone-home.webp")} alt={T("App Acquafy no celular")} loading="lazy" className="absolute left-1/2 top-[4%] h-[97%] w-auto max-w-none -translate-x-1/2 object-contain" />
           </div>
         </div>
       </section>

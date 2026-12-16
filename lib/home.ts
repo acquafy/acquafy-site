@@ -125,10 +125,10 @@ export const GLOBAL = {
   // Fundo do banner de chamada do site atual: o meio é livre para o texto.
   media: "/site/cta-banner-bg.webp",
   title: "Expansão Global",
-  text: "Operação 100% global com modelo de receita 100% recorrente.",
+  text: "Operação 100% global com modelo de receita recorrente.",
   stats: [
     { value: "100%", label: "Operação global" },
-    { value: "100%", label: "Receita recorrente" },
+    { value: "Recorrente", label: "Modelo de receita" },
   ],
   primary: { label: "Ver Expansão", href: ROUTES.expansao },
   secondary: { label: "Nossa História", href: ROUTES.sobre },
@@ -204,7 +204,7 @@ export const FOOTER = {
     { sub: "Preparado para", main: "+ de 180 países" },
     { sub: "Disponível em", main: "16 idiomas" },
     { sub: "Operação", main: "100% global" },
-    { sub: "Modelo de receita", main: "100% recorrente" },
+    { sub: "Modelo de receita", main: "Recorrente" },
   ],
   founded: "Fundada nos EUA em 2020",
   // O rodapé atual traz "Global Smart Water Platform"; aqui vai o descritor oficial da marca.

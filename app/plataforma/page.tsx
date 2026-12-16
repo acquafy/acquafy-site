@@ -76,6 +76,18 @@ export default async function Plataforma() {
                 )}
                 <p className="mt-[18px] font-heavy text-[clamp(18px,1.5vw,22px)] leading-[1.25] text-v-ink">{p.title}</p>
                 <p className="mt-[8px] text-[15px] leading-[1.55] text-v-text">{p.text}</p>
+                {/* o que cada perfil faz: uma coluna nos parceiros, duas nos cartões largos (Admin e Anunciante) */}
+                <dl className={`mt-[22px] grid gap-[16px] ${k > 2 ? "sm:grid-cols-2 sm:gap-x-[24px]" : ""}`}>
+                  {p.rows.map((r) => (
+                    <div key={r.label} className="flex gap-[12px]">
+                      <span className="grid size-[36px] shrink-0 place-items-center rounded-[10px] bg-white text-azul"><Icon name={r.icon} size={20} /></span>
+                      <div>
+                        <dt className="font-heavy text-[15px] leading-[1.35] text-v-ink">{r.label}</dt>
+                        <dd className="mt-[2px] text-[14px] leading-[1.5] text-v-text">{r.value}</dd>
+                      </div>
+                    </div>
+                  ))}
+                </dl>
               </li>
             );
           })}

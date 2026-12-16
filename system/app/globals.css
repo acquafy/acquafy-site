@@ -204,6 +204,28 @@ body {
   font-size: 14px;
 }
 
+/* The order form inside the website's product page: the colours of that panel (components/checkin/CheckinProduct.tsx). */
+html:has(.flow-embed),
+html:has(.flow-embed) body {
+  background: #f6f9fe;
+  overflow: hidden;
+}
+.flow-embed {
+  --color-ink: #0b1d4a;
+  --color-ink-soft: #46506a;
+  --color-ink-mute: #6b7591;
+  --color-line: #dfe7f3;
+  --color-brand-soft: #eef4fd;
+  --flow-gradient: linear-gradient(#0233c3, #0233c3);
+  background: #f6f9fe;
+}
+.flow-embed .card {
+  border-radius: 16px;
+}
+.flow-embed :is(.text-\[12\.5px\], .text-\[13px\], .text-\[13\.5px\]) {
+  font-size: 14px;
+}
+
 /* Receipts and other `Modal printable` dialogs: print only the dialog, without its action buttons. */
 @media print {
   body * {

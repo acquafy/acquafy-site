@@ -346,92 +346,64 @@ export async function Closing() {
   );
 }
 
-/* ── Rodapé (padrão do site atual) ─────────────────────────────────── */
+/* ── Rodapé ──────────────────────────────────────────────────────────── */
+// Identidade V2: fundo claro liso, blocos brancos sem contorno, ícones do banco do site e as páginas agrupadas como no menu.
 export async function Footer() {
   const T = await getT();
   const f = T(FOOTER);
   return (
-    <footer className="bg-[linear-gradient(180deg,#fafbff_0%,#e8f1f8_100%)] pt-[40px]">
-      {/* logo + descrição + grupo, e as três colunas de links */}
-      <div className={`${wrap} grid gap-[32px] md:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]`}>
-        <div className="flex flex-col gap-[18px] max-md:items-center max-md:text-center">
-          <a href="/" className="w-[158px]">
-            <img loading="lazy" alt="Acquafy" src="/site/footer/logo-b.svg" width={158} height={26} className="block h-[26px] w-[158px]" />
-          </a>
-          <p className="-mt-[6px] font-heavy text-[14px] uppercase tracking-[0.18em] text-azul">{f.signature}</p>
-          <p className="text-[16px] leading-[25px] text-[#333]">{f.desc}</p>
-          <p className="text-[14px] leading-[20px] text-[#333]">
-            {f.group.prefix} <b>{f.group.brand}</b> · {f.group.middle}{" "}
-            <A href={f.group.href} target="_blank" rel="noreferrer" className="font-heavy hover:underline">{f.group.linkLabel}</A>
-          </p>
-        </div>
-        {f.cols.map((c, k) => (
-          <FooterCol key={c.title} title={c.title}>
-            <ul className="flex flex-col gap-[20px]">
-              {c.links.map((l) => (
-                <li key={l.label}><A href={l.href} className="font-heavy text-[14px] leading-[17px] text-[#2a2a2b] transition-colors hover:text-azul">{l.label}</A></li>
+    <footer className="bg-[#f4f7fb]">
+      <div className={`${wrap} pb-[clamp(20px,2vw,28px)] pt-[clamp(40px,4.4vw,72px)]`}>
+        {/* marca e redes à esquerda; quatro grupos de links à direita (no celular, cada grupo abre e fecha) */}
+        <div className="grid gap-[clamp(24px,4vw,72px)] lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
+          <div>
+            <a href="/" className="block w-[176px]">
+              <img loading="lazy" alt="Acquafy" src="/site/logo-acquafy.svg" width={176} height={29} className="block h-auto w-[176px]" />
+            </a>
+            <p className="mt-[20px] font-heavy text-[clamp(20px,1.6vw,24px)] leading-[1.2] text-v-ink">{f.signature}</p>
+            <p className="mt-[10px] text-[15px] leading-[1.55] text-v-text">{f.desc}</p>
+            <p className="mt-[10px] text-[15px] leading-[1.55] text-v-text">
+              {f.group.prefix} {f.group.brand}. {f.group.middle}{" "}
+              <A href={f.group.href} target="_blank" rel="noreferrer" className="whitespace-nowrap font-heavy text-azul hover:underline">{f.group.linkLabel}</A>
+            </p>
+            <ul className="mt-[20px] flex gap-[10px]" aria-label={T("Redes sociais")}>
+              {f.social.map((s) => (
+                <li key={s.label}>
+                  <A href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className="press block size-[44px] transition-opacity hover:opacity-80">
+                    <img loading="lazy" alt="" src={s.icon} className="size-full" />
+                  </A>
+                </li>
               ))}
             </ul>
-            {k === f.cols.length - 1 && (
-              <A href={f.partner.href} className="inline-flex h-[40px] w-fit items-center gap-[10px] rounded-[8px] bg-azul px-[20px] font-heavy text-[14px] text-white hover:bg-azul-hover">
-                <img loading="lazy" alt="" src="/site/footer/icon-partner-b.svg" className="size-[16px]" />
-                {f.partner.label}
-              </A>
-            )}
-          </FooterCol>
-        ))}
-      </div>
+          </div>
+          <div className="grid max-md:divide-y max-md:divide-v-line md:grid-cols-4 md:gap-[clamp(20px,2.4vw,40px)]">
+            {f.cols.map((c) => (
+              <FooterCol key={c.title} title={c.title}>
+                <ul className="flex flex-col gap-[12px]">
+                  {c.links.map((l) => (
+                    <li key={l.label}><A href={l.href} className="text-[15px] leading-[22px] text-v-text transition-colors hover:text-azul">{l.label}</A></li>
+                  ))}
+                </ul>
+              </FooterCol>
+            ))}
+          </div>
+        </div>
 
-      {/* números */}
-      <div className={`${wrap} mt-[40px]`}>
-        {/* celular: 4 blocos brancos em 2 × 2, ícone em cima do texto; a partir de 640 px, um painel só */}
-        <ul className="grid grid-cols-2 gap-[10px] sm:rounded-[20px] sm:bg-white sm:py-[10px] lg:grid-cols-4">
+        {/* números da operação + origem (bandeira no lugar do ícone); 5 por linha no computador, 3 + 2 no tablet, 2 + 2 + 1 no celular */}
+        <ul className="mt-[clamp(28px,3.6vw,56px)] grid grid-cols-6 gap-[10px] lg:grid-cols-5 lg:gap-[12px]">
           {f.stats.map((s) => (
-            <li key={s.main} className="flex flex-col items-start gap-[10px] rounded-[16px] bg-white p-[14px] sm:flex-row sm:items-center sm:gap-[20px] sm:rounded-none sm:bg-transparent sm:px-[20px] sm:py-[10px]">
-              <img loading="lazy" alt="" src={s.icon} className="size-[40px] shrink-0 object-contain" />
+            <li key={s.main} className="col-span-3 flex items-center gap-[14px] rounded-[16px] bg-white p-[clamp(14px,1.2vw,20px)] last:col-span-6 max-sm:flex-col max-sm:items-start max-sm:last:flex-row max-sm:last:items-center sm:col-span-2 sm:[&:nth-child(n+4)]:col-span-3 lg:!col-span-1 lg:max-xl:flex-col lg:max-xl:items-start">
+              {s.flag ? <img loading="lazy" alt="" src={s.flag} className="size-[48px] shrink-0" /> : <span className="grid size-[48px] shrink-0 place-items-center rounded-[12px] bg-[#f4f7fb] text-azul"><Icon name={s.icon} size={28} /></span>}
               <span>
-                <span className="block text-[14px] leading-[20px] text-[#07235c] sm:text-[16px]">{s.sub}</span>
-                <span className="mt-[5px] block font-heavy text-[16px] leading-[22px] text-azul sm:text-[18px]">{s.main}</span>
+                <span className="block text-[14px] leading-[20px] text-v-text">{s.sub}</span>
+                <span className="block font-heavy text-[clamp(16px,1.3vw,19px)] leading-[1.3] text-v-ink">{s.main}</span>
               </span>
             </li>
           ))}
         </ul>
-      </div>
 
-      {/* fundação, plataforma, redes e idioma */}
-      <div className={`${wrap} flex flex-wrap items-center justify-between gap-[14px_20px] py-[24px] max-sm:flex-col max-sm:justify-center`}>
-        <p className="flex items-center gap-[20px] font-heavy text-[16px] leading-[20px] text-[#1f2e91]">
-          <img loading="lazy" alt={T("EUA")} src="/site/footer/flag-usa.svg" className="size-[40px]" />
-          {f.founded}
-        </p>
-        <p className="flex items-center gap-[20px] font-heavy text-[16px] leading-[20px] text-[#1f2e91]">
-          <img loading="lazy" alt="" src="/site/footer/icon-globe-sust.svg" className="size-[40px] object-contain" />
-          {f.platform}
-        </p>
-        <ul className="flex gap-[18px]" aria-label={T("Redes sociais")}>
-          {f.social.map((s) => (
-            <li key={s.label}>
-              <A href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className="block size-[50px] transition-opacity hover:opacity-80">
-                <img loading="lazy" alt={s.label} src={s.icon} className="size-full" />
-              </A>
-            </li>
-          ))}
-        </ul>
-        <span aria-disabled="true" title={T("Em breve")} className="flex w-[220px] items-center gap-[8px] rounded-[6px] border border-[#cbd0d4] p-[10px] font-heavy text-[14px] text-[#333] opacity-60">
-          <FlagBR size={20} />
-          <span className="flex-1">{f.language}</span>
-          <Icon name="chevron" size={12} />
-        </span>
-      </div>
-
-      {/* direitos e termos */}
-      <div className="border-t border-[#dde5f0] bg-[#f6f9fe]">
-        <div className={`${wrap} flex flex-col gap-[10px] py-[14px] text-[13px] text-[#07235c] sm:flex-row sm:items-center sm:justify-between`}>
-          <p>{f.copyright}</p>
-          <ul className="flex gap-[20px]">
-            {f.legal.map((l) => <li key={l.label}><A href={l.href} className="hover:text-azul">{l.label}</A></li>)}
-          </ul>
-        </div>
+        {/* o idioma fica no cabeçalho */}
+        <p className="mt-[clamp(20px,2vw,28px)] text-[14px] leading-[1.5] text-v-text">{f.copyright}</p>
       </div>
     </footer>
   );

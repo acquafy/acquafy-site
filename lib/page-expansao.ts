@@ -8,14 +8,16 @@ export const EXPANSAO = {
   // banner no padrão do site (componente Hero, foto do banner do site atual)
   slides: [
   {
-    eyebrow: "Nova fase global",
+    eyebrow: "Nova fase",
     title: "Expansão Global",
     text: "Levando gestão inteligente de água e oportunidades para todos os continentes.",
     primary: { label: "Seja um parceiro", href: ROUTES.parceria },
     secondary: { label: "Falar com especialista", href: ROUTES.contato },
-    img: "/site/expansao/bg-b.webp",
-    frame: 1, cx: 0.5, clear: 0.42, ratio: 3200 / 1095,
-    phone: { w: 310, x: 0.6, top: 0.04, bottom: 0.64, fill: "#f3f6fc" },
+    // SITE NEW V2\EXPANSÃO GLOBAL\EXPANSÃO GLOBAL - BANNER v2.png (5972×2560: céu claro para o texto, cidade e água no pé)
+    map: true, // mapa dos países com as conexões, por cima do céu
+    img: "/site/expansao/banner-v4.webp",
+    frame: 1, cx: 0.5, clear: 0.42, ratio: 5972 / 2560,
+    phone: { w: 235, x: 0.8, top: 0.3, bottom: 0.97, fill: "#c0e3fb" },
   },
   ] as Slide[],
   // bloco "rede global": os 2 parágrafos do banner antigo + o cartão "Novos mercados" (saiu do rodapé do mapa)
@@ -28,8 +30,12 @@ export const EXPANSAO = {
       "Buscamos parceiros visionários para levar a Plataforma Acquafy a ainda mais cidades e comunidades, oferecendo impacto real e retorno sustentável.",
     ],
     primary: { label: "Explore oportunidades", href: ROUTES.parceria },
-    img: "/site/expansao/image-suporte.webp",
-    alt: "Purificadores Acquafy",
+    // topo de linha (Neo Platinum), em ambiente real, passando em slide
+    products: [
+      { name: "Neo INFINITY", text: "Sofisticação sem limites.", img: "/site/expansao/ambiente-neo-infinity.webp", href: "/linha/platinum?modelo=neo-infinity#modelos" },
+      { name: "Neo PRESTIGE", text: "Tecnologia integrada à arquitetura.", img: "/site/expansao/ambiente-neo-prestige.webp", href: "/linha/platinum?modelo=neo-prestige#modelos" },
+      { name: "Neo PRIME", text: "Design e performance em perfeita harmonia.", img: "/site/expansao/ambiente-neo-prime.webp", href: "/linha/platinum?modelo=neo-prime#modelos" },
+    ],
   },
   stats: [
     { icon: "globe", number: "16", label: "idiomas", text: "com presença ativa" },

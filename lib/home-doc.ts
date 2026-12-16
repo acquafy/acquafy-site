@@ -70,7 +70,6 @@ export const T05 = {
 export const T06 = {
   title: "Uma experiência extraordinária.",
   text: "A expressão máxima do design e da tecnologia.",
-  corporate: { label: "Soluções para empresas", href: "/corporate-media" },
   cards: [
     { name: "Neo INFINITY", call: "Sofisticação sem limites.", price: `A partir de ${usd(1700)} ou ${usd(170)}/mês`, img: "/site/card-neo-infinity.webp", light: true, frame: { cx: 0.723, left: 0.594, right: 0.852, top: 0.207, bottom: 0.660, ratio: 2900 / 2326 }, product: "/img/p/neo-infinity.webp", more: PRE, buy: buy("neo-infinity", "neo-infinity") },
     { name: "Neo PRESTIGE", call: "Tecnologia integrada à arquitetura.", price: `A partir de ${usd(1730)} ou ${usd(173)}/mês`, img: "/site/card-neo-prestige.webp", light: true, frame: { cx: 0.657, left: 0.504, right: 0.810, top: 0.221, bottom: 0.663, ratio: 2964 / 2936 }, product: "/img/p/neo-prestige.webp", more: PRE, buy: buy("neo-prestige", "neo-prestige") },
@@ -138,9 +137,9 @@ export const T08 = {
 
 /* Tela 09 — Tecnologia de filtragem (animação 3D dos 4 estágios) */
 export const T09 = {
-  title: "A tecnologia por trás de cada gota.",
-  text: "Conheça os sistemas de filtragem Acquafy. A qualidade continua em cada troca: encontre os filtros adequados ao seu equipamento.",
-  primary: { label: "Comprar filtros", href: ROUTES.filtros },
+  title: "Performance, qualidade e proteção para cada gota",
+  text: "Os filtros Acquafy são projetados para manter a água sempre pura, segura e com o máximo desempenho em todos os equipamentos Acquafy.",
+  primary: { label: "Comprar filtros", href: ROUTES.comprarFiltros },
   secondary: { label: "Conheça nossa tecnologia", href: ROUTES.filtragem },
   // blocos dos estágios; textos dos filtros: os mesmos do site atual (components/CheckinProduct.tsx, pt-br)
   stages: [
@@ -152,7 +151,7 @@ export const T09 = {
     ] },
     { code: "UFF / ROF", name: "Ultrafiltração ou osmose reversa", thumbs: ["/images/filters/UFF.webp", "/images/filters/ROF.webp"], filters: [
       { code: "UFF", title: "Ultrafiltração", label: "/site/filtros/uff.webp", desc: "Com microporos de ultraprecisão, remove organismos, substâncias macromoleculares, verme vermelho, vírus e bactérias.", note: "Presente nos modelos Essentials e Professional sem H₂ e no Neo Media." },
-      { code: "ROF", title: "Osmose Reversa", label: "/site/filtros/rof.webp", desc: "Sistema de osmose reversa, desenvolvido para quem quer ou precisa consumir uma água de alta pureza.", note: "Presente nos modelos H₂ e Platinum." },
+      { code: "ROF", title: "Osmose Reversa", label: "/site/filtros/rof.webp", desc: "Sistema que produz água com 99% de pureza (livre de vírus e bactérias com até 0,5 microns), foi desenvolvido para atender pessoas que queiram ou necessitem do consumo de uma água extremamente pura.", note: "Presente nos modelos H₂ e Platinum." },
     ] },
     { code: "AAF", name: "Estágio final", thumbs: ["/images/filters/AAF.webp"], filters: [
       { code: "AAF", title: "Alcalino Antioxidante", label: "/site/filtros/aaf.webp", desc: "Ajusta a faixa de pH da água, torna a água filtrada alcalina com pH acima de 9, antioxidante e rica em hidrogênio." },

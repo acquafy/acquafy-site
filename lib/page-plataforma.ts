@@ -19,7 +19,8 @@ export const PLATAFORMA = {
       img: "/site/sistema/banner-plataforma.webp",
       frame: 1, // a foto inteira ocupa a coluna de 1440
       cx: 0.5,
-      clear: 0.48, // texto até antes do tablet
+      // tablet + celular sempre inteiros na metade direita; fundo já é limpo, então o texto não leva desfoque
+      scene: { l: 0.49, r: 0.772, bg: "linear-gradient(90deg, #eef2fb 0%, #f7f9fc 30%, #f5f8fd 70%, #ecf1fb 100%)" },
       ratio: 2880 / 985,
       // celular/tablet: cena = tablet + celular (49–77% da largura, 18–82% da altura)
       phone: { w: 310, x: 0.63, top: 0.18, bottom: 0.82, fill: "#eef2fb" },
@@ -81,7 +82,7 @@ export const PLATAFORMA = {
       { value: "180+", label: "Preparado para + de 180 países" },
       { value: "16", label: "Disponível em 16 idiomas" },
       { value: "100%", label: "Operação 100% global" },
-      { value: "100%", label: "Modelo de receita 100% recorrente" },
+      { value: "Recorrente", label: "Modelo de receita" },
     ],
   },
   // mapa só visual: a bandeira de cada idioma no país de origem (posição aproximada, não é local específico)
@@ -107,18 +108,58 @@ export const PLATAFORMA = {
       { flag: "he", label: "עברית (ישראל)", lat: 31.4, lng: 35.0 },
     ],
   },
-  // perfis: ícone do banco ou selo de parceiro (imagens do site antigo)
+  // perfis: ícone do banco ou selo de parceiro. Detalhes = os mesmos textos das páginas Parceiros e Corporate Media e dos módulos acima
   profiles: {
     title: "Perfis de",
     accent: "acesso",
     text: "Ajustes, usuários e permissões para cada perfil da plataforma.",
     items: [
-      { icon: "account", title: "Admin Acquafy", text: "Acesso total à plataforma e gestão global." },
-      { img: "/site/product-silver-e.webp", title: "Parceiro Silver", text: "Vendas, comissões e acompanhamento." },
-      { img: "/site/product-gold-e.webp", title: "Parceiro Gold", text: "Gestão de equipe, vendas, comissões e relatórios." },
-      { img: "/site/product-platinum-e.webp", title: "Parceiro Platinum", text: "Gestão avançada, regras FOB e performance." },
-      { icon: "megaphone", title: "Anunciante", text: "Criação e gestão de campanhas e mídia." },
-    ] as { icon?: string; img?: string; title: string; text: string }[],
+      {
+        icon: "account", title: "Admin Acquafy", text: "Acesso total à plataforma e gestão global.",
+        rows: [
+          { icon: "bars", label: "Dashboard Global", value: "Visão completa do negócio em tempo real, com operação global e multi-região." },
+          { icon: "handshake", label: "Parceiros", value: "Gestão completa de parceiros Gold, Silver e Platinum. Rede Silver e regras comerciais estratégicas." },
+          { icon: "store", label: "Produtos & Vendas", value: "Catálogo da linha Neo e acessórios, preços EUA, pedidos, clientes, faturamento e devoluções." },
+          { icon: "invoice", label: "Comissões", value: "Cálculo e pagamento de comissões para Gold e Silver. Regra FOB do Platinum." },
+        ],
+      },
+      {
+        img: "/site/product-silver-e.webp", title: "Parceiro Silver", text: "Vendas, comissões e acompanhamento.",
+        rows: [
+          { icon: "user", label: "Perfil", value: "Afiliado / Indicador" },
+          { icon: "chart", label: "Como ganha", value: "20% sobre vendas indicadas via link ou QR Code" },
+          { icon: "check", label: "Entrada", value: "Cadastro simples e operação leve" },
+          { icon: "people", label: "Ideal para", value: "Influenciadores, consultores, vendedores e parceiros locais." },
+        ],
+      },
+      {
+        img: "/site/product-gold-e.webp", title: "Parceiro Gold", text: "Gestão de equipe, vendas, comissões e relatórios.",
+        rows: [
+          { icon: "user", label: "Perfil", value: "Operador do Neo Media" },
+          { icon: "chart", label: "Como ganha", value: "20% sobre vendas Neo via QR Code / link próprio" },
+          { icon: "screen", label: "Receita extra", value: "Monetização de mídia local e operação do ponto de hidratação" },
+          { icon: "store", label: "Ideal para", value: "Empreendedores, operadores de mídia e negócios locais" },
+        ],
+      },
+      {
+        img: "/site/product-platinum-e.webp", title: "Parceiro Platinum", text: "Gestão avançada, regras FOB e performance.",
+        rows: [
+          { icon: "user", label: "Perfil", value: "Distribuidor regional / master partner" },
+          { icon: "truck", label: "Como opera", value: "Compra com 70% de desconto sobre o preço EUA" },
+          { icon: "doc", label: "Regra comercial", value: "Modalidade FOB. Revenda livre na sua região." },
+          { icon: "nodes", label: "Rede Silver", value: "Pode operar rede própria de parceiros Silver, pagando 20% para essa rede" },
+        ],
+      },
+      {
+        icon: "megaphone", title: "Anunciante", text: "Criação e gestão de campanhas e mídia.",
+        rows: [
+          { icon: "screen", label: "Campanhas e playlists", value: "Programe conteúdos, vídeos e promoções." },
+          { icon: "share", label: "Gestão remota", value: "Controle seus equipamentos em qualquer lugar." },
+          { icon: "qr", label: "QR Codes", value: "Conecte o público aos seus produtos, serviços e experiências." },
+          { icon: "chart", label: "Acompanhamento", value: "Visualize o desempenho das suas campanhas na plataforma." },
+        ],
+      },
+    ] as { icon?: string; img?: string; title: string; text: string; rows: { icon: string; label: string; value: string }[] }[],
   },
   ecosystem: {
     title: "Como a plataforma conecta o ecossistema",

@@ -1,5 +1,6 @@
 // next.config.ts
 import type { NextConfig } from "next";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
   // These small WebP assets are already optimized. Serve them directly: the
@@ -28,6 +29,8 @@ const nextConfig: NextConfig = {
     ];
   },
   basePath: "/app",
+  // Only on this PC, where node_modules is a link to another folder; on Vercel the project has its own.
+  turbopack: process.env.VERCEL ? undefined : { root: path.resolve(__dirname, "../..") },
   // The round "N" badge of the dev server would show up inside every phone of the mobile preview.
   devIndicators: false,
 };

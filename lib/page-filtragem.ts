@@ -10,23 +10,23 @@ export const FILTRAGEM = {
   slides: [
     {
       eyebrow: "Filtros Acquafy",
-      title: "A tecnologia por trás de cada gota.",
+      title: "Performance, qualidade e proteção para cada gota",
       text: "Os filtros Acquafy são projetados para manter a água sempre pura, segura e com o máximo desempenho em todos os equipamentos Acquafy.",
-      primary: { label: "Comprar filtros", href: ROUTES.filtros },
+      primary: { label: "Comprar filtros", href: ROUTES.comprarFiltros },
       secondary: { label: "Conheça os filtros", href: "#linhas" },
       img: "",
-      // foto da página atual (figma-assets/image-filters.webp), recortada e com as bordas esfumadas no fundo do banner
-      product: "/site/filtros/banner-filtros.webp",
+      // animação em 3D (Blender, água simulada): os 5 filtros saem da água, giram e se alinham no pilar; para no último quadro
+      film: { src: "/site/v/filtros", first: "/site/filtros/filme-inicio.webp", last: "/site/filtros/filme-fim.webp", cut: "/site/filtros/filme-recorte.webp" },
     },
   ] as Slide[],
   strip: [
-    { icon: "drop", title: "Água pura e segura", text: "Filtragem em quatro estágios para o dia a dia da família." },
+    { icon: "drop", title: "Água pura e segura", text: "Mais saúde e bem-estar para você e sua família." },
     { icon: "spark", title: "Tecnologia avançada", text: "Filtros de alta performance e máxima eficiência." },
     { icon: "gear", title: "Fácil instalação e manutenção", text: "Praticidade para o dia a dia e maior durabilidade." },
-    { icon: "check", title: "Compatibilidade", text: "Desenvolvidos para performance total do seu equipamento." },
+    { icon: "check", title: "Compatibilidade com produtos Acquafy", text: "Desenvolvidos para performance total do seu equipamento." },
   ] as Item[],
   stages: {
-    title: "Quatro estágios de filtragem.",
+    title: "4 filtros de alta performance",
     text: "A água passa por cada etapa em sequência. No terceiro estágio, cada modelo usa Ultrafiltração ou Osmose Reversa.",
   },
   lines: {
@@ -60,7 +60,7 @@ export const FILTRAGEM = {
         stages: [
           { code: "PPF", name: "Polypropilene Filter", text: "Remove iodo, sujeira, ferrugem, filtra impurezas, compostos químicos, partículas suspensas, odores e sabores normalmente presentes na água de torneira." },
           { code: "ACF", name: "Anti-Scale Activated Block Carbon Filter", text: "Remove o cloro, compostos químicos, partículas suspensas, odores e sabores normalmente presentes na água de torneira." },
-          { code: "ROF", name: "Reverse Osmose Filter", text: "Sistema de osmose reversa, desenvolvido para quem quer ou precisa consumir uma água de alta pureza." },
+          { code: "ROF", name: "Reverse Osmose Filter", text: "Sistema que produz água com 99% de pureza (livre de vírus e bactérias com até 0,5 microns), foi desenvolvido para atender pessoas que queiram ou necessitem do consumo de uma água extremamente pura." },
           { code: "AAF", name: "Alkaline Antioxidant Filter", text: "Ajusta a faixa de pH da água, torna a água filtrada alcalina com pH acima de 9, antioxidante e rica em hidrogênio." },
         ],
       },
@@ -70,7 +70,7 @@ export const FILTRAGEM = {
     title: "Qualidade em cada gota",
     items: [
       { icon: "drop", title: "Água natural tratada", text: "Pura, com minerais e excelente sabor." },
-      { icon: "filters", title: "4 filtros de alta performance", text: "Quatro estágios de filtragem em sequência, conforme o modelo." },
+      { icon: "filters", title: "4 filtros de alta performance", text: "Retém vírus, bactérias e toxinas em 4 estágios de tratamento." },
       { icon: "leaf", title: "Menos garrafas plásticas", text: "Mais economia e menos impacto no meio ambiente." },
       { icon: "diamond", title: "Design moderno e sofisticado", text: "Compacto, elegante e ideal para sua cozinha." },
       { icon: "gear", title: "Instalação Plug & Play", text: "Você mesmo instala, sem depender de técnico." },
@@ -82,7 +82,7 @@ export const FILTRAGEM = {
       zones: ["Ácido", "Neutro", "Alcalino"],
       refs: [
         { name: "Água engarrafada", note: "(pode variar conforme a marca)", value: 4, label: "pH ~4,0" },
-        { name: "Acquafy Neo UP", note: "Água alcalina rica em minerais", value: 9.4, label: "pH 9+" },
+        { name: "Purificadores Acquafy", note: "Água alcalina rica em minerais", value: 9.4, label: "pH 9+" },
       ],
     },
   },
@@ -95,14 +95,13 @@ export const FILTRAGEM = {
       { icon: "card", title: "Planos de Assinatura", text: "Mensais, trimestrais e anuais." },
       { icon: "refresh", title: "No WaaS", text: "Filtros de reposição conforme o contrato." },
       { icon: "support", title: "Agendamento de serviço", text: "Instalação e manutenção." },
-      { icon: "chart", title: "Renda recorrente", text: "Mais possibilidades de lucro para o parceiro." },
+      { icon: "chart", title: "Renda recorrente", text: "Mais possibilidades de lucro." },
       { icon: "handshake", title: "Suporte ao parceiro", text: "Materiais, treinamentos e apoio." },
       { icon: "medal", title: "Para Silver, Gold e Platinum", text: "Benefícios exclusivos." },
     ] as Item[],
   },
   cta: {
-    title: "Acquafy Filters",
-    text: "A qualidade continua em cada troca. Encontre os filtros adequados ao seu equipamento.",
-    action: { label: "Comprar agora", href: ROUTES.filtros },
+    title: "Leve a Acquafy para sua família, sua empresa ou seu país.",
+    action: { label: "Comprar agora", href: ROUTES.comprar },
   },
 };

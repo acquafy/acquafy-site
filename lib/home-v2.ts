@@ -137,7 +137,7 @@ export const HEADER = {
 // da composição); o que sobra nas laterais aparece em telas ultrawide. `cx` = centro desse bloco na largura da foto (padrão 0,5). `ratio` = largura/altura da foto.
 // `imgSm` = versão menor: no tablet a foto vira um bloco abaixo do texto (`focus` = ponto do recorte); no celular ela
 // ocupa o banner inteiro, com o texto em cima e os botões embaixo (`phone`: largura de referência da foto em % da tela, centro horizontal da cena, faixa vertical da cena e cor acima da foto).
-export type Slide = { eyebrow: string; title: string; text: string; primary: Link; secondary: Link; img: string; imgSm?: string; frame?: number; frameH?: number; cx?: number; cy?: number; after?: number; clear?: number; time?: number; video?: string; videoEnd?: number; ratio?: number; focus?: string; phone?: { w: number; x: number; top: number; bottom: number; fill: string }; product?: string; screen?: [[number, number], [number, number], [number, number], [number, number]]; ads?: string[]; screenMask?: string; light?: boolean; offer?: { label: string; value: string; note?: string; main?: boolean }[] };
+export type Slide = { eyebrow: string; title: string; text: string; primary: Link; secondary: Link; img: string; imgSm?: string; frame?: number; frameH?: number; cx?: number; cy?: number; after?: number; clear?: number; time?: number; video?: string; videoEnd?: number; ratio?: number; focus?: string; phone?: { w: number; x: number; top: number; bottom: number; fill: string; fillBot?: string }; product?: string; map?: boolean; film?: { src: string; first: string; last: string; cut?: string }; screen?: [[number, number], [number, number], [number, number], [number, number]]; ads?: string[]; screenMask?: string; light?: boolean; scene?: { l: number; r: number; bg: string }; offer?: { label: string; value: string; note?: string; main?: boolean }[] };
 // Os 4 banners das referências (as bolinhas mostram a ordem): Essentials, Essentials 2, Professional, Platinum & Corporate Media.
 // Dados em lib/pages-v2.ts (BANNER), os mesmos do topo de cada página.
 export { HOME_SLIDES as HERO } from "./banners-v2";
@@ -291,7 +291,7 @@ export const GLOBAL = {
   stats: [
     { icon: "globe", value: "180+", label: "países no alcance" },
     { icon: "chat", value: "16", label: "idiomas" },
-    { icon: "people", value: "100%", label: "receita recorrente" },
+    { icon: "people", value: "Recorrente", label: "Modelo de receita" },
   ],
   img: "/site/bg-desktop-city.webp",
 };
@@ -322,36 +322,57 @@ export const FOOTER = {
   signature: "Pure Water. Full Life.",
   desc: FOOTER_T.desc,
   group: FOOTER_T.group,
+  // as páginas do site novo, agrupadas como no menu
   cols: [
-    { title: "Plataforma", links: FOOTER_T.nav[0].links },
     {
       title: "Produtos",
       links: [
-        { label: "Linha Neo", href: "/linha/essentials" },
-        { label: "Acquafy Corporate Media", href: "/corporate-media" },
-        { label: "Filtros", href: ROUTES.filtros },
-        { label: "Acessórios", href: ROUTES.acessorios },
-        { label: "Compare Produtos", href: ROUTES.compare },
+        { label: "Neo Essentials", href: ESS },
+        { label: "Neo Professional", href: PRO },
+        { label: "Neo Platinum", href: PRE },
+        { label: "Corporate Media", href: "/corporate-media" },
       ],
     },
-    { title: "Empresa", links: FOOTER_T.nav[2].links },
-  ],
-  partner: { label: "Seja um Parceiro", href: ROUTES.parceria },
+    {
+      title: "Soluções",
+      links: [
+        { label: "WaaS", href: "/waas" },
+        { label: "Acquafy Platform", href: ROUTES.plataforma },
+        { label: "Acquafy Voice (em desenvolvimento)", href: "/voice-ai" },
+        { label: "Filtragem UFF e ROF", href: ROUTES.filtragem },
+      ],
+    },
+    {
+      title: "Empresa",
+      links: [
+        { label: "Sobre Nós", href: ROUTES.sobre },
+        { label: "Sustentabilidade", href: ROUTES.sustentabilidade },
+        { label: "Expansão Global", href: ROUTES.expansao },
+        { label: "Seja um Parceiro", href: ROUTES.parceria },
+      ],
+    },
+    {
+      title: "Ajuda",
+      links: [
+        { label: "Central de Suporte", href: ROUTES.suporte },
+        { label: "Contatos", href: ROUTES.contato },
+        { label: "Termos de Uso", href: ROUTES.termos },
+        { label: "Políticas de Privacidade", href: ROUTES.privacidade },
+      ],
+    },
+  ] as { title: string; links: Link[] }[],
+  // ícones do banco do site (components/v2/icon-set.ts)
   stats: [
-    { icon: "/site/footer/icon-globe-world.svg", sub: "Preparado para", main: "+ de 180 países" },
-    { icon: "/site/footer/icon-chat-large.svg", sub: "Disponível em", main: "16 idiomas" },
-    { icon: "/site/footer/icon-location-b.svg", sub: "Operação", main: "100% global" },
-    { icon: "/site/footer/icon-money-large-b.svg", sub: "Modelo de receita", main: "100% recorrente" },
-  ],
-  founded: "Fundada nos EUA em 2020",
-  // documento v2.0: posicionamento institucional
-  platform: "The Global Smart Water Platform",
+    { icon: "globe", sub: "Preparado para", main: "+ de 180 países" },
+    { icon: "translate", sub: "Disponível em", main: "16 idiomas" },
+    { icon: "nodes", sub: "Operação", main: "100% global" },
+    { icon: "refresh", sub: "Modelo de receita", main: "Recorrente" },
+    { icon: "flag", flag: "/site/footer/flag-usa.svg", sub: "Fundada em 2020", main: "Estados Unidos" },
+  ] as { icon: string; flag?: string; sub: string; main: string }[],
   social: [
     { label: "Instagram", href: "https://www.instagram.com/acquafy_global/", icon: "/site/footer/cert-badge-a.svg" },
     { label: "YouTube", href: "https://www.youtube.com/@acquafy7873", icon: "/site/footer/cert-badge-d.svg" },
     { label: "Facebook", href: "https://www.facebook.com/Acquafyusa", icon: "/site/footer/cert-badge-e.svg" },
   ],
-  language: "Português (Brasil)",
   copyright: FOOTER_T.copyright,
-  legal: FOOTER_T.legal,
 };

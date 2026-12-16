@@ -52,6 +52,7 @@ export default async function Sobre() {
         title={S.impact.title}
         accent={S.impact.accent}
         stats={S.impact.stats.map((st) => ({ value: st.count, label: st.label, text: st.text }))}
+        note={S.impact.note}
       />
 
       {/* Grupo Interfy: bloco azul-claro sem contorno; cartões brancos dentro também sem contorno */}

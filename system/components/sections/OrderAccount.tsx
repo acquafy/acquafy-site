@@ -18,7 +18,7 @@ export function OrderAccount({ next }: { next: string }) {
   const codeStep = Boolean(sent.sent && email);
 
   return (
-    <Card title="1 · Sua Acquafy Account">
+    <Card id="conta" title="1 · Sua Acquafy Account">
       {!codeStep ? (
         <form action={send} aria-label="Receber código por e-mail" className="grid gap-3.5">
           <p className="text-[14.5px] text-ink-soft">Informe seu e-mail. Enviamos um código de 6 números para criar sua conta ou entrar nela, sem sair desta página.</p>

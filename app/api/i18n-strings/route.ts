@@ -14,6 +14,7 @@ import * as pPlat from "@/lib/page-plataforma";
 import * as pParc from "@/lib/page-parceiros";
 import * as pFilt from "@/lib/page-filtragem";
 import * as pExp from "@/lib/page-expansao";
+import * as pVoice from "@/lib/page-voice";
 
 const SKIP = new Set(["href", "src", "img", "imgSm", "imgs", "icon", "id", "poster", "flag", "focus", "pos", "thumbs", "label3d", "colour", "color", "hex", "screen", "model", "code", "cat", "ratio", "frame", "cx", "cy", "gradient", "slug", "key"]);
 export async function GET(req: Request) {
@@ -37,7 +38,7 @@ export async function GET(req: Request) {
       for (const [k, x] of Object.entries(o)) if (!SKIP.has(k)) walk(x, `${where}.${k}`);
     }
   };
-  const mods = { homeV2, banners, pages, lines, homeDoc, checkin, catalog, network, specs, pSobre, pSust, pPlat, pParc, pFilt, pExp };
+  const mods = { homeV2, banners, pages, lines, homeDoc, checkin, catalog, network, specs, pSobre, pSust, pPlat, pParc, pFilt, pExp, pVoice };
   walk([checkin.filterSet(true), checkin.filterSet(false)], "checkin.filterSet");
   for (const [m, mod] of Object.entries(mods)) for (const [k, v] of Object.entries(mod)) walk(v, `${m}.${k}`);
   return Response.json(new URL(req.url).searchParams.has("pairs") ? pairs : Object.fromEntries(out));

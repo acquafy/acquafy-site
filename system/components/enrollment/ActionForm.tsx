@@ -22,6 +22,7 @@ export function ActionForm({
   bare = false,
   plain = false,
   variant = "primary",
+  footer,
 }: {
   action: (state: ActionResult, form: FormData) => Promise<ActionResult>;
   title: string;
@@ -31,6 +32,8 @@ export function ActionForm({
   /** Only the form (fields, result, button): the caller already supplies the heading and the card (sign-up screens). */
   plain?: boolean;
   variant?: ButtonVariant;
+  /** Replaces the submit button (a form with its own closing block and buttons). */
+  footer?: React.ReactNode;
 }) {
   const [state, dispatch, pending] = useActionState(action, {});
   const dialog = useFormDialog();
@@ -42,6 +45,10 @@ export function ActionForm({
     dialog?.close();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run once per result
   }, [state]);
+  useEffect(() => {
+    if (state.leave) (window.top ?? window).location.assign(state.leave);
+  }, [state]);
+  const busy = pending || Boolean(state.leave);
   const form = (
     <form action={dispatch} aria-label={title} className="grid gap-3.5">
       {children}
@@ -62,11 +69,11 @@ export function ActionForm({
             {state.link ? "Fechar" : "Cancelar"}
           </Button>
         )}
-        {!(dialog && state.link) && (
-          <Button type="submit" variant={variant} loading={pending} size={plain ? "lg" : "md"} className={plain ? "w-full" : undefined}>
-            {pending ? "Processando…" : submit}
+        {footer ?? (!(dialog && state.link) && (
+          <Button type="submit" variant={variant} loading={busy} size={plain ? "lg" : "md"} className={plain ? "w-full" : undefined}>
+            {busy ? "Processando…" : submit}
           </Button>
-        )}
+        ))}
       </div>
     </form>
   );

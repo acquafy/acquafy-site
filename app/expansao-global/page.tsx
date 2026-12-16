@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import Page from "@/components/v2/Page";
 import Hero from "@/components/v2/Hero";
 import Icon from "@/components/v2/Icon";
+import ProductSlides from "@/components/v2/ProductSlides";
 import NetworkMap from "@/components/v2/NetworkMap";
 import { CtaBand } from "@/components/v2/PageBlocks";
 import { wrap } from "@/components/v2/Sections";
@@ -50,17 +51,17 @@ export default async function ExpansaoGlobal() {
         </ul>
       </section>
 
-      {/* 2 · Rede global: textos do banner antigo + novos mercados, com a imagem dos produtos */}
-      <Split id="eg-rede" title={i.title} accent={i.accent} text={i.text} img={i.img} alt={i.alt} primary={i.primary}>
+      {/* 2 · Rede global: textos do banner antigo + novos mercados, com os produtos topo de linha em slide */}
+      <Split id="eg-rede" title={i.title} accent={i.accent} text={i.text} media={<ProductSlides items={i.products} label="Linha Neo Platinum" className="-mx-[clamp(24px,4vw,64px)] -mb-[clamp(24px,4vw,64px)] h-[min(88vw,460px)] lg:-mt-[clamp(24px,4vw,64px)] lg:ml-0 lg:h-auto lg:min-h-[480px] lg:self-stretch" />} primary={i.primary}>
         {i.paras.map((t) => (
           <p key={t} className="mt-[14px] text-[16px] leading-[1.55] text-v-text">{t}</p>
         ))}
       </Split>
 
-      {/* 3 · Pilares: 5 cartões grandes (3 + 2) */}
+      {/* 3 · Pilares: 5 cartões em 1 linha */}
       <section aria-labelledby="eg-pilares" className={`${wrap} ${sec}`}>
         <Head id="eg-pilares" title={E.pillars.title} accent={E.pillars.accent} />
-        <Cards items={E.pillars.items} cols={3} />
+        <Cards items={E.pillars.items} cols={5} />
       </section>
 
       <CtaBand {...E.cta} icon="handshake" />

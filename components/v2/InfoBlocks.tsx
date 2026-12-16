@@ -43,15 +43,25 @@ export function Actions({ primary, secondary, className = "" }: { primary?: L; s
 }
 
 /** Cartões grandes: ícone, título curto e uma frase. 2, 3 ou 4 por fileira (6 itens = 3 × 2). */
-export function Cards({ items, cols }: { items: Item[]; cols?: 2 | 3 | 4 }) {
+export function Cards({ items, cols }: { items: Item[]; cols?: 2 | 3 | 4 | 5 }) {
   const n = cols ?? (items.length === 4 ? 4 : items.length === 2 ? 2 : 3);
-  const grid = n === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : n === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
+  const row5 = n === 5; // 5 em 1 linha a partir de 1280; antes disso 3 + 2, sem buraco na última fileira
+  const grid = row5 ? "sm:max-lg:grid-cols-2 sm:max-lg:[&>li:last-child]:col-span-2 lg:max-xl:grid-cols-6 lg:max-xl:[&>li]:col-span-2 lg:max-xl:[&>li:nth-child(n+4)]:col-span-3 xl:grid-cols-5" : n === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : n === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
   return (
-    <ul className={`mt-[clamp(24px,3vw,40px)] grid gap-[clamp(12px,1.6vw,24px)] ${grid}`}>
+    <ul className={`mt-[clamp(24px,3vw,40px)] grid ${row5 ? "gap-[clamp(12px,1.1vw,16px)]" : "gap-[clamp(12px,1.6vw,24px)]"} ${grid}`}>
       {items.map((it) => (
-        <li key={it.title} className={`${tile} flex flex-col p-[clamp(22px,2.2vw,32px)]`}>
-          <span className="text-azul"><Icon name={it.icon} size={36} stroke={1.3} /></span>
-          <p className="mt-[18px] font-heavy text-[clamp(18px,1.5vw,22px)] leading-[1.25] text-v-ink">{it.title}</p>
+        <li key={it.title} className={`${tile} flex flex-col ${row5 ? "p-[clamp(20px,1.5vw,24px)]" : "p-[clamp(22px,2.2vw,32px)]"}`}>
+          {row5 ? (
+            <div className="flex items-center gap-[10px] text-[17px] leading-[1.25] xl:min-h-[2.5em]">
+              <span className="text-azul"><Icon name={it.icon} size={30} stroke={1.4} /></span>
+              <p className="min-w-0 font-heavy text-v-ink">{it.title}</p>
+            </div>
+          ) : (
+            <>
+              <span className="text-azul"><Icon name={it.icon} size={36} stroke={1.3} /></span>
+              <p className="mt-[18px] font-heavy text-[clamp(18px,1.5vw,22px)] leading-[1.25] text-v-ink">{it.title}</p>
+            </>
+          )}
           {it.text && <p className="mt-[8px] text-[15px] leading-[1.55] text-v-text">{it.text}</p>}
         </li>
       ))}
@@ -59,11 +69,25 @@ export function Cards({ items, cols }: { items: Item[]; cols?: 2 | 3 | 4 }) {
   );
 }
 
-/** Bloco de recurso (Tesla): título e frase, mídia larga e cartões embaixo. */
-export function Feature({ id, title, accent, text, img, alt = "", contain = false, items, cols, children, primary, secondary }: {
-  id?: string; title: string; accent?: string; text?: string; img?: string; alt?: string; contain?: boolean; items?: Item[]; cols?: 2 | 3 | 4; children?: ReactNode; primary?: L; secondary?: L;
+/** Bloco de recurso (Tesla): título e frase, mídia larga e cartões embaixo. `inside`: texto em cima e cartões brancos no pé, tudo dentro da foto. */
+export function Feature({ id, title, accent, text, img, alt = "", contain = false, inside = false, items, cols, children, primary, secondary }: {
+  id?: string; title: string; accent?: string; text?: string; img?: string; alt?: string; contain?: boolean; inside?: boolean; items?: Item[]; cols?: 2 | 3 | 4; children?: ReactNode; primary?: L; secondary?: L;
 }) {
   const hid = id ? `${id}-t` : undefined;
+  if (inside && img) return (
+    <section id={id} aria-labelledby={hid} className={`${wrap} ${sec} scroll-mt-[80px]`}>
+      <div className="relative flex flex-col isolate gap-[160px] overflow-hidden rounded-[16px] bg-[linear-gradient(180deg,#f6faee_35%,#0b1204_65%)] p-[clamp(20px,3.2vw,48px)] lg:gap-[clamp(32px,3.4vw,52px)]">
+        {/* luz branca atrás do texto, que se desfaz na foto */}
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(255,255,255,.93)_0%,rgba(255,255,255,.84)_230px,rgba(255,255,255,0)_350px)] lg:bg-[linear-gradient(90deg,rgba(255,255,255,.95)_0%,rgba(255,255,255,.86)_50%,rgba(255,255,255,0)_74%)] lg:[mask-image:linear-gradient(180deg,#000_38%,transparent_62%)]" />
+        <div className="lg:max-w-[64%]"><Head id={hid} title={title} accent={accent} text={text} /></div>
+        {/* foto presa ao topo dos cartões: o globo de vidro (73% × 58% da foto) fica sempre inteiro logo acima deles, à direita */}
+        <div className="relative [&>ul]:relative [&>ul]:mt-0 [&_li]:!bg-white">
+          <img alt={alt} src={img} loading="lazy" className="absolute -top-[404px] left-[70%] -z-20 h-[560px] w-auto max-w-none -translate-x-[73%] [mask-image:linear-gradient(180deg,#000_84%,transparent_99%)] lg:-top-[570px] lg:left-[88%] lg:h-[800px] xl:-top-[656px] xl:h-[920px]" />
+          {items && <Cards items={items} cols={cols} />}
+        </div>
+      </div>
+    </section>
+  );
   return (
     <section id={id} aria-labelledby={hid} className={`${wrap} ${sec} scroll-mt-[80px]`}>
       <Head id={hid} title={title} accent={accent} text={text} />
@@ -80,13 +104,14 @@ export function Feature({ id, title, accent, text, img, alt = "", contain = fals
 }
 
 /** Texto ao lado da imagem, num bloco azul-claro (Tesla: "Always Connected"). `flip` põe a imagem à esquerda. */
-export function Split({ id, title, accent, text, list, blocks, img, imgs, alt = "", flip = false, primary, secondary, children }: {
-  id?: string; title: string; accent?: string; text?: string; list?: string[]; blocks?: Item[]; img?: string; imgs?: string[]; alt?: string; flip?: boolean; primary?: L; secondary?: L; children?: ReactNode;
+export function Split({ id, title, accent, text, list, blocks, img, imgs, media, alt = "", flip = false, primary, secondary, children }: {
+  id?: string; title: string; accent?: string; text?: string; list?: string[]; blocks?: Item[]; img?: string; imgs?: string[]; media?: ReactNode; alt?: string; flip?: boolean; primary?: L; secondary?: L; children?: ReactNode;
 }) {
   const hid = id ? `${id}-t` : undefined;
+  const solo = !img && !imgs && !media; // sem imagem: o texto ocupa a largura toda e os blocos ficam lado a lado
   return (
     <section id={id} aria-labelledby={hid} className={`${wrap} ${sec} scroll-mt-[80px]`}>
-      <div className="grid items-center gap-[clamp(24px,3vw,56px)] overflow-hidden rounded-[16px] bg-[linear-gradient(135deg,#f6f9fe_0%,#e6effc_100%)] p-[clamp(24px,4vw,64px)] lg:grid-cols-2">
+      <div className={`grid items-center gap-[clamp(24px,3vw,56px)] overflow-hidden rounded-[16px] bg-[linear-gradient(135deg,#f6f9fe_0%,#e6effc_100%)] p-[clamp(24px,4vw,64px)] ${solo ? "" : "lg:grid-cols-2"}`}>
         <div className={flip ? "lg:order-2" : ""}>
           <Head id={hid} title={title} accent={accent} text={text} />
           {list && (
@@ -101,8 +126,16 @@ export function Split({ id, title, accent, text, list, blocks, img, imgs, alt = 
           )}
           {blocks && (
             /* blocos brancos sobre o fundo azul-claro (fundo diferente do entorno: sem contorno) */
-            <ul className="mt-[24px] grid grid-cols-2 gap-[10px] [&>li:last-child:nth-child(odd)]:col-span-2">
-              {blocks.map((b) => (
+            <ul className={`mt-[24px] grid gap-[10px] ${blocks[0].text ? (solo ? "lg:mt-[clamp(24px,2.6vw,40px)] lg:grid-cols-3 lg:gap-[clamp(12px,1.4vw,20px)]" : "") : "grid-cols-2 [&>li:last-child:nth-child(odd)]:col-span-2"}`}>
+              {blocks.map((b) => b.text ? (
+                <li key={b.title} className="flex items-start gap-[16px] rounded-[12px] bg-white p-[clamp(16px,1.4vw,20px)]">
+                  <span className="text-azul"><Icon name={b.icon} size={32} stroke={1.4} /></span>
+                  <span>
+                    <span className="block font-heavy text-[17px] leading-[1.3] text-v-ink">{b.title}</span>
+                    <span className="mt-[4px] block text-[15px] leading-[1.5] text-v-text">{b.text}</span>
+                  </span>
+                </li>
+              ) : (
                 <li key={b.title} className="flex flex-col gap-[10px] rounded-[12px] bg-white p-[16px]">
                   <span className="text-azul"><Icon name={b.icon} size={26} stroke={1.4} /></span>
                   <span className="font-heavy text-[15px] leading-[1.3] text-v-ink">{b.title}</span>
@@ -113,9 +146,9 @@ export function Split({ id, title, accent, text, list, blocks, img, imgs, alt = 
           {children}
           <Actions primary={primary} secondary={secondary} />
         </div>
-        {imgs ? (
+        {media ?? (imgs ? (
           <ScreenCycle imgs={imgs} alt={alt} className={`mx-auto h-[480px] max-h-[70vw] w-full ${flip ? "lg:order-1" : ""}`} />
-        ) : img && <img alt={alt} src={img} loading="lazy" className={`mx-auto max-h-[480px] w-full rounded-[12px] object-contain ${flip ? "lg:order-1" : ""}`} />}
+        ) : img && <img alt={alt} src={img} loading="lazy" className={`mx-auto max-h-[480px] w-full rounded-[12px] object-contain ${flip ? "lg:order-1" : ""}`} />)}
       </div>
     </section>
   );
@@ -123,7 +156,7 @@ export function Split({ id, title, accent, text, list, blocks, img, imgs, alt = 
 
 /** Números grandes (Tesla: "15 min · 80,000+ · 99%"): valor, legenda e frase opcional, separados por linha. */
 export type Stat = { value: string; label: string; text?: string };
-export function Numbers({ id, title, accent, text, stats, dark = false }: { id?: string; title?: string; accent?: string; text?: string; stats: Stat[]; dark?: boolean }) {
+export function Numbers({ id, title, accent, text, stats, note, dark = false }: { id?: string; title?: string; accent?: string; text?: string; stats: Stat[]; note?: string; dark?: boolean }) {
   const hid = id ? `${id}-t` : undefined;
   const n = stats.length;
   const cols = n >= 5 ? "sm:grid-cols-3 lg:grid-cols-5" : n === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3";
@@ -140,13 +173,14 @@ export function Numbers({ id, title, accent, text, stats, dark = false }: { id?:
         )}
         <ul className={`mt-[clamp(24px,3vw,40px)] grid gap-y-[28px] ${cols}`}>
           {stats.map((s, k) => (
-            <li key={s.label} className={`px-[clamp(0px,1.6vw,28px)] first:pl-0 ${k > 0 ? (dark ? "sm:border-l sm:border-white/20" : "sm:border-l sm:border-v-line") : ""}`}>
+            <li key={s.label} className={`sm:px-[clamp(0px,1.6vw,28px)] sm:first:pl-0 ${k > 0 ? (dark ? "sm:border-l sm:border-white/20" : "sm:border-l sm:border-v-line") : ""}`}>
               <p className={`font-heavy text-[clamp(36px,3.6vw,56px)] leading-[1] tracking-[-0.02em] ${dark ? "text-white" : "text-azul"}`}>{s.value}</p>
               <p className={`mt-[10px] font-heavy text-[16px] leading-[1.35] ${dark ? "text-white" : "text-v-ink"}`}>{s.label}</p>
               {s.text && <p className={`mt-[4px] text-[15px] leading-[1.45] ${dark ? "text-white/80" : "text-v-text"}`}>{s.text}</p>}
             </li>
           ))}
         </ul>
+        {note && <p className={`mt-[clamp(24px,2.4vw,32px)] text-[14px] leading-[1.5] ${dark ? "text-white/80" : "text-v-text"}`}>{note}</p>}
       </div>
     </section>
   );

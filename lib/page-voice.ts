@@ -12,17 +12,16 @@ export const VOICE = {
       text: "Peça água na temperatura ideal, consulte os filtros, verifique o consumo e muito mais, tudo por voz.",
       primary: { label: "Veja em ação", href: "#video" },
       secondary: { label: "Modelos compatíveis", href: "#modelos" },
-      // SITE NEW V2\VOICE\BANNER TOPO - ACQUAFY VOICE ACQUAFY VOI.png (9526×3126, moça falando com o Neo TOUCH pelo celular
-      // na cozinha): no computador, o texto fica na parede lisa à esquerda; o purificador (a partir de 47,3% da largura)
+      // SITE NEW V2\VOICE\BANNER TOPO - ACQUAFY VOICE.png (9526×3126, versão clara: moça falando com o Neo TOUCH pelo celular
+      // na cozinha): no computador, o texto fica na parede clara à esquerda; o purificador (a partir de 46,1% da largura)
       // fica sempre depois do fim do texto; no celular/tablet a cena é o purificador + a moça, da cabeça (11%) até 95%
       img: "/site/banners/voice.webp",
       imgSm: "/site/banners/voice-sm.webp",
       frame: 0.75,
       cx: 0.49,
-      after: 0.473,
-      light: true, // parede escura atrás do texto: texto branco no computador
+      after: 0.461,
       ratio: 9526 / 3126,
-      phone: { w: 300, x: 0.62, top: 0.11, bottom: 0.95, fill: "#c3afa8" },
+      phone: { w: 300, x: 0.62, top: 0.11, bottom: 0.95, fill: "#ead9c9" },
     },
   ] as Slide[],
   // faixa abaixo do banner: o que o Voice reúne + o status (documento v2.0)
@@ -42,7 +41,18 @@ export const VOICE = {
     title: "Veja o Acquafy Voice + AI",
     accent: "em funcionamento.",
     text: "Descubra como é simples e intuitivo interagir com o seu purificador Acquafy usando apenas a sua voz.",
-    poster: "/site/voice-ai-cena.webp", // a mesma cena do vídeo da Home (tela 02)
+    poster: "/site/voice-ai-cena.webp", // a mesma cena da Home (tela 02)
+    // etapas da demonstração animada (VoiceDemo): só o que a página já afirma nos recursos
+    steps: [
+      { icon: "mic", title: "Faça o pedido por voz", text: "Peça a água do seu jeito, usando só a voz." },
+      { icon: "chip", title: "A Acquafy AI entende", text: "Identifica o tipo de água, a temperatura e o volume." },
+      { icon: "drop", title: "A água é servida", text: "O purificador prepara e serve o que você pediu." },
+      { icon: "phone", title: "Acompanhe no aplicativo", text: "Seu consumo diário fica registrado." },
+    ] as Item[],
+    quote: "“Acquafy, quero um copo de água gelada.”",
+    order: ["Água gelada", "1 copo"],
+    serving: "Servindo a água",
+    done: "Consumo do dia atualizado",
   },
   features: {
     title: "Tudo o que você pode",

@@ -319,3 +319,26 @@ html[data-hdr="hide"] .vt-header {
    cada texto corre da direita para a esquerda e alinha pela direita dentro do próprio bloco. */
 html[data-rtl] :is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, label, blockquote, figcaption) { direction: rtl; unicode-bidi: plaintext; }
 html[data-rtl] :is(a, button, span) { unicode-bidi: plaintext; }
+
+/* Mapa com conexões (WorldLinks): a linha se desenha devagar, fica um pouco e some; a próxima começa onde ela chegou */
+.wl-in { animation: wl-in .8s ease-out both; }
+@keyframes wl-in { from { opacity: 0; } }
+.wl-line { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; animation: wl-line linear infinite; }
+.wl-ring { opacity: 0; transform-box: fill-box; transform-origin: center; animation: wl-ring linear infinite; }
+@keyframes wl-line {
+  0% { stroke-dashoffset: 1; opacity: 0; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  1.5% { opacity: .9; }
+  18% { stroke-dashoffset: 0; opacity: .9; }
+  39% { stroke-dashoffset: 0; opacity: .9; }
+  47%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes wl-ring {
+  0%, 16.5% { transform: scale(.35); opacity: 0; }
+  18.5% { opacity: .28; }
+  28% { transform: scale(1.7); opacity: 0; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl-line { animation: none; stroke-dashoffset: 0; opacity: .4; }
+  .wl-ring { animation: none; }
+}

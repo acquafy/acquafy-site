@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { centerBlock } from "@/lib/align-top";
 import { tx } from "@/lib/i18n";
 import { useT } from "./LangProvider";
 
@@ -38,7 +39,8 @@ export default function SystemDemo({ ms = 4200 }: { ms?: number }) {
     return () => clearTimeout(t);
   }, [k, auto, hover, seen, ms]);
 
-  const go = (i: number) => { setAuto(false); setK(i); };
+  // ao trocar de tela, o bloco inteiro (fundo azul claro + tela + abas) fica no centro da janela, sem o encaixe puxar para o título
+  const go = (i: number) => { setAuto(false); setK(i); centerBlock(box.current?.parentElement ?? null, null); };
 
   // a tela do portal (16:10) + as abas (quebram em duas linhas, sem cortar) cabem na altura da janela, abaixo do menu: a largura acompanha a altura da tela
   return (

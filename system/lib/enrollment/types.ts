@@ -45,7 +45,7 @@ export type Checkout = {
   currency: string;
   created_at: string;
 };
-export type ActionResult = { error?: string; link?: string; success?: string };
+export type ActionResult = { error?: string; link?: string; success?: string; /** Page that replaces the whole window (payment opened from the order form inside the website). */ leave?: string };
 export const enrollmentLabels: Record<string, string> = {
   invited: "Preencha seus dados",
   details_submitted: "Dados em análise",

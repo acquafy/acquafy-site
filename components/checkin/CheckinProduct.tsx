@@ -7,6 +7,7 @@ import { model3d, panelFor } from "@/lib/models3d";
 import { ORDER_FEE_BRL, leaseBRL, lineOf } from "@/lib/checkin";
 import { checkinFamily, formatPrice, type CheckinColor, type CheckinFamily } from "./data";
 import Gallery from "./Gallery";
+import OrderStep from "./OrderStep";
 import { useLang } from "@/components/v2/LangProvider";
 import type { Lang } from "@/lib/i18n";
 
@@ -1196,15 +1197,33 @@ function getColorName(slug: string | undefined, lang: Lang, fallback: string): s
   return COLOR_NAMES_I18N[slug]?.[lang] ?? fallback;
 }
 
-// Copy for the order summary. Other languages fall back to English.
-type OrderLabels = { title: string; fee: string; purchase: string; lease: string; share: string; copied: string; inStock: (days: number) => string; madeToOrder: (weeks: number) => string };
-const ORDER_LABELS: Partial<Record<Lang, OrderLabels>> = {
-  pt:      { title: "Resumo do pedido", fee: "Taxa do pedido · paga hoje", purchase: "Na próxima etapa você cria sua Acquafy Account, informa o endereço e paga a taxa. Ela é abatida do total; o saldo é cobrado antes da entrega. Frete grátis. A taxa não é reembolsável.", lease: "Na próxima etapa você cria sua Acquafy Account, informa o endereço e paga a taxa, que reserva sua locação. A mensalidade começa com o acordo de locação. A taxa não é reembolsável.", share: "Compartilhar", copied: "Link copiado", inStock: (d) => `Disponível agora · entrega em até ${d} dias`, madeToOrder: (w) => `Sob encomenda · entrega em cerca de ${w} semanas` },
-  "pt-pt": { title: "Resumo da encomenda", fee: "Taxa da encomenda · paga hoje", purchase: "No passo seguinte cria a sua Acquafy Account, indica a morada e paga a taxa. Ela é descontada do total; o saldo é cobrado antes da entrega. Portes grátis. A taxa não é reembolsável.", lease: "No passo seguinte cria a sua Acquafy Account, indica a morada e paga a taxa, que reserva o aluguer. A mensalidade começa com o contrato de aluguer. A taxa não é reembolsável.", share: "Partilhar", copied: "Ligação copiada", inStock: (d) => `Disponível agora · entrega até ${d} dias`, madeToOrder: (w) => `Por encomenda · entrega em cerca de ${w} semanas` },
-  en:      { title: "Order summary", fee: "Order fee · due today", purchase: "Next you create your Acquafy Account, enter the delivery address and pay the order fee. It counts toward the total; the balance is charged before delivery. Free shipping. The order fee is non-refundable.", lease: "Next you create your Acquafy Account, enter the delivery address and pay the order fee, which reserves your lease. Monthly payments start with the lease agreement. The order fee is non-refundable.", share: "Share", copied: "Link copied", inStock: (d) => `Available now · delivery within ${d} days`, madeToOrder: (w) => `Made to order · delivery in about ${w} weeks` },
-  "en-gb": { title: "Order summary", fee: "Order fee · due today", purchase: "Next you create your Acquafy Account, enter the delivery address and pay the order fee. It counts towards the total; the balance is charged before delivery. Free delivery. The order fee is non-refundable.", lease: "Next you create your Acquafy Account, enter the delivery address and pay the order fee, which reserves your lease. Monthly payments start with the lease agreement. The order fee is non-refundable.", share: "Share", copied: "Link copied", inStock: (d) => `Available now · delivery within ${d} days`, madeToOrder: (w) => `Made to order · delivery in about ${w} weeks` },
-  es:      { title: "Resumen del pedido", fee: "Tasa del pedido · se paga hoy", purchase: "En el siguiente paso creas tu Acquafy Account, indicas la dirección y pagas la tasa. Se descuenta del total; el saldo se cobra antes de la entrega. Envío gratis. La tasa no es reembolsable.", lease: "En el siguiente paso creas tu Acquafy Account, indicas la dirección y pagas la tasa, que reserva tu alquiler. La cuota mensual empieza con el contrato. La tasa no es reembolsable.", share: "Compartir", copied: "Enlace copiado", inStock: (d) => `Disponible ahora · entrega en hasta ${d} días`, madeToOrder: (w) => `Bajo pedido · entrega en unas ${w} semanas` },
+// Bottom bar while the order form is on screen (Tesla: "Place Order").
+const PLACE_ORDER: Record<Lang, string> = {
+  pt: "Fazer pedido", "pt-pt": "Encomendar", en: "Place order", "en-gb": "Place order", es: "Hacer pedido", fr: "Commander", de: "Bestellen", it: "Ordina",
+  zh: "提交订单", ja: "注文する", ko: "주문하기", sv: "Beställ", fi: "Tilaa", ru: "Оформить заказ", ro: "Plasează comanda", he: "ביצוע הזמנה",
 };
+
+// Copy for the order summary. Other languages fall back to English.
+type OrderLabels = { title: string; fee: string; purchase: string; lease: string; share: string; copied: string; failed: string; open: string; agree: [string, string, string, string, string]; more: string; gpay: string; card: string; inStock: (days: number) => string; madeToOrder: (weeks: number) => string };
+const ORDER_LABELS: Partial<Record<Lang, OrderLabels>> = {
+  pt:      { title: "Resumo do pedido", fee: "Taxa do pedido · paga hoje", purchase: "Na próxima etapa você cria sua Acquafy Account, informa o endereço e paga a taxa. Ela é abatida do total; o saldo é cobrado antes da entrega. Frete grátis. A taxa não é reembolsável.", lease: "Na próxima etapa você cria sua Acquafy Account, informa o endereço e paga a taxa, que reserva sua locação. A mensalidade começa com o acordo de locação. A taxa não é reembolsável.", share: "Compartilhar", copied: "Link copiado", failed: "O formulário não abriu aqui.", open: "Abrir o pedido", agree: ["Ao fazer este pedido, aceito os ", "Termos de Uso", " e a ", "Política de Privacidade", "."], more: "Ver informações adicionais", gpay: "Pedir com", card: "Pedir com cartão", inStock: (d) => `Disponível agora · entrega em até ${d} dias`, madeToOrder: (w) => `Sob encomenda · entrega em cerca de ${w} semanas` },
+  "pt-pt": { title: "Resumo da encomenda", fee: "Taxa da encomenda · paga hoje", purchase: "No passo seguinte cria a sua Acquafy Account, indica a morada e paga a taxa. Ela é descontada do total; o saldo é cobrado antes da entrega. Portes grátis. A taxa não é reembolsável.", lease: "No passo seguinte cria a sua Acquafy Account, indica a morada e paga a taxa, que reserva o aluguer. A mensalidade começa com o contrato de aluguer. A taxa não é reembolsável.", share: "Partilhar", copied: "Ligação copiada", failed: "O formulário não abriu aqui.", open: "Abrir a encomenda", agree: ["Ao fazer esta encomenda, aceito os ", "Termos de Utilização", " e a ", "Política de Privacidade", "."], more: "Ver informações adicionais", gpay: "Encomendar com", card: "Encomendar com cartão", inStock: (d) => `Disponível agora · entrega até ${d} dias`, madeToOrder: (w) => `Por encomenda · entrega em cerca de ${w} semanas` },
+  en:      { title: "Order summary", fee: "Order fee · due today", purchase: "Next you create your Acquafy Account, enter the delivery address and pay the order fee. It counts toward the total; the balance is charged before delivery. Free shipping. The order fee is non-refundable.", lease: "Next you create your Acquafy Account, enter the delivery address and pay the order fee, which reserves your lease. Monthly payments start with the lease agreement. The order fee is non-refundable.", share: "Share", copied: "Link copied", failed: "The form did not open here.", open: "Open the order", agree: ["By placing this order, I agree to the ", "Terms of Use", " and ", "Privacy Policy", "."], more: "View additional information", gpay: "Order with", card: "Order with card", inStock: (d) => `Available now · delivery within ${d} days`, madeToOrder: (w) => `Made to order · delivery in about ${w} weeks` },
+  "en-gb": { title: "Order summary", fee: "Order fee · due today", purchase: "Next you create your Acquafy Account, enter the delivery address and pay the order fee. It counts towards the total; the balance is charged before delivery. Free delivery. The order fee is non-refundable.", lease: "Next you create your Acquafy Account, enter the delivery address and pay the order fee, which reserves your lease. Monthly payments start with the lease agreement. The order fee is non-refundable.", share: "Share", copied: "Link copied", failed: "The form did not open here.", open: "Open the order", agree: ["By placing this order, I agree to the ", "Terms of Use", " and ", "Privacy Policy", "."], more: "View additional information", gpay: "Order with", card: "Order with card", inStock: (d) => `Available now · delivery within ${d} days`, madeToOrder: (w) => `Made to order · delivery in about ${w} weeks` },
+  es:      { title: "Resumen del pedido", fee: "Tasa del pedido · se paga hoy", purchase: "En el siguiente paso creas tu Acquafy Account, indicas la dirección y pagas la tasa. Se descuenta del total; el saldo se cobra antes de la entrega. Envío gratis. La tasa no es reembolsable.", lease: "En el siguiente paso creas tu Acquafy Account, indicas la dirección y pagas la tasa, que reserva tu alquiler. La cuota mensual empieza con el contrato. La tasa no es reembolsable.", share: "Compartir", copied: "Enlace copiado", failed: "El formulario no se abrió aquí.", open: "Abrir el pedido", agree: ["Al realizar este pedido, acepto los ", "Términos de Uso", " y la ", "Política de Privacidad", "."], more: "Ver información adicional", gpay: "Pedir con", card: "Pedir con tarjeta", inStock: (d) => `Disponible ahora · entrega en hasta ${d} días`, madeToOrder: (w) => `Bajo pedido · entrega en unas ${w} semanas` },
+};
+
+/** logos:google-icon (Iconify). */
+function GoogleG() {
+  return (
+    <svg viewBox="0 0 256 262" className="size-[17px]" aria-hidden="true">
+      <path fill="#4285f4" d="M255.878 133.451c0-10.734-.871-18.567-2.756-26.69H130.55v48.448h71.947c-1.45 12.04-9.283 30.172-26.69 42.356l-.244 1.622l38.755 30.023l2.685.268c24.659-22.774 38.875-56.282 38.875-96.027" />
+      <path fill="#34a853" d="M130.55 261.1c35.248 0 64.839-11.605 86.453-31.622l-41.196-31.913c-11.024 7.688-25.82 13.055-45.257 13.055c-34.523 0-63.824-22.773-74.269-54.25l-1.531.13l-40.298 31.187l-.527 1.465C35.393 231.798 79.49 261.1 130.55 261.1" />
+      <path fill="#fbbc05" d="M56.281 156.37c-2.756-8.123-4.351-16.827-4.351-25.82c0-8.994 1.595-17.697 4.206-25.82l-.073-1.73L15.26 71.312l-1.335.635C5.077 89.644 0 109.517 0 130.55s5.077 40.905 13.925 58.602z" />
+      <path fill="#eb4335" d="M130.55 50.479c24.514 0 41.05 10.589 50.479 19.438l36.844-35.974C195.245 12.91 165.798 0 130.55 0C79.49 0 35.393 29.301 13.925 71.947l42.211 32.783c10.59-31.477 39.891-54.251 74.414-54.251" />
+    </svg>
+  );
+}
 
 export default function CheckinProduct({ slug }: { slug: string }) {
   // every product of the line of the requested product is offered here (the order buttons of a line lead to one check-in)
@@ -1236,8 +1255,6 @@ export default function CheckinProduct({ slug }: { slug: string }) {
   const [filterOpen, setFilterOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("produto");
   const [hoverSection, setHoverSection] = useState<string | null>(null);
-  const [pricingVisible, setPricingVisible] = useState(false);
-  const paymentBlockRef = useRef<HTMLDivElement>(null);
 
   // Unified slide state — shared across Produto + Cores, never resets on variant/color change
   const [slideIdx, setSlideIdx] = useState(0);
@@ -1264,17 +1281,6 @@ export default function CheckinProduct({ slug }: { slug: string }) {
   const [freteResult, setFreteResult] = useState<
     null | { state: "loading" } | { state: "ok"; city: string; uf: string } | { state: "err"; message: string }
   >(null);
-
-  useEffect(() => {
-    const el = paymentBlockRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setPricingVisible(entry.isIntersecting),
-      { threshold: 0.1 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   const setField = (key: string, value: string) => setFv(v => ({ ...v, [key]: value }));
   const touchField = (key: string) => setFt(t => ({ ...t, [key]: true }));
@@ -1333,16 +1339,66 @@ export default function CheckinProduct({ slug }: { slug: string }) {
   // Order hand-off: the configured product goes to the order page of the Acquafy Account (/app/pedido), where the
   // customer signs in, enters the address and pays the order fee. Portuguese pages order in BRL, the rest in USD,
   // matching the prices shown here.
+  const [payWith, setPayWith] = useState<"gpay" | "card">("card");
   const orderLb = ORDER_LABELS[lang] ?? ORDER_LABELS.en!;
   const orderColor = family.colors || !family.isPremium ? colorOptions[activeColorIdx] : undefined;
-  const orderHref = "/app/pedido?" + new URLSearchParams({
+  const orderSearch = new URLSearchParams({
     product: activeVariant.id,
     mode: payTab === "financiar" ? "lease" : "purchase",
     currency: lang === "pt" || lang === "pt-pt" ? "brl" : "usd",
     // The order page shows the same picture: front view of the chosen colour, else the catalog image.
     image: activeColorImages[0] ?? activeVariant.img,
+    ...(payWith === "gpay" ? { pay: "gpay" } : {}),
     ...(orderColor ? { color: getColorName(colorKey(orderColor), "pt", orderColor.name) } : {}),
   }).toString();
+  const orderHref = "/app/pedido?" + orderSearch;
+
+  // Step 2 is on this page, below the configuration: it opens under the payment buttons when one of them is pressed
+  // (normal links, so they still work in a new tab or without script). While it is on screen the header marks step 2 and
+  // the bottom bar shows only what is paid today; the bar leaves whenever the payment or "place order" buttons are in view.
+  const [orderOpen, setOrderOpen] = useState(false);
+  const [orderVisible, setOrderVisible] = useState(false);
+  const [payVisible, setPayVisible] = useState(false);
+  const orderRef = useRef<HTMLDivElement>(null);
+  const payTop = useRef(Infinity);
+  const goingToOrder = useRef(false);
+  const toOrder = (offset = 0) => {
+    const box = scrollRef.current, el = orderRef.current;
+    if (!box || !el) return;
+    const top = box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - 60 + offset;
+    box.scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  const onOrderSize = (top: number) => {
+    payTop.current = top;
+    if (goingToOrder.current) { goingToOrder.current = false; toOrder(); }
+    handleScroll();
+  };
+  const openOrder = (method: "gpay" | "card") => (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    setPayWith(method);
+    goingToOrder.current = !orderOpen;
+    setOrderOpen(true);
+    toOrder();
+  };
+  // bottom bar: to the payment buttons first; with the form open, to its "place order"
+  const closeRef = useRef<HTMLDivElement>(null);
+  const barOrder = (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    if (orderOpen && Number.isFinite(payTop.current)) toOrder(payTop.current);
+    else closeRef.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "end" });
+  };
+  useEffect(() => {
+    const el = orderRef.current;
+    if (!el) return;
+    const seen = new IntersectionObserver(([entry]) => {
+      setOrderVisible(entry.isIntersecting);
+      window.dispatchEvent(new CustomEvent("checkin-step", { detail: entry.isIntersecting ? 2 : 1 }));
+    }, { root: scrollRef.current, rootMargin: "0px 0px -45% 0px" });
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, [orderOpen]);
 
   // Stock available now (Tesla's inventory), from the portal on the same origin. Without an answer the page simply
   // shows no availability line. Leases use investor units, so only purchases show it.
@@ -1411,6 +1467,9 @@ export default function CheckinProduct({ slug }: { slug: string }) {
     // The filter scene comes in as soon as the filters block reaches the upper half of the panel and stays until the
     // prices (end of the page), when the product comes back.
     const at = (key: string) => (sectionRefs.current[key]?.getBoundingClientRect().top ?? Infinity) - containerTop;
+    const form = orderRef.current?.getBoundingClientRect().top ?? Infinity;
+    const close = closeRef.current?.getBoundingClientRect();
+    setPayVisible(form + payTop.current < containerTop + clientHeight - 120 || (!!close && close.bottom > containerTop + 60 && close.bottom - 60 < containerTop + clientHeight));
     const atEnd = scrollTop + clientHeight >= container.scrollHeight - 4;
     setActiveSection(!atEnd && at("filtros") < clientHeight * 0.5 && at("valores") > clientHeight * 0.5 ? "filtros" : "produto");
   }, []);
@@ -1782,7 +1841,7 @@ export default function CheckinProduct({ slug }: { slug: string }) {
 
             <Sep />
 
-            {/* ── Availability, prices and payment (Tesla's structure). Account, address and card: order page (/app/pedido). ── */}
+            {/* ── Availability, prices, what is due today, terms and payment buttons (Tesla) ── */}
             <div className="flex flex-col gap-[12px]"
               ref={(el) => { sectionRefs.current["valores"] = el; }}
               onMouseEnter={() => setHoverSection("produto")}
@@ -1790,37 +1849,47 @@ export default function CheckinProduct({ slug }: { slug: string }) {
               <p className="font-heavy text-[20px] leading-snug text-[#0b1d4a]">
                 {availabilityText ?? lb.disponivelEm}
               </p>
-              <div className="border border-[#dfe7f3] rounded-[16px] bg-white px-[16px]">
-                {([
-                  [payTab === "financiar" ? lb.parcelaTitle : lb.valorEstimadoTitle, payTab === "financiar" ? lb.parcelaDesc : lb.valorEstimadoDesc, tabPrice(activeVariant)],
-                  [payTab === "financiar" ? lb.dueTodayTitle : lb.taxaPedidoTitle, lb.taxaPedidoDesc, formatPrice(ORDER_FEE_BRL, lang)],
-                ] as const).map(([title, desc, value]) => (
-                  <div key={title} className="flex items-start justify-between gap-[12px] py-[16px] border-b border-[#dfe7f3] last:border-b-0">
-                    <div className="flex flex-col gap-[3px] min-w-0">
-                      <p className="font-heavy text-[15px] text-[#0b1d4a]">{title}</p>
-                      <p className="font-sans text-[14px] text-[#6b7591]">{desc}</p>
-                    </div>
-                    <span className="font-heavy text-[18px] text-[#0b1d4a] shrink-0 whitespace-nowrap">{value}</span>
+              {([
+                [payTab === "financiar" ? lb.parcelaTitle : lb.totalLabel, payTab === "financiar" ? lb.parcelaDesc : null, tabPrice(activeVariant)],
+                [lb.dueTodayTitle, lb.taxaPedidoDesc, formatPrice(ORDER_FEE_BRL, lang)],
+              ] as const).map(([title, desc, value]) => (
+                <div key={title} className="flex items-start justify-between gap-[12px] pt-[8px]">
+                  <div className="flex flex-col gap-[3px] min-w-0">
+                    <p className="font-heavy text-[18px] leading-snug text-[#0b1d4a]">{title}</p>
+                    {desc && <p className="font-sans text-[14px] text-[#6b7591]">{desc}</p>}
                   </div>
-                ))}
+                  <span className="font-heavy text-[18px] leading-snug text-[#0b1d4a] shrink-0 whitespace-nowrap">{value}</span>
+                </div>
+              ))}
+              <p className="pt-[8px] font-sans text-[14px] leading-[21px] text-[#46506a]">
+                {orderLb.agree[0]}
+                <a href="/termos-de-uso" target="_blank" className="text-[#0b1d4a] underline underline-offset-2 hover:text-[#0233c3]">{orderLb.agree[1]}</a>
+                {orderLb.agree[2]}
+                <a href="/politicas-privacidade" target="_blank" className="text-[#0b1d4a] underline underline-offset-2 hover:text-[#0233c3]">{orderLb.agree[3]}</a>
+                {orderLb.agree[4]}
+              </p>
+              <details className="font-sans text-[14px] leading-[21px] text-[#46506a]">
+                <summary className="w-fit cursor-pointer list-none text-[#0b1d4a] underline underline-offset-2 hover:text-[#0233c3] [&::-webkit-details-marker]:hidden">{orderLb.more}</summary>
+                <p className="pt-[8px]">{payTab === "financiar" ? orderLb.lease : orderLb.purchase}</p>
+              </details>
+              <div ref={closeRef} className="flex flex-col gap-[12px] pt-[8px] pb-[4px]">
+                <a href={orderHref} onClick={openOrder("gpay")} aria-label={`${orderLb.gpay} Google Pay`}
+                  className="flex h-[48px] items-center justify-center gap-[8px] rounded-[10px] bg-black font-heavy text-[15px] text-white transition-opacity hover:opacity-85">
+                  {orderLb.gpay}
+                  <span className="flex items-center gap-[4px]"><GoogleG /> Pay</span>
+                </a>
+                <a href={orderHref} onClick={openOrder("card")}
+                  className="flex h-[48px] items-center justify-center rounded-[10px] bg-[#0233c3] font-heavy text-[15px] text-white transition-colors hover:bg-[#002ba8]">
+                  {orderLb.card}
+                </a>
               </div>
             </div>
 
-            <Sep />
-
-            <div ref={paymentBlockRef} className="flex flex-col gap-[12px]"
+            {/* ── Step 2 (order): account, address and today's payment, right below the configuration (Tesla) ── */}
+            <div ref={orderRef}
               onMouseEnter={() => setHoverSection("produto")}
               onMouseLeave={() => setHoverSection(null)}>
-              <p className="font-heavy text-[20px] leading-snug text-[#0b1d4a]">{lb.pagamentoTitle}</p>
-              <p className="font-sans text-[14px] leading-[20px] text-[#6b7591]">
-                {lb.taxaReservaPrefix} {formatPrice(ORDER_FEE_BRL, lang)} {lb.taxaReservaSuffix}
-              </p>
-              <a
-                href={orderHref}
-                className="mt-[4px] h-[48px] rounded-[10px] flex items-center justify-center bg-[#0233c3] hover:bg-[#002ba8] font-heavy text-[15px] text-white transition-colors"
-              >
-                {orderLabel}
-              </a>
+              {orderOpen && <OrderStep search={orderSearch} title={orderLb.title} failed={orderLb.failed} open={orderLb.open} onSize={onOrderSize} />}
             </div>
 
             <div className="h-[12px]" />
@@ -1832,7 +1901,7 @@ export default function CheckinProduct({ slug }: { slug: string }) {
       {/* ── Full-width fixed sticky bar ──────────────────────────────────── */}
       <div
         className={`fixed bottom-0 left-0 right-0 z-40 border-t border-[#dfe7f3] bg-white flex items-stretch transition-transform duration-300 ${
-          pricingVisible ? "translate-y-full" : "translate-y-0"
+          payVisible ? "translate-y-full" : "translate-y-0"
         }`}
       >
         {/* Left: fills the image panel area */}
@@ -1866,9 +1935,13 @@ export default function CheckinProduct({ slug }: { slug: string }) {
             <span
               className="font-heavy text-[20px] leading-none text-[#0b1d4a]"
             >
-              {tabPrice(activeVariant)}
+              {orderVisible ? formatPrice(ORDER_FEE_BRL, lang) : tabPrice(activeVariant)}
             </span>
-            {payTab === "financiar" && (
+            {orderVisible ? (
+              <span className="font-sans text-[14px] text-[#6b7591] leading-none">
+                {lb.dueTodayTitle}
+              </span>
+            ) : payTab === "financiar" && (
               <span className="font-sans text-[14px] text-[#6b7591] leading-none">
                 {lb.parcelaDesc}
               </span>
@@ -1876,9 +1949,10 @@ export default function CheckinProduct({ slug }: { slug: string }) {
           </div>
           <a
             href={orderHref}
+            onClick={barOrder}
             className="h-[48px] min-w-[160px] justify-center px-[16px] rounded-[10px] bg-[#0233c3] hover:bg-[#002ba8] font-heavy text-[14px] text-white shrink-0 transition-colors flex items-center gap-[8px]"
           >
-            {orderLabel}
+            {orderVisible ? PLACE_ORDER[lang] : orderLabel}
           </a>
         </div>
       </div>

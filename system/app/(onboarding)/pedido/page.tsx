@@ -3,15 +3,16 @@ import Link from "next/link";
 import { serverClient } from "@/lib/live/data";
 import { ActionForm } from "@/components/enrollment/ActionForm";
 import { Consent, Field } from "@/components/live/Fields";
-import { Notice } from "@/components/live/Notice";
 import { PageHeader } from "@/components/live/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { IconTile } from "@/components/ui/KpiCard";
 import { PurifierIcon } from "@/components/ui/PurifierIcon";
 import { FlowShell, FlowStage } from "@/components/flow/FlowShell";
+import { OrderEmbed } from "@/components/flow/OrderEmbed";
 import { OrderAccount } from "@/components/sections/OrderAccount";
 import { orderImage } from "@/config/order-images";
 import { OrderAddress, OrderPhone } from "@/components/sections/OrderAddress";
+import { OrderPay } from "@/components/sections/OrderPay";
 import { OrderSummary } from "@/components/sections/OrderSummary";
 import { buyNow, requireFeature } from "@/lib/flags";
 import { orderAction } from "@/lib/orders/actions";
@@ -20,12 +21,13 @@ import { formatMinor, linesFromQuery, orderCurrency, previewOrder, type CatalogP
 
 export const metadata = { title: "Seu pedido" };
 
-type Query = { product?: string; mode?: string; color?: string; items?: string; quantity?: string; currency?: string; image?: string };
+type Query = { product?: string; mode?: string; color?: string; items?: string; quantity?: string; currency?: string; image?: string; embed?: string; pay?: string };
 
 /** The order page (Tesla-style): summary at the catalog price, account by e-mail code, delivery address, order fee. */
 export default async function Order({ searchParams }: { searchParams: Promise<Query> }) {
   await requireFeature(buyNow);
   const q = await searchParams;
+  const embed = q.embed === "1"; // inside the website's product page (components/flow/OrderEmbed.tsx)
   const kind = q.mode === "lease" ? "lease" : "purchase";
   const currency = orderCurrency(q.currency);
   const db = await serverClient();
@@ -45,7 +47,7 @@ export default async function Order({ searchParams }: { searchParams: Promise<Qu
   const image = orderImage(first?.product, q.image);
   const items = order.lines.map(({ product, quantity, color }) => ({ product, quantity, ...(color ? { color } : {}) }));
   const href = (extra: Record<string, string>) =>
-    "/pedido?" + new URLSearchParams({ mode: kind, currency, items: JSON.stringify(items), ...(image ? { image } : {}), ...extra }).toString();
+    "/pedido?" + new URLSearchParams({ mode: kind, currency, items: JSON.stringify(items), ...(image ? { image } : {}), ...extra, ...(q.pay === "gpay" ? { pay: "gpay" } : {}), ...(embed ? { embed: "1" } : {}) }).toString();
   const single = items.length === 1;
   const quantityHref = single
     ? (n: number) => href({ items: JSON.stringify([{ ...items[0], quantity: Math.min(Math.max(n, 1), 20) }]) })
@@ -68,6 +70,83 @@ export default async function Order({ searchParams }: { searchParams: Promise<Qu
 
   const backHref = first?.product ? `/buy/checkin-${first.product}` : "/";
 
+  const details = [
+    kind === "lease" ? `Mensalidade de ${formatMinor(order.total, currency)} por 36 meses. Começa só depois do acordo de locação.` : `Preço total de ${formatMinor(order.total, currency)}. A taxa é abatida do total.`,
+    kind === "lease" ? "A taxa do pedido reserva sua locação." : `O saldo de ${formatMinor(order.balance, currency)} só é cobrado quando a Acquafy confirmar a data de entrega.`,
+    "Frete grátis. Entrega e instalação são acompanhadas na sua Acquafy Account.",
+    "O pagamento é feito na página segura do Stripe.",
+  ];
+
+  const body =
+    order.lines.length === 0 ? (
+      <Card title="Escolha um produto para continuar">
+        <ul className="grid gap-2">
+          {products.map((p) => (
+            <li key={p.id}>
+              <Link
+                href={"/pedido?" + new URLSearchParams({ product: p.id, mode: kind, currency, ...(embed ? { embed: "1" } : {}) })}
+                className="flex items-center gap-3 rounded-xl bg-canvas/60 p-3 transition hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand"
+              >
+                <IconTile icon={PurifierIcon} tone="blue" className="size-12" />
+                <span className="min-w-0 flex-1 text-[15.5px] font-bold text-ink">{p.title}</span>
+                <ChevronRight className="size-5 shrink-0 text-brand" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    ) : (
+      <>
+        <OrderSummary
+          kind={kind}
+          currency={currency}
+          lines={order.lines}
+          total={order.total}
+          fee={order.fee}
+          balance={order.balance}
+          quantityHref={quantityHref}
+          availability={availability}
+          compact={embed}
+        />
+
+        {/* The whole form is on the page from the start (Tesla); the e-mail must be confirmed before ordering. */}
+        {!verified && <OrderAccount next={href({})} />}
+        <ActionForm action={orderAction} title="2 · Entrega e pagamento" footer={<OrderPay fee={formatMinor(order.fee, currency)} details={details} verified={verified} gpay={q.pay === "gpay"} />}>
+            <input type="hidden" name="action" value="place" />
+            {embed && <input type="hidden" name="embed" value="1" />}
+            <input type="hidden" name="kind" value={kind} />
+            <input type="hidden" name="currency" value={currency} />
+            <input type="hidden" name="items" value={JSON.stringify(items)} />
+            {verified && (
+              <p className="text-[14px] text-ink-soft">
+                Conectado como <strong className="text-ink [overflow-wrap:anywhere]">{user.email}</strong>.
+              </p>
+            )}
+            <div className="grid gap-3.5">
+              <Field name="name" label="Nome completo / Razão social" autoComplete="name" />
+              <OrderPhone defaultCountry={currency === "brl" ? "BR" : "US"} />
+            </div>
+            {/* The address follows where the customer lives, not the currency: BRL orders default to Brazil, USD to the US. */}
+            <OrderAddress defaultCountry={currency === "brl" ? "BR" : "US"} />
+            {tradeInCredit && (
+              <fieldset className="grid gap-3 rounded-xl bg-canvas p-4">
+                <legend className="sr-only">Purificador antigo</legend>
+                <Consent name="trade_in" required={false}>
+                  Tenho um purificador antigo para entregar na instalação: <strong>{tradeInCredit} de desconto no saldo</strong>.
+                </Consent>
+                <div className="grid gap-3.5 @sm:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_minmax(0,1fr)]">
+                  <Field name="trade_in_brand" label="Marca" required={false} maxLength={80} placeholder="Ex.: Electrolux" />
+                  <Field name="trade_in_model" label="Modelo (se souber)" required={false} maxLength={80} />
+                  <Field name="trade_in_years" label="Anos de uso" type="number" required={false} />
+                </div>
+              </fieldset>
+            )}
+          </ActionForm>
+      </>
+    );
+
+  if (embed) return <OrderEmbed quantity={first?.quantity ?? 1}>{body}</OrderEmbed>;
+
   return (
     <FlowShell
       step={2}
@@ -88,78 +167,7 @@ export default async function Order({ searchParams }: { searchParams: Promise<Qu
         subtitle="Preço fixo de catálogo. Você paga a taxa do pedido agora e acompanha entrega e instalação na sua Acquafy Account."
       />
 
-      {order.lines.length === 0 ? (
-        <Card title="Escolha um produto para continuar">
-          <ul className="grid gap-2">
-            {products.map((p) => (
-              <li key={p.id}>
-                <Link
-                  href={"/pedido?" + new URLSearchParams({ product: p.id, mode: kind, currency })}
-                  className="flex items-center gap-3 rounded-xl bg-canvas/60 p-3 transition hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand"
-                >
-                  <IconTile icon={PurifierIcon} tone="blue" className="size-12" />
-                  <span className="min-w-0 flex-1 text-[15.5px] font-bold text-ink">{p.title}</span>
-                  <ChevronRight className="size-5 shrink-0 text-brand" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Card>
-      ) : (
-        <>
-          <OrderSummary
-            kind={kind}
-            currency={currency}
-            lines={order.lines}
-            total={order.total}
-            fee={order.fee}
-            balance={order.balance}
-            quantityHref={quantityHref}
-            availability={availability}
-          />
-
-          {!verified ? (
-            <OrderAccount next={href({})} />
-          ) : (
-            <ActionForm action={orderAction} title="2 · Entrega e pagamento" submit={`Pagar taxa de ${formatMinor(order.fee, currency)} e fazer pedido`}>
-              <input type="hidden" name="action" value="place" />
-              <input type="hidden" name="kind" value={kind} />
-              <input type="hidden" name="currency" value={currency} />
-              <input type="hidden" name="items" value={JSON.stringify(items)} />
-              <p className="text-[14px] text-ink-soft">
-                Conectado como <strong className="text-ink [overflow-wrap:anywhere]">{user.email}</strong>.
-              </p>
-              <div className="grid gap-3.5">
-                <Field name="name" label="Nome completo / Razão social" autoComplete="name" />
-                <OrderPhone defaultCountry={currency === "brl" ? "BR" : "US"} />
-              </div>
-              {/* The address follows where the customer lives, not the currency: BRL orders default to Brazil, USD to the US. */}
-              <OrderAddress defaultCountry={currency === "brl" ? "BR" : "US"} />
-              {tradeInCredit && (
-                <fieldset className="grid gap-3 rounded-xl bg-canvas p-4">
-                  <legend className="sr-only">Purificador antigo</legend>
-                  <Consent name="trade_in" required={false}>
-                    Tenho um purificador antigo para entregar na instalação: <strong>{tradeInCredit} de desconto no saldo</strong>.
-                  </Consent>
-                  <div className="grid gap-3.5 @sm:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_minmax(0,1fr)]">
-                    <Field name="trade_in_brand" label="Marca" required={false} maxLength={80} placeholder="Ex.: Electrolux" />
-                    <Field name="trade_in_model" label="Modelo (se souber)" required={false} maxLength={80} />
-                    <Field name="trade_in_years" label="Anos de uso" type="number" required={false} />
-                  </div>
-                </fieldset>
-              )}
-              <Consent name="terms">
-                Li e aceito os termos do pedido: preço de {formatMinor(order.total, currency)}
-                {kind === "lease" ? "/mês" : ""}, taxa do pedido de {formatMinor(order.fee, currency)} cobrada agora
-                {kind === "purchase" ? ", abatida do total" : ""} e não reembolsável.
-              </Consent>
-            </ActionForm>
-          )}
-          <Notice>
-            Pagamento seguro pelo Stripe. {kind === "purchase" ? "O saldo só é cobrado quando a Acquafy confirmar a data de entrega." : "A mensalidade só começa depois do acordo de locação."}
-          </Notice>
-        </>
-      )}
+      {body}
     </FlowShell>
   );
 }

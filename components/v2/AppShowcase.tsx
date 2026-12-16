@@ -24,7 +24,7 @@ function Blocks({ mo, stack }: { mo: Module; stack?: boolean }) {
     return (
       <>
         {mo.blocks.map((b) => (
-          <div key={b.value} className={`flex items-center gap-[14px] p-[14px] ${CARD}`}>
+          <div key={b.value} className={`flex shrink-0 items-center gap-[12px] px-[14px] py-[10px] ${CARD}`}>
             <span className="flex size-[40px] shrink-0 items-center justify-center rounded-full bg-[#eef3fd] text-azul"><Icon name={b.icon} size={22} /></span>
             <div>
               <p className="font-heavy text-[16px] leading-[22px] text-v-ink">{b.value}</p>
@@ -102,7 +102,9 @@ export default function AppShowcase({ modules: modules0, head, actions, shots = 
           {modules.map((mo, k) => {
             const open = k === cur;
             return (
-              <li key={mo.title}>
+              // item aberto no celular é ponto de encaixe da rolagem (SnapSections): a tela para com ele logo abaixo do menu e o
+              // botão do próximo embaixo. Nas páginas de linha a tarja cobre o menu, então desconta a altura dela.
+              <li key={mo.title} className={open ? "max-lg:snap-start max-lg:scroll-mt-[8px] max-lg:[html:has([data-line-bar])_&]:scroll-mt-[-40px]" : undefined}>
                 <button
                   type="button"
                   aria-pressed={open}
@@ -114,14 +116,15 @@ export default function AppShowcase({ modules: modules0, head, actions, shots = 
                   <span className="flex-1"><b className="font-heavy text-v-ink">{mo.title}</b> — {mo.text}</span>
                   <span className={`mt-[1px] text-v-muted transition-transform duration-300 lg:hidden ${open ? "rotate-180" : ""}`}><Icon name="chevron" size={18} /></span>
                 </button>
-                {/* celular: blocos e tela do app dentro do item, um em cima do outro */}
+                {/* celular: blocos e tela do app dentro do item, um em cima do outro. A altura é a da tela menos o menu, o botão
+                    deste item e o do próximo: os dois botões ficam visíveis e dá para abrir o seguinte sem rolar */}
                 <div className={`grid transition-[grid-template-rows] duration-500 motion-reduce:transition-none lg:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                   <div inert={!open} className="min-h-0 overflow-hidden">
-                    <div className="mt-[8px] mb-[6px] grid gap-[10px] rounded-[16px] bg-[radial-gradient(120%_90%_at_80%_20%,#ffffff_0%,#eaf2fd_45%,#dce8f8_100%)] p-[14px]">
+                    <div className="mt-[8px] mb-[6px] flex h-[calc(100svh-200px)] max-h-[680px] min-h-[420px] flex-col gap-[8px] rounded-[16px] bg-[radial-gradient(120%_90%_at_80%_20%,#ffffff_0%,#eaf2fd_45%,#dce8f8_100%)] p-[10px]">
                       <Blocks mo={mo} stack />
-                      {/* celular centralizado pelo corpo do aparelho; o reflexo embaixo fica no respiro */}
-                      <div className="relative flex justify-center overflow-hidden rounded-[14px] bg-white/60 py-[24px]">
-                        <img alt={open ? T("App Acquafy no celular") : ""} src={T(shots[k % shots.length])} loading="lazy" className="-mb-[calc(min(62%,220px)*0.1386)] -mt-[calc(min(62%,220px)*0.0388)] aspect-[1039/1920] w-[min(62%,220px)] drop-shadow-[0_16px_32px_rgba(11,29,74,.25)]" />
+                      {/* mesma conta do computador: o corpo do aparelho fica centralizado, com 86% da altura do bloco (respiro em cima e embaixo) */}
+                      <div className="relative min-h-0 flex-1 overflow-hidden rounded-[14px] bg-white/60 [container-type:size]">
+                        <img alt={open ? T("App Acquafy no celular") : ""} src={T(shots[k % shots.length])} loading="lazy" className="absolute left-1/2 top-[calc(50%-0.473*var(--ph))] aspect-[1039/1920] h-[var(--ph)] max-w-none -translate-x-1/2 drop-shadow-[0_16px_32px_rgba(11,29,74,.25)] [--ph:min(calc(86cqh/0.904),calc((100cqw-12px)*1920/1039/0.94))]" />
                       </div>
                     </div>
                   </div>

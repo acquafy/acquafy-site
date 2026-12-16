@@ -7,6 +7,7 @@ import { HEADER as HEADER_PT, NAV as NAV_PT, type NavItem } from "@/lib/home-v2"
 import { useLang, useT } from "./LangProvider";
 import { isLive } from "./A";
 import Icon from "./Icon";
+import { Langs, saveLang } from "./LangSelect";
 
 // Cabeçalho no padrão do site salvo no backup (ACQUAFY > TESLA): barra branca de 56, logo à esquerda, menu no centro,
 // utilidades à direita. Conteúdo do documento v2.0, seção 02: os menus das linhas abrem um painel com as fotos das
@@ -57,12 +58,7 @@ export default function Header() {
   useEffect(() => setLang(current0), [current0]);
   const pick = (code: string) => {
     setLang(code);
-    document.cookie = `acquafy-lang=${code}; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax`;
-    try {
-      localStorage.setItem("acquafy-lang", code);
-    } catch {
-      /* sem armazenamento */
-    }
+    saveLang(code);
     setOpen(null);
     router.refresh(); // a página volta do servidor já no novo idioma
   };
@@ -104,7 +100,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="vt-header fixed inset-x-0 top-0 z-50 bg-white" onMouseLeave={closeSoon}>
+      <header className="vt-header fixed inset-x-0 top-0 z-50 bg-white shadow-[0_1px_10px_rgba(10,30,80,.08)]" onMouseLeave={closeSoon}>
         <div className="mx-auto grid h-[56px] max-w-[1440px] grid-cols-[1fr_auto_1fr] max-[1279px]:grid-cols-[auto_1fr_auto] items-center gap-[16px] px-[clamp(16px,3vw,40px)]">
           <a href="/" aria-label={T("Acquafy · início")} className="justify-self-start">
             <img alt="Acquafy" src="/site/logo-acquafy.svg" width={158} height={26} className="block h-[26px] w-[158px]" />
@@ -156,8 +152,9 @@ export default function Header() {
             <a href={HEADER.support.href} aria-label={HEADER.support.label} title={HEADER.support.label} className={`${iconBtn} hidden min-[1024px]:grid`}>
               <Icon name="help" size={24} />
             </a>
-            <button type="button" aria-expanded={open === "@region"} aria-label={T("Idioma")} title={T("Idioma")} onMouseEnter={() => show("@region")} onClick={() => show(open === "@region" ? null : "@region")} className={`${iconBtn} hidden min-[1024px]:grid ${open === "@region" ? "bg-black/5" : ""}`}>
-              <Icon name="globe" size={24} />
+            <button type="button" aria-expanded={open === "@region"} aria-label={T("Idioma")} title={T("Idioma")} onMouseEnter={() => show("@region")} onClick={() => show(open === "@region" ? null : "@region")} className={`hidden h-[32px] items-center gap-[4px] rounded-[4px] px-[6px] text-t-title transition-colors hover:bg-black/5 min-[1024px]:flex ${open === "@region" ? "bg-black/5" : ""}`}>
+              <img alt="" src={`/site/flags/${HEADER.languages.find((l) => l.code === lang)?.flag ?? "br"}.svg`} width={22} height={22} className="size-[22px] shrink-0 rounded-full object-cover" />
+              <Icon name="chevron" size={14} className={`transition-transform duration-200 ${open === "@region" ? "rotate-180" : ""}`} />
             </button>
             <button type="button" aria-expanded={open === "@account"} aria-label={T("Conta")} title={T("Conta")} onMouseEnter={() => show("@account")} onClick={() => show(open === "@account" ? null : "@account")} className={`${iconBtn} hidden min-[1024px]:grid ${open === "@account" ? "bg-black/5" : ""}`}>
               <Icon name="account" size={24} />
@@ -213,14 +210,14 @@ export default function Header() {
 
         {/* Idiomas: os mesmos do site atual, na identidade V2 (a escolha fica no cookie "acquafy-lang") */}
         {open === "@region" && (
-          <div className="t-pop absolute right-[clamp(16px,3vw,40px)] top-[64px] hidden w-[300px] rounded-[16px] border border-v-line bg-white p-[12px] shadow-[0_16px_40px_rgba(11,29,74,.12)] min-[1024px]:block" onMouseEnter={() => show("@region")}>
+          <div className="t-pop absolute right-[calc(max(0px,(100%-1440px)/2)+clamp(16px,3vw,40px)+36px)] top-[64px] hidden w-[300px] rounded-[16px] border border-v-line bg-white p-[12px] shadow-[0_16px_40px_rgba(11,29,74,.12)] min-[1024px]:block" onMouseEnter={() => show("@region")}>
             <Langs lang={lang} pick={pick} />
           </div>
         )}
 
         {/* Conta */}
         {open === "@account" && (
-          <div className="t-pop absolute right-[clamp(16px,3vw,40px)] top-[56px] hidden w-[220px] rounded-[4px] bg-white p-[12px] shadow-[0_8px_24px_rgba(0,0,0,.12)] min-[1024px]:block" onMouseEnter={() => show("@account")}>
+          <div className="t-pop absolute right-[calc(max(0px,(100%-1440px)/2)+clamp(16px,3vw,40px))] top-[56px] hidden w-[220px] rounded-[4px] bg-white p-[12px] shadow-[0_8px_24px_rgba(0,0,0,.12)] min-[1024px]:block" onMouseEnter={() => show("@account")}>
             <ul className="flex flex-col">
               {HEADER.account.map((l) => (
                 <li key={l.label}>
@@ -283,8 +280,9 @@ export default function Header() {
               <a href={HEADER.support.href} className="flex items-center gap-[10px] px-[8px] py-[10px] text-[15px] text-t-text"><Icon name="help" size={20} />{HEADER.support.label}</a>
               <details>
                 <summary className="flex cursor-pointer list-none items-center gap-[10px] px-[8px] py-[10px] text-[15px] text-t-text">
-                  <Icon name="globe" size={20} />
+                  <img alt="" src={`/site/flags/${HEADER.languages.find((l) => l.code === lang)?.flag ?? "br"}.svg`} width={20} height={20} className="size-[20px] shrink-0 rounded-full object-cover" />
                   {HEADER.languages.find((l) => l.code === lang)?.label}
+                  <Icon name="chevron" size={18} className="ml-auto" />
                 </summary>
                 <div className="px-[8px] pb-[8px]"><Langs lang={lang} pick={pick} /></div>
               </details>
@@ -296,34 +294,5 @@ export default function Header() {
         </div>
       )}
     </>
-  );
-}
-
-/** Lista de idiomas: bandeira, nome; o escolhido em destaque (azul-marinho, ✓). */
-function Langs({ lang, pick }: { lang: string; pick: (code: string) => void }) {
-  return (
-    <ul className="flex flex-col">
-      {HEADER_PT.languages.map((l) => {
-        const on = l.code === lang;
-        return (
-          <li key={l.code}>
-            <button
-              type="button"
-              aria-pressed={on}
-              onClick={() => pick(l.code)}
-              className={`flex w-full items-center gap-[10px] rounded-[10px] px-[10px] py-[7px] text-left text-[14px] leading-[20px] transition-colors hover:bg-v-sky ${on ? "bg-v-sky font-heavy text-v-ink" : "text-v-text"}`}
-            >
-              <img alt="" src={`/site/flags/${l.flag}.svg`} loading="lazy" width={20} height={20} className="size-[20px] shrink-0 rounded-full object-cover" />
-              <span className="flex-1">{l.label}</span>
-              {on && (
-                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden className="shrink-0">
-                  <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              )}
-            </button>
-          </li>
-        );
-      })}
-    </ul>
   );
 }

@@ -9,6 +9,7 @@ export function alignTop(el: HTMLElement | null, shrinkAbove = 0) {
   const bar = document.querySelector<HTMLElement>("[data-line-bar]");
   const hdr = [...document.querySelectorAll("header")].find((h) => /fixed|sticky/.test(getComputedStyle(h).position));
   const head = Math.max(bar?.offsetHeight ?? 0, bar ? hdr?.offsetHeight ?? 0 : hdr?.getBoundingClientRect().bottom ?? 0);
+  const tabs = document.querySelector<HTMLElement>("[data-sticky-tabs]")?.offsetHeight ?? 0; // abas presas embaixo do menu (checkout)
   // a ancoragem do navegador compensaria de novo o que fecha acima (já descontado): desliga até a animação terminar.
   // O snap da página, se voltasse sozinho, puxaria a tela para o topo da seção: só volta quando a pessoa rolar de novo.
   const html = document.documentElement;
@@ -16,7 +17,7 @@ export function alignTop(el: HTMLElement | null, shrinkAbove = 0) {
   clearTimeout(anchorTimer);
   anchorTimer = window.setTimeout(() => { html.style.overflowAnchor = ""; }, 900);
   holdSnap();
-  window.scrollTo({ top: scrollY + el.getBoundingClientRect().top - head - shrinkAbove - 8, behavior: "smooth" });
+  window.scrollTo({ top: scrollY + el.getBoundingClientRect().top - head - tabs - shrinkAbove - 8, behavior: "smooth" });
 }
 
 /** Pausa o encaixe (snap) da página até a pessoa rolar de novo: o SnapSections respeita `html.dataset.snapHold`. */

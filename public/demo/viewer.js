@@ -1125,6 +1125,8 @@ async function prepare(root, url = "") {
   // tinta preta impressa no corpo (ex.: "NEO"): vira branca nas cores escuras
   const ink = new Set();
   root.traverse((o) => o.isMesh && [].concat(o.material).forEach((x) => x.name === "Rotulo_Preto" && ink.add(x)));
+  // UP: os filtros ficavam afundados no furo (a alça de girar abaixo da borda). Sobem 16 mm: a base da alça (topo do cilindro, z=399 mm) fica rente à borda do furo (z=415 mm) e a alça sai para fora
+  if (/neo-up\.glb$/.test(url)) root.traverse((o) => { if (o.isMesh && [].concat(o.material).some((x) => x.name === "Filtro_Branco")) o.position.y += 0.016; });
   let lid = null; // tampa dos filtros (Fit, N800, UP): peça separada que o site anima
   root.traverse((o) => { if (o.name === "Tampa_filtros") lid = o; });
   if (lid) lid.userData.home = lid.position.clone();

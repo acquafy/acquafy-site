@@ -1,29 +1,30 @@
-/** Base do site atual: checkout, páginas internas e textos legais continuam lá até serem refeitos. */
+/** Portal do cliente (/app: pedido, pagamento, conta). No ar fica no mesmo endereço do site; no PC, na porta 3000. */
 export const LEGACY = process.env.NEXT_PUBLIC_LEGACY_URL ?? (process.env.NODE_ENV === "production" ? "" : "http://localhost:3000");
 
-/** Link para uma rota do site atual. */
+/** Link para uma rota do portal. */
 export const old = (path: string) => `${LEGACY}${path}`;
 
-/** Rotas do site atual usadas na Home nova. */
+/** Rotas do site. Compra de filtros, acessórios e comparação ainda não têm página: o link aparece apagado (components/v2/A.tsx). */
 export const ROUTES = {
-  linhaNeo: old("/linha-neo"),
-  media: old("/neo-media"),
-  filtros: old("/filtros"),
-  appAiIot: old("/app-ai-iot"),
+  linhaNeo: "/linha/essentials",
+  media: "/corporate-media",
+  filtros: "/filtragem",
+  comprarFiltros: "/filtros",
+  appAiIot: "/plataforma",
   filtragem: "/filtragem",
   plataforma: "/plataforma",
-  tecnologia: old("/tecnologia"),
+  tecnologia: "/plataforma",
   sobre: "/sobre",
   parceria: "/parceiros",
   expansao: "/expansao-global",
   sustentabilidade: "/sustentabilidade",
-  acessorios: old("/acessorios"),
-  compare: old("/compare"),
-  contato: old("/contact"),
-  suporte: old("/central-de-suporte"),
-  termos: old("/termos-de-uso"),
-  privacidade: old("/politicas-privacidade"),
-  comprar: old("/buy"),
+  acessorios: "/acessorios",
+  compare: "/compare",
+  contato: "/contact",
+  suporte: "/central-de-suporte",
+  termos: "/termos-de-uso",
+  privacidade: "/politicas-privacidade",
+  comprar: "/#t03",
   /** Compra de um modelo: check-in novo deste site (app/buy/[produto]), família + id do modelo. */
   comprarModelo: (familia: string, modelo: string) => `/buy/checkin-${familia}?modelo=${modelo}`,
 } as const;

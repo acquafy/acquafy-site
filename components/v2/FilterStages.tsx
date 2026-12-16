@@ -146,7 +146,7 @@ export default function FilterStages({ stages, head }: { stages: Stage[]; head: 
                     </p>
                   )}
                 </div>
-                <div aria-live={on ? "polite" : undefined} className="h-[240px] shrink-0 border-t sm:h-[172px] border-[#eef1f6] p-[18px]">
+                <div aria-live={on ? "polite" : undefined} data-stage-text className={`shrink-0 border-t border-[#eef1f6] p-[18px] ${s.filters.length > 1 ? "h-[272px] sm:h-[232px]" : "h-[240px] sm:h-[172px]"}`}>
                   <p className="font-heavy text-[20px] leading-[26px] text-v-ink">{on ? cur.code : s.code} <span className="font-normal text-v-muted">{T(on ? cur.title : s.name)}</span></p>
                   <p className={`mt-[6px] text-[14px] leading-[20px] text-v-text transition-opacity duration-300 ${on ? "opacity-100" : "opacity-0"}`}>{T(cur.desc)}</p>
                   {on && cur.note && <p className="mt-[6px] text-[13px] font-heavy leading-[18px] text-v-ink">{T(cur.note)}</p>}
@@ -155,7 +155,7 @@ export default function FilterStages({ stages, head }: { stages: Stage[]; head: 
             );
           })}
           {/* o 3D fica fixo no lugar da mídia do cartão da frente; com a chave UFF/ROF, começa abaixo dela (não cobre os botões) */}
-          <div aria-hidden className={`pointer-events-none absolute left-1/2 z-[4] w-[min(92%,400px)] sm:w-[min(78%,400px)] -translate-x-1/2 overflow-hidden ${stages[si].filters.length > 1 ? "top-[48px] h-[calc(100%-288px)] sm:h-[calc(100%-220px)]" : "top-0 h-[calc(100%-240px)] rounded-t-[20px] sm:h-[calc(100%-172px)]"}`}>
+          <div aria-hidden className={`pointer-events-none absolute left-1/2 z-[4] w-[min(92%,400px)] sm:w-[min(78%,400px)] -translate-x-1/2 overflow-hidden ${stages[si].filters.length > 1 ? "top-[48px] h-[calc(100%-320px)] sm:h-[calc(100%-280px)]" : "top-0 h-[calc(100%-240px)] rounded-t-[20px] sm:h-[calc(100%-172px)]"}`}>
             <canvas ref={canvas} className="size-full" />
           </div>
           {/* celular: o número impresso no filtro fica pequeno demais; repete no canto do cartão da frente, como no rótulo */}
