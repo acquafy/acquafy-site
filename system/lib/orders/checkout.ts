@@ -102,7 +102,7 @@ export async function depositIntent(payment: Payment): Promise<string> {
     {
       amount: payment.amount_minor,
       currency: payment.currency,
-      payment_method_types: ["card"],
+      allowed_payment_method_types: ["card"],
       description: `Acquafy · ${usd ? "Order deposit" : "Depósito do pedido"} ${payment.order_id.slice(0, 8).toUpperCase()}`,
       metadata: { integration: "acquafy_order_payment", payment_id: payment.id, order_id: payment.order_id },
     },
