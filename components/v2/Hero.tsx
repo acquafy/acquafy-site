@@ -645,13 +645,13 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
         <section aria-label={T("Destaques")} className="grid shrink-0 border-b border-v-line bg-[linear-gradient(180deg,#f6f9fe_0%,#ffffff_100%)]">
           {/* slide com faixa própria: as faixas ficam sobrepostas (altura da maior), para a página não pular na troca */}
           {strips.map((strip, q) => (
-          <ul key={q} aria-hidden={q !== stripAt} className={`[grid-area:1/1] w-full content-center transition-opacity duration-500 ${q === stripAt ? "" : "invisible opacity-0"} mx-auto grid max-w-[1440px] grid-cols-2 gap-x-[16px] gap-y-[20px] lg:gap-x-0 px-[clamp(16px,3vw,40px)] py-[22px] sm:gap-y-[16px] ${strip.length > 5 ? "lg:grid-cols-[repeat(6,auto)]" : strip.length > 4 ? "max-lg:[&>li:last-child]:col-span-2 lg:grid-cols-[repeat(5,auto)]" : "lg:grid-cols-[repeat(4,auto)]"} lg:divide-x lg:divide-v-line`}>
+          <ul key={q} aria-hidden={q !== stripAt} className={`[grid-area:1/1] w-full content-center transition-opacity duration-500 ${q === stripAt ? "" : "invisible opacity-0"} mx-auto grid max-w-[1440px] gap-x-[16px] gap-y-[16px] sm:grid-cols-2 lg:gap-x-0 px-[clamp(16px,3vw,40px)] py-[22px] sm:gap-y-[16px] ${strip.length > 5 ? "lg:grid-cols-[repeat(6,auto)]" : strip.length > 4 ? "sm:max-lg:[&>li:last-child]:col-span-2 lg:grid-cols-[repeat(5,auto)]" : "lg:grid-cols-[repeat(4,auto)]"} lg:divide-x lg:divide-v-line`}>
             {strip.map((h) => (
-              <li key={h.title} className="flex flex-col items-center gap-[10px] text-center sm:flex-row sm:gap-[12px] sm:text-left lg:justify-center lg:px-[12px] lg:first:pl-0 lg:last:pr-0">
+              <li key={h.title} className="flex items-center gap-[14px] text-left sm:gap-[12px] lg:justify-center lg:px-[12px] lg:first:pl-0 lg:last:pr-0">
                 <span className="text-azul"><Icon name={h.icon} size={strip.length > 4 ? 30 : 32} stroke={1.3} /></span>
                 <span>
                   <span className="block font-heavy text-[clamp(14px,1.15vw,17px)] leading-[1.3] text-v-ink">{h.title}</span>
-                  {h.text && <span className="block text-[13px] leading-[18px] text-v-text">{h.text}</span>}
+                  {h.text && <span className="block text-[14px] leading-[19px] text-v-text sm:text-[13px] sm:leading-[18px]">{h.text}</span>}
                 </span>
               </li>
             ))}

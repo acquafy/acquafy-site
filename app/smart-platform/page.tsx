@@ -68,7 +68,7 @@ export default async function Plataforma() {
           {order.map((i, k) => {
             const p = P.profiles.items[i];
             return (
-              <li key={p.title} className={`${tile} ${span[k]} flex flex-col p-[clamp(22px,2.2vw,32px)] ${k === 4 ? "sm:col-span-2" : ""}`}>
+              <li key={p.title} className={`ico-head ${tile} ${span[k]} flex flex-col p-[clamp(22px,2.2vw,32px)] ${k === 4 ? "sm:col-span-2" : ""}`}>
                 {p.img ? (
                   <img alt="" src={p.img} loading="lazy" className="size-[64px] object-contain" />
                 ) : (

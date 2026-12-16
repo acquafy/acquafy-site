@@ -292,6 +292,30 @@ html[data-hdr="hide"] .vt-header {
   }
 }
 
+/* Padrão do celular para blocos com ícone: um em cima do outro, ícone à esquerda e textos à direita.
+   .ico-row: tudo ao lado do ícone. .ico-head: só o título ao lado; o resto ocupa a largura do bloco. */
+@media (max-width: 639px) {
+  .ico-row, .ico-head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; row-gap: 0; align-content: center; }
+  .ico-row > :first-child { grid-column: 1; grid-row: 1 / span 12; }
+  .ico-row > :not(:first-child) { grid-column: 2; }
+  .ico-row:has(> :nth-child(2):last-child) { align-items: center; }
+  .ico-row:has(> :nth-child(2):last-child) > :first-child { grid-row: 1; }
+  .ico-row > :nth-child(2), .ico-head > :nth-child(2) { margin-top: 0; }
+  .ico-row > div:first-child { flex-direction: column; justify-content: flex-start; gap: 10px; } /* passos: número em cima do ícone */
+  .ico-head > :nth-child(2) { align-self: center; }
+  .ico-head > :nth-child(n + 3) { grid-column: 1 / -1; }
+}
+
+/* Explore a Linha (3D): o bloco só fica preso na altura da tela quando cabe inteiro com o produto grande.
+   Em tela mais baixa, no celular e no tablet, a altura é a do conteúdo e o produto tem tamanho próprio. */
+.xp { height: calc(max(540px, 100svh - 104px) + 700px); }
+.xp-in { position: sticky; top: 104px; height: calc(100svh - 104px); min-height: 540px; }
+@media (max-width: 1023px) and (max-height: 899px) {
+  .xp { height: auto; }
+  .xp-in { position: relative; top: 0; height: auto; min-height: 0; }
+  .xp-in .xp-3d { flex: none; height: clamp(300px, 46svh, 380px); }
+}
+
 /* Foto do cartão enquadrada pelo produto: mesma altura (--k) e mesma base (--B) em todos os cartões.
    Celular: centro do produto em 50% da largura. Computador: lateral direita do produto (--rx) encostada no fim do espaço do produto (--xd), com altura e base próprias (--kd, --Bd). */
 .pframe {
@@ -390,4 +414,17 @@ html[data-rtl] :is(a, button, span) { unicode-bidi: plaintext; }
   [data-hero-text] > p:last-of-type, [data-hero-measure] > div > div:nth-child(3) { margin-top: 10px; font-size: calc(14px * var(--ts)); line-height: 1.4; }
   [data-hero-text] > h1, [data-hero-measure] > div > div:nth-child(2) { margin-top: 10px; }
   [data-hero-pad] { padding-top: 18px; }
+}
+
+/* Hierarquia dos títulos no celular (base × --tl, que diminui nas telas estreitas). O título do banner (H1, 34 px × 0,8 = 27 px)
+   é sempre o maior texto da página; abaixo dele: título de seção 24, números e preços 23, nome de produto e cartão 21,
+   título secundário 20, valores e rótulos 19, título de cartão pequeno 18. */
+@media (max-width: 767px) {
+  main :is([class^="text-[clamp(26px"], [class*=" text-[clamp(26px"], [class^="text-[clamp(28px"], [class*=" text-[clamp(28px"], [class^="text-[clamp(24px"], [class*=" text-[clamp(24px"]):not(h1) { font-size: calc(24px * var(--tl)); }
+  main :is([class^="text-[clamp(36px"], [class*=" text-[clamp(36px"], [class^="text-[clamp(40px"], [class*=" text-[clamp(40px"], [class^="text-[34px"], [class*=" text-[34px"]):not(h1), main :is([class^="text-[clamp(30px"], [class*=" text-[clamp(30px"]):not(h1, h3) { font-size: calc(23px * var(--tl)) !important; }
+  main h3:is([class^="text-[clamp(30px"], [class*=" text-[clamp(30px"], [class^="text-[clamp(26px"], [class*=" text-[clamp(26px"]), main p:is([class^="text-[clamp(30px,2.8"], [class*=" text-[clamp(30px,2.8"], [class^="text-[clamp(28px,2.6vw"], [class*=" text-[clamp(28px,2.6vw"]) { font-size: calc(21px * var(--tl)); }
+  main :is([class^="text-[clamp(22px"], [class*=" text-[clamp(22px"], [class^="text-[24px"], [class*=" text-[24px"]):not(h1) { font-size: calc(20px * var(--tl)); }
+  main :is([class^="text-[clamp(20px"], [class*=" text-[clamp(20px"], [class^="text-[20px"], [class*=" text-[20px"]) { font-size: max(16px * var(--ts), 19px * var(--tl)); }
+  main :is([class^="text-[clamp(18px"], [class*=" text-[clamp(18px"]) { font-size: max(16px * var(--ts), 18px * var(--tl)); }
+  main h1:is([class^="text-[clamp(32px"], [class*=" text-[clamp(32px"]) { font-size: calc(27px * var(--tl)); }
 }

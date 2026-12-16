@@ -67,7 +67,7 @@ export default async function Sobre() {
           </div>
           <ul className="grid gap-[clamp(12px,1.6vw,20px)] sm:grid-cols-2">
             {g.stats.map((st) => (
-              <li key={st.title} className="rounded-[16px] bg-white p-[clamp(20px,2vw,28px)]">
+              <li key={st.title} className="ico-row rounded-[16px] bg-white p-[clamp(20px,2vw,28px)]">
                 <span className="text-azul"><Icon name={st.icon} size={36} stroke={1.3} /></span>
                 <p className="mt-[16px] font-heavy text-[clamp(18px,1.5vw,22px)] leading-[1.25] text-v-ink">{st.title}</p>
                 <p className="mt-[6px] text-[15px] leading-[1.5] text-v-text">{st.text}</p>

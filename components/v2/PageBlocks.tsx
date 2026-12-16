@@ -130,9 +130,9 @@ export async function Diffs({ items, note }: { items: Item[]; note?: string }) {
     <section aria-label={T("Principais diferenciais da linha")} className={`${wrap} ${sec}`}>
       <div className="grid overflow-hidden rounded-[16px] border border-v-line bg-[linear-gradient(90deg,#f6f9fe,#ffffff)] lg:grid-cols-[220px_minmax(0,1fr)]">
         <p className="grid place-items-center bg-[linear-gradient(135deg,#0b2a8f,#0233c3)] p-[20px] font-heavy text-[clamp(20px,1.7vw,26px)] leading-[1.15] text-white">{T("Principais diferenciais da linha")}</p>
-        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-v-line">
+        <ul className="grid sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-v-line">
           {items.map((d) => (
-            <li key={d.title} className="flex flex-col items-center px-[10px] py-[18px] text-center">
+            <li key={d.title} className="ico-row flex flex-col items-center px-[10px] py-[18px] text-center max-sm:px-[20px] max-sm:py-[12px] max-sm:text-left">
               <span className="text-azul"><Icon name={d.icon} size={32} stroke={1.3} /></span>
               <span className="mt-[8px] font-heavy text-[13px] leading-[17px] text-v-ink">{d.title}</span>
               {d.text && <span className="text-[12px] leading-[16px] text-v-muted">{d.text}</span>}

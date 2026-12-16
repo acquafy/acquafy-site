@@ -80,7 +80,7 @@ export default async function CorporateMedia() {
           <h2 id="cm-plans" className="font-heavy text-[clamp(28px,3vw,44px)] leading-[1.1] tracking-[-0.02em]">{C.plans.title}</h2>
           <ul className="mt-[clamp(24px,3vw,40px)] grid gap-y-[28px] sm:grid-cols-3">
             {C.plans.items.map((p, k) => (
-              <li key={p.title} className={`px-[clamp(0px,1.6vw,28px)] first:pl-0 ${k > 0 ? "sm:border-l sm:border-white/20" : ""}`}>
+              <li key={p.title} className={`ico-row sm:px-[clamp(0px,1.6vw,28px)] first:pl-0 ${k > 0 ? "sm:border-l sm:border-white/20" : ""}`}>
                 <span className="text-[#8fb4ff]"><Icon name={p.icon} size={30} stroke={1.4} /></span>
                 <p className="mt-[14px] whitespace-nowrap font-heavy leading-[1] tracking-[-0.02em]">
                   <span className="text-[clamp(16px,1.3vw,20px)]">US$ </span>
@@ -119,7 +119,7 @@ export default async function CorporateMedia() {
           </div>
           <ul className="grid gap-[clamp(12px,1.4vw,20px)] sm:grid-cols-2 lg:grid-cols-4">
             {C.network.items.map((it) => (
-              <li key={it.title} className="rounded-[16px] bg-white p-[clamp(20px,2vw,28px)]">
+              <li key={it.title} className="ico-row rounded-[16px] bg-white p-[clamp(20px,2vw,28px)]">
                 <span className="text-azul"><Icon name={it.icon} size={32} stroke={1.3} /></span>
                 <p className="mt-[14px] font-heavy text-[clamp(17px,1.4vw,20px)] leading-[1.25] text-v-ink">{it.title}</p>
                 <p className="mt-[6px] text-[15px] leading-[1.5] text-v-text">{it.text}</p>

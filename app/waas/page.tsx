@@ -46,7 +46,7 @@ export default async function Waas() {
         <Head id="w-buy" title={b.title} text={b.text} />
         <ul className="mt-[clamp(24px,3vw,40px)] grid gap-[clamp(12px,1.6vw,24px)] md:grid-cols-2">
           {b.options.map((o, k) => (
-            <li key={o.label} className={`${k ? "bg-[radial-gradient(120%_160%_at_85%_50%,#1d55e8_0%,#0b2a8f_40%,#071a52_100%)] text-white" : tile} rounded-[16px] p-[clamp(24px,3vw,44px)]`}>
+            <li key={o.label} className={`ico-head ${k ? "bg-[radial-gradient(120%_160%_at_85%_50%,#1d55e8_0%,#0b2a8f_40%,#071a52_100%)] text-white" : tile} rounded-[16px] p-[clamp(24px,3vw,44px)]`}>
               <span className={k ? "text-[#8fb4ff]" : "text-azul"}><Icon name={o.icon} size={32} stroke={1.3} /></span>
               <p className={`mt-[16px] font-heavy text-[clamp(18px,1.5vw,22px)] ${k ? "" : "text-v-ink"}`}>{o.label} · {b.product}</p>
               <p className="mt-[6px] font-heavy leading-[1] tracking-[-0.02em]">
@@ -74,7 +74,7 @@ export default async function Waas() {
         <Head id="w-cond" title={W.terms.title} />
         <ul className="mt-[clamp(24px,3vw,40px)] grid gap-[clamp(12px,1.6vw,24px)] md:grid-cols-3">
           {W.terms.items.map((t) => (
-            <li key={t.title} className={`${tile} p-[clamp(22px,2.2vw,32px)]`}>
+            <li key={t.title} className={`ico-row ${tile} p-[clamp(22px,2.2vw,32px)]`}>
               <span className="text-azul"><Icon name={t.icon} size={32} stroke={1.3} /></span>
               <p className="mt-[14px] font-heavy text-[clamp(18px,1.5vw,22px)] leading-[1.25] text-v-ink">{t.title}</p>
               <p className="mt-[6px] text-[15px] leading-[1.55] text-v-text">{t.text}</p>

@@ -50,7 +50,7 @@ export function Cards({ items, cols }: { items: Item[]; cols?: 2 | 3 | 4 | 5 }) 
   return (
     <ul className={`mt-[clamp(24px,3vw,40px)] grid ${row5 ? "gap-[clamp(12px,1.1vw,16px)]" : "gap-[clamp(12px,1.6vw,24px)]"} ${grid}`}>
       {items.map((it) => (
-        <li key={it.title} className={`${tile} flex flex-col ${row5 ? "p-[clamp(20px,1.5vw,24px)]" : "p-[clamp(22px,2.2vw,32px)]"}`}>
+        <li key={it.title} className={`${tile} flex flex-col ${row5 ? "" : "ico-row"} ${row5 ? "p-[clamp(20px,1.5vw,24px)]" : "p-[clamp(22px,2.2vw,32px)]"}`}>
           {row5 ? (
             <div className="flex items-center gap-[10px] text-[17px] leading-[1.25] xl:min-h-[2.5em]">
               <span className="text-azul"><Icon name={it.icon} size={30} stroke={1.4} /></span>
@@ -126,7 +126,7 @@ export function Split({ id, title, accent, text, list, blocks, img, imgs, media,
           )}
           {blocks && (
             /* blocos brancos sobre o fundo azul-claro (fundo diferente do entorno: sem contorno) */
-            <ul className={`mt-[24px] grid gap-[10px] ${blocks[0].text ? (solo ? "lg:mt-[clamp(24px,2.6vw,40px)] lg:grid-cols-3 lg:gap-[clamp(12px,1.4vw,20px)]" : "") : "grid-cols-2 [&>li:last-child:nth-child(odd)]:col-span-2"}`}>
+            <ul className={`mt-[24px] grid gap-[10px] ${blocks[0].text ? (solo ? "lg:mt-[clamp(24px,2.6vw,40px)] lg:grid-cols-3 lg:gap-[clamp(12px,1.4vw,20px)]" : "") : "sm:grid-cols-2 sm:[&>li:last-child:nth-child(odd)]:col-span-2"}`}>
               {blocks.map((b) => b.text ? (
                 <li key={b.title} className="flex items-start gap-[16px] rounded-[12px] bg-white p-[clamp(16px,1.4vw,20px)]">
                   <span className="text-azul"><Icon name={b.icon} size={32} stroke={1.4} /></span>
@@ -136,7 +136,7 @@ export function Split({ id, title, accent, text, list, blocks, img, imgs, media,
                   </span>
                 </li>
               ) : (
-                <li key={b.title} className="flex flex-col gap-[10px] rounded-[12px] bg-white p-[16px]">
+                <li key={b.title} className="ico-row flex flex-col gap-[10px] rounded-[12px] bg-white p-[16px]">
                   <span className="text-azul"><Icon name={b.icon} size={26} stroke={1.4} /></span>
                   <span className="font-heavy text-[15px] leading-[1.3] text-v-ink">{b.title}</span>
                 </li>
@@ -199,7 +199,7 @@ export function Steps({ id, title, accent, text, steps }: { id?: string; title: 
       <Head id={hid} title={title} accent={accent} text={text} />
       <ol className={`mt-[clamp(24px,3vw,40px)] grid gap-[clamp(12px,1.6vw,24px)] ${cols}`}>
         {steps.map((st, k) => (
-          <li key={st.title} className={`${tile} p-[clamp(22px,2.2vw,32px)]`}>
+          <li key={st.title} className={`ico-row ${tile} p-[clamp(22px,2.2vw,32px)]`}>
             <div className="flex items-center justify-between">
               <span className="grid size-[40px] place-items-center rounded-full bg-azul font-heavy text-[17px] text-white">{k + 1}</span>
               <span className="text-azul"><Icon name={st.icon} size={32} stroke={1.3} /></span>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import StreamVideo from "./StreamVideo";
 import { useT } from "./LangProvider";
 import { useSwipe } from "@/lib/use-swipe";
+import { settle } from "@/lib/settle";
 
 // Tela 09: texto | cartões de transição dos estágios (referência: carrossel "Rise - Motion UI Design"). O cartão
 // ativo fica grande na frente (filtro em 3D + descrição); os vizinhos, menores, atrás à esquerda e à direita. Na troca
@@ -20,6 +21,10 @@ declare global {
 
 const WAIT = 300; // espera no fim, depois do último filtro (3 giros da roda)
 const STEP = 250; // scroll por filtro, igual para todas as trocas (o 1º também espera só isso)
+
+const STEP_TOUCH = 120; // dedo: um gesto por filtro
+const WAIT_TOUCH = 90;
+const TOUCH = "(max-width: 767px), (max-width: 1023px) and (pointer: coarse)";
 
 let loading: Promise<Api | null> | null = null;
 export function lib(): Promise<Api | null> {
@@ -77,26 +82,40 @@ export default function FilterStages({ stages, head }: { stages: Stage[]; head: 
     inst.show(st.filters.map((x) => x.label), fi, !matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, [inst, seen, st, fi]);
 
-  // computador: o scroll escolhe o filtro
+  // o scroll escolhe o filtro, com a roda no computador e com o dedo no celular (o bloco fica preso enquanto troca).
+  // Celular: o texto de cima sobe e o bloco para com o cartão inteiro à vista, encostado embaixo.
+  const [pin, setPin] = useState<number | null>(null); // celular: ponto em que o bloco prende
   useEffect(() => {
     const wide = matchMedia("(min-width: 1024px)");
+    const touch = matchMedia(TOUCH);
+    const measure = () => setPin(touch.matches && card.current ? Math.min(72, document.documentElement.clientHeight - card.current.offsetHeight - 8) : null);
     const onScroll = () => {
-      if (!wide.matches || !track.current || !card.current) return;
+      if (!(wide.matches || touch.matches) || !track.current || !card.current) return;
       // quanto o cartão já andou dentro da faixa presa = scroll percorrido desde que prendeu
       const done = card.current.getBoundingClientRect().top - track.current.getBoundingClientRect().top;
-      setStep(Math.min(steps.length - 1, Math.max(0, Math.floor(done / STEP))));
+      setStep(Math.min(steps.length - 1, Math.max(0, touch.matches ? Math.round(done / STEP_TOUCH) : Math.floor(done / STEP))));
     };
+    measure();
     onScroll();
+    const ro = new ResizeObserver(measure);
+    ro.observe(card.current!);
+    addEventListener("resize", measure);
+    // ao soltar o dedo, a página para num filtro
+    const offSettle = settle(() => {
+      if (!touch.matches || !track.current || !card.current) return [];
+      const at = scrollY + track.current.getBoundingClientRect().top - (parseFloat(getComputedStyle(card.current).top) || 0);
+      return steps.map((_, i) => at + STEP_TOUCH * i);
+    });
     addEventListener("scroll", onScroll, { passive: true });
     wide.addEventListener("change", onScroll);
-    return () => { removeEventListener("scroll", onScroll); wide.removeEventListener("change", onScroll); };
+    return () => { ro.disconnect(); offSettle(); removeEventListener("resize", measure); removeEventListener("scroll", onScroll); wide.removeEventListener("change", onScroll); };
   }, [steps.length]);
 
   const go = (k: number, n = 0) => {
     const target = steps.findIndex((x) => x.si === k && x.fi === n);
-    if (matchMedia("(min-width: 1024px)").matches && track.current && card.current) {
+    if ((matchMedia("(min-width: 1024px)").matches || pin !== null) && track.current && card.current) {
       const top = parseFloat(getComputedStyle(card.current).top) || 0;
-      const y = track.current.getBoundingClientRect().top + scrollY - top + STEP * target + STEP / 2;
+      const y = track.current.getBoundingClientRect().top + scrollY - top + (pin !== null ? STEP_TOUCH * target : STEP * target + STEP / 2);
       scrollTo({ top: y, behavior: "smooth" });
     } else setStep(target);
   };
@@ -113,10 +132,11 @@ export default function FilterStages({ stages, head }: { stages: Stage[]; head: 
   };
 
   return (
-    <div ref={track}>
+    <div ref={track} data-pinned={pin !== null ? "" : undefined}>
       <div
         ref={card}
-        className="relative isolate grid grid-cols-[minmax(0,1fr)] items-center gap-[24px] overflow-hidden rounded-[16px] bg-[#e8f1fd] bg-[url(/site/filtros/agua-fundo.webp)] bg-cover bg-center p-[clamp(24px,3vw,48px)] lg:sticky lg:top-[max(72px,calc(50vh-300px))] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)]"
+        style={pin !== null ? { position: "sticky", top: pin } : undefined}
+        className="relative isolate grid grid-cols-[minmax(0,1fr)] items-center gap-[24px] overflow-hidden rounded-[16px] bg-[#e8f1fd] bg-[url(/site/filtros/agua-fundo.webp)] bg-cover bg-center p-[clamp(24px,3vw,48px)] max-md:pb-[12px] lg:sticky lg:top-[max(72px,calc(50vh-300px))] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)]"
       >
         {/* fundo: vídeo de água (960 × 540, ~370 KB, sem som, em loop), carregado só perto da seção; a foto é o 1º quadro.
             Véu branco do lado do texto para a leitura. */}
@@ -126,7 +146,7 @@ export default function FilterStages({ stages, head }: { stages: Stage[]; head: 
         <div>{head}</div>
 
         {/* cartões de transição */}
-        <div ref={deck} className="relative h-[calc(clamp(470px,40vw,540px)+360px*(var(--ts)-1))]">
+        <div ref={deck} className="relative max-md:-mx-[12px] h-[calc(clamp(470px,40vw,540px)+360px*(var(--ts)-1))]">
           {stages.map((s, k) => {
             const d = k - si, on = d === 0;
             const cur = on ? s.filters[fi] : s.filters[0];
@@ -135,11 +155,13 @@ export default function FilterStages({ stages, head }: { stages: Stage[]; head: 
                 key={s.code}
                 aria-hidden={!on}
                 onClick={on ? undefined : () => go(k)}
-                className={`absolute left-1/2 top-0 flex h-full w-[min(92%,400px)] origin-center sm:w-[min(78%,400px)] flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_18px_40px_rgba(11,29,74,.14)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.22,.8,.24,1)] motion-reduce:transition-none ${on ? "" : "cursor-pointer"}`}
+                className={`absolute left-1/2 top-0 flex h-full w-[min(94%,400px)] origin-center sm:w-[min(78%,400px)] flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_18px_40px_rgba(11,29,74,.14)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.22,.8,.24,1)] motion-reduce:transition-none ${on ? "" : "cursor-pointer"}`}
                 style={place(d)}
               >
                 {/* mídia: miniaturas; no cartão ativo o 3D entra por cima quando ele assenta */}
                 <div className="relative min-h-0 flex-1">
+                  {/* celular: o número impresso no filtro fica pequeno; repete no canto. Fica dentro do cartão, para andar junto com ele */}
+                  <span aria-hidden className="absolute right-[14px] top-[14px] z-[5] flex size-[34px] items-center justify-center rounded-full bg-v-ink font-heavy text-[14px] text-white lg:hidden">{String(k + 1).padStart(2, "0")}</span>
                   <span className={`absolute inset-0 flex items-center justify-center gap-[6px] p-[18px] transition-opacity duration-300 ${on && inst ? "opacity-0" : "opacity-100"}`}>
                     {s.thumbs.map((src) => <img key={src} alt="" src={src} loading="lazy" className="h-[82%] w-auto object-contain" />)}
                   </span>
@@ -160,17 +182,13 @@ export default function FilterStages({ stages, head }: { stages: Stage[]; head: 
             );
           })}
           {/* o 3D fica fixo no lugar da mídia do cartão da frente; com a chave UFF/ROF, começa abaixo dela (não cobre os botões) */}
-          <div aria-hidden className={`pointer-events-none absolute left-1/2 z-[4] w-[min(92%,400px)] sm:w-[min(78%,400px)] -translate-x-1/2 overflow-hidden ${stages[si].filters.length > 1 ? "top-[48px] h-[calc(100%-320px-360px*(var(--ts)-1))] sm:h-[calc(100%-280px)]" : "top-0 h-[calc(100%-240px-360px*(var(--ts)-1))] rounded-t-[20px] sm:h-[calc(100%-172px)]"}`}>
+          <div aria-hidden className={`pointer-events-none absolute left-1/2 z-[4] w-[min(94%,400px)] sm:w-[min(78%,400px)] -translate-x-1/2 overflow-hidden ${stages[si].filters.length > 1 ? "top-[48px] h-[calc(100%-320px-360px*(var(--ts)-1))] sm:h-[calc(100%-280px)]" : "top-0 h-[calc(100%-240px-360px*(var(--ts)-1))] rounded-t-[20px] sm:h-[calc(100%-172px)]"}`}>
             <canvas ref={canvas} className="size-full" />
-          </div>
-          {/* celular: o número impresso no filtro fica pequeno demais; repete no canto do cartão da frente, como no rótulo */}
-          <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 z-[5] w-[min(92%,400px)] -translate-x-1/2 sm:w-[min(78%,400px)] lg:hidden">
-            <span key={si} className="t-fade absolute right-[14px] top-[14px] flex size-[34px] items-center justify-center rounded-full bg-v-ink font-heavy text-[14px] text-white">{String(si + 1).padStart(2, "0")}</span>
           </div>
         </div>
       </div>
-      {/* espaço de scroll enquanto o bloco fica preso (só no computador) */}
-      <div aria-hidden className="hidden lg:block" style={{ height: STEP * (steps.length - 1) + WAIT }} />
+      {/* espaço de scroll enquanto o bloco fica preso */}
+      <div aria-hidden className={pin !== null ? "" : "hidden lg:block"} style={{ height: pin !== null ? STEP_TOUCH * (steps.length - 1) + WAIT_TOUCH : STEP * (steps.length - 1) + WAIT }} />
     </div>
   );
 }

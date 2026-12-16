@@ -19,7 +19,7 @@ export default async function WaterQuality({ intro = false }: { intro?: boolean 
       <Head id="f-q" title={q.title} text={intro ? q.text : undefined} />
       <ul className="mt-[clamp(24px,3vw,40px)] grid gap-[clamp(12px,1.6vw,24px)] sm:grid-cols-2 lg:grid-cols-5">
         {q.items.map((t) => (
-          <li key={t.title} className={`${tile} p-[clamp(20px,2vw,28px)]`}>
+          <li key={t.title} className={`ico-row ${tile} p-[clamp(20px,2vw,28px)]`}>
             <span className="text-azul"><Icon name={t.icon} size={32} stroke={1.3} /></span>
             <p className="mt-[14px] font-heavy text-[17px] leading-[1.3] text-v-ink">{t.title}</p>
             <p className="mt-[6px] text-[14px] leading-[1.5] text-v-text">{t.text}</p>

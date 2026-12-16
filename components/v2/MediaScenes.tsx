@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import ScreenSlides, { type Quad } from "./ScreenSlides";
 import { useT } from "./LangProvider";
 import { useSwipe } from "@/lib/use-swipe";
+import { settle } from "@/lib/settle";
 
 // Bloco do Corporate Media: os locais (shopping, aeroporto, academia) trocam com a rolagem da página e os
 // anúncios na tela do Neo Media trocam sozinhos. No computador o bloco fica parado na tela enquanto a
@@ -23,7 +24,7 @@ export default function MediaScenes({ scenes, ads, children }: { scenes: Scene[]
   const T = useT();
   const outer = useRef<HTMLDivElement>(null);
   const pin = useRef<HTMLDivElement>(null);
-  const [layout, setLayout] = useState<{ height: number; top: number } | null>(null);
+  const [layout, setLayout] = useState<{ height: number; top: number; step: number; slack: number; touch: boolean } | null>(null);
   const [cur, setCur] = useState(0);
   const [ad, setAd] = useState(0);
   const manual = useRef(false); // local escolhido com o dedo: a rolagem só volta a trocar quando o bloco sai da tela
@@ -36,23 +37,27 @@ export default function MediaScenes({ scenes, ads, children }: { scenes: Scene[]
   useEffect(() => {
     const o = outer.current, p = pin.current;
     if (!o || !p) return;
-    const n = scenes.length, dist = STEP * (n - 1);
-    let pinned = false, top = HEADER;
+    const n = scenes.length;
+    let pinned = false, touch = false, top = HEADER, step = STEP, slack = SLACK;
 
     const measure = () => {
-      const avail = window.innerHeight - HEADER;
+      // celular: o bloco também para, e cada gesto do dedo troca o local (se for mais alto que a tela, encosta embaixo)
+      touch = window.innerWidth < 768 || (window.innerWidth < 1024 && window.matchMedia("(pointer: coarse)").matches);
+      step = touch ? 120 : STEP;
+      slack = touch ? 60 : SLACK;
+      const avail = (touch ? document.documentElement.clientHeight : window.innerHeight) - HEADER;
       const h = p.offsetHeight;
-      pinned = window.innerWidth >= 768 && h <= avail;
-      top = Math.round(HEADER + Math.max(0, (avail - h) / 2));
-      setLayout(pinned ? { height: h + dist + SLACK * 2, top } : null);
+      pinned = touch || h <= avail;
+      top = Math.round(h > avail ? HEADER + avail - h - 8 : HEADER + (avail - h) / 2);
+      setLayout(pinned ? { height: h + step * (n - 1) + slack * 2, top, step, slack, touch } : null);
     };
 
     const sync = () => {
       const r = o.getBoundingClientRect();
       let k: number;
       if (pinned) {
-        const done = top - r.top - SLACK; // quanto já rolou com o bloco parado
-        k = Math.round(Math.min(dist, Math.max(0, done)) / STEP);
+        const done = top - r.top - slack; // quanto já rolou com o bloco parado
+        k = Math.min(n - 1, Math.max(0, Math.round(done / step)));
       } else {
         const vh = window.innerHeight; // fração do caminho do bloco pela tela
         if (r.bottom < 0 || r.top > vh) manual.current = false;
@@ -63,6 +68,7 @@ export default function MediaScenes({ scenes, ads, children }: { scenes: Scene[]
       setCur(k);
     };
 
+    const offSettle = settle(() => { const at = scrollY + o.getBoundingClientRect().top - top + slack; return touch ? scenes.map((_, i) => at + step * i) : []; });
     measure();
     sync();
     const ro = new ResizeObserver(() => { measure(); sync(); });
@@ -71,22 +77,23 @@ export default function MediaScenes({ scenes, ads, children }: { scenes: Scene[]
     window.addEventListener("resize", onResize);
     window.addEventListener("scroll", sync, { passive: true });
     return () => {
+      offSettle();
       ro.disconnect();
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", sync);
     };
-  }, [scenes.length]);
+  }, [scenes]);
 
   // dedo: arrastar para o lado troca o local; com o bloco fixo, a página vai para o ponto de rolagem desse local
   useSwipe(pin, (d) => {
     const k = Math.min(scenes.length - 1, Math.max(0, cur + d));
-    if (layout && outer.current) return window.scrollTo({ top: scrollY + outer.current.getBoundingClientRect().top - layout.top + SLACK + STEP * k, behavior: "instant" });
+    if (layout && outer.current) return window.scrollTo({ top: scrollY + outer.current.getBoundingClientRect().top - layout.top + layout.slack + layout.step * k, behavior: "instant" });
     manual.current = true;
     setCur(k);
   });
 
   return (
-    <div ref={outer} style={layout ? { height: layout.height } : undefined}>
+    <div ref={outer} data-pinned={layout?.touch ? "" : undefined} style={layout ? { height: layout.height } : undefined}>
       <div ref={pin} className={layout ? "sticky" : undefined} style={layout ? { top: layout.top } : undefined}>
         <div className="relative isolate overflow-hidden rounded-[16px] bg-v-ink [--h:clamp(480px,72vw,760px)] max-sm:flex max-sm:min-h-[min(calc(100svh-80px),740px)] max-sm:flex-col sm:h-[var(--h)]">
           {/* celular: o bloco inteiro cabe na tela abaixo do menu; a foto fica com a altura que sobra do texto */}

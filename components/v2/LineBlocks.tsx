@@ -205,9 +205,9 @@ export function Explore({ line, p }: { line: Line; p: Picker }) {
           O bloco inteiro cabe na tela (abaixo do menu de 56 px e da tarja de 48 px) e a rolagem encaixa nele. */}
       {/* o bloco fica parado 7 giros da roda (~700 px) antes de a página seguir, tanto para baixo quanto para cima */}
       {/* fundo de água que segue o mouse (a mesma da demonstração 3D): cor e efeito preenchem a seção inteira, em todas as linhas */}
-      <div className="relative snap-start scroll-mt-[104px] bg-[#e5ecf0]" style={{ height: "calc(max(540px, 100svh - 104px) + 700px)" }}>
+      <div className="xp relative snap-start scroll-mt-[104px] bg-[#e5ecf0]">
       <WaterBg />
-      <div className="sticky top-[104px] flex h-[calc(100svh-104px)] min-h-[540px] flex-col pb-[clamp(20px,2.4vh,36px)] pt-[clamp(16px,2.6vh,36px)]">
+      <div className="xp-in flex flex-col pb-[clamp(20px,2.4vh,36px)] pt-[clamp(16px,2.6vh,36px)]">
         <div className={`${wrap} shrink-0 text-center`}>
           <h2 id="explore-t" className={h2}>{T("Explore a {linha}").replace("{linha}", line.name)}</h2>
         </div>
@@ -221,7 +221,7 @@ export function Explore({ line, p }: { line: Line; p: Picker }) {
           </div>
           {m3 ? (
             // 3D do corpo da família (o mesmo para Standard, SPARK e SPARK H₂)
-            <Product3D swap drag externalZoom fit="height" align="bottom" colour={colour} model={m3} co2={p.model.gas} label={p.model.name.replace(/^Neo /, "")} fallback={img(p.model)} alt={p.model.name} className="h-full w-full" />
+            <Product3D swap drag externalZoom fit="height" align="bottom" colour={colour} model={m3} co2={p.model.gas} label={p.model.name.replace(/^Neo /, "")} fallback={img(p.model)} alt={p.model.name} className="xp-3d h-full w-full" />
           ) : (
             <img key={p.model.id} alt={p.model.name} src={img(p.model)} className="t-fade h-full max-h-[440px] w-auto max-w-full object-contain drop-shadow-[0_24px_30px_rgba(11,29,74,.18)]" />
           )}
@@ -257,12 +257,12 @@ export function Explore({ line, p }: { line: Line; p: Picker }) {
             </p>
             <p className="mt-[6px] text-[15px] text-v-text">{p.group.kind}</p>
           </div>
-          {/* celular: colunas iguais na largura da tela, textos quebram em vez de vazar */}
-          <ul className="grid w-full grid-cols-[repeat(var(--n),minmax(0,1fr))] divide-x divide-v-line lg:w-auto lg:grid-cols-[repeat(var(--n),auto)]" style={{ "--n": st.length } as CSSProperties}>
+          {/* celular: os números em colunas iguais e as medidas (texto longo) numa linha só, na largura toda */}
+          <ul className="grid w-full grid-cols-[repeat(calc(var(--n)-1),minmax(0,1fr))] divide-x divide-v-line lg:w-auto lg:grid-cols-[repeat(var(--n),auto)]" style={{ "--n": st.length } as CSSProperties}>
             {st.map((s, si) => (
-              <li key={s.label} className="px-[clamp(8px,1.1vw,18px)] max-lg:text-center lg:first:pl-0 lg:last:pr-0">
-                <p className={`font-heavy leading-[1.1] text-v-ink lg:whitespace-nowrap ${st0[si].label.includes("×") ? "text-[clamp(15px,1.35vw,21px)]" : "text-[clamp(20px,1.8vw,28px)]"}`}>{s.value}</p>
-                <p className="mt-[6px] text-[12px] leading-[1.3] text-v-text lg:whitespace-nowrap">{s.label}</p>
+              <li key={s.label} className={`px-[clamp(8px,1.1vw,18px)] max-lg:text-center lg:first:pl-0 lg:last:pr-0 ${st0[si].label.includes("×") ? "max-lg:col-span-full max-lg:mt-[14px] max-lg:!border-l-0 max-lg:border-t max-lg:border-v-line max-lg:pt-[14px]" : ""}`}>
+                <p className={`font-heavy leading-[1.1] text-v-ink lg:whitespace-nowrap ${st0[si].label.includes("×") ? "text-[20px] lg:text-[clamp(15px,1.35vw,21px)]" : "text-[clamp(20px,1.8vw,28px)]"}`}>{s.value}</p>
+                <p className="mt-[6px] text-[14px] leading-[1.3] text-v-text lg:whitespace-nowrap lg:text-[12px]">{s.label}</p>
               </li>
             ))}
           </ul>
@@ -468,13 +468,13 @@ export function Features({ line, p }: { line: Line; p: Picker }) {
                 </button>
                 {i === k && (big || !shut) && isFiltro(it, T) && (
                   /* resumo em um parágrafo, como os outros itens: a lista toda deixava o bloco mais alto que a imagem */
-                  <p className={`t-fade -mt-[6px] pb-[14px] pl-[42px] text-[15px] leading-[1.5] text-v-text ${dense ? "lg:-mt-[2px] lg:pb-[8px] lg:pl-[calc(clamp(20px,3vh,26px)+12px)] lg:text-[14px] lg:leading-[1.4]" : ""}`}>
+                  <p className={`t-fade -mt-[6px] pb-[14px] lg:pl-[42px] text-[15px] leading-[1.5] text-v-text ${dense ? "lg:-mt-[2px] lg:pb-[8px] lg:pl-[calc(clamp(20px,3vh,26px)+12px)] lg:text-[14px] lg:leading-[1.4]" : ""}`}>
                     <b className="font-heavy text-v-ink">{p.model.filtragem}:</b> {filtrosResumo(p.model, T)}{it.info && <> {it.info}</>}
                   </p>
                 )}
                 {i === k && (big || !shut) && it.steps && (
                   /* etapas do item: a da foto atual fica marcada; o clique leva a rolagem até ela */
-                  <div className={`t-fade -mt-[4px] flex flex-wrap items-center gap-[8px] pb-[14px] pl-[42px] ${dense ? "lg:-mt-[2px] lg:gap-[6px] lg:pb-[8px] lg:pl-[calc(clamp(20px,3vh,26px)+12px)]" : ""}`}>
+                  <div className={`t-fade -mt-[4px] flex flex-wrap items-center gap-[8px] pb-[14px] lg:pl-[42px] ${dense ? "lg:-mt-[2px] lg:gap-[6px] lg:pb-[8px] lg:pl-[calc(clamp(20px,3vh,26px)+12px)]" : ""}`}>
                     {it.steps.map((st, q) => (
                       <button key={st.label} type="button" aria-pressed={q === j} onClick={() => goTo(i, q)}
                         className={`rounded-full px-[14px] py-[6px] text-[15px] leading-[1.3] ${dense ? "lg:px-[12px] lg:py-[4px] lg:text-[14px]" : ""} transition-colors ${q === j ? "bg-azul font-heavy text-white" : "bg-[#eef2f8] text-v-text hover:text-v-ink"}`}>
@@ -484,7 +484,7 @@ export function Features({ line, p }: { line: Line; p: Picker }) {
                     {step?.note && <span className="t-fade w-full pt-[4px] text-[15px] leading-[1.5] text-v-text">{step.note}</span>}
                   </div>
                 )}
-                {i === k && (big || !shut) && !isFiltro(it, T) && it.text && <p className={`t-fade -mt-[6px] pb-[14px] pl-[42px] text-[15px] leading-[1.5] text-v-text ${dense ? "lg:-mt-[2px] lg:pb-[8px] lg:pl-[calc(clamp(20px,3vh,26px)+12px)] lg:text-[14px] lg:leading-[1.4]" : ""}`}>{it.text}</p>}
+                {i === k && (big || !shut) && !isFiltro(it, T) && it.text && <p className={`t-fade -mt-[6px] pb-[14px] lg:pl-[42px] text-[15px] leading-[1.5] text-v-text ${dense ? "lg:-mt-[2px] lg:pb-[8px] lg:pl-[calc(clamp(20px,3vh,26px)+12px)] lg:text-[14px] lg:leading-[1.4]" : ""}`}>{it.text}</p>}
                 {/* celular: a foto do item aberto, dentro dele */}
                 {!big && i === k && !shut && (
                   <div data-panel className="relative mb-[14px] aspect-[4/3] w-full overflow-hidden rounded-[16px] lg:hidden">{media}</div>
