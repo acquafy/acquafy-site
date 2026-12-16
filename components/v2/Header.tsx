@@ -121,13 +121,13 @@ export default function Header() {
           <span className="min-[1024px]:hidden" />
 
           <div className="flex items-center gap-[4px] justify-self-end">
-            <a href={HEADER.support.href} aria-label={HEADER.support.label} title={HEADER.support.label} className={`${iconBtn} hidden min-[1024px]:grid`}>
-              <Icon name="help" size={24} />
-            </a>
             <button type="button" aria-expanded={open === "@region"} aria-label={T("Idioma")} title={T("Idioma")} onMouseEnter={() => show("@region")} onClick={() => show(open === "@region" ? null : "@region")} className={`hidden h-[32px] items-center gap-[4px] rounded-[4px] px-[6px] text-t-title transition-colors hover:bg-black/5 min-[1024px]:flex ${open === "@region" ? "bg-black/5" : ""}`}>
               <img alt="" src={`/site/flags/${HEADER.languages.find((l) => l.code === lang)?.flag ?? "br"}.svg`} width={22} height={22} className="size-[22px] shrink-0 rounded-full object-cover" />
               <Icon name="chevron" size={14} className={`transition-transform duration-200 ${open === "@region" ? "rotate-180" : ""}`} />
             </button>
+            <a href={HEADER.support.href} aria-label={HEADER.support.label} title={HEADER.support.label} className={`${iconBtn} hidden min-[1024px]:grid`}>
+              <Icon name="help" size={24} />
+            </a>
             {/* passar o mouse abre o menu; clicar leva à conta (como nos itens das linhas) */}
             <a href={HEADER.accountHref} aria-expanded={open === "@account"} aria-label={T("Conta")} title={T("Conta")} onMouseEnter={() => show("@account")} onFocus={() => show("@account")} className={`${iconBtn} hidden min-[1024px]:grid ${open === "@account" ? "bg-black/5" : ""}`}>
               <Icon name="account" size={24} />
@@ -183,7 +183,7 @@ export default function Header() {
 
         {/* Idiomas: os mesmos do site atual, na identidade V2 (a escolha fica no cookie "acquafy-lang") */}
         {open === "@region" && (
-          <div className="t-pop absolute right-[calc(max(0px,(100%-1440px)/2)+clamp(16px,3vw,40px)+36px)] top-[64px] hidden max-h-[calc(100svh-80px)] w-[300px] overflow-y-auto overscroll-contain rounded-[16px] border border-v-line bg-white p-[12px] shadow-[0_16px_40px_rgba(11,29,74,.12)] min-[1024px]:block" onMouseEnter={() => show("@region")}>
+          <div className="t-pop absolute right-[calc(max(0px,(100%-1440px)/2)+clamp(16px,3vw,40px)+72px)] top-[64px] hidden max-h-[calc(100svh-80px)] w-[300px] overflow-y-auto overscroll-contain rounded-[16px] border border-v-line bg-white p-[12px] shadow-[0_16px_40px_rgba(11,29,74,.12)] min-[1024px]:block" onMouseEnter={() => show("@region")}>
             <Langs lang={lang} pick={pick} />
           </div>
         )}
