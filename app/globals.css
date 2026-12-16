@@ -365,9 +365,26 @@ html[data-rtl] :is(a, button, span) { unicode-bidi: plaintext; }
    Nunca menor que o tamanho do site, e até 1,5×: acima disso a pessoa ainda amplia com os dois dedos. --tl = títulos. */
 :root { --ts: 1; --tl: 1; }
 @media (max-width: 1023px) {
-  :root { --ts: clamp(1, calc(env(preferred-text-scale, 1) * var(--os, 1)), 1.5); --tl: calc(1 + (var(--ts) - 1) * 0.4); }
+  :root { --ts: clamp(1, calc(env(preferred-text-scale, 1) * var(--os, 1)), 1.5); --tl: calc((1 + (var(--ts) - 1) * 0.4) * var(--fit, 1)); }
 }
 /* letra grande em tela estreita: palavra comprida quebra em vez de empurrar a página para o lado */
 @media (max-width: 639px) { main, footer { overflow-wrap: break-word; } }
-@media (max-width: 639px) { .btn-row > .whitespace-nowrap, [data-hero-btns] .whitespace-nowrap { white-space: normal; text-align: center; max-width: 100%; } }
+@media (max-width: 639px) { .btn-row > .whitespace-nowrap { white-space: normal; text-align: center; max-width: 100%; } }
 @media (max-width: 639px) { main .grid > * { min-width: 0; } }
+
+/* Tela pequena ("tamanho de exibição" grande ou aparelho pequeno): o aparelho já amplia tudo, então os textos do site se
+   ajustam à tela. --fit = títulos; os textos corridos voltam ao tamanho próprio, nunca abaixo de 14 px. */
+@media (max-width: 370px) {
+  :root { --fit: 0.88; }
+  .text-\[14px\], [class^="text-[clamp(14px"], [class*=" text-[clamp(14px"] { font-size: calc(14px * var(--ts)); }
+  .text-\[15px\], [class^="text-[clamp(15px"], [class*=" text-[clamp(15px"] { font-size: calc(15px * var(--ts)); }
+}
+@media (max-width: 335px) { :root { --fit: 0.8; } }
+/* banner no celular: linhas equilibradas (sem palavra sozinha na última) */
+@media (max-width: 639px) { [data-hero-text] > :is(h1, p), [data-hero-measure] > div > div { text-wrap: balance; } }
+/* tela baixa: o texto do banner ocupa menos altura e a cena aparece */
+@media (max-width: 639px) and (max-height: 700px) {
+  [data-hero-text] > p:last-of-type, [data-hero-measure] > div > div:nth-child(3) { margin-top: 10px; font-size: calc(14px * var(--ts)); line-height: 1.4; }
+  [data-hero-text] > h1, [data-hero-measure] > div > div:nth-child(2) { margin-top: 10px; }
+  [data-hero-pad] { padding-top: 18px; }
+}

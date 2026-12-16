@@ -309,9 +309,9 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
         const te0 = t.bottom - r.top + SAFE - t.height;
         // altura do banner = altura da tela menos o cabeçalho (56), igual em todos os slides (como no computador).
         // O produto fica no tamanho de `phone.w` (cena na largura) ou menor, se precisar caber entre o texto e os botões.
-        // Letra muito grande em tela pequena: o banner passa da tela para a cena nunca virar uma miniatura (mínimo de 120 px).
+        // Letra muito grande em tela pequena: o banner passa da tela para a cena nunca virar uma miniatura (mínimo de 60 px, mais os 30 de folga de cada lado).
         const teMax = te0 + Math.max(t.height, ...hs);
-        const H = Math.max(480, Math.round(document.documentElement.clientHeight - 56), Math.round(teMax + bt + 120));
+        const H = Math.max(480, Math.round(document.documentElement.clientHeight - 56), Math.round(teMax + bt + 60));
         sec.style.minHeight = `${H}px`;
         sec.style.maxHeight = `${H}px`;
         const tes = shots.map((_, k) => te0 + (hs[k] ?? t.height));
@@ -544,7 +544,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
           ))}
         </div>
         {/* mesma coluna e margem de segurança do cabeçalho: 1440 no máximo, 16–40 de respiro */}
-        <div className={`relative mx-auto grid h-full w-full max-w-[1440px] items-center gap-[24px] px-[clamp(16px,3vw,40px)] py-[40px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] ${photo ? "max-lg:content-start max-lg:pt-[28px]" : ""}`}>
+        <div data-hero-pad={photo ? "" : undefined} className={`relative mx-auto grid h-full w-full max-w-[1440px] items-center gap-[24px] px-[clamp(16px,3vw,40px)] py-[40px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] ${photo ? "max-lg:content-start max-lg:pt-[28px]" : ""}`}>
           <div className={photo ? `${s.scene ? "relative" : "hero-lift"} ${dark.top ? "hero-lift-dark" : ""} ${s.light ? "hero-lift-dark-lg" : ""} lg:justify-self-start` : s.film ? "relative z-[1]" : ""}>
           <div key={i} data-hero-text className={`t-fade mx-auto max-w-[600px] text-center lg:mx-0 lg:max-w-[min(600px,var(--tmax,600px))] lg:text-left ${s.map ? "lg:mb-[18cqh]" : ""}`} style={textMax(s) ? ({ "--tmax": textMax(s) } as React.CSSProperties) : undefined}>
             <p className={`inline-block font-heavy text-[clamp(15px,1.3vw,20px)] leading-[1.3] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""} ${photo && s.light ? "lg:text-white" : ""} after:mt-[8px] after:block after:h-[4px] after:w-[48px] after:mx-auto after:rounded-full after:bg-azul lg:after:mx-0`}>{s.eyebrow}</p>
@@ -554,9 +554,9 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
               <dl className="mt-[16px] grid grid-cols-[repeat(auto-fit,minmax(calc(125px*var(--ts)),1fr))] gap-[8px] sm:mt-[20px] sm:inline-flex sm:flex-wrap sm:gap-[12px]">
                 {s.offer.map((o) => (
                   // ofertas lado a lado, todas no mesmo cartão branco (destaque em azul parecia botão)
-                  <div key={o.label} className="rounded-[12px] border border-v-line bg-white px-[12px] py-[8px] text-left sm:px-[18px] sm:py-[12px]">
+                  <div key={o.label} className="rounded-[12px] border border-v-line bg-white px-[10px] py-[8px] text-left sm:px-[18px] sm:py-[12px]">
                     <dt className="text-[12px] text-v-muted sm:text-[13px]">{o.label}</dt>
-                    <dd className={`font-heavy text-[18px] max-[340px]:text-[16px] leading-[24px] text-v-ink sm:text-[22px] sm:leading-[28px]`}>{o.value}{o.note && <span className={`block text-[12px] font-normal leading-[16px] sm:ml-[6px] sm:inline sm:text-[13px] text-v-muted`}>{o.note}</span>}</dd>
+                    <dd className={`whitespace-nowrap font-heavy text-[18px] max-[400px]:text-[17px] max-[370px]:text-[16px] leading-[24px] text-v-ink sm:text-[22px] sm:leading-[28px]`}>{o.value}{o.note && <span className={`block text-[12px] font-normal leading-[16px] sm:ml-[6px] sm:inline sm:text-[13px] text-v-muted`}>{o.note}</span>}</dd>
                   </div>
                 ))}
               </dl>
@@ -600,7 +600,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
         {/* celular e tablet, banner com foto: botões no pé do banner, sobre a foto */}
         {photo && (
           <div key={`b${i}`} data-hero-btns className="t-fade absolute inset-x-0 bottom-[56px] mx-auto flex max-w-[560px] flex-wrap gap-[12px] px-[16px] lg:hidden">
-            <A href={s.primary.href} className="press flex flex-1 items-center justify-center gap-[10px] whitespace-nowrap rounded-[10px] bg-azul px-[16px] py-[13px] font-heavy text-[15px] text-white transition-colors hover:bg-azul-hover">
+            <A href={s.primary.href} className={`press flex flex-1 items-center justify-center gap-[10px] ${s.primary.label.length > 24 ? "text-center" : "whitespace-nowrap"} rounded-[10px] bg-azul px-[16px] py-[13px] font-heavy text-[15px] text-white transition-colors hover:bg-azul-hover`}>
               {s.primary.label}
               <Icon name="arrow" size={18} stroke={2} />
             </A>

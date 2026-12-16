@@ -205,9 +205,9 @@ export async function S04({ id, secondary }: { id?: string; secondary?: L } = {}
           {/* celular: os dois preços lado a lado e mais compactos; computador como antes */}
           <dl className="mt-[16px] grid grid-cols-[repeat(auto-fit,minmax(calc(125px*var(--ts)),1fr))] gap-[8px] sm:mt-[20px] sm:flex sm:flex-wrap sm:gap-[12px]">
             {t.offer.map((o) => (
-              <div key={o.label} className="rounded-[12px] border border-v-line bg-white px-[12px] py-[8px] sm:px-[18px] sm:py-[12px]">
+              <div key={o.label} className="rounded-[12px] border border-v-line bg-white px-[10px] py-[8px] sm:px-[18px] sm:py-[12px]">
                 <dt className="text-[12px] text-v-muted sm:text-[13px]">{o.label} · {t.product}</dt>
-                <dd className="font-heavy text-[18px] max-[340px]:text-[16px] leading-[24px] text-v-ink sm:text-[22px] sm:leading-[28px]">{o.value}{o.note && <span className="block text-[12px] font-normal leading-[16px] text-v-muted sm:ml-[6px] sm:inline sm:text-[13px]">{o.note}</span>}</dd>
+                <dd className="whitespace-nowrap font-heavy text-[18px] max-[400px]:text-[17px] max-[370px]:text-[16px] leading-[24px] text-v-ink sm:text-[22px] sm:leading-[28px]">{o.value}{o.note && <span className="block text-[12px] font-normal leading-[16px] text-v-muted sm:ml-[6px] sm:inline sm:text-[13px]">{o.note}</span>}</dd>
               </div>
             ))}
           </dl>
