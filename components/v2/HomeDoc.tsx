@@ -111,7 +111,7 @@ async function PhotoCard({ c, hd, bare = false, tag = false }: { c: Card & { foc
       <img alt="" aria-hidden src={c.img} loading="lazy" className={`absolute inset-0 size-full object-cover ${extra}`} style={{ objectPosition: c.focus ?? "70% 50%" }} />
     );
   return (
-    <article className="relative isolate w-full overflow-hidden rounded-[16px] border border-v-line bg-[radial-gradient(120%_90%_at_80%_20%,#ffffff_0%,#eaf2fd_45%,#dce8f8_100%)] max-md:h-full max-md:min-h-[560px] md:aspect-[16/10]">
+    <article className="relative isolate w-full overflow-hidden rounded-[16px] border border-v-line bg-[radial-gradient(120%_90%_at_80%_20%,#ffffff_0%,#eaf2fd_45%,#dce8f8_100%)] max-md:h-full max-md:min-h-[clamp(440px,calc(100svh-80px),560px)] md:aspect-[16/10]">
       {photo ? (
         <>
           <div className="absolute inset-0 -z-10">{pic("", true)}</div>
@@ -125,11 +125,9 @@ async function PhotoCard({ c, hd, bare = false, tag = false }: { c: Card & { foc
       ) : (
         <img alt={c.name} src={c.product} loading="lazy" className="absolute -z-10 object-contain object-bottom max-md:inset-x-[18%] max-md:top-[13%] max-md:h-[46%] max-md:w-[64%] md:bottom-[8%] md:right-[4%] md:h-[74%] md:w-[40%]" />
       )}
-      <p className={tag ? "absolute left-[clamp(20px,2.2vw,32px)] top-[clamp(18px,2vw,28px)] rounded-full bg-white px-[14px] py-[6px] font-heavy text-[15px] leading-[20px] text-v-ink" : `absolute left-[clamp(20px,2.2vw,32px)] top-[clamp(18px,2vw,28px)] max-w-[60%] text-[16px] max-md:hidden ${photo ? "" : "md:max-w-[52%]"} leading-[22px] ${white ? "text-white" : "text-v-ink"}`}>{c.call}</p>
+      <p className={tag ? "absolute left-[clamp(20px,2.2vw,32px)] top-[clamp(18px,2vw,28px)] rounded-full bg-white px-[14px] py-[6px] font-heavy text-[15px] leading-[20px] text-v-ink" : `absolute left-[clamp(20px,2.2vw,32px)] top-[clamp(18px,2vw,28px)] max-w-[60%] text-[16px] max-md:right-[clamp(20px,2.2vw,32px)] max-md:max-w-none max-md:[text-wrap:balance] ${photo ? "" : "md:max-w-[52%]"} leading-[22px] ${white ? "text-white" : "text-v-ink"}`}>{c.call}</p>
       <div className="absolute inset-x-[clamp(20px,2.2vw,32px)] bottom-[clamp(20px,2.2vw,32px)]">
         <h3 className={`font-heavy text-[clamp(30px,2.8vw,44px)] leading-[1.05] tracking-[-0.02em] ${white ? "text-white" : "text-v-ink"}`}>{c.name}</h3>
-        {/* celular: a frase fica embaixo do título (a etiqueta de local continua no alto) */}
-        {!tag && <p className={`mt-[6px] text-[16px] leading-[22px] md:hidden ${white ? "text-white" : "text-v-ink"}`}>{c.call}</p>}
         {!bare && <p className={`mt-[6px] text-[16px] ${white ? "text-white" : "text-azul"}`}>{c.price}</p>}
         {!bare && <div className="mt-[16px] btn-row flex flex-wrap gap-[10px]">
           <A href={c.buy} className={`${btnBlue} justify-center px-[18px] max-[335px]:!px-[10px] py-[10px] text-[14px] max-sm:flex-1`}>{T("Peça agora")}</A>

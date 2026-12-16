@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Icon from "./Icon";
 import { alignTop } from "@/lib/align-top";
 import { useT } from "./LangProvider";
@@ -104,27 +104,31 @@ export default function AppShowcase({ modules: modules0, head, actions, shots = 
             return (
               // item aberto no celular é ponto de encaixe da rolagem (SnapSections): a tela para com ele logo abaixo do menu e o
               // botão do próximo embaixo. Nas páginas de linha a tarja cobre o menu, então desconta a altura dela.
-              <li key={mo.title} className={open ? "max-lg:snap-start max-lg:scroll-mt-[8px] max-lg:[html:has([data-line-bar])_&]:scroll-mt-[-40px]" : undefined}>
+              <li key={mo.title} className={open ? "max-lg:snap-start max-lg:scroll-mt-[8px] max-lg:[html:has([data-line-bar])_&]:scroll-mt-[-40px]" : k === cur + 1 && cur >= 0 ? "max-lg:sticky max-lg:bottom-0 max-lg:z-[6] max-lg:bg-white" : undefined}>
                 <button
                   type="button"
                   aria-pressed={open}
                   aria-expanded={open}
-                  onClick={(e) => { const mob = !matchMedia("(min-width: 1024px)").matches; setCur(open && mob ? -1 : k); setHold(true); if (mob) { const li = e.currentTarget.closest("li")!; alignTop(li, cur >= 0 && cur < k ? (li.parentElement!.children[cur].lastElementChild as HTMLElement).offsetHeight : 0); } }}
-                  className={`-mx-[10px] flex w-[calc(100%+20px)] gap-[10px] rounded-[10px] px-[10px] py-[5px] text-left text-[14px] leading-[20px] text-v-text transition-colors ${open ? "bg-[#eef3fd]" : "hover:bg-[#f5f7fb]"}`}
+                  data-app-item
+                  onClick={(e) => { const mob = !matchMedia("(min-width: 1024px)").matches; setCur(open && mob ? -1 : k); setHold(true); if (mob) { const li = e.currentTarget.closest("li")!; li.style.position = "static"; requestAnimationFrame(() => { li.style.position = ""; }); alignTop(li, cur >= 0 && cur < k ? (li.parentElement!.children[cur].lastElementChild as HTMLElement).offsetHeight : 0); } }}
+                  className={`-mx-[10px] flex w-[calc(100%+20px)] gap-[10px] rounded-[10px] px-[10px] py-[5px] text-left text-[14px] leading-[20px] text-v-text transition-colors ${open ? "bg-[#eef3fd] max-lg:sticky max-lg:top-[56px] max-lg:z-[5]" : "hover:bg-[#f5f7fb]"}`}
                 >
                   <span className="mt-[1px] text-azul"><Icon name="check2" size={18} /></span>
                   <span className="flex-1"><b className="font-heavy text-v-ink">{mo.title}</b> — {mo.text}</span>
                   <span className={`mt-[1px] text-v-muted transition-transform duration-300 lg:hidden ${open ? "rotate-180" : ""}`}><Icon name="chevron" size={18} /></span>
                 </button>
-                {/* celular: blocos e tela do app dentro do item, um em cima do outro. A altura é a da tela menos o menu, o botão
-                    deste item e o do próximo: os dois botões ficam visíveis e dá para abrir o seguinte sem rolar */}
+                {/* celular: blocos e tela do app dentro do item, um em cima do outro. O aparelho tem prioridade: ocupa
+                    a largura do bloco; em tela baixa o conteúdo passa da tela e os botões deste item e do próximo ficam presos em
+                    cima e embaixo, sempre à vista */}
                 <div className={`grid transition-[grid-template-rows] duration-500 motion-reduce:transition-none lg:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                   <div inert={!open} className="min-h-0 overflow-hidden">
-                    <div className="mt-[8px] mb-[6px] flex h-[calc(100svh-200px)] max-h-[680px] min-h-[420px] flex-col gap-[8px] rounded-[16px] bg-[radial-gradient(120%_90%_at_80%_20%,#ffffff_0%,#eaf2fd_45%,#dce8f8_100%)] p-[10px]">
+                    <div className="mt-[8px] mb-[6px] flex min-h-[min(calc(100svh-200px),680px)] flex-col gap-[8px] rounded-[16px] bg-[radial-gradient(120%_90%_at_80%_20%,#ffffff_0%,#eaf2fd_45%,#dce8f8_100%)] p-[10px]">
                       <Blocks mo={mo} stack />
-                      {/* mesma conta do computador: o corpo do aparelho fica centralizado, com 86% da altura do bloco (respiro em cima e embaixo) */}
-                      <div className="relative min-h-0 flex-1 overflow-hidden rounded-[14px] bg-white/60 [container-type:size]">
-                        <img alt={open ? T("App Acquafy no celular") : ""} src={T(shots[k % shots.length])} loading="lazy" className="absolute left-1/2 top-[calc(50%-0.473*var(--ph))] aspect-[1039/1920] h-[var(--ph)] max-w-none -translate-x-1/2 drop-shadow-[0_16px_32px_rgba(11,29,74,.25)] [--ph:min(calc(86cqh/0.904),calc((100cqw-12px)*1920/1039/0.94))]" />
+                      {/* o tamanho do aparelho sai da largura do bloco (até 560 px de altura) e o bloco se ajusta a ele, com 14 px de folga em cima e embaixo */}
+                      <div className="grid flex-1 items-center overflow-hidden rounded-[14px] bg-white/60 [container-type:inline-size]">
+                        <div className="relative h-[calc(var(--ph)*0.904+28px)] overflow-hidden" style={{ "--ph": "min(calc((100cqw - 12px) * 1.966), 560px)" } as CSSProperties}>
+                          <img alt={open ? T("App Acquafy no celular") : ""} src={T(shots[k % shots.length])} loading="lazy" className="absolute left-1/2 top-[calc(50%-0.473*var(--ph))] aspect-[1039/1920] h-[var(--ph)] max-w-none -translate-x-1/2 drop-shadow-[0_16px_32px_rgba(11,29,74,.25)]" />
+                        </div>
                       </div>
                     </div>
                   </div>

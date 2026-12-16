@@ -47,7 +47,7 @@ export default function ProblemSolution({ steps: steps0, ms = [3000, 7000], titl
   useEffect(() => {
     const o = outer.current, b = box.current;
     if (!o || !b) return;
-    const mq = window.matchMedia("(max-width: 1023px) and (pointer: coarse)");
+    const mq = window.matchMedia("(max-width: 767px), (max-width: 1023px) and (pointer: coarse)");
     let last = -1;
     const measure = () => {
       if (!mq.matches) return setPin(0);

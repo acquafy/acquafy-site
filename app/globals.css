@@ -298,14 +298,18 @@ html[data-hdr="hide"] .vt-header {
   --x: 0.5;
   --kk: var(--k);
   --BB: var(--B);
-  height: min(calc(var(--kk) * 100%), var(--wcap, 100000px));
+  /* celular: a foto sempre cobre o cartão inteiro (nunca menor que a altura dele) */
+  --ih: max(min(calc(var(--kk) * 100%), var(--wcap, 100000px)), 100%);
+  height: var(--ih);
   width: auto;
   left: calc(var(--x) * 100%);
-  /* celular: produto centrado na faixa (centro --mid); base = centro + metade da altura do produto */
-  top: calc(var(--mid) * 100% + min(calc(var(--kk) * var(--ph) * 50%), calc(var(--wph) / 2)));
+  /* celular: produto centrado na faixa (centro --mid); se a foto não alcançaria o alto do cartão, ela sobe até encostar
+     (o produto fica um pouco acima do centro) e, do mesmo jeito, nunca deixa vão embaixo */
+  top: max(min(calc(var(--mid) * 100% + var(--ih) * var(--ph) / 2), calc(var(--bt) * var(--ih))), calc(100% - (1 - var(--bt)) * var(--ih)));
   --cxx: var(--cx);
   transform: translate(calc(var(--cxx) * -100%), calc(var(--bt) * -100%));
 }
+@media (min-width: 600px) and (max-width: 767px) { .pframe { --x: 0.59; } } /* cartão largo: a foto vai até a borda direita */
 @media (min-width: 768px) { .pframe { height: calc(var(--kk) * 100%); top: calc(var(--BB) * 100%); --x: var(--xd, 0.76); --kk: var(--kd); --BB: var(--Bd); --cxx: var(--rx, var(--cx)); } }
 
 /* Corporate Media (home): escurecimento em nível só do lado do texto */
@@ -387,4 +391,3 @@ html[data-rtl] :is(a, button, span) { unicode-bidi: plaintext; }
   [data-hero-text] > h1, [data-hero-measure] > div > div:nth-child(2) { margin-top: 10px; }
   [data-hero-pad] { padding-top: 18px; }
 }
-

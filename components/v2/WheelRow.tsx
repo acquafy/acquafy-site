@@ -31,13 +31,13 @@ export default function WheelRow({ head, className, children }: { head?: ReactNo
     const measure = () => {
       const max = el.scrollWidth - el.clientWidth;
       // celular: clientHeight não muda quando a barra do navegador some ou aparece (innerHeight muda e faria o bloco pular)
-      const touch = window.innerWidth < 1024 && window.matchMedia("(pointer: coarse)").matches;
+      const touch = window.innerWidth < 768 || (window.innerWidth < 1024 && window.matchMedia("(pointer: coarse)").matches);
       const screen = touch ? document.documentElement.clientHeight : window.innerHeight;
       const avail = screen - HEADER;
       const h = p.offsetHeight;
       const tall = h > avail;
-      const fits = tall ? touch && p.getBoundingClientRect().bottom - el.getBoundingClientRect().top <= avail - 8 : true;
-      if ((!touch && window.innerWidth < 768) || max <= 1 || !fits) {
+      // no celular funciona sempre; só no computador um bloco mais alto que a tela fica sem parar
+      if (max <= 1 || (tall && !touch)) {
         dist = 0;
         marks = [];
         setLayout(null);
