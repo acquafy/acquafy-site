@@ -50,20 +50,20 @@ export function OrderPay({ fee, details, verified, gpay }: { fee: string; detail
         </details>
       </div>
       {missing && !verified && <Notice tone="danger">Preencha “Dados da conta” e confirme seu e-mail para fazer o pedido.</Notice>}
-      <button type="submit" disabled={pending} aria-busy={pending || undefined} onClick={guard} aria-label={gpay ? "Fazer pedido com Google Pay" : undefined} className={button + (gpay ? " bg-black" : " bg-brand")}>
+      <button type="submit" disabled={pending} aria-busy={pending || undefined} onClick={guard} aria-label={gpay ? "Pedir com Google Pay" : undefined} className={button + (gpay ? " bg-black" : " bg-brand")}>
         {pending ? (
           <>
             <LoaderCircle className="size-5 animate-spin" aria-hidden="true" /> Processando…
           </>
         ) : gpay ? (
           <>
-            Fazer pedido com
+            Pedir com
             <span className="flex items-center gap-1">
               <GoogleG /> Pay
             </span>
           </>
         ) : (
-          "Fazer pedido"
+          "Peça agora"
         )}
       </button>
     </div>

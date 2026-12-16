@@ -12,7 +12,7 @@ import { Langs, saveLang } from "./LangSelect";
 
 // Cabeçalho no padrão do site salvo no backup (ACQUAFY > TESLA): barra branca de 56, logo à esquerda, menu no centro,
 // utilidades à direita. Conteúdo do documento v2.0, seção 02: os menus das linhas abrem um painel com as fotos das
-// famílias ("Conheça" e "Faça seu pedido"); os outros abrem a lista de destinos. À direita: suporte, país/idioma/moeda
+// famílias ("Conheça" e "Peça agora"); os outros abrem a lista de destinos. À direita: suporte, país/idioma/moeda
 // (escolhas independentes) e conta. No celular, menu em dois níveis (MobileMenu).
 
 export default function Header() {
@@ -154,7 +154,7 @@ export default function Header() {
                       {p.sub && <p className="mt-[2px] text-[12px] leading-[16px] text-t-muted">{p.sub}</p>}
                       <p className="mt-[6px] flex flex-wrap justify-center gap-x-[16px] gap-y-[4px] text-[14px] text-t-muted [&>*]:whitespace-nowrap">
                         <L href={p.more} onPick={closeAll} className="underline underline-offset-4 hover:text-t-title">{T("Conheça")}</L>
-                        <L href={p.buy} className="underline underline-offset-4 hover:text-t-title">{T("Faça seu pedido")}</L>
+                        <L href={p.buy} className="underline underline-offset-4 hover:text-t-title">{T("Peça agora")}</L>
                       </p>
                     </li>
                   ))}
@@ -189,7 +189,7 @@ export default function Header() {
 
         {/* Conta */}
         {open === "@account" && (
-          <div className="t-pop absolute right-[calc(max(0px,(100%-1440px)/2)+clamp(16px,3vw,40px))] top-[56px] hidden w-[220px] rounded-[4px] bg-white p-[12px] shadow-[0_8px_24px_rgba(0,0,0,.12)] min-[1024px]:block" onMouseEnter={() => show("@account")}>
+          <div className="t-pop absolute right-[calc(max(0px,(100%-1440px)/2)+clamp(16px,3vw,40px))] top-[64px] hidden w-[220px] rounded-[16px] border border-v-line bg-white p-[12px] shadow-[0_16px_40px_rgba(11,29,74,.12)] min-[1024px]:block" onMouseEnter={() => show("@account")}>
             <ul className="flex flex-col">
               {HEADER.account.map((l) => (
                 <li key={l.label}>

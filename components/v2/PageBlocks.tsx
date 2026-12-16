@@ -26,7 +26,7 @@ export function Title({ title, accent, text, id }: { title: string; accent?: str
   );
 }
 
-/** Cartões de modelo: foto, nome, frase, itens com ícone, "Saiba mais" e "Faça seu pedido". */
+/** Cartões de modelo: foto, nome, frase, itens com ícone, "Saiba mais" e "Peça agora". */
 export type ModelCard = {
   name: string;
   text: string;
@@ -76,7 +76,7 @@ export async function Models({ id, title, accent, text, cards }: { id?: string; 
             </ul>
             <div className="mt-auto flex flex-col gap-[8px] pt-[18px]">
               <A href={c.more} className={btnBlue}>{T("Saiba mais")}<Arrow /></A>
-              <A href={c.buy} className={btnLine}>{c.buyLabel ?? T("Faça seu pedido")}</A>
+              <A href={c.buy} className={btnLine}>{c.buyLabel ?? T("Peça agora")}</A>
             </div>
           </li>
         ))}
@@ -114,7 +114,7 @@ export async function WideModels({ id, title, text, cards }: { id?: string; titl
             </div>
             <div className="mt-[18px] flex flex-col gap-[8px]">
               <A href={c.more} className={btnBlue}>{T("Saiba mais")}<Arrow /></A>
-              <A href={c.buy} className={btnLine}>{T("Faça seu pedido")}</A>
+              <A href={c.buy} className={btnLine}>{T("Peça agora")}</A>
             </div>
           </li>
         ))}

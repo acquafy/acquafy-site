@@ -132,7 +132,7 @@ async function PhotoCard({ c, hd, bare = false, tag = false }: { c: Card & { foc
         {!tag && <p className={`mt-[6px] text-[16px] leading-[22px] md:hidden ${white ? "text-white" : "text-v-ink"}`}>{c.call}</p>}
         {!bare && <p className={`mt-[6px] text-[16px] ${white ? "text-white" : "text-azul"}`}>{c.price}</p>}
         {!bare && <div className="mt-[16px] btn-row flex flex-wrap gap-[10px]">
-          <A href={c.buy} className={`${btnBlue} justify-center px-[18px] py-[10px] text-[14px] max-sm:flex-1`}>{T("Faça seu pedido")}</A>
+          <A href={c.buy} className={`${btnBlue} justify-center px-[18px] py-[10px] text-[14px] max-sm:flex-1`}>{T("Peça agora")}</A>
           <A href={c.more} className="inline-flex items-center justify-center whitespace-nowrap rounded-[10px] border border-v-line bg-white px-[18px] py-[9px] font-heavy text-[14px] text-v-ink transition-colors hover:bg-v-sky max-sm:flex-1">{T("Saiba mais")}</A>
         </div>}
       </div>

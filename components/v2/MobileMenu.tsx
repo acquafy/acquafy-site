@@ -95,7 +95,7 @@ export default function MobileMenu({ nav, support, account, lang, pick, close }:
                     <p className="font-heavy text-[17px] leading-[22px] text-t-title">{p.name}</p>
                     {p.sub && <p className="text-[14px] leading-[20px] text-t-muted">{p.sub}</p>}
                     <L href={p.more} onPick={close} className="py-[5px] text-[14px] leading-[20px] text-t-text underline underline-offset-4">{T("Conheça")}</L>
-                    <L href={p.buy} className="py-[5px] text-[14px] leading-[20px] text-t-text underline underline-offset-4">{T("Faça seu pedido")}</L>
+                    <L href={p.buy} className="py-[5px] text-[14px] leading-[20px] text-t-text underline underline-offset-4">{T("Peça agora")}</L>
                   </div>
                 </li>
               ))}

@@ -45,8 +45,8 @@ export const BANNER = {
     eyebrow: "Neo UP",
     title: "Uma nova forma de viver.",
     text: "Compre por US$ 400 ou tenha seu Acquafy por US$ 40/mês.",
-    primary: { label: "Faça seu pedido", href: buy("neo-up", "neo-up") },
-    secondary: { label: "Conheça a Linha Neo Essentials", href: "/linha/essentials" },
+    primary: { label: "Peça agora", href: buy("neo-up", "neo-up") },
+    secondary: { label: "Saiba mais", href: "/linha/essentials" },
     // SITE NEW V2\HOME - BANNER - cena 2.png (9736×5476, última imagem do vídeo): no computador, 72% da largura com centro
     // em 58,9% (bloco deslocado para a direita): Neo UP logo à direita do texto, geladeira e moça inteiras
     img: "/site/banners/home-up.webp",
@@ -65,8 +65,8 @@ export const BANNER = {
     eyebrow: "Neo TOUCH · PLUS · SMART H₂",
     title: "Design e tecnologia para transformar o seu dia a dia.",
     text: "Água pura, na temperatura ideal, com mais praticidade, bem-estar e integração ao seu estilo de vida.",
-    primary: { label: "Faça seu pedido", href: buy("neo-essentials", "neo-smart-h2") },
-    secondary: { label: "Conheça a Linha Neo Essentials", href: "/linha/essentials" },
+    primary: { label: "Peça agora", href: buy("neo-essentials", "neo-smart-h2") },
+    secondary: { label: "Saiba mais", href: "/linha/essentials" },
     // SITE NEW V2\HOME - BANNER 3.png (9736×5476, Neo SMART H₂, cozinha mais fria): mesmo encaixe do banner 2 no
     // computador; o texto fica na parede limpa (até 56% da foto, antes do produto); no celular/tablet a cena é o
     // Neo SMART H₂ com o copo (27,8%–74,2% da altura, 57,6%–79,8% da largura)
@@ -85,8 +85,8 @@ export const BANNER = {
     eyebrow: "Neo FIT",
     title: "Sua casa merece água pura com mais conforto.",
     text: "Design sofisticado, múltiplas temperaturas, conectividade com App + IA e praticidade para toda a família.",
-    primary: { label: "Faça seu pedido", href: buy("neo-essentials", "neo-fit") },
-    secondary: { label: "Conheça a Linha Neo Essentials", href: "/linha/essentials" },
+    primary: { label: "Peça agora", href: buy("neo-essentials", "neo-fit") },
+    secondary: { label: "Saiba mais", href: "/linha/essentials" },
     // SITE NEW V2\HOME - BANNER 2.png (9736×5476): enquadramento do computador = bloco vermelho da referência
     // (16,5%–84,7% da largura, 18,8%–81,9% da altura) = coluna de 1440; no celular/tablet a cena é o Neo FIT com o copo
     // (29%–74% da altura, 62,8%–81,8% da largura)
@@ -105,8 +105,8 @@ export const BANNER = {
     eyebrow: "Neo ULTRA · SPARK · SPARK H₂", // a família inteira (Neo ULTRA é só o 1º modelo)
     title: "Água de qualidade para toda a equipe.",
     text: "Para bancadas de copas e áreas de convivência de escritórios, clínicas e pequenas operações, com design e eficiência.",
-    primary: { label: "Faça seu pedido", href: buy("neo-ultra", "neo-ultra") },
-    secondary: { label: "Conheça a Linha Neo Professional", href: "/linha/professional" },
+    primary: { label: "Peça agora", href: buy("neo-ultra", "neo-ultra") },
+    secondary: { label: "Saiba mais", href: "/linha/professional" },
     // SITE NEW V2\HOME - BANNER 5.png (9736×5476, Neo ULTRA SPARK H₂ no escritório): no computador, o mesmo bloco
     // vermelho do banner 2 (16,5%–84,7% da largura, 18,8%–81,9% da altura) = coluna de 1440; o texto fica na parede
     // limpa (até 45,5% da foto); no celular/tablet a cena é o Neo ULTRA (33,5%–73% da altura, 54,1%–77,5% da largura)
@@ -124,8 +124,8 @@ export const BANNER = {
     eyebrow: "Neo MAX · SPARK · SPARK H₂", // a família inteira (Neo MAX é só o 1º modelo)
     title: "Desempenho para ambientes que exigem mais.",
     text: "Para recepções, escritórios e áreas de circulação de empresas e ambientes profissionais.",
-    primary: { label: "Faça seu pedido", href: buy("neo-max", "neo-max") },
-    secondary: { label: "Conheça a Linha Neo Professional", href: "/linha/professional" },
+    primary: { label: "Peça agora", href: buy("neo-max", "neo-max") },
+    secondary: { label: "Saiba mais", href: "/linha/professional" },
     // SITE NEW V2\HOME - BANNER 4.png (9736×5476, Neo MAX no escritório; versão ampliada, a anterior está dentro dela
     // em 86,8% do tamanho): no computador, o bloco vermelho do diagrama (18,3%–76,2% da largura, 18,5%–79,2% da altura, com a cabeça da moça)
     // = coluna de 1440, inteiro também na altura; o texto fica na parte do vidro (até 51,5% da foto); no celular/tablet
@@ -146,8 +146,8 @@ export const BANNER = {
     eyebrow: "Neo PRESTIGE · SPARK · SPARK H₂", // nome do produto (a linha vai no botão)
     title: "Tecnologia premium para experiências que encantam.", // a descrição base da linha vai nos blocos de baixo, não no banner
     text: "Design sofisticado, acabamento em aço inox e tecnologia avançada para residências de alto padrão, empresas e projetos arquitetônicos exclusivos.",
-    primary: { label: "Faça seu pedido", href: buy("neo-prestige", "neo-prestige") },
-    secondary: { label: "Conheça a Linha Neo Platinum", href: "/linha/platinum" },
+    primary: { label: "Peça agora", href: buy("neo-prestige", "neo-prestige") },
+    secondary: { label: "Saiba mais", href: "/linha/platinum" },
     // SITE NEW V2\HOME - BANNER 6.png (9736×5476, Neo PRESTIGE embutido na torre de armários, versão de 02/12 14:32):
     // no computador, o mesmo bloco do banner 2 (não veio diagrama próprio); o texto fica do lado dos outros cômodos
     // (até 47%, antes da torre); no celular/tablet a cena é a moldura do Neo PRESTIGE (56,4–76,9% × 30,3–68%)
@@ -170,8 +170,8 @@ export const BANNER = {
     eyebrow: "Neo INFINITY · SPARK · SPARK H₂",
     title: "Uma experiência premium em cada detalhe.",
     text: "Aço inox, LCD IPS Touch, osmose reversa e conectividade inteligente para residências de alto padrão e empresas.",
-    primary: { label: "Faça seu pedido", href: buy("neo-infinity", "neo-infinity") },
-    secondary: { label: "Conheça a Linha Neo Platinum", href: "/linha/platinum" },
+    primary: { label: "Peça agora", href: buy("neo-infinity", "neo-infinity") },
+    secondary: { label: "Saiba mais", href: "/linha/platinum" },
     img: "/site/banners/home-platinum-infinity.webp",
     imgSm: "/site/banners/home-platinum-infinity-sm.webp",
     frame: 0.683,
@@ -187,8 +187,8 @@ export const BANNER = {
     eyebrow: "Neo Media",
     title: "Água de qualidade. Comunicação sem limites.",
     text: "Uma nova experiência de hidratação e comunicação digital para empresas.",
-    primary: { label: "Faça seu pedido", href: buy("acquafy-media", "acquafy-media") },
-    secondary: { label: "Conheça o Corporate Media", href: "/corporate-media" },
+    primary: { label: "Peça agora", href: buy("acquafy-media", "acquafy-media") },
+    secondary: { label: "Saiba mais", href: "/corporate-media" },
     ...MEDIA_PHOTO,
     product: "/site/acquafy-media-totem.webp",
   },
@@ -197,7 +197,7 @@ export const BANNER = {
     title: "Comando de voz para mais praticidade.",
     text: "Peça água na temperatura ideal, consulte os filtros, verifique o consumo e muito mais, tudo por voz.",
     primary: { label: "Veja em ação", href: "/voice-ai#video" },
-    secondary: { label: "Conheça o Voice + AI", href: "/voice-ai" },
+    secondary: { label: "Saiba mais", href: "/voice-ai" },
     img: "",
     product: "/img/p/neo-touch.webp",
   },
@@ -205,7 +205,7 @@ export const BANNER = {
 
 /* ── Linha Neo Essentials ─────────────────────────────────────────────── */
 // Nas páginas de linha o segundo botão é "Compare produtos" (documento, seções 03–05)
-// Nas páginas das linhas os banners mantêm os mesmos dois botões da home ("Faça seu pedido" e "Saiba mais");
+// Nas páginas das linhas os banners mantêm os mesmos dois botões da home ("Peça agora" e "Saiba mais");
 // "Saiba mais" leva aos modelos da própria página.
 const onLine = (s: Slide): Slide => ({ ...s, secondary: { label: "Saiba mais", href: "#modelos" } });
 
@@ -302,7 +302,7 @@ export const ESSENTIALS = {
   cta: {
     title: "Pronto para ter um Acquafy Neo Essentials?",
     text: "Escolha o modelo ideal, a modalidade de aquisição (Lease, Cash ou Finance) e faça seu pedido agora mesmo.",
-    action: { label: "Faça seu pedido", href: buy("neo-essentials", "neo-fit") },
+    action: { label: "Peça agora", href: buy("neo-essentials", "neo-fit") },
   },
 };
 
@@ -379,7 +379,7 @@ export const PROFESSIONAL = {
   cta: {
     title: "Pronto para ter um Acquafy Neo Professional?",
     text: "Escolha o modelo ideal, a modalidade de aquisição (Lease, Cash ou Finance) e faça seu pedido agora mesmo.",
-    action: { label: "Faça seu pedido", href: buy("neo-ultra", "neo-ultra") },
+    action: { label: "Peça agora", href: buy("neo-ultra", "neo-ultra") },
   },
 };
 
@@ -425,9 +425,9 @@ export const PREMIUM = {
     accent: "Neo Platinum",
     text: "Quatro soluções premium que unem hidratação, tecnologia e design para diferentes ambientes.",
     cards: [
-      { name: "Neo INFINITY", text: "Versatilidade, alto desempenho e design vertical.", items: [{ icon: "home", title: "Residências de alto padrão" }, { icon: "building", title: "Ambientes corporativos" }, { icon: "diamond", title: "Projetos sofisticados" }], img: "/img/p/neo-infinity.webp", more: demo("neo-infinity"), buy: buy("neo-infinity", "neo-infinity"), buyLabel: "Faça seu pedido" },
-      { name: "Neo PRESTIGE", text: "Sofisticação e integração total ao seu ambiente.", items: [{ icon: "layers", title: "Cozinhas planejadas e gourmet" }, { icon: "building", title: "Empresas e consultórios" }, { icon: "diamond", title: "Arquitetura e alto padrão" }], img: "/img/p/neo-prestige.webp", more: demo("neo-prestige"), buy: buy("neo-prestige", "neo-prestige"), buyLabel: "Faça seu pedido" },
-      { name: "Neo PRIME", text: "Design elegante, robusto e funcional.", items: [{ icon: "home", title: "Residências modernas" }, { icon: "building", title: "Escritórios e empresas" }, { icon: "diamond", title: "Ambientes exigentes" }], img: "/img/p/neo-prime.webp", more: demo("neo-prime"), buy: buy("neo-prime", "neo-prime"), buyLabel: "Faça seu pedido" },
+      { name: "Neo INFINITY", text: "Versatilidade, alto desempenho e design vertical.", items: [{ icon: "home", title: "Residências de alto padrão" }, { icon: "building", title: "Ambientes corporativos" }, { icon: "diamond", title: "Projetos sofisticados" }], img: "/img/p/neo-infinity.webp", more: demo("neo-infinity"), buy: buy("neo-infinity", "neo-infinity"), buyLabel: "Peça agora" },
+      { name: "Neo PRESTIGE", text: "Sofisticação e integração total ao seu ambiente.", items: [{ icon: "layers", title: "Cozinhas planejadas e gourmet" }, { icon: "building", title: "Empresas e consultórios" }, { icon: "diamond", title: "Arquitetura e alto padrão" }], img: "/img/p/neo-prestige.webp", more: demo("neo-prestige"), buy: buy("neo-prestige", "neo-prestige"), buyLabel: "Peça agora" },
+      { name: "Neo PRIME", text: "Design elegante, robusto e funcional.", items: [{ icon: "home", title: "Residências modernas" }, { icon: "building", title: "Escritórios e empresas" }, { icon: "diamond", title: "Ambientes exigentes" }], img: "/img/p/neo-prime.webp", more: demo("neo-prime"), buy: buy("neo-prime", "neo-prime"), buyLabel: "Peça agora" },
       { name: "Neo MEDIA", text: "Hidratação e comunicação digital em grande escala.", items: [{ icon: "megaphone", title: "Publicidade e campanhas" }, { icon: "people", title: "Alta circulação de pessoas" }, { icon: "building", title: "Shoppings, aeroportos e empresas" }], img: "/site/acquafy-media-totem.webp", more: demo("acquafy-media"), buy: buy("acquafy-media", "acquafy-media"), buyLabel: "Solicite uma proposta" },
     ],
   },
@@ -446,7 +446,7 @@ export const PREMIUM = {
   cta: {
     title: "Leve a tecnologia Acquafy Neo Platinum para o seu ambiente.",
     text: "Escolha o modelo ideal e configure na modalidade Lease, Cash ou Finance.",
-    action: { label: "Faça seu pedido", href: buy("neo-infinity", "neo-infinity") },
+    action: { label: "Peça agora", href: buy("neo-infinity", "neo-infinity") },
   },
 };
 
@@ -619,7 +619,7 @@ export const WAAS = {
       { icon: "cart", label: "Compra", value: "US$ 400", note: "", list: ["Pagamento único", "Escolha no pedido a modalidade Cash", "Frete grátis"] },
       { icon: "refresh", label: "WaaS", value: "US$ 40/mês", note: "por 36 meses", list: ["Uma simples mensalidade", "Filtros de reposição conforme o contrato", "Suporte conforme o contrato"] },
     ],
-    cta: { label: "Faça seu pedido", href: buy("neo-up", "neo-up") },
+    cta: { label: "Peça agora", href: buy("neo-up", "neo-up") },
   },
   models: {
     title: "Modelos com WaaS",
@@ -647,7 +647,7 @@ export const WAAS = {
   cta: {
     title: "Água de qualidade para toda a família.",
     text: "Escolha seu modelo e a modalidade WaaS no pedido.",
-    action: { label: "Faça seu pedido", href: buy("neo-up", "neo-up") },
+    action: { label: "Peça agora", href: buy("neo-up", "neo-up") },
     secondary: { label: "Fale com a Acquafy", href: ROUTES.contato },
   },
 };

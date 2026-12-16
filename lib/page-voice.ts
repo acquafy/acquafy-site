@@ -135,7 +135,7 @@ export const VOICE = {
     title: "Conheça seu próximo Acquafy com Voice + AI.",
     accent: "Voice + AI.",
     text: "Tecnologia, saúde e bem-estar na sua casa ou empresa.",
-    action: { label: "Faça seu pedido", href: ROUTES.comprar },
+    action: { label: "Peça agora", href: ROUTES.comprar },
     secondary: { label: "Fale com a Acquafy", href: ROUTES.contato },
   },
 };

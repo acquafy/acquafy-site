@@ -26,7 +26,7 @@ export const T02 = {
 export const T03 = {
   title: "Design e tecnologia para transformar o seu dia a dia.",
   text: "Conheça a linha residencial da Acquafy.",
-  primary: { label: "Faça seu pedido", href: buy("neo-essentials", "neo-fit") },
+  primary: { label: "Peça agora", href: buy("neo-essentials", "neo-fit") },
   secondary: { label: "Saiba mais", href: ESS },
   cards: [
     { name: "Neo UP", call: "Simples. Elegante. Essencial.", price: `A partir de ${usd(400)} ou ${usd(40)}/mês`, img: "/site/card-neo-up.webp", light: true, frame: { cx: 0.630, left: 0.499, right: 0.761, top: 0.207, bottom: 0.605, ratio: 3687 / 3277 }, product: "/img/p/neo-up.webp", more: ESS, buy: buy("neo-up", "neo-up") },
@@ -45,7 +45,7 @@ export const T04 = {
     { label: "WaaS", value: `${usd(40)}/mês`, note: "por 36 meses" },
   ],
   product: "Neo UP",
-  primary: { label: "Faça seu pedido", href: buy("neo-up", "neo-up") },
+  primary: { label: "Peça agora", href: buy("neo-up", "neo-up") },
   secondary: { label: "Conheça o WaaS", href: "/waas" },
   // problema > solução: foto e texto trocam juntos (o problema passa rápido; a solução fica mais tempo)
   steps: [

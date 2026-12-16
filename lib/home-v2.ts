@@ -10,7 +10,7 @@ export type Link = { label: string; href: string };
 
 /* ── Cabeçalho ─────────────────────────────────────────────────────────── */
 // Menu do documento (seção 02). Os itens das linhas abrem o painel com as fotos das famílias (padrão Tesla do site
-// salvo no backup): foto, nome, "Conheça" e "Faça seu pedido". Os demais abrem só a lista de links.
+// salvo no backup): foto, nome, "Conheça" e "Peça agora". Os demais abrem só a lista de links.
 export type NavProduct = { name: string; img: string; more: string; buy: string; sub?: string };
 // `more`: links da própria linha, abaixo das fotos (sem a coluna lateral de apoio do padrão Tesla)
 // `inline`: as opções do painel ficam todas numa linha só (centralizadas)
@@ -313,7 +313,7 @@ export const PARTNERS = {
 export const CLOSING = {
   title: "Leve a Acquafy para a sua família, sua empresa ou o seu país.",
   secondary: { label: "Fale com a Acquafy", href: ROUTES.contato },
-  primary: { label: "Faça seu pedido", href: ROUTES.comprar },
+  primary: { label: "Peça agora", href: ROUTES.comprar },
 };
 
 /* ── 12 · Rodapé — mesmo padrão e informações do rodapé do site atual (components/Footer.tsx, pt) ── */

@@ -721,7 +721,7 @@ function Bar({ line, p }: { line: Line; p: Picker }) {
         </p>
         <div className="flex shrink-0 gap-[8px]">
           <A href="#especificacoes" tabIndex={on ? 0 : -1} className="press inline-flex items-center whitespace-nowrap rounded-[8px] border border-v-ink/70 bg-white/80 px-[14px] py-[6px] font-heavy text-[13px] text-v-ink transition-colors hover:bg-white max-sm:hidden">{T("Especificações")}</A>
-          <A href={p.model.buy} tabIndex={on ? 0 : -1} className="press inline-flex items-center gap-[6px] whitespace-nowrap rounded-[8px] bg-azul px-[14px] py-[7px] font-heavy text-[13px] text-white transition-colors hover:bg-azul-hover">{T("Faça seu pedido")}<Icon name="arrow" size={15} /></A>
+          <A href={p.model.buy} tabIndex={on ? 0 : -1} className="press inline-flex items-center gap-[6px] whitespace-nowrap rounded-[8px] bg-azul px-[14px] py-[7px] font-heavy text-[13px] text-white transition-colors hover:bg-azul-hover">{T("Peça agora")}<Icon name="arrow" size={15} /></A>
         </div>
       </div>
     </div>

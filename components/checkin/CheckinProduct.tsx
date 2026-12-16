@@ -1198,10 +1198,9 @@ function getColorName(slug: string | undefined, lang: Lang, fallback: string): s
   return COLOR_NAMES_I18N[slug]?.[lang] ?? fallback;
 }
 
-// Bottom bar while the order form is on screen (Tesla: "Place Order").
+// Bottom bar while the order form is on screen ("Order Now" in every language).
 const PLACE_ORDER: Record<Lang, string> = {
-  pt: "Fazer pedido", "pt-pt": "Encomendar", en: "Place order", "en-gb": "Place order", es: "Hacer pedido", fr: "Commander", de: "Bestellen", it: "Ordina",
-  zh: "提交订单", ja: "注文する", ko: "주문하기", sv: "Beställ", fi: "Tilaa", ru: "Оформить заказ", ro: "Plasează comanda", he: "ביצוע הזמנה",
+  pt: "Peça agora", "pt-pt": "Encomende agora", en: "Order Now", "en-gb": "Order Now", es: "Pide ahora", fr: "Commandez maintenant", de: "Jetzt bestellen", it: "Ordina ora", zh: "立即订购", ja: "今すぐ注文", ko: "지금 주문하기", sv: "Beställ nu", fi: "Tilaa nyt", ru: "Заказать сейчас", ro: "Comandă acum", he: "הזמינו עכשיו",
 };
 
 // Copy for the order summary, in the 16 languages. The order deposit ("Order deposit") reserves the product and is never refunded.
