@@ -11,8 +11,9 @@ const NEAR = 6;
 
 export function settle(stops: () => number[]) {
   const html = document.documentElement;
-  let x0 = 0, y0 = 0, mode: "" | "free" | "step" | "side" = "", to: number | null = null, fired = false;
+  let x0 = 0, y0 = 0, goal = 0, mode: "" | "free" | "step" | "side" = "", to: number | null = null, fired = false;
   let down = false, moved = false, freeUntil = 0, prev = window.scrollY, locked = false, timer = 0, busy = 0, leaving = false;
+  let aim = -1; // ponto para onde a página está indo: um novo arraste conta a partir dele, sem esperar a animação
 
   const unlock = () => { locked = false; delete html.dataset.locked; html.style.overflow = ""; prev = window.scrollY; };
   const lock = (y: number) => {
@@ -57,24 +58,29 @@ export function settle(stops: () => number[]) {
       else if (s.length < 2 || y < s[0] - NEAR || y > s[s.length - 1] + NEAR || (!locked && (html.style.overflow === "hidden" || document.body.style.overflow === "hidden")) || (e.target as Element).closest?.("[role=dialog]")) mode = "free";
       else {
         let i = 0;
-        s.forEach((v, k) => { if (Math.abs(v - y) < Math.abs(s[i] - y)) i = k; });
-        const next = s[i + (dy > 0 ? 1 : -1)];
-        if (performance.now() < busy) mode = "step"; // ainda passando: este arraste não soma outra mudança
-        else if (next === undefined) { mode = "free"; leaving = true; }
-        else { mode = "step"; to = next; }
+        if (performance.now() < busy && s[aim] !== undefined) i = aim;
+        else s.forEach((v, k) => { if (Math.abs(v - y) < Math.abs(s[i] - y)) i = k; });
+        goal = i + (dy > 0 ? 1 : -1);
+        if (s[goal] === undefined) {
+          mode = "free"; leaving = true; aim = -1; busy = 0;
+          if (locked) { clearTimeout(timer); unlock(); }
+        } else { mode = "step"; to = s[goal]; }
       }
     }
     if (mode !== "step") return;
     if (e.cancelable) e.preventDefault();
     if (fired || to === null || Math.abs(dy) < MOVE) return;
     fired = true;
-    busy = performance.now() + 450;
+    aim = goal;
+    busy = performance.now() + 900;
     window.scrollTo({ top: to, behavior: "smooth" });
   };
   const end = (e: TouchEvent) => {
     if (e.touches.length) return;
     down = false;
     freeUntil = performance.now() + 3000; // embalo
+    // tocou sem arrastar no meio da animação: o toque pode tê-la parado, então ela continua até o ponto
+    if (!fired && mode !== "free" && performance.now() < busy) { const y = stops()[aim]; if (y !== undefined) window.scrollTo({ top: y, behavior: "smooth" }); }
     if (locked) { clearTimeout(timer); timer = window.setTimeout(unlock, 260); }
   };
 
