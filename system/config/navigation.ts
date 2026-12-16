@@ -33,39 +33,39 @@ export const navItems: NavItem[] = [
   { href: "/home", label: "Home", icon: House, title: "Olá, {name}", subtitle: "Atalhos e ações rápidas para o seu dia a dia." },
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, title: "Dashboard", subtitle: "Visão geral dos dados do seu investimento." },
   {
-    href: "/purificadores",
+    href: "/purifiers",
     label: "Meus Purificadores",
     icon: PurifierIcon,
     title: "Meus Purificadores",
     subtitle: "Acompanhe todos os seus purificadores, números de série, situação e localização.",
   },
   {
-    href: "/extrato",
+    href: "/statement",
     label: "Extrato Financeiro",
     icon: ReceiptText,
     title: "Extrato Financeiro",
     subtitle: "Acompanhe seus repasses mensais em dólar, com histórico completo e comprovantes.",
   },
   {
-    href: "/calendario",
+    href: "/calendar",
     label: "Calendário de Repasses",
     icon: CalendarDays,
     title: "Calendário de Repasses",
     subtitle: "Veja as datas dos próximos repasses e o histórico completo do seu contrato.",
   },
-  { href: "/documentos", label: "Documentos", icon: FileText, title: "Documentos", subtitle: "Acesse e gerencie seus contratos, comprovantes e outros documentos." },
-  { href: "/contrato", label: "Meu Contrato", icon: ScrollText, title: "Meu Contrato", subtitle: "Consulte as condições, o andamento e as opções do seu contrato." },
+  { href: "/documents", label: "Documentos", icon: FileText, title: "Documentos", subtitle: "Acesse e gerencie seus contratos, comprovantes e outros documentos." },
+  { href: "/contracts", label: "Meu Contrato", icon: ScrollText, title: "Meu Contrato", subtitle: "Consulte as condições, o andamento e as opções do seu contrato." },
   {
-    href: "/solicitar",
+    href: "/requests",
     label: "Solicitar Purificadores",
     icon: UserPlus,
     title: "Solicitar Mais Purificadores",
     subtitle: "Amplie seu investimento e aumente seus repasses mensais.",
   },
-  { href: "/suporte", label: "Suporte", icon: Headset, title: "Suporte", subtitle: "Tire dúvidas, abra chamados e fale com a nossa equipe." },
-  { href: "/perfil", label: "Meu Perfil", icon: UserRound, title: "Meu Perfil", subtitle: "Gerencie suas informações e preferências.", hidden: true },
+  { href: "/support", label: "Suporte", icon: Headset, title: "Suporte", subtitle: "Tire dúvidas, abra chamados e fale com a nossa equipe." },
+  { href: "/account", label: "Meu Perfil", icon: UserRound, title: "Meu Perfil", subtitle: "Gerencie suas informações e preferências.", hidden: true },
   {
-    href: "/perfil?secao=seguranca",
+    href: "/account?secao=seguranca",
     label: "Segurança",
     icon: ShieldCheck,
     title: "Segurança",
@@ -73,7 +73,7 @@ export const navItems: NavItem[] = [
     group: "account",
   },
   {
-    href: "/perfil?secao=ajuda",
+    href: "/account?secao=ajuda",
     label: "Central de Ajuda",
     icon: LifeBuoy,
     title: "Central de Ajuda",
@@ -82,16 +82,16 @@ export const navItems: NavItem[] = [
   },
 ];
 
-/** Path and (optional)  query value of a menu entry: "/perfil?secao=seguranca" → ["/perfil", "seguranca"]. */
+/** Path and (optional)  query value of a menu entry: "/account?secao=seguranca" → ["/account", "seguranca"]. */
 function split(href: string): [string, string | null] {
   const [path, query] = href.split("?");
   return [path, query ? new URLSearchParams(query).get("secao") : null];
 }
 
-/** Sections of /perfil that have their own menu entry; the plain "Meu Perfil" entry covers every other one. */
+/** Sections of /account that have their own menu entry; the plain "Meu Perfil" entry covers every other one. */
 const CLAIMED_SECTIONS = new Set(navItems.map((i) => split(i.href)[1]).filter((s): s is string => !!s));
 
-/** Is `item` the current page? `secao` is the "?secao=" value of the URL (only /perfil uses it). */
+/** Is `item` the current page? `secao` is the "?secao=" value of the URL (only /account uses it). */
 export function isNavActive(item: Pick<NavItem, "href">, pathname: string, secao: string | null): boolean {
   const [path, itemSection] = split(item.href);
   if (pathname !== path && !pathname.startsWith(`${path}/`)) return false;

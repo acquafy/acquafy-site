@@ -36,8 +36,8 @@ export function HomeHero() {
             <p className="mt-2 text-[1.5rem] font-extrabold text-ink">Todos os repasses do contrato foram pagos.</p>
           )}
           <div className="mt-5 flex flex-wrap gap-3">
-            <ButtonLink href="/calendario">Ver calendário</ButtonLink>
-            <ButtonLink href="/extrato" variant="outline">
+            <ButtonLink href="/calendar">Ver calendário</ButtonLink>
+            <ButtonLink href="/statement" variant="outline">
               Abrir extrato
             </ButtonLink>
           </div>

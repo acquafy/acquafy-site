@@ -12,7 +12,7 @@ export const SOBRE = {
     eyebrow: "Acquafy Corporation",
     title: "Sobre a Acquafy",
     text: "Nossa missão é transformar o acesso à água de qualidade e melhorar vidas.",
-    primary: { label: "Conheça nossa história", href: "#historia" },
+    primary: { label: "Conheça nossa história", href: "#story" },
     secondary: { label: "Fale com nossa equipe", href: ROUTES.contato },
     // SITE NEW V2\SOBRE NÓS\SOBRE NÓS - BANNER.png (9736×5476, logo de água sobre a plataforma, cidade ao fundo; sem diagrama):
     // no computador, a coluna de 1440 = 88% da largura; a borda esquerda da plataforma (46%) fica sempre depois do texto;
@@ -27,7 +27,7 @@ export const SOBRE = {
     eyebrow: "Acquafy Corporation",
     title: "Sobre a Acquafy",
     text: "Nossa missão é transformar o acesso à água de qualidade e melhorar vidas.",
-    primary: { label: "Conheça nossa história", href: "#historia" },
+    primary: { label: "Conheça nossa história", href: "#story" },
     secondary: { label: "Fale com nossa equipe", href: ROUTES.contato },
     // imagens do banner do site atual (copiadas de public/figma-assets para public/site/sobre)
     img: "/site/sobre/bg-desktop-lg.webp",

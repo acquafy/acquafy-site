@@ -102,7 +102,7 @@ export function DocumentsLibrary({ today }: { today: IsoDate }) {
   };
 
   const copyLink = async (doc: DocumentItem) => {
-    const ok = await copyText(absoluteUrl(doc.file ?? `/documentos#doc-${doc.id}`));
+    const ok = await copyText(absoluteUrl(doc.file ?? `/documents#doc-${doc.id}`));
     toast(
       ok
         ? { title: "Link copiado", description: doc.file ? "O link direto do arquivo está na área de transferência." : "O link para este documento está na área de transferência." }

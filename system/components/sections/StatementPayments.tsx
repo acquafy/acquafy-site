@@ -166,7 +166,7 @@ export function StatementPayments({ installments }: { installments: Installment[
                           items={[
                             { label: "Ver detalhes", icon: Eye, onSelect: () => setOpen(i) },
                             { label: "Ver comprovante", icon: FileText, onSelect: () => downloadReceipt(i), disabled: !received },
-                            { label: "Reportar um problema", icon: Headset, href: "/suporte", separatorBefore: true },
+                            { label: "Reportar um problema", icon: Headset, href: "/support", separatorBefore: true },
                           ]}
                         />
                       </div>

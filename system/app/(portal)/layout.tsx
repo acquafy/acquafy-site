@@ -5,6 +5,8 @@ import { switchAccount } from "@/lib/live/actions";
 import { isSidebarMode, SIDEBAR_COOKIE } from "@/lib/sidebar";
 import { liveNavigation, type LiveKind } from "@/config/live-navigation";
 import { FlowShell } from "@/components/flow/FlowShell";
+import { LangProvider } from "@/components/providers/LangProvider";
+import { accountI18n } from "@/lib/i18n-server";
 import { PortalProviders } from "@/components/providers/PortalProviders";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { ClearDemo } from "@/components/live/ClearDemo";
@@ -23,15 +25,19 @@ export default async function PortalLayout({ children }: { children: React.React
 
   // Customers stay in the purchase-flow frame after ordering (step 4, "Acompanhar"), like the product and order pages;
   // partners and staff keep the portal shell with the sidebar.
-  if (kind === "customer")
+  if (kind === "customer") {
+    const { lang, dict, T } = await accountI18n();
     return (
+      <LangProvider lang={lang} dict={dict}>
       <PortalProviders currency="USD">
-        <FlowShell account={{ email: ctx.user.email ?? "" }} nav={liveNavigation("customer").map(({ href, label }) => ({ href, label }))}>
+        <FlowShell account={{ email: ctx.user.email ?? "" }} nav={liveNavigation("customer").map(({ href, label }) => ({ href, label: T(label) }))} T={T} languages>
           <ClearDemo />
           {children}
         </FlowShell>
       </PortalProviders>
+      </LangProvider>
     );
+  }
 
   return (
     <LiveShell
@@ -59,7 +65,7 @@ export default async function PortalLayout({ children }: { children: React.React
       )}
       {review.data.length > 0 && (
         <Notice tone="warn" title="Existe um pagamento da sua parceria em análise.">
-          <ButtonLink href={"/adesao?enrollment=" + review.data[0].id} variant="outline" size="sm" className="mt-2">
+          <ButtonLink href={"/enrollment?enrollment=" + review.data[0].id} variant="outline" size="sm" className="mt-2">
             Consultar pendência
           </ButtonLink>
         </Notice>

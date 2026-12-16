@@ -3,7 +3,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 
 /**
- * The order form inside the website's product page (an iframe of /app/pedido?embed=1, same origin): no header and no
+ * The order form inside the website's product page (an iframe of /app/order?embed=1, same origin): no header and no
  * product picture. It tells the page its height and follows the model, colour and payment type chosen there with a soft
  * navigation, so what the customer already typed stays. Website side: components/checkin/OrderStep.tsx.
  */
@@ -26,7 +26,7 @@ export function OrderEmbed({ quantity, children }: { quantity: number; children:
       const params = new URLSearchParams(String(e.data.search));
       params.set("quantity", String(quantity));
       params.set("embed", "1");
-      router.replace("/pedido?" + params.toString(), { scroll: false });
+      router.replace("/order?" + params.toString(), { scroll: false });
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);

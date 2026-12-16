@@ -1,8 +1,12 @@
+"use client";
+import { useT } from "@/components/providers/LangProvider";
+
 /** Skeleton of a portal screen (title, a row of figures, a list) shown while the server renders the page. */
 export default function Loading() {
+  const T = useT();
   return (
     <div role="status" aria-live="polite" className="grid gap-4">
-      <span className="sr-only">Carregando…</span>
+      <span className="sr-only">{T("Carregando…")}</span>
       <div aria-hidden="true" className="grid gap-2 pt-1">
         <div className="h-8 w-56 max-w-full animate-pulse rounded-lg bg-brand-soft" />
         <div className="h-4 w-80 max-w-full animate-pulse rounded bg-brand-soft/70" />

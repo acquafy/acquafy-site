@@ -19,7 +19,7 @@ export function DashboardPayouts() {
       title="Andamento dos repasses"
       className="h-full"
       action={
-        <Link href="/calendario" className="text-[13.5px] font-semibold text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand">
+        <Link href="/calendar" className="text-[13.5px] font-semibold text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand">
           Ver calendário
         </Link>
       }

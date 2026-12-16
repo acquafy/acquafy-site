@@ -24,7 +24,7 @@ export function StatementContract() {
           { icon: <RefreshCw className={ICON} aria-hidden="true" />, label: "Recompra opcional", value: `${Math.round(contract.buybackShare * 100)}% do valor investido` },
         ]}
       />
-      <ButtonLink href="/contrato" className="mt-4 w-full">
+      <ButtonLink href="/contracts" className="mt-4 w-full">
         <FileText className="size-5" aria-hidden="true" />
         Ver contrato completo
       </ButtonLink>

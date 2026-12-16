@@ -26,7 +26,7 @@ export async function switchAccount(form: FormData) {
   if (!id && ctx.staff === "admin") {
     (await cookies()).set(accountCookie, "", { path: "/app", maxAge: 0 });
     revalidatePath("/", "layout");
-    redirect("/painel");
+    redirect("/overview");
   }
   if (!ctx.accounts.some((a) => a.id === id)) finish("home", true);
   await rememberAccount(id);
@@ -46,7 +46,7 @@ export async function setAccountStatus(form: FormData) {
   const ctx = await context();
   if (ctx.staff !== "admin") finish("home", true);
   const status = text(form, "status");
-  if (status !== "active" && status !== "suspended") finish("contas", true);
+  if (status !== "active" && status !== "suspended") finish("accounts", true);
   const { error } = await ctx.db.rpc("portal_admin", {
     action: "account_status",
     payload: { account_id: text(form, "account_id"), status },
@@ -56,12 +56,12 @@ export async function setAccountStatus(form: FormData) {
       action: "account_status",
       code: error.code,
     });
-  finish("contas", !!error);
+  finish("accounts", !!error);
 }
 export async function logout() {
   const { db } = await context();
   const { error } = await db.auth.signOut({ scope: "local" });
-  if (error) finish("perfil", true);
+  if (error) finish("account", true);
   const jar = await cookies();
   jar.set(accountCookie, "", { path: "/app", maxAge: 0 });
   jar.set("acq-remember", "", { path: "/app", maxAge: 0 });
@@ -70,14 +70,14 @@ export async function logout() {
 export async function ticketAction(form: FormData) {
   const { db, account, staff } = await context();
   const destination =
-    staff && text(form, "queue") === "1" ? "equipe" : "suporte";
+    staff && text(form, "queue") === "1" ? "team" : "support";
   const action = text(form, "action");
-  if (!["create", "reply", "status"].includes(action)) finish("suporte", true);
+  if (!["create", "reply", "status"].includes(action)) finish("support", true);
   if (
     action === "create" &&
     (!account || account.id !== text(form, "account_id"))
   )
-    finish("suporte", true, "account");
+    finish("support", true, "account");
   const payload = {
     account_id: account?.id,
     ticket_id: text(form, "ticket_id"),

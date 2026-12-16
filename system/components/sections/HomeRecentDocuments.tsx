@@ -20,7 +20,7 @@ export function HomeRecentDocuments() {
       title="Documentos recentes"
       className="h-full"
       action={
-        <Link href="/documentos" className="text-[13.5px] font-semibold text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand">
+        <Link href="/documents" className="text-[13.5px] font-semibold text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand">
           Ver todos
         </Link>
       }

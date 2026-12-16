@@ -52,8 +52,8 @@ export async function paymentCheckoutUrl(payment: Payment): Promise<string | nul
             },
           },
         ],
-        success_url: publicOrigin() + "/app/pedidos?pedido=" + payment.order_id,
-        cancel_url: publicOrigin() + "/app/pedidos?pedido=" + payment.order_id,
+        success_url: publicOrigin() + "/app/orders?order=" + payment.order_id,
+        cancel_url: publicOrigin() + "/app/orders?order=" + payment.order_id,
       },
       { idempotencyKey: "order-payment-" + payment.id + "-" + (payment.checkout_id ?? "initial") },
     );

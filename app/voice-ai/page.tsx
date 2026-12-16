@@ -42,7 +42,7 @@ export default async function VoiceAI() {
       <Feature id="recursos" title={V.features.title} accent={V.features.accent} items={V.features.items} cols={3} />
 
       {/* 3 · Modelos compatíveis: cartões de produto grandes */}
-      <section id="modelos" aria-labelledby="va-models" className={`${wrap} ${sec} scroll-mt-[80px]`}>
+      <section id="models" aria-labelledby="va-models" className={`${wrap} ${sec} scroll-mt-[80px]`}>
         <Head id="va-models" title={V.models.title} accent={V.models.accent} text={V.models.text} />
         {/* 9 modelos pequenos (o foco da página é o Voice): uma fileira no computador, 5 + 4 no tablet, 3 × 3 no celular */}
         <ul className="mt-[clamp(24px,3vw,40px)] flex flex-wrap justify-center gap-[clamp(10px,1vw,16px)] [--g:clamp(10px,1vw,16px)]">

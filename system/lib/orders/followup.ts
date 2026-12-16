@@ -15,7 +15,7 @@ export async function updateDelivery(_state: ActionResult, f: FormData): Promise
   const delivery = parsed.delivery;
   const result = await ctx.db.rpc("order_delivery_update", { payload: { order_id: orderId, delivery } });
   if (result.error) return { error: "Não foi possível alterar. Depois da confirmação, fale com o suporte." };
-  revalidatePath("/pedidos/" + orderId);
+  revalidatePath("/orders/" + orderId);
   return { success: "Endereço e contato atualizados." };
 }
 
@@ -48,8 +48,8 @@ export async function installationAction(_state: ActionResult, f: FormData): Pro
     return { error: "Não foi possível concluir. Confira os dados e tente de novo." };
   }
   if (action === "book") after(() => sendPendingNotifications().catch(() => undefined));
-  revalidatePath("/instalacoes");
-  revalidatePath("/pedidos", "layout");
+  revalidatePath("/installations");
+  revalidatePath("/orders", "layout");
   return { success: action === "book" ? "Instalação agendada." : action === "publish" ? "Janela publicada." : "Janela fechada." };
 }
 
@@ -71,6 +71,6 @@ export async function tradeInAction(_state: ActionResult, f: FormData): Promise<
     if (result.error.message.includes("Invalid trade-in")) return { error: "Informe a marca do purificador antigo." };
     return { error: "Não foi possível concluir." };
   }
-  revalidatePath("/pedidos", "layout");
+  revalidatePath("/orders", "layout");
   return { success: action === "declare" ? "Purificador antigo adicionado. O desconto entra no saldo." : action === "remove" ? "Purificador antigo removido." : "Conferência registrada." };
 }

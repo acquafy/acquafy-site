@@ -51,7 +51,7 @@ export const FAQ: FaqItem[] = [
     question: "Quando recebo meus repasses?",
     answer:
       "O repasse de cada competência é pago no dia 1º do mês seguinte. Por exemplo, o repasse de novembro de 2026 é pago em 01/12/2026. Você acompanha todas as datas no Calendário de Repasses.",
-    link: { href: "/calendario", label: "Ver calendário de repasses" },
+    link: { href: "/calendar", label: "Ver calendário de repasses" },
   },
   {
     id: "pay-valor",
@@ -59,7 +59,7 @@ export const FAQ: FaqItem[] = [
     question: "Como é calculado o valor do repasse mensal?",
     answer:
       "No modelo Água como Serviço, a Acquafy aluga seus purificadores a clientes finais e repassa a você 50% da receita de lease. No seu contrato atual isso resulta em parcelas mensais de US$ 400,00, pagas em dólar.",
-    link: { href: "/extrato", label: "Ver extrato financeiro" },
+    link: { href: "/statement", label: "Ver extrato financeiro" },
   },
   {
     id: "pay-primeiro",
@@ -88,7 +88,7 @@ export const FAQ: FaqItem[] = [
     question: "O que significa um purificador estar “Disponível”?",
     answer:
       "A unidade está em estoque da Acquafy, ainda sem cliente final. Assim que for instalada em um cliente, passa a “Em operação” e começa a gerar lease. Você acompanha a situação de cada unidade em Meus Purificadores.",
-    link: { href: "/purificadores", label: "Ver meus purificadores" },
+    link: { href: "/purifiers", label: "Ver meus purificadores" },
   },
   {
     id: "pur-manutencao",
@@ -103,7 +103,7 @@ export const FAQ: FaqItem[] = [
     question: "Como compro mais purificadores?",
     answer:
       "Acesse Solicitar Mais Purificadores, escolha a quantidade (de 1 a 100), o local de instalação e a forma de pagamento. Nossa equipe analisa o pedido em até 1 dia útil e você acompanha o andamento pelo portal.",
-    link: { href: "/solicitar", label: "Solicitar mais purificadores" },
+    link: { href: "/requests", label: "Solicitar mais purificadores" },
   },
   {
     id: "con-prazo",
@@ -111,7 +111,7 @@ export const FAQ: FaqItem[] = [
     question: "Qual é o prazo do contrato?",
     answer:
       "O Contrato de Participação Acquafy WaaS tem prazo de 36 meses, de 26/10/2026 a 25/10/2029, com 35 parcelas mensais de repasse. A primeira revisão do contrato está prevista para 10/11/2027.",
-    link: { href: "/contrato", label: "Ver meu contrato" },
+    link: { href: "/contracts", label: "Ver meu contrato" },
   },
   {
     id: "con-lease",
@@ -132,14 +132,14 @@ export const FAQ: FaqItem[] = [
     category: "contract",
     question: "Onde baixo meu contrato e os comprovantes?",
     answer: "Em Documentos você encontra o contrato assinado, comprovantes de repasse e demais arquivos, com opção de baixar ou visualizar cada um.",
-    link: { href: "/documentos", label: "Ir para documentos" },
+    link: { href: "/documents", label: "Ir para documentos" },
   },
   {
     id: "acc-dados",
     category: "account",
     question: "Como atualizo meus dados cadastrais e minha foto?",
     answer: "Vá em Meu Perfil, edite nome, contatos e foto e salve. As alterações valem imediatamente para o portal.",
-    link: { href: "/perfil", label: "Abrir meu perfil" },
+    link: { href: "/account", label: "Abrir meu perfil" },
   },
   {
     id: "acc-notificacoes",
@@ -171,7 +171,7 @@ export const ARTICLES: HelpArticle[] = [
       "A coluna Período mostra os dias cobertos. Na primeira parcela, o período começa na data do investimento, por isso ela pode cobrir mais dias.",
       "Você pode filtrar por status (recebido ou pendente) e exportar a lista em CSV para a sua contabilidade.",
     ],
-    href: "/extrato",
+    href: "/statement",
     hrefLabel: "Abrir extrato financeiro",
   },
   {
@@ -183,7 +183,7 @@ export const ARTICLES: HelpArticle[] = [
       "Os purificadores são alugados a clientes finais. Do valor do aluguel, 50% é repassado a você mensalmente, em dólar, durante o contrato.",
       "Ao final dos 36 meses você tem a opção de vender os equipamentos de volta à Acquafy por 30% do valor investido. A recompra é opcional.",
     ],
-    href: "/contrato",
+    href: "/contracts",
     hrefLabel: "Ver condições do contrato",
   },
   {
@@ -195,7 +195,7 @@ export const ARTICLES: HelpArticle[] = [
       "A instalação e a manutenção são feitas pela equipe Acquafy, sem custo adicional. Unidades em estoque aparecem como Disponível até serem alocadas.",
       "Em Meus Purificadores você vê número de série, situação, data de ativação e localização de cada equipamento.",
     ],
-    href: "/purificadores",
+    href: "/purifiers",
     hrefLabel: "Ver meus purificadores",
   },
   {
@@ -207,7 +207,7 @@ export const ARTICLES: HelpArticle[] = [
       "Em Solicitar Mais Purificadores, informe a quantidade, escolha onde instalar e como pagar. O resumo ao lado mostra o investimento e o repasse mensal projetado.",
       "Depois do envio você recebe um protocolo (SOL-AAAA-NNNN) e pode acompanhar o status em Minhas solicitações.",
     ],
-    href: "/solicitar",
+    href: "/requests",
     hrefLabel: "Solicitar mais purificadores",
   },
   {
@@ -219,7 +219,7 @@ export const ARTICLES: HelpArticle[] = [
       "O calendário mostra o mês de cada repasse, o valor e o status. O próximo pagamento fica em destaque.",
       "Use Exportar para adicionar as datas ao seu calendário pessoal.",
     ],
-    href: "/calendario",
+    href: "/calendar",
     hrefLabel: "Abrir calendário",
   },
   {
@@ -231,7 +231,7 @@ export const ARTICLES: HelpArticle[] = [
       "Dados atualizados garantem que avisos de repasse e documentos cheguem ao canal certo.",
       "A moeda de exibição (US$, R$ ou €) muda só a forma de ver os valores; os repasses continuam em dólar.",
     ],
-    href: "/perfil",
+    href: "/account",
     hrefLabel: "Abrir meu perfil",
   },
 ];

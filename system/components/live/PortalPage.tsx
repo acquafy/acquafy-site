@@ -25,6 +25,8 @@ import {
   type Payout,
   type Document,
 } from "@/lib/live/data";
+import { accountI18n } from "@/lib/i18n-server";
+import { PORTUGUESE, type T as Translate } from "@/lib/i18n";
 import { Badge } from "@/components/ui/Badge";
 import { Button, ButtonLink, buttonClass } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -48,29 +50,29 @@ export type Query = {
   saved?: string;
   error?: string;
   ticket?: string;
-  /** `/suporte?novo=1&assunto=…` opens the new-ticket dialog with that subject. */
-  novo?: string;
-  assunto?: string;
+  /** `/support?new=1&subject=…` opens the new-ticket dialog with that subject. */
+  new?: string;
+  subject?: string;
   /** Filter by status (statement: `scheduled` | `settled`; purifiers: a unit status). */
   situacao?: string;
   /** Document title search. */
   q?: string;
 };
 
-export function Notice({ query }: { query: Query }) {
+export function Notice({ query, T = PORTUGUESE.T }: { query: Query; T?: Translate }) {
   if (query.error)
     return (
       <NoticeBox tone="danger">
         {query.error === "account"
-          ? "A conta selecionada mudou. Confira os dados e tente novamente."
+          ? T("A conta selecionada mudou. Confira os dados e tente novamente.")
           : query.error === "duplicate"
-            ? "Já existe um registro com esse número, série ou período."
+            ? T("Já existe um registro com esse número, série ou período.")
             : query.error === "file"
-              ? "Envie um PDF válido de até 10 MB."
-              : "Não foi possível salvar. Confira os campos e suas permissões e tente novamente."}
+              ? T("Envie um PDF válido de até 10 MB.")
+              : T("Não foi possível salvar. Confira os campos e suas permissões e tente novamente.")}
       </NoticeBox>
     );
-  return query.saved ? <NoticeBox tone="success">Registro salvo.</NoticeBox> : null;
+  return query.saved ? <NoticeBox tone="success">{T("Registro salvo.")}</NoticeBox> : null;
 }
 
 /** "N registros" plus Anterior / Próxima, 50 per page (`?page=`, zero-based). */
@@ -78,31 +80,33 @@ export function Pager({
   page,
   count,
   path,
+  T = PORTUGUESE.T,
 }: {
   page: number;
   count: number;
   path: string;
+  T?: Translate;
 }) {
   const hasPrev = page > 0;
   const hasNext = (page + 1) * 50 < count;
-  // `path` may already carry filters (`/pedidos?etapa=proposta`).
+  // `path` may already carry filters (`/orders?etapa=proposta`).
   const link = (target: number) =>
     `${path}${path.includes("?") ? "&" : "?"}page=${target}`;
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <p className="text-[14px] text-ink-soft" aria-live="polite">
-        {count} {count === 1 ? "registro" : "registros"}
+        {count} {count === 1 ? T("registro") : T("registros")}
       </p>
       {(hasPrev || hasNext) && (
-        <nav aria-label="Paginação" className="flex items-center gap-2">
+        <nav aria-label={T("Paginação")} className="flex items-center gap-2">
           {hasPrev && (
             <ButtonLink href={link(page - 1)} variant="outline" size="sm">
-              ← Anterior
+              {T("← Anterior")}
             </ButtonLink>
           )}
           {hasNext && (
             <ButtonLink href={link(page + 1)} variant="outline" size="sm">
-              Próxima →
+              {T("Próxima →")}
             </ButtonLink>
           )}
         </nav>
@@ -141,6 +145,7 @@ export async function PortalPage({
   query?: Query;
 }) {
   const ctx = await context();
+  const { T } = await accountI18n();
   const account = ctx.account;
   // The investor overview needs an account: an administrator without one starts on the global panel.
   const toPanel = !account && ctx.staff === "admin" && (view === "home" || view === "dashboard");
@@ -152,52 +157,52 @@ export async function PortalPage({
   return (
     <>
       <PageHeader
-        title={titles[view]}
+        title={T(titles[view])}
         subtitle={
-          customer ? (view === "suporte" ? "Abra um chamado e acompanhe as respostas da equipe Acquafy." : "Dados da sua Acquafy Account.") : account?.name ??
+          customer ? (view === "suporte" ? T("Abra um chamado e acompanhe as respostas da equipe Acquafy.") : T("Dados da sua Acquafy Account.")) : account?.name ??
           (ctx.staff === "admin"
-            ? "Visão global · nenhuma conta aberta"
+            ? T("Visão global · nenhuma conta aberta")
             : ctx.staff
-              ? "Equipe · sem conta vinculada"
-              : "Nenhuma conta vinculada")
+              ? T("Equipe · sem conta vinculada")
+              : T("Nenhuma conta vinculada"))
         }
       />
-      <Notice query={query} />
-      {toPanel && <ReplaceRoute href="/painel" />}
+      <Notice query={query} T={T} />
+      {toPanel && <ReplaceRoute href="/overview" />}
       {view === "perfil" ? (
         <>
-          <Card title={customer ? "Seus dados" : "Identidade autenticada"} action={<SignOutButton />}>
+          <Card title={customer ? T("Seus dados") : T("Identidade autenticada")} action={<SignOutButton />}>
             <DefinitionList
               rows={[
                 { label: "E-mail", value: ctx.user.email ?? "—" },
                 {
-                  label: "Perfil",
-                  value: ctx.staff === "admin" ? "Equipe · Administração" : ctx.staff ? "Equipe · Atendimento" : ctx.user.app_metadata.portal_role === "customer" ? "Cliente" : "Parceiro",
+                  label: T("Perfil"),
+                  value: ctx.staff === "admin" ? T("Equipe · Administração") : ctx.staff ? T("Equipe · Atendimento") : ctx.user.app_metadata.portal_role === "customer" ? T("Cliente") : T("Parceiro"),
                 },
                 {
-                  label: customer ? "Conta" : "Conta aberta",
+                  label: customer ? T("Conta") : T("Conta aberta"),
                   value:
                     account?.name ??
-                    (ctx.staff === "admin" ? "Visão global" : "Nenhuma conta vinculada"),
+                    (ctx.staff === "admin" ? T("Visão global") : T("Nenhuma conta vinculada")),
                 },
               ]}
             />
           </Card>
           <ProfileAccess />
-          <Card title="Precisa alterar algo?">
+          <Card title={T("Precisa alterar algo?")}>
             <p className="max-w-2xl text-[14.5px] text-ink-soft">
               {customer
-                ? "Para alterar seus dados ou recuperar o acesso, abra um chamado. Não envie senhas nem dados de cartão."
-                : "Perfil e dados bancários não são editáveis nesta versão. Para alterar dados ou recuperar acesso, abra um chamado. Não envie senhas nem números completos de contas bancárias."}
+                ? T("Para alterar seus dados ou recuperar o acesso, abra um chamado. Não envie senhas nem dados de cartão.")
+                : T("Perfil e dados bancários não são editáveis nesta versão. Para alterar dados ou recuperar acesso, abra um chamado. Não envie senhas nem números completos de contas bancárias.")}
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <ButtonLink href={`/suporte?novo=1&assunto=${encodeURIComponent("Alteração de dados cadastrais")}`} variant="outline">
+              <ButtonLink href={`/support?new=1&subject=${encodeURIComponent(T("Alteração de dados cadastrais"))}`} variant="outline">
                 <Headset className="size-4" aria-hidden="true" />
-                Pedir alteração de dados
+                {T("Pedir alteração de dados")}
               </ButtonLink>
-              <ButtonLink href={`/suporte?novo=1&assunto=${encodeURIComponent("Recuperação de acesso")}`} variant="outline">
+              <ButtonLink href={`/support?new=1&subject=${encodeURIComponent(T("Recuperação de acesso"))}`} variant="outline">
                 <Headset className="size-4" aria-hidden="true" />
-                Recuperar acesso
+                {T("Recuperar acesso")}
               </ButtonLink>
             </div>
           </Card>
@@ -207,32 +212,32 @@ export async function PortalPage({
           {ctx.staff === "admin" ? (
             <EmptyState
               icon={Building2}
-              title="Selecione uma conta para visualizar"
-              description="Esta tela mostra os dados de uma conta. Abra uma conta para consultá-la como o investidor a vê."
+              title={T("Selecione uma conta para visualizar")}
+              description={T("Esta tela mostra os dados de uma conta. Abra uma conta para consultá-la como o investidor a vê.")}
               action={
                 toPanel ? (
-                  <ButtonLink href="/painel">Abrir painel global</ButtonLink>
+                  <ButtonLink href="/overview">{T("Abrir painel global")}</ButtonLink>
                 ) : (
-                  <ButtonLink href="/contas">Ver todas as contas</ButtonLink>
+                  <ButtonLink href="/accounts">{T("Ver todas as contas")}</ButtonLink>
                 )
               }
             />
           ) : ctx.staff === "support" ? (
             <EmptyState
               icon={Link2Off}
-              title="Esta tela mostra os dados de uma conta"
-              description="Sua função atende chamados de todas as contas pela fila de atendimento."
+              title={T("Esta tela mostra os dados de uma conta")}
+              description={T("Sua função atende chamados de todas as contas pela fila de atendimento.")}
               action={
-                <ButtonLink href="/equipe" variant="outline">
-                  Abrir fila de atendimento
+                <ButtonLink href="/team" variant="outline">
+                  {T("Abrir fila de atendimento")}
                 </ButtonLink>
               }
             />
           ) : (
             <EmptyState
               icon={Link2Off}
-              title="Seu acesso está ativo"
-              description="Um administrador precisa vincular uma conta para liberar contratos, equipamentos e documentos."
+              title={T("Seu acesso está ativo")}
+              description={T("Um administrador precisa vincular uma conta para liberar contratos, equipamentos e documentos.")}
             />
           )}
         </Card>
@@ -241,17 +246,15 @@ export async function PortalPage({
       ) : view === "home" || view === "dashboard" ? (
         await Overview(account.id)
       ) : view === "solicitar" ? (
-        <Card title="O que você precisa?">
+        <Card title={T("O que você precisa?")}>
           <p className="max-w-2xl text-[14.5px] text-ink-soft">
-            Novas aquisições, manutenção, aditivos e recompra são tratados pelo
-            suporte nesta versão. Escolha o assunto e abriremos o chamado já
-            preenchido. Nenhum pagamento é iniciado pelo portal.
+            {T("Novas aquisições, manutenção, aditivos e recompra são tratados pelo suporte nesta versão. Escolha o assunto e abriremos o chamado já preenchido. Nenhum pagamento é iniciado pelo portal.")}
           </p>
           <ul className="mt-4 grid gap-3 @2xl:grid-cols-2">
             {requests.map((r) => (
               <li key={r.subject}>
                 <Link
-                  href={`/suporte?novo=1&assunto=${encodeURIComponent(r.subject)}`}
+                  href={`/support?new=1&subject=${encodeURIComponent(r.subject)}`}
                   className="flex h-full items-start gap-3 rounded-xl bg-canvas/60 p-4 hover:bg-brand-soft/60 focus-visible:outline-2 focus-visible:outline-brand"
                 >
                   <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand">
@@ -283,19 +286,20 @@ export async function PortalPage({
 /** Accounts the signed-in person belongs to, with their role: who they are in each one. */
 async function ProfileAccess() {
   const { db, user, accounts } = await context();
+  const { T } = await accountI18n();
   const { data, error } = await db.from("account_memberships").select("account_id,role,active").eq("user_id", user.id);
   if (error) throw new Error("Não foi possível carregar seus acessos.");
   if (!data.length) return null;
   return (
-    <Card title="Contas com acesso">
+    <Card title={T("Contas com acesso")}>
       <ul className="divide-y divide-line">
         {data.map((m) => (
           <li key={m.account_id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2.5 text-[14.5px]">
-            <span className="min-w-0 font-semibold text-ink [overflow-wrap:anywhere]">{accounts.find((a) => a.id === m.account_id)?.name ?? "Conta"}</span>
+            <span className="min-w-0 font-semibold text-ink [overflow-wrap:anywhere]">{accounts.find((a) => a.id === m.account_id)?.name ?? T("Conta")}</span>
             <span className="flex items-center gap-2 text-ink-soft">
-              {m.role === "owner" ? "Representante" : "Leitura e suporte"}
+              {m.role === "owner" ? T("Representante") : T("Leitura e suporte")}
               <Badge tone={m.active ? "ok" : "neutral"} dot>
-                {m.active ? "Ativo" : "Revogado"}
+                {m.active ? T("Ativo") : T("Revogado")}
               </Badge>
             </span>
           </li>
@@ -330,7 +334,7 @@ async function Overview(account: string) {
         <NoticeBox title="Sua conta ainda não tem contratos publicados">
           Contratos, purificadores e repasses aparecem aqui assim que a equipe os publicar. Se você esperava vê-los, fale com a equipe.
           <span className="mt-2 block">
-            <ButtonLink href="/suporte?novo=1" variant="outline" size="sm">
+            <ButtonLink href="/support?new=1" variant="outline" size="sm">
               <Headset className="size-4" aria-hidden="true" />
               Falar com a equipe
             </ButtonLink>
@@ -338,14 +342,14 @@ async function Overview(account: string) {
         </NoticeBox>
       )}
       <div className="grid gap-4 @2xl:grid-cols-2 @4xl:grid-cols-3">
-        <KpiCard icon={ScrollText} tone="blue" label="Contratos" value={s.contracts} caption="Ver contratos" captionHref="/contrato" />
-        <KpiCard icon={PurifierIcon} tone="violet" label="Purificadores" value={s.units} caption="Ver purificadores" captionHref="/purificadores" />
+        <KpiCard icon={ScrollText} tone="blue" label="Contratos" value={s.contracts} caption="Ver contratos" captionHref="/contracts" />
+        <KpiCard icon={PurifierIcon} tone="violet" label="Purificadores" value={s.units} caption="Ver purificadores" captionHref="/purifiers" />
         <KpiCard icon={CircleDollarSign} tone="blue" label="Investimento registrado" value={money(s.invested)} />
-        <KpiCard icon={CircleCheck} tone="green" label="Repasses liquidados" value={money(s.settled)} caption="Ver extrato" captionHref="/extrato" />
-        <KpiCard icon={CalendarClock} tone={overdue ? "pink" : "orange"} label="Repasses programados" value={money(s.scheduled)} caption={overdue ? `${overdue} com vencimento passado` : "Ver calendário"} captionHref="/calendario" />
+        <KpiCard icon={CircleCheck} tone="green" label="Repasses liquidados" value={money(s.settled)} caption="Ver extrato" captionHref="/statement" />
+        <KpiCard icon={CalendarClock} tone={overdue ? "pink" : "orange"} label="Repasses programados" value={money(s.scheduled)} caption={overdue ? `${overdue} com vencimento passado` : "Ver calendário"} captionHref="/calendar" />
       </div>
       <div className="grid items-start gap-4 @4xl:grid-cols-2">
-        <Card title="Próximos repasses" action={<ButtonLink href="/calendario" variant="ghost" size="sm">Ver calendário</ButtonLink>}>
+        <Card title="Próximos repasses" action={<ButtonLink href="/calendar" variant="ghost" size="sm">Ver calendário</ButtonLink>}>
           {upcoming.length === 0 ? (
             <p className="text-[14.5px] text-ink-soft">Nenhum repasse programado no momento.</p>
           ) : (
@@ -366,7 +370,7 @@ async function Overview(account: string) {
             </ul>
           )}
         </Card>
-        <Card title="Documentos recentes" action={<ButtonLink href="/documentos" variant="ghost" size="sm">Ver todos</ButtonLink>}>
+        <Card title="Documentos recentes" action={<ButtonLink href="/documents" variant="ghost" size="sm">Ver todos</ButtonLink>}>
           {docs.length === 0 ? (
             <p className="text-[14.5px] text-ink-soft">Nenhum documento publicado ainda.</p>
           ) : (
@@ -441,21 +445,21 @@ async function Contracts(account: string, page: number) {
                 Baixar acordo aceito
               </a>
             ) : (
-              <ButtonLink key={c.id} href="/documentos" variant="outline" size="sm">
+              <ButtonLink key={c.id} href="/documents" variant="outline" size="sm">
                 Documentos
               </ButtonLink>
             ),
           ];
         })}
       />
-      <Pager page={page} count={count} path="/contrato" />
+      <Pager page={page} count={count} path="/contracts" />
       <NoticeBox>
         <span className="block">
           Consulte os arquivos publicados em Documentos para conferir o contrato
           assinado. Alterações contratuais devem ser solicitadas pelo suporte.
         </span>
         <span className="mt-2 block">
-          <ButtonLink href={`/suporte?novo=1&assunto=${encodeURIComponent("Aditivo contratual")}`} variant="outline" size="sm">
+          <ButtonLink href={`/support?new=1&subject=${encodeURIComponent("Aditivo contratual")}`} variant="outline" size="sm">
             <FilePenLine className="size-4" aria-hidden="true" />
             Solicitar aditivo
           </ButtonLink>
@@ -475,7 +479,7 @@ async function Units(account: string, page: number, situacao?: string) {
   const { data, error, count } = await list.order("serial").order("id").range(page * 50, page * 50 + 49);
   if (error) throw new Error("Não foi possível carregar os registros. Tente novamente.");
   const rows = data as Unit[];
-  const tab = (value?: string) => (value ? `/purificadores?situacao=${value}` : "/purificadores");
+  const tab = (value?: string) => (value ? `/purifiers?situacao=${value}` : "/purifiers");
   return (
     <>
       <FilterTabs
@@ -501,7 +505,7 @@ async function Units(account: string, page: number, situacao?: string) {
           date(u.activation_date),
           <Link
             key="h"
-            href={`/suporte?novo=1&assunto=${encodeURIComponent(`Manutenção do purificador ${u.serial}`)}`}
+            href={`/support?new=1&subject=${encodeURIComponent(`Manutenção do purificador ${u.serial}`)}`}
             aria-label={`Reportar problema no purificador ${u.serial}`}
             className="font-semibold whitespace-nowrap text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand"
           >
@@ -511,7 +515,7 @@ async function Units(account: string, page: number, situacao?: string) {
       />
       <Pager page={page} count={count ?? 0} path={tab(status)} />
       <div>
-        <ButtonLink href={`/suporte?novo=1&assunto=${encodeURIComponent("Manutenção de purificador")}`} variant="outline">
+        <ButtonLink href={`/support?new=1&subject=${encodeURIComponent("Manutenção de purificador")}`} variant="outline">
           <Wrench className="size-4" aria-hidden="true" />
           Solicitar manutenção
         </ButtonLink>
@@ -540,13 +544,13 @@ async function Documents(account: string, page: number, q?: string) {
   return (
     <>
       {(count > 0 || term) && (
-        <Form action="/documentos" className="flex flex-wrap items-center gap-2">
+        <Form action="/documents" className="flex flex-wrap items-center gap-2">
           <SearchInput label="Pesquisar documentos pelo título" name="q" defaultValue={term} placeholder="Pesquisar documentos pelo título" maxLength={160} wrapperClassName="min-w-0 flex-1" />
           <Button type="submit" variant="outline">
             Pesquisar
           </Button>
           {term && (
-            <ButtonLink href="/documentos" variant="ghost">
+            <ButtonLink href="/documents" variant="ghost">
               Limpar
             </ButtonLink>
           )}
@@ -571,7 +575,7 @@ async function Documents(account: string, page: number, q?: string) {
           </a>,
         ])}
       />
-      <Pager page={page} count={count} path={term ? `/documentos?q=${encodeURIComponent(term)}` : "/documentos"} />
+      <Pager page={page} count={count} path={term ? `/documents?q=${encodeURIComponent(term)}` : "/documents"} />
       {agreements.data.length > 0 && !term && (
         <Card title="Acordos aceitos na plataforma">
           <ul className="divide-y divide-line">

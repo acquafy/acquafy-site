@@ -14,7 +14,7 @@ export const SUSTENTABILIDADE = {
     title: "Sustentabilidade em cada gota",
     text: "Inovação que transforma água em qualidade de vida e preserva o planeta para as futuras gerações.",
     primary: { label: "Faça parte dessa transformação", href: ROUTES.parceria },
-    secondary: { label: "Conheça nossas iniciativas", href: "#iniciativas" },
+    secondary: { label: "Conheça nossas iniciativas", href: "#initiatives" },
     // SITE NEW V2\SUSTENTABILIDADE\SUSTENTABILIDADE v2 - BANNER.png (7836×4040): esfera (52,8–74,3% × 28–69%) à direita, texto escuro sobre a luz da esquerda
     img: "/site/sustentabilidade/banner-v4.webp",
     imgSm: "/site/sustentabilidade/banner-v4-sm.webp",

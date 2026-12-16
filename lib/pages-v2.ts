@@ -46,7 +46,7 @@ export const BANNER = {
     title: "Uma nova forma de viver.",
     text: "Compre por US$ 400 ou tenha seu Acquafy por US$ 40/mês.",
     primary: { label: "Peça agora", href: buy("neo-up", "neo-up") },
-    secondary: { label: "Saiba mais", href: "/linha/essentials" },
+    secondary: { label: "Saiba mais", href: "/lines/essentials" },
     // SITE NEW V2\HOME - BANNER - cena 2.png (9736×5476, última imagem do vídeo): no computador, 72% da largura com centro
     // em 58,9% (bloco deslocado para a direita): Neo UP logo à direita do texto, geladeira e moça inteiras
     img: "/site/banners/home-up.webp",
@@ -66,7 +66,7 @@ export const BANNER = {
     title: "Design e tecnologia para transformar o seu dia a dia.",
     text: "Água pura, na temperatura ideal, com mais praticidade, bem-estar e integração ao seu estilo de vida.",
     primary: { label: "Peça agora", href: buy("neo-essentials", "neo-smart-h2") },
-    secondary: { label: "Saiba mais", href: "/linha/essentials" },
+    secondary: { label: "Saiba mais", href: "/lines/essentials" },
     // SITE NEW V2\HOME - BANNER 3.png (9736×5476, Neo SMART H₂, cozinha mais fria): mesmo encaixe do banner 2 no
     // computador; o texto fica na parede limpa (até 56% da foto, antes do produto); no celular/tablet a cena é o
     // Neo SMART H₂ com o copo (27,8%–74,2% da altura, 57,6%–79,8% da largura)
@@ -86,7 +86,7 @@ export const BANNER = {
     title: "Sua casa merece água pura com mais conforto.",
     text: "Design sofisticado, múltiplas temperaturas, conectividade com App + IA e praticidade para toda a família.",
     primary: { label: "Peça agora", href: buy("neo-essentials", "neo-fit") },
-    secondary: { label: "Saiba mais", href: "/linha/essentials" },
+    secondary: { label: "Saiba mais", href: "/lines/essentials" },
     // SITE NEW V2\HOME - BANNER 2.png (9736×5476): enquadramento do computador = bloco vermelho da referência
     // (16,5%–84,7% da largura, 18,8%–81,9% da altura) = coluna de 1440; no celular/tablet a cena é o Neo FIT com o copo
     // (29%–74% da altura, 62,8%–81,8% da largura)
@@ -106,7 +106,7 @@ export const BANNER = {
     title: "Água de qualidade para toda a equipe.",
     text: "Para bancadas de copas e áreas de convivência de escritórios, clínicas e pequenas operações, com design e eficiência.",
     primary: { label: "Peça agora", href: buy("neo-ultra", "neo-ultra") },
-    secondary: { label: "Saiba mais", href: "/linha/professional" },
+    secondary: { label: "Saiba mais", href: "/lines/professional" },
     // SITE NEW V2\HOME - BANNER 5.png (9736×5476, Neo ULTRA SPARK H₂ no escritório): no computador, o mesmo bloco
     // vermelho do banner 2 (16,5%–84,7% da largura, 18,8%–81,9% da altura) = coluna de 1440; o texto fica na parede
     // limpa (até 45,5% da foto); no celular/tablet a cena é o Neo ULTRA (33,5%–73% da altura, 54,1%–77,5% da largura)
@@ -125,7 +125,7 @@ export const BANNER = {
     title: "Desempenho para ambientes que exigem mais.",
     text: "Para recepções, escritórios e áreas de circulação de empresas e ambientes profissionais.",
     primary: { label: "Peça agora", href: buy("neo-max", "neo-max") },
-    secondary: { label: "Saiba mais", href: "/linha/professional" },
+    secondary: { label: "Saiba mais", href: "/lines/professional" },
     // SITE NEW V2\HOME - BANNER 4.png (9736×5476, Neo MAX no escritório; versão ampliada, a anterior está dentro dela
     // em 86,8% do tamanho): no computador, o bloco vermelho do diagrama (18,3%–76,2% da largura, 18,5%–79,2% da altura, com a cabeça da moça)
     // = coluna de 1440, inteiro também na altura; o texto fica na parte do vidro (até 51,5% da foto); no celular/tablet
@@ -147,7 +147,7 @@ export const BANNER = {
     title: "Tecnologia premium para experiências que encantam.", // a descrição base da linha vai nos blocos de baixo, não no banner
     text: "Design sofisticado, acabamento em aço inox e tecnologia avançada para residências de alto padrão, empresas e projetos arquitetônicos exclusivos.",
     primary: { label: "Peça agora", href: buy("neo-prestige", "neo-prestige") },
-    secondary: { label: "Saiba mais", href: "/linha/platinum" },
+    secondary: { label: "Saiba mais", href: "/lines/platinum" },
     // SITE NEW V2\HOME - BANNER 6.png (9736×5476, Neo PRESTIGE embutido na torre de armários, versão de 02/12 14:32):
     // no computador, o mesmo bloco do banner 2 (não veio diagrama próprio); o texto fica do lado dos outros cômodos
     // (até 47%, antes da torre); no celular/tablet a cena é a moldura do Neo PRESTIGE (56,4–76,9% × 30,3–68%)
@@ -171,7 +171,7 @@ export const BANNER = {
     title: "Uma experiência premium em cada detalhe.",
     text: "Aço inox, LCD IPS Touch, osmose reversa e conectividade inteligente para residências de alto padrão e empresas.",
     primary: { label: "Peça agora", href: buy("neo-infinity", "neo-infinity") },
-    secondary: { label: "Saiba mais", href: "/linha/platinum" },
+    secondary: { label: "Saiba mais", href: "/lines/platinum" },
     img: "/site/banners/home-platinum-infinity.webp",
     imgSm: "/site/banners/home-platinum-infinity-sm.webp",
     frame: 0.683,
@@ -207,7 +207,7 @@ export const BANNER = {
 // Nas páginas de linha o segundo botão é "Compare produtos" (documento, seções 03–05)
 // Nas páginas das linhas os banners mantêm os mesmos dois botões da home ("Peça agora" e "Saiba mais");
 // "Saiba mais" leva aos modelos da própria página.
-const onLine = (s: Slide): Slide => ({ ...s, secondary: { label: "Saiba mais", href: "#modelos" } });
+const onLine = (s: Slide): Slide => ({ ...s, secondary: { label: "Saiba mais", href: "#models" } });
 
 export const ESSENTIALS = {
   // os banners da linha, na ordem da home: Neo UP (vídeo), família com o Neo FIT e o Neo SMART H₂
@@ -389,7 +389,7 @@ export const PREMIUM = {
     // os banners da linha, como na home: Neo PRESTIGE, Neo INFINITY e Neo Media (o "Saiba mais" abre o Neo Media no Explore)
     onLine(BANNER.premium),
     onLine(BANNER.platinum2),
-    { ...BANNER.media, secondary: { label: "Saiba mais", href: "/linha/platinum?modelo=acquafy-media#modelos" } },
+    { ...BANNER.media, secondary: { label: "Saiba mais", href: "/lines/platinum?model=acquafy-media#models" } },
   ] as Slide[],
   strip: [
     { icon: "layers", title: "Aço Inox", text: "Durabilidade e acabamento premium" },
@@ -457,7 +457,7 @@ export const CORPORATE = {
       eyebrow: "Acquafy Corporate Media",
       title: "Água de qualidade e comunicação digital para empresas.",
       text: "Hidratação premium, mídia digital e gestão remota para marcas, recepções, lojas e ambientes corporativos.",
-      primary: { label: "Conheça as soluções", href: "#solucoes" },
+      primary: { label: "Conheça as soluções", href: "#solutions" },
       secondary: { label: "Solicite uma proposta", href: ROUTES.contato },
       ...MEDIA_PHOTO, // mesma foto do banner do Neo Media na home
       product: "/site/acquafy-media-totem.webp",
@@ -481,13 +481,13 @@ export const CORPORATE = {
         { name: "Neo PRESTIGE", img: "/img/p/neo-prestige.webp" },
         { name: "Neo PRIME", img: "/img/p/neo-prime.webp" },
       ],
-      cta: { label: "Explore os modelos", href: "/linha/platinum#modelos" },
+      cta: { label: "Explore os modelos", href: "/lines/platinum#models" },
     },
     media: {
       title: "Neo Media",
       text: "Solução exclusiva para grande circulação, unindo hidratação e mídia digital no mesmo equipamento.",
       img: "/site/acquafy-media-totem.webp",
-      cta: { label: "Conheça o Neo Media", href: "/linha/platinum?modelo=acquafy-media#modelos" },
+      cta: { label: "Conheça o Neo Media", href: "/lines/platinum?model=acquafy-media#models" },
     },
   },
   plans: {
@@ -575,8 +575,8 @@ export const WAAS = {
         { label: "Compra · a partir de", value: "US$ 400" },
       ],
       // abre o pedido já na modalidade WaaS (locação)
-      primary: { label: "Assine o WaaS", href: `${buy("neo-up", "neo-up")}&pagamento=locacao` },
-      secondary: { label: "Como funciona", href: "#como-funciona" },
+      primary: { label: "Assine o WaaS", href: `${buy("neo-up", "neo-up")}&payment=lease` },
+      secondary: { label: "Como funciona", href: "#how-it-works" },
       // SITE NEW V2\WAAS\WAAS - BANNER.png (9736×5476, moça bebendo água ao lado do Neo UP na cozinha; sem diagrama):
       // no computador, o bloco de 9% a 97% da largura = coluna de 1440 (texto na parede lisa, antes dos armários, em 39% da foto);
       // no celular/tablet a cena é o purificador + a moça (ação direta), da cabeça (21%) à frente da bancada (78%)

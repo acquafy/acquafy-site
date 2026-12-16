@@ -29,7 +29,7 @@ export function ProfileNav({ active, onSelect, onLogout }: ProfileNavProps) {
           return (
             <li key={s.id} className="min-w-0">
               <Link
-                href={`/perfil?secao=${s.id}`}
+                href={`/account?secao=${s.id}`}
                 scroll={false}
                 aria-current={on ? "page" : undefined}
                 onClick={(e) => {

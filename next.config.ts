@@ -14,19 +14,26 @@ const nextConfig: NextConfig = {
   // Endereços do site antigo (buscadores e links salvos) levam à página equivalente. Sem equivalente ainda: temporário.
   async redirects() {
     const to = (destination: string, permanent: boolean, ...sources: string[]) => sources.map((source) => ({ source, destination, permanent }));
+    // Os endereços são em inglês, iguais nos 16 idiomas. Os em português (usados até 12/2026) levam aos novos.
+    // Não usar como página nenhum endereço que já foi origem de redirecionamento permanente (ex.: /about): o navegador
+    // de quem passou por ele guarda o caminho antigo, e os dois ficariam levando um ao outro.
     return [
-      ...to("/central-de-suporte#mensagem", true, "/contact", "/contato"),
-      ...to("/central-de-suporte", true, "/support-center"),
-      ...to("/termos-de-uso", true, "/terms-of-use"),
-      ...to("/politicas-privacidade", true, "/privacy-policy"),
-      ...to("/linha/essentials", true, "/linha-neo", "/neo-line"),
-      ...to("/linha/professional", true, "/neo-ultra"),
+      ...to("/support#message", true, "/contact", "/contato"),
+      ...to("/support", true, "/central-de-suporte", "/support-center"),
+      ...to("/terms", true, "/termos-de-uso", "/terms-of-use"),
+      ...to("/privacy", true, "/politicas-privacidade", "/privacy-policy"),
+      ...to("/lines/platinum", true, "/linha/premium"),
+      ...to("/lines/:line", true, "/linha/:line"),
+      ...to("/lines/essentials", true, "/linha-neo", "/neo-line"),
+      ...to("/lines/professional", true, "/neo-ultra"),
       ...to("/corporate-media", true, "/neo-media"),
-      ...to("/plataforma", true, "/platform", "/app-ai-iot", "/tecnologia", "/technology"),
-      ...to("/parceiros", true, "/parceria", "/partnership"),
-      ...to("/sobre", true, "/about"),
-      ...to("/expansao-global", true, "/global-expansion"),
-      ...to("/filtragem", false, "/filtros", "/filters"),
+      ...to("/smart-platform", true, "/plataforma", "/platform", "/app-ai-iot", "/tecnologia", "/technology"),
+      ...to("/partners", true, "/parceiros", "/parceria", "/partnership"),
+      ...to("/about-us", true, "/sobre", "/about"),
+      ...to("/expansion", true, "/expansao-global", "/global-expansion"),
+      ...to("/sustainability", true, "/sustentabilidade"),
+      ...to("/filtration", true, "/filtragem"),
+      ...to("/filtration", false, "/filtros", "/filters"),
       ...to("/", false, "/buy", "/checkout", "/compare", "/acessorios", "/accessories", "/artigos", "/artigos/:path*", "/articles", "/articles/:path*"),
     ];
   },

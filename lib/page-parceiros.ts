@@ -16,7 +16,7 @@ export const PARCEIROS = {
     eyebrow: "Nova fase global",
     title: "Programa de Parceria Global Acquafy",
     text: "Três níveis para crescer com a marca em escala global: indicar, operar ou distribuir.",
-    primary: { label: "Modelos de parceria", href: "#modelos" },
+    primary: { label: "Modelos de parceria", href: "#models" },
     secondary: { label: "Falar com especialista", href: ROUTES.contato },
     // foto do usuário (aperto de mão na sala de reunião, com o Neo INFINITY SPARK H₂ e cadeiras; 5600×2880)
     img: "/site/parceiros/banner.webp",
@@ -121,8 +121,8 @@ export const PARCEIROS = {
         { name: "Neo MAX SPARK H₂", img: "/img/p/neo-max-spark-h2.webp" },
       ],
       links: [
-        { label: "Linha Essentials", href: "/linha/essentials" },
-        { label: "Linha Professional", href: "/linha/professional" },
+        { label: "Linha Essentials", href: "/lines/essentials" },
+        { label: "Linha Professional", href: "/lines/professional" },
       ],
     },
     platinum: {
@@ -133,7 +133,7 @@ export const PARCEIROS = {
         { name: "Neo PRESTIGE", img: "/img/p/neo-prestige.webp" },
         { name: "Neo PRIME", img: "/img/p/neo-prime.webp" },
       ],
-      link: { label: "Linha Platinum", href: "/linha/platinum" },
+      link: { label: "Linha Platinum", href: "/lines/platinum" },
     },
     media: {
       title: "Neo Media",
@@ -197,7 +197,7 @@ export const PARCEIROS = {
     title: "Pronto para crescer com a Acquafy?",
     accent: "crescer com a Acquafy?",
     text: "Junte-se ao ecossistema de gestão inteligente de água que mais cresce no mundo.",
-    action: { label: "Quero ser parceiro", href: "#modelos" },
+    action: { label: "Quero ser parceiro", href: "#models" },
     secondary: { label: "Solicitar apresentação", href: ROUTES.contato },
   },
 };

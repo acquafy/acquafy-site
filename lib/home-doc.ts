@@ -8,7 +8,7 @@ import { ROUTES } from "./site";
 
 export type L = { label: string; href: string };
 const buy = (familia: string, modelo: string) => ROUTES.comprarModelo(familia, modelo);
-const ESS = "/linha/essentials", PRO = "/linha/professional", PRE = "/linha/platinum";
+const ESS = "/lines/essentials", PRO = "/lines/professional", PRE = "/lines/platinum";
 const usd = (n: number) => `US$ ${n.toLocaleString("en-US")}`;
 
 /* Tela 02 — Acquafy Voice + AI: texto à esquerda, vídeo à direita */

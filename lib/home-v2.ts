@@ -21,10 +21,10 @@ const P = (name: string, id: string, line: string, familia: string, modelo: stri
   sub,
   img: id === "acquafy-media" ? "/site/acquafy-media-totem.webp" : baseColor(`/img/p/${id}.webp`), // na cor base de cada um
   // na página da linha, o produto clicado abre já escolhido, no Explore (o Neo Media vai para a página dele)
-  more: line.startsWith("/linha/") ? `${line}?modelo=${modelo}#modelos` : line,
+  more: line.startsWith("/lines/") ? `${line}?model=${modelo}#models` : line,
   buy: ROUTES.comprarModelo(familia, modelo),
 });
-const ESS = "/linha/essentials", PRO = "/linha/professional", PRE = "/linha/platinum";
+const ESS = "/lines/essentials", PRO = "/lines/professional", PRE = "/lines/platinum";
 
 export const NAV: NavItem[] = [
   {
@@ -126,12 +126,12 @@ export const HEADER = {
   ],
   // Conta: o ícone abre os pedidos; o menu traz as telas que o cliente tem dentro dela (system/config/live-navigation.ts).
   // Quem não entrou passa antes pela tela de acesso.
-  accountHref: "/app/pedidos",
+  accountHref: "/app/orders",
   account: [
-    { label: "Pedidos", href: "/app/pedidos" },
-    { label: "Locações", href: "/app/locacoes" },
-    { label: "Suporte", href: "/app/suporte" },
-    { label: "Minha conta", href: "/app/perfil" },
+    { label: "Pedidos", href: "/app/orders" },
+    { label: "Locações", href: "/app/leases" },
+    { label: "Suporte", href: "/app/support" },
+    { label: "Minha conta", href: "/app/account" },
   ] as Link[],
 };
 
@@ -172,7 +172,7 @@ export const LINES = {
         { icon: "leaf", text: "Design compacto e moderno" },
         { icon: "thermo", text: "Água pura em múltiplas temperaturas" },
       ],
-      href: "/linha/essentials",
+      href: "/lines/essentials",
       img: "",
       product: "/img/p/neo-up.webp",
     },
@@ -185,7 +185,7 @@ export const LINES = {
         { icon: "chart", text: "Alta performance e durabilidade" },
         { icon: "wifi", text: "Conectividade com App, IA e IoT" },
       ],
-      href: "/linha/professional",
+      href: "/lines/professional",
       img: "",
       product: "/img/p/neo-ultra.webp",
     },
@@ -198,7 +198,7 @@ export const LINES = {
         { icon: "layers", text: "Alta capacidade e versatilidade" },
         { icon: "nodes", text: "App, IA e integração com ecossistemas inteligentes" },
       ],
-      href: "/linha/platinum",
+      href: "/lines/platinum",
       img: "",
       product: "/img/p/neo-infinity.webp",
     },

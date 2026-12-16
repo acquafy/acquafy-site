@@ -44,17 +44,17 @@ export function resolveTarget(platform: Platform, target: MobileTarget): string 
 const DESKTOP_TO_MOBILE: Record<string, string> = {
   "/home": "home",
   "/dashboard": "home",
-  "/purificadores": "purificadores",
-  "/extrato": "financeiro",
-  "/calendario": "calendario",
-  "/documentos": "documentos",
-  "/contrato": "contrato",
-  "/solicitar": "solicitar",
-  "/suporte": "suporte",
-  "/perfil": "perfil",
+  "/purifiers": "purificadores",
+  "/statement": "financeiro",
+  "/calendar": "calendario",
+  "/documents": "documentos",
+  "/contracts": "contrato",
+  "/requests": "solicitar",
+  "/support": "suporte",
+  "/account": "perfil",
 };
 
-/** Translates a desktop href ("/extrato", "/perfil?secao=seguranca") into the mobile one, so shared config keeps one set of links. */
+/** Translates a desktop href ("/statement", "/account?secao=seguranca") into the mobile one, so shared config keeps one set of links. */
 export function mobileHref(platform: Platform, desktopHref: string): string {
   if (/^(https?:|mailto:|tel:|\/(?:app\/)?docs\/)/.test(desktopHref)) return desktopHref;
   const [path, query] = desktopHref.split("?");

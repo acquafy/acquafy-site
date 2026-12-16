@@ -5,7 +5,7 @@ import FlowHeader from "@/components/checkin/FlowHeader";
 import CheckinProduct from "@/components/checkin/CheckinProduct";
 import { FAMILIES, familyBySlug } from "@/lib/checkin";
 
-// Check-in (etapa 1 da compra): /buy/checkin-<família>?modelo=<versão>&cor=<cor>&pagamento=locacao|compra
+// Check-in (etapa 1 da compra): /buy/checkin-<família>?model=<versão>&color=<cor>&payment=lease|purchase
 // Mesmo endereço e mesma função do check-in do site atual; o pedido segue para a Acquafy Account.
 
 export const dynamicParams = false;
@@ -31,7 +31,7 @@ export default async function Page({ params }: { params: Promise<{ produto: stri
   const f = familyBySlug(slug);
   if (!f) {
     const fam = FAMILIES.find((x) => x.variants.some((v) => v.id === slug));
-    if (fam) permanentRedirect(`/buy/checkin-${fam.slug}?modelo=${slug}`);
+    if (fam) permanentRedirect(`/buy/checkin-${fam.slug}?model=${slug}`);
     notFound();
   }
   const T = await getT();

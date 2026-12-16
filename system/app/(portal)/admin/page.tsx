@@ -107,7 +107,7 @@ export default async function Admin({
         <Notice title="Nenhuma conta aberta">
           Membros, contratos, documentos, purificadores e repasses são cadastrados dentro de uma conta. Crie uma nova ou abra uma existente.
           <div className="mt-2">
-            <ButtonLink href="/contas" variant="outline" size="sm">
+            <ButtonLink href="/accounts" variant="outline" size="sm">
               Ver todas as contas
             </ButtonLink>
           </div>

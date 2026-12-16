@@ -26,9 +26,9 @@ export const WAAS = {
     { value: "Plug & Play", label: "instalação simples" },
   ],
   benefits: ["Menos gasto com garrafinhas", "Integração com a geladeira", "Água e gelo com qualidade", "Mais comodidade no dia a dia"],
-  buy: { label: `Compra: ${brl(400)}`, href: `${UP}&pagamento=compra` },
-  lease: { label: `Lease: ${brl(40)}/mês`, href: `${UP}&pagamento=locacao` },
-  more: { label: "Conheça a Linha Neo Essentials", href: "/linha/essentials" },
+  buy: { label: `Compra: ${brl(400)}`, href: `${UP}&payment=purchase` },
+  lease: { label: `Lease: ${brl(40)}/mês`, href: `${UP}&payment=lease` },
+  more: { label: "Conheça a Linha Neo Essentials", href: "/lines/essentials" },
   media: { bg: "/site/bg-slide-1.webp", person: "/site/woman-bottles.webp", product: "/img/p/neo-up.webp" },
 };
 
@@ -99,7 +99,7 @@ export const PREMIUM_PANEL = {
   ],
   // telas do painel em sequência (as mesmas 9 do site atual)
   media: { bg: BG.premium, src: "/site/panel-premium-1.webp", slides: Array.from({ length: 9 }, (_, k) => `/site/panel-premium-${k + 1}.webp`) },
-  cta: { label: "Conheça a Linha Neo Premium", href: "/linha/premium" },
+  cta: { label: "Conheça a Linha Neo Premium", href: "/lines/premium" },
 };
 
 /** Duas linhas de filtros (LinhasFiltros). */

@@ -35,7 +35,7 @@ export default async function CorporateMedia() {
 
 
       {/* Soluções: dois cartões grandes com os produtos (Platinum Corporate e Neo Media) */}
-      <section id="solucoes" aria-labelledby="cm-sol" className={`${wrap} ${sec} scroll-mt-[80px]`}>
+      <section id="solutions" aria-labelledby="cm-sol" className={`${wrap} ${sec} scroll-mt-[80px]`}>
         <Head id="cm-sol" title={s.title} text={s.text} />
         {/* Platinum Corporate: os mesmos cartões com foto da home (fileira que corre para o lado), com os textos desta página */}
         <div className="mt-[clamp(32px,4vw,56px)]">

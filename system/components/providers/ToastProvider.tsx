@@ -2,6 +2,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useT } from "@/components/providers/LangProvider";
 import { CircleAlert, CircleCheck, Info, X } from "lucide-react";
 
 type ToastTone = "success" | "error" | "info";
@@ -19,6 +20,7 @@ const TONES: Record<ToastTone, { icon: typeof Info; cls: string }> = {
 const LIFETIME_MS = 4500;
 
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const T = useT();
   const [items, setItems] = useState<ToastItem[]>([]);
   const nextId = useRef(1);
   const region = useRef<HTMLDivElement>(null);
@@ -51,7 +53,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         ref={region}
         popover="manual"
         role="region"
-        aria-label="Avisos"
+        aria-label={T("Avisos")}
         aria-live="polite"
         className="fixed inset-[auto_1rem_1rem_auto] m-0 w-[min(24rem,calc(100vw-2rem))] border-0 bg-transparent p-0"
       >
@@ -67,7 +69,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 </div>
                 <button
                   type="button"
-                  aria-label="Fechar aviso"
+                  aria-label={T("Fechar aviso")}
                   onClick={() => dismiss(t.id)}
                   className="rounded-md p-1 text-ink-mute hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand"
                 >

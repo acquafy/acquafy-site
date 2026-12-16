@@ -45,7 +45,7 @@ export function RequestStepPayment({ draft, errors, onChange }: Props) {
           label={
             <span>
               Li e aceito os{" "}
-              <Link href="/documentos" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-brand">
+              <Link href="/documents" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-brand">
                 termos e condições
               </Link>{" "}
               do Contrato de Participação Acquafy WaaS para esta solicitação.

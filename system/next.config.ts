@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/ativar",
+        source: "/activate",
         headers: [
           {
             key: "Content-Security-Policy",

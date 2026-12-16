@@ -25,7 +25,7 @@ export const notifications: PortalNotification[] = [
     when: "Hoje",
     tone: "violet",
     icon: CalendarDays,
-    href: "/calendario",
+    href: "/calendar",
   },
   {
     id: "n-doc-contract",
@@ -34,7 +34,7 @@ export const notifications: PortalNotification[] = [
     when: "Ontem",
     tone: "blue",
     icon: FileText,
-    href: "/documentos",
+    href: "/documents",
   },
   {
     id: "n-device",
@@ -43,7 +43,7 @@ export const notifications: PortalNotification[] = [
     when: "2 dias atrás",
     tone: "green",
     icon: PurifierIcon,
-    href: "/purificadores",
+    href: "/purifiers",
   },
   {
     id: "n-support",
@@ -52,6 +52,6 @@ export const notifications: PortalNotification[] = [
     when: "3 dias atrás",
     tone: "orange",
     icon: Headset,
-    href: "/suporte",
+    href: "/support",
   },
 ];

@@ -54,7 +54,7 @@ export function PurifiersFilters({ value, onChange, models, places, view, onView
             { id: "map", label: "Mapa", icon: MapIcon },
           ]}
         />
-        <ButtonLink href="/solicitar">
+        <ButtonLink href="/requests">
           <Plus className="size-5" aria-hidden="true" />
           Solicitar mais
         </ButtonLink>

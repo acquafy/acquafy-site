@@ -101,7 +101,7 @@ export function BaseComponentDemos() {
 
       <Demo name="KpiCard · IconTile" file="components/ui/KpiCard.tsx">
         <div className="grid w-full gap-3 @sm:grid-cols-2">
-          <KpiCard icon={Wallet} tone="blue" label="Saldo do mês" value={<Money value={2450} />} caption="Ver extrato" captionHref="/extrato" />
+          <KpiCard icon={Wallet} tone="blue" label="Saldo do mês" value={<Money value={2450} />} caption="Ver extrato" captionHref="/statement" />
           <KpiCard icon={PurifierIcon} tone="green" label="Em operação" value="12" caption="purificadores" />
         </div>
         <IconTile icon={Wallet} tone="violet" className="size-12" />

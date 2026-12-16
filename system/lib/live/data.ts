@@ -142,9 +142,9 @@ export const money = (amount: number) =>
   new Intl.NumberFormat("pt-BR", { style: "currency", currency: "USD" }).format(
     Number(amount),
   );
-export const date = (value: string | null) =>
+export const date = (value: string | null, locale = "pt-BR") =>
   value
-    ? new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC" }).format(
+    ? new Intl.DateTimeFormat(locale, { timeZone: "UTC" }).format(
         new Date(value.length === 10 ? value + "T12:00:00Z" : value),
       )
     : "—";

@@ -145,7 +145,7 @@ function LiveTopBar({
         <ThemeToggle />
         <span className="h-8 w-px bg-line" aria-hidden="true" />
         <Link
-          href="/perfil"
+          href="/account"
           aria-label={`Abrir minha conta, ${email}`}
           title="Minha conta"
           className="flex items-center gap-3 rounded-lg p-1 pr-3 text-left hover:bg-brand-soft/60 focus-visible:outline-2 focus-visible:outline-brand"

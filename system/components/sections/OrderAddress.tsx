@@ -2,6 +2,7 @@
 import { useState, useTransition } from "react";
 import { Select, TextField } from "@/components/ui/Field";
 import { lookupPostal } from "@/lib/orders/account";
+import { useT } from "@/components/providers/LangProvider";
 import { ADDRESS_COUNTRIES, BR_STATES, PHONE_COUNTRIES, US_STATES, asCountry, storedCountry, type CountryCode, type PhoneCountry } from "@/lib/orders/address-formats";
 
 type Initial = Partial<Record<"country_code" | "postal_code" | "street" | "number" | "complement" | "district" | "city" | "state" | "country" | "phone", string>>;
@@ -12,6 +13,7 @@ type Initial = Partial<Record<"country_code" | "postal_code" | "street" | "numbe
  * country. The server checks the same rules (lib/orders/delivery.ts).
  */
 export function OrderAddress({ defaultCountry, initial }: { defaultCountry: CountryCode; initial?: Initial }) {
+  const T = useT();
   // A saved address keeps its own country (orders placed before country_code existed: from the country name).
   const start = storedCountry(initial) ?? defaultCountry;
   const [country, setCountry] = useState<CountryCode>(start);
@@ -36,7 +38,7 @@ export function OrderAddress({ defaultCountry, initial }: { defaultCountry: Coun
     if (country === "OTHER" || code.replace(/\D/g, "").length < (country === "BR" ? 8 : 5)) return;
     startLookup(async () => {
       const found = await lookupPostal(country, code);
-      if (!found) return setNotice(`${country === "BR" ? "CEP" : "ZIP code"} não encontrado. Preencha o endereço abaixo.`);
+      if (!found) return setNotice(T("{0} não encontrado. Preencha o endereço abaixo.", country === "BR" ? "CEP" : "ZIP code"));
       setNotice(null);
       setAddress((a) => ({
         street: found.street || a.street,
@@ -51,20 +53,20 @@ export function OrderAddress({ defaultCountry, initial }: { defaultCountry: Coun
   const us = country === "US";
   return (
     <fieldset className="grid gap-3.5">
-      <legend className="mb-1 text-[15.5px] font-extrabold tracking-tight text-ink">Endereço de entrega</legend>
+      <legend className="mb-1 text-[15.5px] font-extrabold tracking-tight text-ink">{T("Endereço de entrega")}</legend>
       <input type="hidden" name="country_code" value={country} />
       <Select
-        label="País"
+        label={T("País")}
         value={country}
         onChange={(e) => changeCountry(asCountry(e.target.value))}
-        options={ADDRESS_COUNTRIES.map((c) => ({ value: c.code, label: c.label }))}
+        options={ADDRESS_COUNTRIES.map((c) => ({ value: c.code, label: T(c.label) }))}
       />
-      {country === "OTHER" && <TextField name="country" label="Nome do país" required maxLength={80} autoComplete="country-name" value={countryName} onChange={(e) => setCountryName(e.target.value)} />}
+      {country === "OTHER" && <TextField name="country" label={T("Nome do país")} required maxLength={80} autoComplete="country-name" value={countryName} onChange={(e) => setCountryName(e.target.value)} />}
 
       {/* The postal code comes first: it fills most of the address. */}
       <TextField
         name="postal_code"
-        label={brazil ? "CEP" : us ? "ZIP code" : "Código postal (se houver)"}
+        label={brazil ? "CEP" : us ? "ZIP code" : T("Código postal (se houver)")}
         required={brazil || us}
         maxLength={brazil ? 9 : us ? 10 : 12}
         autoComplete="postal-code"
@@ -72,13 +74,13 @@ export function OrderAddress({ defaultCountry, initial }: { defaultCountry: Coun
         placeholder={brazil ? "00000-000" : us ? "78701" : undefined}
         value={postal}
         onChange={(e) => setPostal(e.target.value)}
-        hint={looking ? "Buscando endereço…" : (notice ?? undefined)}
+        hint={looking ? T("Buscando endereço…") : (notice ?? undefined)}
         onBlur={(e) => fill(e.target.value)}
       />
 
       <TextField
         name="street"
-        label={brazil ? "Rua / avenida" : us ? "Address line 1 (número e rua)" : "Endereço (número e rua)"}
+        label={brazil ? T("Rua / avenida") : us ? T("Address line 1 (número e rua)") : T("Endereço (número e rua)")}
         required
         maxLength={160}
         autoComplete="address-line1"
@@ -88,38 +90,38 @@ export function OrderAddress({ defaultCountry, initial }: { defaultCountry: Coun
       />
       {brazil ? (
         <div className="grid gap-3.5 @sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <TextField name="number" label="Número" required maxLength={20} defaultValue={initial?.number} />
-          <TextField name="complement" label="Complemento" maxLength={80} autoComplete="address-line2" defaultValue={initial?.complement} />
+          <TextField name="number" label={T("Número")} required maxLength={20} defaultValue={initial?.number} />
+          <TextField name="complement" label={T("Complemento")} maxLength={80} autoComplete="address-line2" defaultValue={initial?.complement} />
         </div>
       ) : (
         <TextField
           name="complement"
-          label={us ? "Address line 2 (apto, suite) · opcional" : "Complemento · opcional"}
+          label={us ? T("Address line 2 (apto, suite) · opcional") : T("Complemento · opcional")}
           maxLength={80}
           autoComplete="address-line2"
-          placeholder={us ? "Apt 4B" : undefined}
+          placeholder={us ? T("Apt 4B") : undefined}
           defaultValue={initial?.complement}
         />
       )}
-      {brazil && <TextField name="district" label="Bairro" required maxLength={80} value={address.district} onChange={set("district")} />}
+      {brazil && <TextField name="district" label={T("Bairro")} required maxLength={80} value={address.district} onChange={set("district")} />}
 
       <div className="grid gap-3.5 @sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <TextField name="city" label={us ? "City (cidade)" : "Cidade"} required maxLength={80} autoComplete="address-level2" value={address.city} onChange={set("city")} />
+        <TextField name="city" label={us ? T("City (cidade)") : T("Cidade")} required maxLength={80} autoComplete="address-level2" value={address.city} onChange={set("city")} />
         {brazil || us ? (
           <Select
             name="state"
-            label={brazil ? "UF" : "State (estado)"}
+            label={brazil ? "UF" : T("State (estado)")}
             required
             autoComplete="address-level1"
             value={address.state}
             onChange={set("state")}
             options={[
-              { value: "", label: "Escolha" },
+              { value: "", label: T("Escolha") },
               ...(brazil ? BR_STATES.map((uf) => ({ value: uf, label: uf })) : US_STATES.map(([code, name]) => ({ value: code, label: `${code} · ${name}` }))),
             ]}
           />
         ) : (
-          <TextField name="state" label="Estado / província" maxLength={40} autoComplete="address-level1" value={address.state} onChange={set("state")} />
+          <TextField name="state" label={T("Estado / província")} maxLength={40} autoComplete="address-level1" value={address.state} onChange={set("state")} />
         )}
       </div>
     </fieldset>
@@ -127,7 +129,8 @@ export function OrderAddress({ defaultCountry, initial }: { defaultCountry: Coun
 }
 
 /** Phone with its country: Brazil (DDD + number), US (10 digits) or another country (international format). */
-export function OrderPhone({ defaultCountry, initial, label = "Telefone" }: { defaultCountry: CountryCode; initial?: string; label?: string }) {
+export function OrderPhone({ defaultCountry, initial, label }: { defaultCountry: CountryCode; initial?: string; label?: string }) {
+  const T = useT();
   // Stored numbers are international (+55…, +1…); older orders may hold a national number ("(11) 99999-9999"),
   // which belongs to the address's country.
   const saved = initial?.trim() ?? "";
@@ -138,15 +141,15 @@ export function OrderPhone({ defaultCountry, initial, label = "Telefone" }: { de
     <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-2">
       <Select
         name="phone_country"
-        label="País"
+        label={T("País")}
         value={country}
         onChange={(e) => setCountry(e.target.value as PhoneCountry)}
-        options={PHONE_COUNTRIES.map((c) => ({ value: c.code, label: c.label }))}
+        options={PHONE_COUNTRIES.map((c) => ({ value: c.code, label: T(c.label) }))}
       />
       <TextField
         name="phone"
         type="tel"
-        label={label}
+        label={label ?? T("Telefone")}
         required
         maxLength={24}
         autoComplete={country === "OTHER" ? "tel" : "tel-national"}

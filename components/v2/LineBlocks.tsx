@@ -34,15 +34,18 @@ const btnLine = "inline-flex items-center justify-center whitespace-nowrap round
 const sec = "pt-[clamp(56px,7vw,112px)]";
 const img = (x: Model) => `/img/p/${x.id}.webp`;
 
+/** Modelo pedido no endereço (?model=; links antigos usavam ?modelo=). */
+const modelParam = () => { const q = new URLSearchParams(location.search); return q.get("model") ?? q.get("modelo"); };
+
 /** Escolha de família + versão (Standard / SPARK / SPARK H₂), compartilhada por "Explore" e "Especificações". */
 function usePick(groups: Group[]) {
   const [g, setG] = useState(0);
   const [v, setV] = useState(0);
-  // ?modelo=<id> (links do menu): abre com esse modelo escolhido. Clicando no menu na própria página (o link só muda
+  // ?model=<id> (links do menu): abre com esse modelo escolhido. Clicando no menu na própria página (o link só muda
   // a busca/âncora), o navegador não recarrega: escuta a troca de endereço e escolhe o modelo do mesmo jeito
   useEffect(() => {
     const apply = () => {
-      const id = new URLSearchParams(location.search).get("modelo");
+      const id = modelParam();
       if (!id) return;
       const gi = groups.findIndex((gr) => gr.versions.some((x) => x.id === id));
       if (gi < 0) return;
@@ -50,12 +53,12 @@ function usePick(groups: Group[]) {
       setV(groups[gi].versions.findIndex((x) => x.id === id));
     };
     apply();
-    // chegando de outra página com #modelos: o navegador pula para a âncora antes de a página montar (cai mais acima);
+    // chegando de outra página com #models: o navegador pula para a âncora antes de a página montar (cai mais acima);
     // vai de novo até o Explore depois que tudo assentou
     // (os blocos de cima mudam de altura enquanto carregam: segue a âncora por até 2,5 s ou até a pessoa rolar)
     let raf = 0;
     const stop = () => { clearTimeout(raf); for (const e of ["wheel", "touchstart", "keydown"]) removeEventListener(e, stop); };
-    if (new URLSearchParams(location.search).get("modelo") && location.hash) {
+    if (modelParam() && location.hash) {
       const end = performance.now() + 2500;
       const go = () => {
         const el = document.getElementById(location.hash.slice(1));
@@ -197,7 +200,7 @@ export function Explore({ line, p }: { line: Line; p: Picker }) {
   // painel por versão: Essentials e Professional usam os painéis 6X1 / 7X1 / 7X1H / 8X1; os Platinum, as telas premium
   const m3 = m0 && { ...m0, screen: m0.screen?.includes("/panel-") ? panelFor(m0.screen, suf) : m0.screen && suf ? m0.screen.replace(".webp", `${suf}.webp`) : m0.screen };
   return (
-    <section id="modelos" aria-labelledby="explore-t" className={`${sec}`}>
+    <section id="models" aria-labelledby="explore-t" className={`${sec}`}>
       {/* estúdio cinza-azulado (como o da Tesla): destaca o produto branco e o aço, sem competir com eles.
           O bloco inteiro cabe na tela (abaixo do menu de 56 px e da tarja de 48 px) e a rolagem encaixa nele. */}
       {/* o bloco fica parado 7 giros da roda (~700 px) antes de a página seguir, tanto para baixo quanto para cima */}
@@ -210,7 +213,7 @@ export function Explore({ line, p }: { line: Line; p: Picker }) {
         </div>
         <div className={`${wrap} relative flex min-h-0 flex-1 flex-col items-center justify-center py-[clamp(8px,2vh,24px)]`}>
           {/* abas: no celular embaixo do título; no computador em coluna à direita, para o produto ficar livre no meio */}
-          <div id="modelos-abas" className="z-10 mb-[8px] flex w-full max-w-full shrink-0 flex-col items-center gap-[8px] lg:absolute lg:right-[clamp(16px,3vw,40px)] lg:top-1/2 lg:mb-0 lg:w-[clamp(150px,13vw,190px)] lg:-translate-y-1/2 lg:items-stretch">
+          <div id="models-tabs" className="z-10 mb-[8px] flex w-full max-w-full shrink-0 flex-col items-center gap-[8px] lg:absolute lg:right-[clamp(16px,3vw,40px)] lg:top-1/2 lg:mb-0 lg:w-[clamp(150px,13vw,190px)] lg:-translate-y-1/2 lg:items-stretch">
             <Seg col label={T("Modelos da linha")} items={line.models.map((x) => x.name)} active={p.g} onPick={p.pickG} />
             {p.group.versions.length > 1 && <Seg col small label={T("Versões")} items={p.group.versions.map((x) => T(versionLabel(x, p.group)))} active={p.v} onPick={p.setV} />}
             <Suffixes m={p.model} />
@@ -560,7 +563,7 @@ export function Specs({ p }: { p: Picker }) {
   const base = p.group.versions[0].id, suf = p.model.id.slice(base.length), m0 = model3d(`/img/p/${base}.webp`);
   const m3 = m0 && { ...m0, screen: m0.screen?.includes("/panel-") ? panelFor(m0.screen, suf) : m0.screen && suf ? m0.screen.replace(".webp", `${suf}.webp`) : m0.screen };
   return (
-    <section id="especificacoes" aria-labelledby="spec-t" className={`${wrap} ${sec} scroll-mt-[104px] pb-[clamp(56px,7vw,112px)]`}>
+    <section id="specs" aria-labelledby="spec-t" className={`${wrap} ${sec} scroll-mt-[104px] pb-[clamp(56px,7vw,112px)]`}>
       <header className="text-center">
         <h2 id="spec-t" className={h2}>{T("Especificações")}</h2>
       </header>
@@ -621,7 +624,7 @@ function Picker({ line, p }: { line: Line; p: Picker }) {
   useEffect(() => {
     const check = () => {
       // Só depois que as abas de "Explore" saem da tela (embaixo do menu de 56 px), até antes da chamada final.
-      const a = document.getElementById("modelos-abas");
+      const a = document.getElementById("models-tabs");
       const b = document.getElementById("end-t")?.closest("section");
       if (!a) return;
       const h = window.innerHeight;
@@ -720,7 +723,7 @@ function Bar({ line, p }: { line: Line; p: Picker }) {
           <span key={p.model.id} className="t-fade text-v-text">{p.model.name}</span>
         </p>
         <div className="flex shrink-0 gap-[8px]">
-          <A href="#especificacoes" tabIndex={on ? 0 : -1} className="press inline-flex items-center whitespace-nowrap rounded-[8px] border border-v-ink/70 bg-white/80 px-[14px] py-[6px] font-heavy text-[13px] text-v-ink transition-colors hover:bg-white max-sm:hidden">{T("Especificações")}</A>
+          <A href="#specs" tabIndex={on ? 0 : -1} className="press inline-flex items-center whitespace-nowrap rounded-[8px] border border-v-ink/70 bg-white/80 px-[14px] py-[6px] font-heavy text-[13px] text-v-ink transition-colors hover:bg-white max-sm:hidden">{T("Especificações")}</A>
           <A href={p.model.buy} tabIndex={on ? 0 : -1} className="press inline-flex items-center gap-[6px] whitespace-nowrap rounded-[8px] bg-azul px-[14px] py-[7px] font-heavy text-[13px] text-white transition-colors hover:bg-azul-hover">{T("Peça agora")}<Icon name="arrow" size={15} /></A>
         </div>
       </div>

@@ -34,7 +34,7 @@ export const buyNow = flag<boolean>({
 
 export const investorRegistration = flag<boolean>({
   key: "investor-registration",
-  description: "Investor registration flow at /cadastro-investidor",
+  description: "Investor registration flow at /investor-signup",
   defaultValue: false,
   adapter: withBypass,
 });

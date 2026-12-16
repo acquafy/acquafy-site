@@ -10,9 +10,9 @@ export const bare = (n: NavItem) => !n.links?.length && !n.products?.length && !
 
 /** Link do cabeçalho: com página, link normal; sem página ainda, mesmo visual dos outros, sem clique e sem hover. */
 export function L({ href, className = "", children, target, rel, onPick }: { href?: string; className?: string; children: React.ReactNode; target?: string; rel?: string; onPick?: () => void }) {
-  // produto do menu na própria página da linha (?modelo=…): troca o modelo sem recarregar e vai até o Explore
+  // produto do menu na própria página da linha (?model=…): troca o modelo sem recarregar e vai até o Explore
   const samePage = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!href || !href.includes("?modelo=") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (!href || !href.includes("?model=") || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const u = new URL(href, location.href);
     if (u.pathname !== location.pathname) return;
     e.preventDefault();

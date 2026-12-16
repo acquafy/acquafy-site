@@ -2,7 +2,7 @@ import { ROUTES } from "./site";
 import type { Slide } from "./home-v2";
 import type { Item } from "./pages-v2";
 
-// Página Acquafy Platform (/plataforma): textos pt-br da página antiga (app/plataforma do site atual).
+// Página Acquafy Platform (/smart-platform): textos pt-br da página antiga (app/plataforma do site atual).
 // "Acquafy Media" virou Neo Media e "Neo Premium" virou linha Platinum (nomes atuais).
 
 export const PLATAFORMA = {

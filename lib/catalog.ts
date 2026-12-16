@@ -8,7 +8,7 @@ export type Color = { slug: string; name: string; gradient: string };
 export type Family = {
   /** Rota da página: /neo-up, /neo-compact… */
   id: string;
-  /** Família no check-in atual: /buy/checkin-<slug>?modelo=<id> */
+  /** Família no check-in atual: /buy/checkin-<slug>?model=<id> */
   slug: string;
   name: string;
   subtitle: string;

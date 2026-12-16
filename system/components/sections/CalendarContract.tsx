@@ -26,7 +26,7 @@ export function CalendarContract() {
       />
       <div className="mt-4 grid gap-3 @sm:grid-cols-2">
         <CalendarExportButton installments={s.installments} />
-        <ButtonLink href="/extrato" size="sm">
+        <ButtonLink href="/statement" size="sm">
           <ReceiptText className="size-4" aria-hidden="true" />
           Ver Extrato Completo
         </ButtonLink>

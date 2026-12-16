@@ -3,6 +3,7 @@
 
 import { useId, useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { ChevronDown, Eye, EyeOff, Search, type LucideIcon } from "lucide-react";
+import { useT } from "@/components/providers/LangProvider";
 import { cn } from "@/lib/cn";
 
 const CONTROL =
@@ -41,6 +42,7 @@ export function FieldFrame({ label, hint, error, hideLabel, className, children 
 type TextFieldProps = { label: string; hint?: string; error?: string; icon?: LucideIcon; hideLabel?: boolean; wrapperClassName?: string } & Omit<InputHTMLAttributes<HTMLInputElement>, "id">;
 
 export function TextField({ label, hint, error, icon: Icon, hideLabel, wrapperClassName, className, type = "text", ...rest }: TextFieldProps) {
+  const T = useT();
   const [shown, setShown] = useState(false);
   const isPassword = type === "password";
   return (
@@ -53,16 +55,16 @@ export function TextField({ label, hint, error, icon: Icon, hideLabel, wrapperCl
             type={isPassword && shown ? "text" : type}
             aria-invalid={invalid || undefined}
             aria-describedby={describedBy}
-            className={cn(CONTROL, invalid ? "border-danger" : "border-line", Icon && "pl-11", isPassword && "pr-12", className)}
+            className={cn(CONTROL, invalid ? "border-danger" : "border-line", Icon && "ps-11", isPassword && "pe-12", className)}
             {...rest}
           />
           {isPassword && (
             <button
               type="button"
-              aria-label={shown ? "Ocultar senha" : "Mostrar senha"}
+              aria-label={T(shown ? "Ocultar senha" : "Mostrar senha")}
               aria-pressed={shown}
               onClick={() => setShown((v) => !v)}
-              className="absolute top-1/2 right-2 -translate-y-1/2 rounded-lg p-1.5 text-ink-soft hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand"
+              className="absolute top-1/2 end-2 -translate-y-1/2 rounded-lg p-1.5 text-ink-soft hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand"
             >
               {shown ? <EyeOff className="size-5" aria-hidden="true" /> : <Eye className="size-5" aria-hidden="true" />}
             </button>

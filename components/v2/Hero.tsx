@@ -438,7 +438,9 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
 
   return (
     // banner + faixa ocupam a tela abaixo do cabeçalho (56): a faixa fica no rodapé da tela
-    <div className="flex min-h-[600px] flex-col lg:h-[calc(100svh-56px)]">
+    // ultrawide (ex.: 2560×1080): a foto cobre a largura e fica mais alta que a tela; o banner sobe até 38% da largura (no
+    // máximo a tela inteira) para os produtos altos (Neo Media) não encostarem no topo e no pé. A faixa vem logo abaixo.
+    <div className={`flex min-h-[600px] flex-col ${strip?.length ? "lg:h-[max(calc(100svh-56px),calc(min(100svh-56px,38vw)+85px))]" : "lg:h-[calc(100svh-56px)]"}`}>
       <section
         ref={secRef}
         onFocus={() => setHold(true)}

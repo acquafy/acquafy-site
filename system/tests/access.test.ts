@@ -14,7 +14,7 @@ describe("portal authorization", () => {
   });
   it("restricts the design hub and mobile preview stage to staff", () => {
     for (const path of ["/base", "/base/telas", "/m/duo", "/m/duo/home"]) expect(internalPath(path)).toBe(true);
-    for (const path of ["/home", "/documentos", "/m/ios/home"]) expect(internalPath(path)).toBe(false);
+    for (const path of ["/home", "/documents", "/m/ios/home"]) expect(internalPath(path)).toBe(false);
   });
   it("keeps mobile login destinations on the selected platform", () => {
     expect(loginPath("/m/ios/documentos")).toBe("/m/ios/login");

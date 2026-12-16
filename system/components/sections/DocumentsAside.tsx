@@ -56,7 +56,7 @@ export function DocumentsAside({ total, byCategory, mine, totalBytes, lastUpdate
 
       <Card title="Não encontrou algo?">
         <p className="text-[14.5px] leading-relaxed text-ink-soft">Se faltar algum documento do seu contrato, nossa equipe envia para você.</p>
-        <ButtonLink href="/suporte" className="mt-4 w-full">
+        <ButtonLink href="/support" className="mt-4 w-full">
           <Headset className="size-5" aria-hidden="true" />
           Falar com o suporte
         </ButtonLink>

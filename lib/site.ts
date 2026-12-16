@@ -6,27 +6,27 @@ export const old = (path: string) => `${LEGACY}${path}`;
 
 /** Rotas do site. Compra de filtros, acessórios e comparação ainda não têm página: o link aparece apagado (components/v2/A.tsx). */
 export const ROUTES = {
-  linhaNeo: "/linha/essentials",
+  linhaNeo: "/lines/essentials",
   media: "/corporate-media",
-  filtros: "/filtragem",
+  filtros: "/filtration",
   comprarFiltros: "/filtros",
-  appAiIot: "/plataforma",
-  filtragem: "/filtragem",
-  plataforma: "/plataforma",
-  tecnologia: "/plataforma",
-  sobre: "/sobre",
-  parceria: "/parceiros",
-  expansao: "/expansao-global",
-  sustentabilidade: "/sustentabilidade",
+  appAiIot: "/smart-platform",
+  filtragem: "/filtration",
+  plataforma: "/smart-platform",
+  tecnologia: "/smart-platform",
+  sobre: "/about-us",
+  parceria: "/partners",
+  expansao: "/expansion",
+  sustentabilidade: "/sustainability",
   acessorios: "/acessorios",
   compare: "/compare",
-  contato: "/central-de-suporte#mensagem",
-  suporte: "/central-de-suporte",
-  termos: "/termos-de-uso",
-  privacidade: "/politicas-privacidade",
+  contato: "/support#message",
+  suporte: "/support",
+  termos: "/terms",
+  privacidade: "/privacy",
   comprar: "/#t03",
   /** Compra de um modelo: check-in novo deste site (app/buy/[produto]), família + id do modelo. */
-  comprarModelo: (familia: string, modelo: string) => `/buy/checkin-${familia}?modelo=${modelo}`,
+  comprarModelo: (familia: string, modelo: string) => `/buy/checkin-${familia}?model=${modelo}`,
 } as const;
 
 /** Tabela oficial do site atual (USD de venda e parcela do Lease; BRL = USD × 5). */
@@ -35,13 +35,13 @@ export const brl = (usd: number) => `R$ ${(usd * USD_TO_BRL).toLocaleString("pt-
 
 /** Página da linha de cada família (o site tem páginas de linha, não de produto). */
 export const LINE_PAGE: Record<string, string> = {
-  "neo-up": "/linha/essentials",
-  "neo-compact": "/linha/essentials",
-  "neo-ultra": "/linha/professional",
-  "neo-max": "/linha/professional",
-  "neo-prestige": "/linha/platinum",
-  "neo-prime": "/linha/platinum",
-  "neo-infinity": "/linha/platinum",
+  "neo-up": "/lines/essentials",
+  "neo-compact": "/lines/essentials",
+  "neo-ultra": "/lines/professional",
+  "neo-max": "/lines/professional",
+  "neo-prestige": "/lines/platinum",
+  "neo-prime": "/lines/platinum",
+  "neo-infinity": "/lines/platinum",
   "acquafy-media": "/corporate-media",
 };
 export const linePage = (familyId: string) => LINE_PAGE[familyId] ?? "/";

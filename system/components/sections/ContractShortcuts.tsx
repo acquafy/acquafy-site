@@ -5,9 +5,9 @@ import { Card } from "@/components/ui/Card";
 import { IconTile, type Tone } from "@/components/ui/KpiCard";
 
 const SHORTCUTS: { href: string; icon: LucideIcon; tone: Tone; title: string; description: string }[] = [
-  { href: "/extrato", icon: ReceiptText, tone: "green", title: "Extrato Financeiro", description: "Repasses recebidos e previstos" },
-  { href: "/solicitar", icon: UserPlus, tone: "violet", title: "Solicitar mais purificadores", description: "Amplie seu investimento" },
-  { href: "/documentos", icon: FileText, tone: "blue", title: "Documentos", description: "Contratos e comprovantes" },
+  { href: "/statement", icon: ReceiptText, tone: "green", title: "Extrato Financeiro", description: "Repasses recebidos e previstos" },
+  { href: "/requests", icon: UserPlus, tone: "violet", title: "Solicitar mais purificadores", description: "Amplie seu investimento" },
+  { href: "/documents", icon: FileText, tone: "blue", title: "Documentos", description: "Contratos e comprovantes" },
 ];
 
 export function ContractShortcuts() {

@@ -96,7 +96,7 @@ export async function orderAction(
       }
       if (url) redirect(url);
       // The previous Checkout was already completed: it was recorded now instead of charging again.
-      revalidatePath("/pedidos");
+      revalidatePath("/orders");
       return { success: "Este pagamento já foi feito e está sendo confirmado. Atualize a página em instantes." };
     }
     if (action === "cancel") {
@@ -112,7 +112,7 @@ export async function orderAction(
         const cancelled = await ctx.db.rpc("order_command", { action: "cancel", payload: { order_id: o.id } });
         if (cancelled.error) throw Error();
         after(() => sendPendingNotifications().catch(() => undefined));
-        revalidatePath("/pedidos");
+        revalidatePath("/orders");
         const { refunded, manual } = await settleCancelledPayments(o.id);
         if (manual) return { success: "Pedido cancelado. O reembolso do saldo será concluído pela nossa equipe." };
         return { success: refunded ? "Pedido cancelado. O reembolso do saldo foi solicitado ao cartão usado." : "Pedido cancelado." };
@@ -175,8 +175,8 @@ export async function orderAction(
                 },
               },
             ],
-            success_url: publicOrigin() + "/app/pedidos",
-            cancel_url: publicOrigin() + "/app/pedidos",
+            success_url: publicOrigin() + "/app/orders",
+            cancel_url: publicOrigin() + "/app/orders",
           },
           {
             idempotencyKey:
@@ -198,8 +198,8 @@ export async function orderAction(
     const result = await ctx.db.rpc("order_command", { action, payload });
     if (result.error) throw Error();
     after(() => sendPendingNotifications().catch(() => undefined));
-    revalidatePath("/pedidos");
-    if (action === "request") redirect("/pedidos");
+    revalidatePath("/orders");
+    if (action === "request") redirect("/orders");
     return { success: "Alteração registrada." };
   } catch (e) {
     if (e instanceof Error && e.message === "NEXT_REDIRECT") throw e;

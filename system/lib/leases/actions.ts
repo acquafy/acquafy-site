@@ -87,8 +87,8 @@ export async function leaseAction(
                   },
                 },
               ],
-              success_url: publicOrigin() + "/app/locacoes",
-              cancel_url: publicOrigin() + "/app/locacoes",
+              success_url: publicOrigin() + "/app/leases",
+              cancel_url: publicOrigin() + "/app/leases",
             },
             {
               idempotencyKey:
@@ -104,7 +104,7 @@ export async function leaseAction(
           .eq("id", l.id);
         if (bound.error) throw Error("Binding failed");
         if (session.url) {
-          revalidatePath("/locacoes");
+          revalidatePath("/leases");
           redirect(session.url);
         }
         return { success: "Aguardando confirmação do Stripe." };
@@ -124,12 +124,12 @@ export async function leaseAction(
         if (!l.customer_id) throw Error("Customer unavailable");
         const portal = await stripe.billingPortal.sessions.create({
           customer: l.customer_id,
-          return_url: publicOrigin() + "/app/locacoes",
+          return_url: publicOrigin() + "/app/leases",
         });
         redirect(portal.url);
       } else throw Error("Invalid action");
     }
-    revalidatePath("/locacoes");
+    revalidatePath("/leases");
     return { success: "Alteração registrada." };
   } catch (e) {
     if (e instanceof Error && e.message === "NEXT_REDIRECT") throw e;

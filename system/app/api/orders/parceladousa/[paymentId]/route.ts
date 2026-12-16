@@ -45,7 +45,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ paym
   } catch {
     // The notification or the next visit records it; the customer still lands on the order.
   }
-  const target = publicOrigin() + "/app/pedidos" + (orderId ? "/" + orderId : "");
+  const target = publicOrigin() + "/app/orders" + (orderId ? "/" + orderId : "");
   return Response.redirect(target, 303);
 }
 

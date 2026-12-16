@@ -13,7 +13,7 @@ export const FILTRAGEM = {
       title: "Performance, qualidade e proteção para cada gota",
       text: "Os filtros Acquafy são projetados para manter a água sempre pura, segura e com o máximo desempenho em todos os equipamentos Acquafy.",
       primary: { label: "Comprar filtros", href: ROUTES.comprarFiltros },
-      secondary: { label: "Conheça os filtros", href: "#linhas" },
+      secondary: { label: "Conheça os filtros", href: "#lines" },
       img: "",
       // animação em 3D (Blender, água simulada): os 5 filtros saem da água, giram e se alinham no pilar; para no último quadro
       film: { src: "/site/v/filtros", first: "/site/filtros/filme-inicio.webp", last: "/site/filtros/filme-fim.webp", cut: "/site/filtros/filme-recorte.webp" },

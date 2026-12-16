@@ -196,7 +196,7 @@ export function OrderForm({
       const paid = await card.pay(secret, { name: v.nameOnCard.trim(), email, phone, address: { postal_code: v.billingZip.trim() } });
       if (!paid.ok) return stop({}, paid.message || t.errPay);
       await confirmDeposit(orderId).catch(() => undefined);
-      leave(`/app/pedidos/${orderId}`);
+      leave(`/app/orders/${orderId}`);
     } catch {
       stop({}, t.errOrder);
     }
@@ -262,11 +262,11 @@ export function OrderForm({
         {/* Ordering is the acceptance: the sentence sits right above the button. Website pages, outside the portal basePath. */}
         <p>
           {t.agree[0]}
-          <a className={link} href="/termos-de-uso" target="_blank" rel="noreferrer">
+          <a className={link} href="/terms" target="_blank" rel="noreferrer">
             {t.agree[1]}
           </a>
           {t.agree[2]}
-          <a className={link} href="/politicas-privacidade" target="_blank" rel="noreferrer">
+          <a className={link} href="/privacy" target="_blank" rel="noreferrer">
             {t.agree[3]}
           </a>
           {t.agree[4]}

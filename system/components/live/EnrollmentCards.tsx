@@ -55,7 +55,7 @@ export function ApplicationCard({ application: a }: { application: Application }
         {a.enrollment_id ? (
           <Notice>Convite preparado · adesão {a.enrollment_id}. Localize-a abaixo para acompanhar ou renovar o link privado.</Notice>
         ) : (
-          <Link className={buttonClass({ variant: "outline", size: "sm" })} href={"/parcerias?application=" + a.id}>
+          <Link className={buttonClass({ variant: "outline", size: "sm" })} href={"/partnerships?application=" + a.id}>
             Preparar convite para este cadastro
           </Link>
         )}

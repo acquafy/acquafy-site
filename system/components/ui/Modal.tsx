@@ -3,6 +3,7 @@
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
+import { useT } from "@/components/providers/LangProvider";
 import { cn } from "@/lib/cn";
 
 type ModalProps = {
@@ -25,6 +26,7 @@ const SIZES = { sm: "max-w-md", md: "max-w-xl", lg: "max-w-3xl" } as const;
  * backdrop-click close and a scroll lock.
  */
 export function Modal({ open, onClose, title, description, children, footer, size = "md", printable = false }: ModalProps) {
+  const T = useT();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descId = useId();
@@ -75,7 +77,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
             </div>
             <button
               type="button"
-              aria-label="Fechar"
+              aria-label={T("Fechar")}
               onClick={onClose}
               data-print-hide
               className="rounded-lg p-1.5 text-ink-soft hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand"

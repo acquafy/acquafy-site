@@ -44,7 +44,7 @@ export const NAV_SIDE: Cta[] = [
   { label: "Expansão Global", href: ROUTES.expansao },
 ];
 
-export const ACCOUNT = { label: "Minha conta", href: old("/app/pedidos") };
+export const ACCOUNT = { label: "Minha conta", href: old("/app/orders") };
 export const SUPPORT = { label: "Central de Suporte", href: ROUTES.suporte };
 
 /* ── 1 · Banner em carrossel ───────────────────────────────────────────── */

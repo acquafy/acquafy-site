@@ -30,7 +30,7 @@ export function DashboardContract() {
             ))}
           </div>
           <p className="text-[13px] leading-tight text-ink">{contract.title}</p>
-          <ButtonLink href="/contrato" size="sm" className="w-full">
+          <ButtonLink href="/contracts" size="sm" className="w-full">
             Ver contrato
           </ButtonLink>
         </div>

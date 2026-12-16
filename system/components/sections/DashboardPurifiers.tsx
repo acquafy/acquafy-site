@@ -26,7 +26,7 @@ export function DashboardPurifiers() {
       title="Frota de purificadores"
       className="h-full"
       action={
-        <Link href="/purificadores" className="text-[13.5px] font-semibold text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand">
+        <Link href="/purifiers" className="text-[13.5px] font-semibold text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand">
           Ver todos
         </Link>
       }

@@ -3,6 +3,7 @@ import { authConfigured, createAuthClient } from "@/lib/supabase/server";
 import { internalPath, loginPath, portalRole } from "@/lib/portal-access";
 import { customerDestination } from "@/lib/orders/destination";
 import { portalPath } from "@/lib/paths";
+import { currentPath } from "@/lib/legacy-paths";
 
 export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
@@ -12,6 +13,9 @@ export async function proxy(request: NextRequest) {
       status: 404,
       headers: { "Cache-Control": "private, no-store" },
     });
+  // Portuguese addresses used before: same screen, English address, with the query.
+  if (currentPath(path) !== path)
+    return NextResponse.redirect(new URL(portalPath(currentPath(path)) + request.nextUrl.search, request.url), 308);
   const mobile = /^\/m\/(?:ios|android)(?:\/(.*))?$/.exec(path);
   if (mobile) {
     const screen = mobile[1]?.split("/")[0] || "home";
@@ -32,7 +36,7 @@ export async function proxy(request: NextRequest) {
           ? screen
           : "home";
     return NextResponse.redirect(
-      new URL(portalPath("/" + destination), request.url),
+      new URL(portalPath(currentPath("/" + destination)), request.url),
     );
   }
 
@@ -58,10 +62,10 @@ export async function proxy(request: NextRequest) {
     path === "/api/orders/parceladousa" ||
     path.startsWith("/api/orders/parceladousa/") ||
     path === "/api/stock" ||
-    path === "/ativar" ||
-    path === "/cadastro-investidor" ||
-    path === "/cadastro" ||
-    path === "/pedido" ||
+    path === "/activate" ||
+    path === "/investor-signup" ||
+    path === "/signup" ||
+    path === "/order" ||
     path === "/auth/confirm"
   )
     return response;
@@ -70,7 +74,7 @@ export async function proxy(request: NextRequest) {
       ? response
       : redirect(
           login +
-            (["/adesao", "/locacoes", "/pedidos"].includes(path) || /^\/pedidos\/[0-9a-f-]{36}$/.test(path)
+            (["/enrollment", "/leases", "/orders"].includes(path) || /^\/orders\/[0-9a-f-]{36}$/.test(path)
               ? "?next=" + path.slice(1)
               : ""),
         );
@@ -91,22 +95,22 @@ export async function proxy(request: NextRequest) {
         ? forwarded
         : redirect(
             login +
-              (["/adesao", "/locacoes", "/pedidos"].includes(path) || /^\/pedidos\/[0-9a-f-]{36}$/.test(path)
+              (["/enrollment", "/leases", "/orders"].includes(path) || /^\/orders\/[0-9a-f-]{36}$/.test(path)
                 ? "?next=" + path.slice(1)
                 : ""),
           );
     if (
       role === "customer" &&
       ![
-        "/pedidos",
-        "/locacoes",
-        "/perfil",
-        "/suporte",
+        "/orders",
+        "/leases",
+        "/account",
+        "/support",
         "/login",
         "/api/auth/logout",
       ].some((p) => path === p || path.startsWith(p + "/"))
     )
-      return redirect("/pedidos");
+      return redirect("/orders");
     if (internalPath(path) && role !== "internal") {
       const denied = new NextResponse("Acesso restrito à equipe interna.", {
         status: 403,
@@ -125,7 +129,7 @@ export async function proxy(request: NextRequest) {
         target
           ? customerDestination(target.startsWith("/") ? target : "/" + target)
           : role === "customer"
-            ? "/pedidos"
+            ? "/orders"
             : login.replace(/login$/, "home"),
       );
     }
@@ -135,7 +139,7 @@ export async function proxy(request: NextRequest) {
       ? response
       : redirect(
           login +
-            (["/adesao", "/locacoes", "/pedidos"].includes(path) || /^\/pedidos\/[0-9a-f-]{36}$/.test(path)
+            (["/enrollment", "/leases", "/orders"].includes(path) || /^\/orders\/[0-9a-f-]{36}$/.test(path)
               ? "?next=" + path.slice(1)
               : ""),
         );

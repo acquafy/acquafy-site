@@ -66,15 +66,15 @@ describe("search and paging input", () => {
 describe("navigation", () => {
   const hrefs = (kind: Parameters<typeof liveNavigation>[0]) => liveNavigation(kind).map((i) => i.href);
   it("starts administrators on the global panel", () => {
-    expect(liveHome("admin")).toBe("/painel");
-    expect(hrefs("admin").slice(0, 3)).toEqual(["/painel", "/contas", "/investidores"]);
+    expect(liveHome("admin")).toBe("/overview");
+    expect(hrefs("admin").slice(0, 3)).toEqual(["/overview", "/accounts", "/investors"]);
     expect(new Set(hrefs("admin")).size).toBe(hrefs("admin").length);
   });
   it("keeps the global screens away from every other role", () => {
     for (const kind of ["customer", "partner", "support"] as const) {
-      for (const href of ["/painel", "/contas", "/investidores", "/admin", "/parcerias"]) expect(hrefs(kind)).not.toContain(href);
+      for (const href of ["/overview", "/accounts", "/investors", "/admin", "/partnerships"]) expect(hrefs(kind)).not.toContain(href);
     }
     expect(liveHome("partner")).toBe("/home");
-    expect(liveHome("customer")).toBe("/pedidos");
+    expect(liveHome("customer")).toBe("/orders");
   });
 });

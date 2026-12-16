@@ -6,6 +6,7 @@ import { TextArea } from "@/components/ui/Field";
 import { useFormDialog } from "@/components/ui/FormDialog";
 import { Notice } from "@/components/live/Notice";
 import { useToast } from "@/components/providers/ToastProvider";
+import { useT } from "@/components/providers/LangProvider";
 import type { ActionResult } from "@/lib/enrollment/types";
 
 /**
@@ -17,7 +18,7 @@ import type { ActionResult } from "@/lib/enrollment/types";
 export function ActionForm({
   action,
   title,
-  submit = "Salvar",
+  submit,
   children,
   bare = false,
   plain = false,
@@ -35,13 +36,14 @@ export function ActionForm({
   /** Replaces the submit button (a form with its own closing block and buttons). */
   footer?: React.ReactNode;
 }) {
+  const T = useT();
   const [state, dispatch, pending] = useActionState(action, {});
   const dialog = useFormDialog();
   const toast = useToast();
   const finished = Boolean(dialog && state.success && !state.link);
   useEffect(() => {
     if (!finished) return;
-    toast({ title: state.success ?? "Alteração registrada." });
+    toast({ title: T(state.success ?? "Alteração registrada.") });
     dialog?.close();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run once per result
   }, [state]);
@@ -52,26 +54,26 @@ export function ActionForm({
   const form = (
     <form action={dispatch} aria-label={title} className="grid gap-3.5">
       {children}
-      {state.error && <Notice tone="danger">{state.error}</Notice>}
-      {state.success && !finished && <Notice tone="success">{state.success}</Notice>}
+      {state.error && <Notice tone="danger">{T(state.error)}</Notice>}
+      {state.success && !finished && <Notice tone="success">{T(state.success)}</Notice>}
       {state.link && (
         <TextArea
-          label="Link privado do convite"
+          label={T("Link privado do convite")}
           readOnly
           value={state.link}
           rows={4}
-          hint="Este link permite ativar a identidade convidada. Compartilhe apenas com o destinatário."
+          hint={T("Este link permite ativar a identidade convidada. Compartilhe apenas com o destinatário.")}
         />
       )}
       <div className={dialog ? "flex flex-wrap justify-end gap-3" : undefined}>
         {dialog && (
           <Button type="button" variant="ghost" onClick={dialog.close}>
-            {state.link ? "Fechar" : "Cancelar"}
+            {state.link ? T("Fechar") : T("Cancelar")}
           </Button>
         )}
         {footer ?? (!(dialog && state.link) && (
           <Button type="submit" variant={variant} loading={busy} size={plain ? "lg" : "md"} className={plain ? "w-full" : undefined}>
-            {busy ? "Processando…" : submit}
+            {busy ? T("Processando…") : (submit ?? T("Salvar"))}
           </Button>
         ))}
       </div>

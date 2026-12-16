@@ -4,6 +4,7 @@ import { useFormStatus } from "react-dom";
 import { Button, type ButtonVariant } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { useFormDialog } from "@/components/ui/FormDialog";
+import { useT } from "@/components/providers/LangProvider";
 import { Submit } from "./Submit";
 
 /**
@@ -30,7 +31,7 @@ function CloseWhenDone({ close }: { close: () => void }) {
 export function FormFrame({
   action,
   title,
-  submit = "Salvar",
+  submit,
   variant = "primary",
   children,
 }: {
@@ -40,6 +41,7 @@ export function FormFrame({
   variant?: ButtonVariant;
   children: React.ReactNode;
 }) {
+  const T = useT();
   const dialog = useFormDialog();
   const form = (
     <form action={action} aria-label={title} className="grid gap-3.5">
@@ -47,7 +49,7 @@ export function FormFrame({
       <div className={dialog ? "flex flex-wrap justify-end gap-3" : undefined}>
         {dialog && (
           <Button type="button" variant="ghost" onClick={dialog.close}>
-            Cancelar
+            {T("Cancelar")}
           </Button>
         )}
         <Submit variant={variant}>{submit}</Submit>

@@ -23,7 +23,7 @@ export function HomeToday() {
       tone: "violet",
       title: `Próximo repasse em ${s.daysToNext} dias`,
       detail: `Pagamento previsto para ${formatDate(s.next.paymentDate)}.`,
-      href: "/calendario",
+      href: "/calendar",
     });
   }
   if (s.unitsAvailable > 0) {
@@ -33,7 +33,7 @@ export function HomeToday() {
       tone: "green",
       title: `${s.unitsAvailable} purificadores aguardando instalação`,
       detail: "Ficam em estoque até serem ativados no cliente final.",
-      href: "/purificadores",
+      href: "/purifiers",
     });
   }
   items.push({
@@ -42,7 +42,7 @@ export function HomeToday() {
     tone: "orange",
     title: "Chamado #1042 respondido",
     detail: "A equipe Acquafy respondeu à sua solicitação.",
-    href: "/suporte",
+    href: "/support",
   });
   items.push({
     id: "review",
@@ -50,7 +50,7 @@ export function HomeToday() {
     tone: "blue",
     title: "Revisão anual do contrato",
     detail: `Prevista para ${formatDate(contract.nextReview)}.`,
-    href: "/contrato",
+    href: "/contracts",
   });
   items.push({
     id: "docs",
@@ -58,7 +58,7 @@ export function HomeToday() {
     tone: "blue",
     title: "Contrato disponível para download",
     detail: "Guarde uma cópia assinada junto aos seus comprovantes.",
-    href: "/documentos",
+    href: "/documents",
   });
 
   return (

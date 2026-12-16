@@ -20,6 +20,6 @@ export async function stockAction(_state: ActionResult, f: FormData): Promise<Ac
   } else return { error: "Ação inválida." };
   const result = await ctx.db.rpc("stock_command", { action, payload });
   if (result.error) return { error: "Não foi possível salvar. Confira os números." };
-  revalidatePath("/estoque");
+  revalidatePath("/stock");
   return { success: action === "set" ? "Estoque atualizado." : "Prazo sob encomenda atualizado." };
 }

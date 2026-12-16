@@ -16,7 +16,7 @@ export function HomeHelp() {
         {questions.map((q) => (
           <li key={q.id}>
             <Link
-              href="/suporte"
+              href="/support"
               className="group flex items-center gap-3 py-3 text-[14.5px] font-semibold text-ink hover:text-brand focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
             >
               <CircleHelp className="size-5 shrink-0 text-brand" strokeWidth={1.75} aria-hidden="true" />

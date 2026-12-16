@@ -45,7 +45,7 @@ export function previewOrder(lines: OrderLine[], catalog: CatalogProduct[], kind
   return { lines: priced, total, fee, balance: kind === "purchase" ? Math.max(total - fee, 0) : 0 };
 }
 
-/** Parses the `items` / `product` query of /pedido into order lines (at most 30). */
+/** Parses the `items` / `product` query of /order into order lines (at most 30). */
 export function linesFromQuery(q: { items?: string; product?: string; color?: string; quantity?: string }): OrderLine[] {
   try {
     const raw: unknown = q.items ? JSON.parse(q.items) : q.product ? [{ product: q.product, quantity: Number(q.quantity ?? 1), color: q.color }] : [];

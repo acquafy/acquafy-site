@@ -77,19 +77,19 @@ it("retires static sample documents even for signed-in staff", async () => {
 it("routes mobile product screens to the shared live portal", async () => {
   expect(
     (await proxy(request("/m/ios/financeiro"))).headers.get("location"),
-  ).toContain("/app/extrato");
+  ).toContain("/app/statement");
   expect(
     (await proxy(request("/m/android/perfil/seguranca"))).headers.get(
       "location",
     ),
-  ).toContain("/app/perfil");
+  ).toContain("/app/account");
   expect(
     (await proxy(request("/m/ios/login"))).headers.get("location"),
   ).toContain("/app/login");
 });
 it("leaves invitation activation and signed Stripe delivery to their own security boundaries", async () => {
   auth.configured = false;
-  expect((await proxy(request("/ativar?token_hash=example"))).status).toBe(200);
+  expect((await proxy(request("/activate?token_hash=example"))).status).toBe(200);
   expect((await proxy(request("/api/stripe/webhook"))).status).toBe(200);
   expect((await proxy(request("/api/orders/parceladousa/00000000-0000-0000-0000-000000000000"))).status).toBe(200);
   expect((await proxy(request("/api/orders/parceladousa"))).status).toBe(200);
@@ -98,30 +98,39 @@ it("leaves invitation activation and signed Stripe delivery to their own securit
 });
 
 it("keeps investor registration public and resumes enrollment through login", async () => {
-  expect((await proxy(request("/cadastro-investidor"))).status).toBe(200);
+  expect((await proxy(request("/investor-signup"))).status).toBe(200);
   expect(auth.getUser).not.toHaveBeenCalled();
-  expect((await proxy(request("/adesao"))).headers.get("location")).toContain(
-    "/app/login?next=adesao",
+  expect((await proxy(request("/enrollment"))).headers.get("location")).toContain(
+    "/app/login?next=enrollment",
   );
   auth.getUser.mockResolvedValue({ data: { user: user("partner") } });
   expect(
-    (await proxy(request("/login?next=adesao"))).headers.get("location"),
-  ).toContain("/app/adesao");
+    (await proxy(request("/login?next=enrollment"))).headers.get("location"),
+  ).toContain("/app/enrollment");
   expect(
     (await proxy(request("/login?next=https://evil.example"))).headers.get(
       "location",
     ),
-  ).toContain("/app/pedidos");
+  ).toContain("/app/orders");
 });
 
 it("keeps customer signup and order selection public while isolating customer navigation", async () => {
-  expect((await proxy(request("/cadastro"))).status).toBe(200);
-  expect((await proxy(request("/pedido?product=neo-up"))).status).toBe(200);
+  expect((await proxy(request("/signup"))).status).toBe(200);
+  expect((await proxy(request("/order?product=neo-up"))).status).toBe(200);
   auth.getUser.mockResolvedValue({ data: { user: user("customer") } });
-  expect((await proxy(request("/pedidos"))).status).toBe(200);
-  expect((await proxy(request("/locacoes"))).status).toBe(200);
-  for (const path of ["/admin", "/parcerias", "/adesao", "/extrato", "/base"])
+  expect((await proxy(request("/orders"))).status).toBe(200);
+  expect((await proxy(request("/leases"))).status).toBe(200);
+  for (const path of ["/admin", "/partnerships", "/enrollment", "/statement", "/base"])
     expect((await proxy(request(path))).headers.get("location")).toContain(
-      "/app/pedidos",
+      "/app/orders",
     );
+});
+
+it("sends the Portuguese addresses used before to the English ones, with the query", async () => {
+  const to = async (path: string) => (await proxy(request(path))).headers.get("location") ?? "";
+  const id = "0b1c2d3e-0000-4000-8000-000000000000";
+  expect(await to(`/pedidos/${id}`)).toMatch(new RegExp(`/app/orders/${id}$`));
+  expect(await to("/pedido?product=neo-up&embed=1")).toMatch(/\/app\/order\?product=neo-up&embed=1$/);
+  expect(await to("/ativar?token_hash=x")).toMatch(/\/app\/activate\?token_hash=x$/);
+  expect(await to("/login?next=pedidos")).toBe("");
 });

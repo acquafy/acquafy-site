@@ -1249,9 +1249,10 @@ export default function CheckinProduct({ slug }: { slug: string }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const [activeVariantIdx, setActiveVariantIdx] = useState(0);
-  // Honor ?modelo=<variant-id> so links from the catalog/compare pages open on the clicked variant, not always the first one.
+  // Honor ?model=<variant-id> so links from the catalog/compare pages open on the clicked variant, not always the first one.
   useEffect(() => {
-    const modelo = new URLSearchParams(window.location.search).get("modelo");
+    const params = new URLSearchParams(window.location.search);
+    const modelo = params.get("model") ?? params.get("modelo"); // links shared before used the Portuguese names
     line.families.forEach((f, k) => {
       const idx = f.variants.findIndex((v) => v.id === modelo);
       if (idx >= 0) { setFamilyIdx(k); setActiveVariantIdx(idx); }
@@ -1307,7 +1308,7 @@ export default function CheckinProduct({ slug }: { slug: string }) {
   const suf3d = activeVariant.id.slice(base3d.length);
   const m3 = m0 && { ...m0, screen: m0.screen?.includes("/panel-") ? panelFor(m0.screen, suf3d) : m0.screen && suf3d ? m0.screen.replace(".webp", `${suf3d}.webp`) : m0.screen };
 
-  // Order hand-off: the configured product goes to the order page of the Acquafy Account (/app/pedido), where the
+  // Order hand-off: the configured product goes to the order page of the Acquafy Account (/app/order), where the
   // customer signs in, enters the address and pays the order fee. Portuguese pages order in BRL, the rest in USD,
   // matching the prices shown here.
   const [payWith, setPayWith] = useState<"gpay" | "card">("card");
@@ -1323,7 +1324,7 @@ export default function CheckinProduct({ slug }: { slug: string }) {
     ...(payWith === "gpay" ? { pay: "gpay" } : {}),
     ...(orderColor ? { color: getColorName(colorKey(orderColor), "pt", orderColor.name) } : {}),
   }).toString();
-  const orderHref = "/app/pedido?" + orderSearch;
+  const orderHref = "/app/order?" + orderSearch;
 
   // Step 2 is on this page, below the configuration: it opens under the payment buttons when one of them is pressed
   // (normal links, so they still work in a new tab or without script). While it is on screen the header marks step 2.
@@ -1393,26 +1394,28 @@ export default function CheckinProduct({ slug }: { slug: string }) {
   const orderLabel = payTab === "financiar" ? lb.payLease : lb.payCash; // the button says the payment type chosen in the tabs
 
   // Shareable design (Tesla's design links): model, colour and payment type live in the URL. The URL is read once on
-  // arrival (with ?modelo= above) and only written back after that, so a shared link is never overwritten by defaults.
+  // arrival (with ?model= above) and only written back after that, so a shared link is never overwritten by defaults.
   const [urlRead, setUrlRead] = useState(false);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const cor = params.get("cor");
+    const cor = params.get("color") ?? params.get("cor");
     const idx = cor ? colorOptions.findIndex((c) => c.slug === cor) : -1;
     if (idx >= 0) setActiveColorIdx(idx);
-    if (params.get("pagamento") === "locacao") setPayTab("financiar");
-    else if (params.get("pagamento") === "compra") setPayTab("dinheiro");
+    const payment = params.get("payment") ?? params.get("pagamento") ?? "";
+    if (["lease", "locacao"].includes(payment)) setPayTab("financiar");
+    else if (["purchase", "compra"].includes(payment)) setPayTab("dinheiro");
     setUrlRead(true);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- read once, on arrival
   }, []);
   useEffect(() => {
     if (!urlRead) return;
     const params = new URLSearchParams(window.location.search);
-    params.set("modelo", activeVariant.id);
+    for (const old of ["modelo", "cor", "pagamento"]) params.delete(old);
+    params.set("model", activeVariant.id);
     const slug = orderColor?.slug;
-    if (slug) params.set("cor", slug);
-    else params.delete("cor");
-    params.set("pagamento", payTab === "financiar" ? "locacao" : "compra");
+    if (slug) params.set("color", slug);
+    else params.delete("color");
+    params.set("payment", payTab === "financiar" ? "lease" : "purchase");
     window.history.replaceState(window.history.state, "", `/buy/checkin-${family.slug}?${params}`);
   }, [urlRead, family.slug, activeVariant.id, orderColor?.slug, payTab]);
 
@@ -1771,9 +1774,9 @@ export default function CheckinProduct({ slug }: { slug: string }) {
               ))}
               <p className="pt-[8px] font-sans text-[14px] leading-[21px] text-[#46506a]">
                 {orderLb.agree[0]}
-                <a href="/termos-de-uso" target="_blank" className="text-[#0b1d4a] underline underline-offset-2 hover:text-[#0233c3]">{orderLb.agree[1]}</a>
+                <a href="/terms" target="_blank" className="text-[#0b1d4a] underline underline-offset-2 hover:text-[#0233c3]">{orderLb.agree[1]}</a>
                 {orderLb.agree[2]}
-                <a href="/politicas-privacidade" target="_blank" className="text-[#0b1d4a] underline underline-offset-2 hover:text-[#0233c3]">{orderLb.agree[3]}</a>
+                <a href="/privacy" target="_blank" className="text-[#0b1d4a] underline underline-offset-2 hover:text-[#0233c3]">{orderLb.agree[3]}</a>
                 {orderLb.agree[4]}
               </p>
               <details className="font-sans text-[14px] leading-[21px] text-[#46506a]">

@@ -20,14 +20,14 @@ export type QuickAction = {
 
 /** The things an investor comes back for, most frequent first. */
 export const quickActions: QuickAction[] = [
-  { id: "request", title: "Solicitar purificadores", description: "Amplie seu investimento", href: "/solicitar", icon: PlusCircle, tone: "violet" },
-  { id: "statement", title: "Ver extrato", description: "Repasses e comprovantes", href: "/extrato", icon: ReceiptText, tone: "green" },
-  { id: "calendar", title: "Próximos repasses", description: "Datas e valores", href: "/calendario", icon: CalendarDays, tone: "blue" },
-  { id: "purifiers", title: "Meus purificadores", description: "Situação e localização", href: "/purificadores", icon: PurifierIcon, tone: "blue" },
+  { id: "request", title: "Solicitar purificadores", description: "Amplie seu investimento", href: "/requests", icon: PlusCircle, tone: "violet" },
+  { id: "statement", title: "Ver extrato", description: "Repasses e comprovantes", href: "/statement", icon: ReceiptText, tone: "green" },
+  { id: "calendar", title: "Próximos repasses", description: "Datas e valores", href: "/calendar", icon: CalendarDays, tone: "blue" },
+  { id: "purifiers", title: "Meus purificadores", description: "Situação e localização", href: "/purifiers", icon: PurifierIcon, tone: "blue" },
   { id: "contract", title: "Baixar contrato", description: "PDF assinado", href: CONTRACT_PDF.href, icon: FileDown, tone: "orange", download: true },
-  { id: "upload", title: "Enviar documento", description: "Guarde junto ao contrato", href: "/documentos", icon: FileUp, tone: "violet" },
-  { id: "bank", title: "Dados bancários", description: "Conta de recebimento", href: "/perfil?secao=bancarios", icon: Landmark, tone: "green" },
-  { id: "support", title: "Abrir chamado", description: "Fale com a equipe", href: "/suporte", icon: Headset, tone: "pink" },
+  { id: "upload", title: "Enviar documento", description: "Guarde junto ao contrato", href: "/documents", icon: FileUp, tone: "violet" },
+  { id: "bank", title: "Dados bancários", description: "Conta de recebimento", href: "/account?secao=bancarios", icon: Landmark, tone: "green" },
+  { id: "support", title: "Abrir chamado", description: "Fale com a equipe", href: "/support", icon: Headset, tone: "pink" },
 ];
 
 export const HELP_CHANNELS = {

@@ -149,9 +149,9 @@ export const termsSections: { title: string; body: string }[] = [
 ];
 
 export const helpLinks: { href: string; title: string; description: string; icon: LucideIcon; tone: Tone }[] = [
-  { href: "/suporte", title: "Abrir um chamado", description: "Fale com a equipe Acquafy e acompanhe suas solicitações.", icon: CircleHelp, tone: "blue" },
-  { href: "/documentos", title: "Documentos e comprovantes", description: "Contratos, comprovantes de repasse e demais arquivos.", icon: FileText, tone: "violet" },
-  { href: "/contrato", title: "Meu contrato", description: "Condições, andamento e opções do seu contrato.", icon: UserRound, tone: "green" },
+  { href: "/support", title: "Abrir um chamado", description: "Fale com a equipe Acquafy e acompanhe suas solicitações.", icon: CircleHelp, tone: "blue" },
+  { href: "/documents", title: "Documentos e comprovantes", description: "Contratos, comprovantes de repasse e demais arquivos.", icon: FileText, tone: "violet" },
+  { href: "/contracts", title: "Meu contrato", description: "Condições, andamento e opções do seu contrato.", icon: UserRound, tone: "green" },
 ];
 
 export const faqItems: { id: string; question: string; answer: string }[] = [

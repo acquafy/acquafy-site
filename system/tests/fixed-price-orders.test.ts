@@ -52,7 +52,7 @@ describe("fixed-price order preview", () => {
     expect(orderCurrency("eur")).toBe("brl");
   });
   it("brings the customer back to the order after the e-mail code", () => {
-    const next = "/pedido?mode=purchase&currency=brl&items=%5B%5D";
+    const next = "/order?mode=purchase&currency=brl&items=%5B%5D";
     expect(customerDestination(next)).toBe(next);
   });
 });

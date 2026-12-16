@@ -75,7 +75,7 @@ export const profilePreviews: PreviewMap = {
   ProfileTermsPanel: () => ({ node: <ProfileTermsPanel pdfAvailable={termsPdf()} /> }),
   ProfileTwoFactorModal: () => ({ node: <ProfileTwoFactorModalDemo /> }),
   ProfileWorkspace: () => ({
-    opensFrom: "/perfil",
+    opensFrom: "/account",
     reason: "A navegação entre seções grava ?secao= na URL, então ele não roda dentro da galeria; cada parte (resumo, menu e painéis) está nos blocos desta página.",
   }),
   MobileProfileBank: () => ({ node: <MobileProfileBank />, tall: true }),

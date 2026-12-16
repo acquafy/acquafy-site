@@ -20,7 +20,7 @@ const COLUMN_SCROLL = "@[900px]:-m-1 @[900px]:min-h-0 @[900px]:overflow-y-auto @
 
 /** Pushes `?secao=` without reloading; Next keeps `useSearchParams` in sync with the History API. */
 function pushSection(id: ProfileSectionId) {
-  window.history.pushState(null, "", `/perfil?secao=${id}`);
+  window.history.pushState(null, "", `/account?secao=${id}`);
 }
 
 export function ProfileWorkspace({ stats, termsPdf }: { stats: ProfileStats; termsPdf: boolean }) {

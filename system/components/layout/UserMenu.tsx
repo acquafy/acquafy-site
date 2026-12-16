@@ -11,7 +11,7 @@ export function UserMenu() {
 
   return (
     <Link
-      href="/perfil"
+      href="/account"
       aria-label={`Abrir meu perfil, ${profile.name}`}
       title="Meu perfil"
       className="flex items-center gap-3 rounded-lg p-1 pr-3 text-left hover:bg-brand-soft/60 focus-visible:outline-2 focus-visible:outline-brand"

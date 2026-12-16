@@ -59,8 +59,8 @@ describe("order next steps", () => {
     expect(canCancel({ ...placed(1, "requested"), flow: "quote" }, { owner: true, admin: true }, 7, now)).toBe(false);
   });
   it("keeps order links through the login", () => {
-    expect(customerDestination("/pedidos/0b1c2d3e-0000-4000-8000-000000000000")).toBe("/pedidos/0b1c2d3e-0000-4000-8000-000000000000");
-    expect(customerDestination("/pedidos/../admin")).toBe("/pedidos");
+    expect(customerDestination("/orders/0b1c2d3e-0000-4000-8000-000000000000")).toBe("/orders/0b1c2d3e-0000-4000-8000-000000000000");
+    expect(customerDestination("/orders/../admin")).toBe("/orders");
   });
 });
 
@@ -80,7 +80,7 @@ describe("order e-mails", () => {
     const email = renderOrderEmail("confirmed", emailOrder, "https://acquafy.example");
     expect(email.subject).toBe("Pedido confirmado · Pedido 8B8CD9D9");
     expect(email.text).toContain("pagar o saldo de R$ 4.875,00");
-    expect(email.html).toContain("https://acquafy.example/app/pedidos/" + emailOrder.id);
+    expect(email.html).toContain("https://acquafy.example/app/orders/" + emailOrder.id);
     expect(email.html).toContain("Azul &lt;Petróleo&gt;");
     expect(email.html).not.toContain("<Petróleo>");
   });

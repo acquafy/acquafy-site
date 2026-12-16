@@ -4,12 +4,12 @@ import type { ZipAddress } from "./zip";
 import { useEffect, useRef, useState } from "react";
 
 // Etapa 2 (Pedido) dentro do check-in, logo abaixo da configuração, como na Tesla. O formulário é o da Acquafy Account
-// (/app/pedido, mesma origem), sem cabeçalho nem foto (embed=1): dados da conta, cartão e CEP de entrega estão lá.
+// (/app/order, mesma origem), sem cabeçalho nem foto (embed=1): dados da conta, cartão e CEP de entrega estão lá.
 // A página avisa a altura dela; trocar modelo, cor ou tipo de compra atualiza o pedido sem apagar o que foi digitado.
 // `onSize`: o formulário abriu ou mudou de altura.
 export default function OrderStep({ search, address, title, failed, open, onSize }: { search: string; address: ZipAddress | null; title: string; failed: string; open: string; onSize: () => void }) {
   const frame = useRef<HTMLIFrameElement>(null);
-  const [src] = useState(() => `/app/pedido?${search}&embed=1`);
+  const [src] = useState(() => `/app/order?${search}&embed=1`);
   const sent = useRef(search);
   const [height, setHeight] = useState(0);
   const [error, setError] = useState(false);
@@ -54,7 +54,7 @@ export default function OrderStep({ search, address, title, failed, open, onSize
   if (error)
     return (
       <p className="rounded-[12px] bg-white p-[16px] text-[14px] leading-[20px] text-[#46506a]">
-        {failed} <a href={`/app/pedido?${search}`} className="font-heavy text-[#0233c3] hover:underline">{open}</a>
+        {failed} <a href={`/app/order?${search}`} className="font-heavy text-[#0233c3] hover:underline">{open}</a>
       </p>
     );
   return (

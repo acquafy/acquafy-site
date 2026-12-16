@@ -75,12 +75,12 @@ function copy(kind: NotificationKind, o: EmailOrder, pt: boolean, booking?: { st
 
 const escape = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-/** Subject, HTML and text of one order e-mail. `origin` is the public site (the order page lives at /app/pedidos/<id>). */
+/** Subject, HTML and text of one order e-mail. `origin` is the public site (the order page lives at /app/orders/<id>). */
 export function renderOrderEmail(kind: NotificationKind, o: EmailOrder, origin: string, booking?: { starts_at: string; ends_at: string }) {
   const pt = o.currency === "brl";
   const { subject, lead } = copy(kind, o, pt, booking);
   const number = o.id.slice(0, 8).toUpperCase();
-  const url = `${origin}/app/pedidos/${o.id}`;
+  const url = `${origin}/app/orders/${o.id}`;
   const product = o.items.map((i) => `${i.title}${i.color ? ` · ${i.color}` : ""} × ${i.quantity}`).join(", ");
   const button = pt ? "Ver meu pedido" : "View my order";
   const text = `${subject} · ${pt ? "Pedido" : "Order"} ${number}\n\n${lead}\n\n${product}\n\n${button}: ${url}\n\nAcquafy`;

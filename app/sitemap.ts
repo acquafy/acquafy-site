@@ -4,21 +4,21 @@ import { SITE_URL } from "@/lib/seo";
 // Páginas públicas para os buscadores (as de teste — demo, figma, tesla, telas-premium — ficam fora e com noindex).
 const PAGES: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
-  { path: "/linha/essentials", priority: 0.9 },
-  { path: "/linha/professional", priority: 0.9 },
-  { path: "/linha/platinum", priority: 0.9 },
+  { path: "/lines/essentials", priority: 0.9 },
+  { path: "/lines/professional", priority: 0.9 },
+  { path: "/lines/platinum", priority: 0.9 },
   { path: "/corporate-media", priority: 0.9 },
   { path: "/waas", priority: 0.9 },
   { path: "/voice-ai", priority: 0.7 },
-  { path: "/plataforma", priority: 0.7 },
-  { path: "/filtragem", priority: 0.7 },
-  { path: "/parceiros", priority: 0.7 },
-  { path: "/sobre", priority: 0.6 },
-  { path: "/sustentabilidade", priority: 0.6 },
-  { path: "/expansao-global", priority: 0.6 },
-  { path: "/central-de-suporte", priority: 0.6 },
-  { path: "/termos-de-uso", priority: 0.2 },
-  { path: "/politicas-privacidade", priority: 0.2 },
+  { path: "/smart-platform", priority: 0.7 },
+  { path: "/filtration", priority: 0.7 },
+  { path: "/partners", priority: 0.7 },
+  { path: "/about-us", priority: 0.6 },
+  { path: "/sustainability", priority: 0.6 },
+  { path: "/expansion", priority: 0.6 },
+  { path: "/support", priority: 0.6 },
+  { path: "/terms", priority: 0.2 },
+  { path: "/privacy", priority: 0.2 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

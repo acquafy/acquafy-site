@@ -55,16 +55,16 @@ export type WorkQueue = { key: keyof QueueCounts; label: string; description: st
 export function workQueues(counts: QueueCounts): WorkQueue[] {
   const queue = (key: keyof QueueCounts, label: string, description: string, href: string): WorkQueue => ({ key, label, description, href, count: counts[key] });
   return [
-    queue("enrollmentPayment", "Pagamentos de adesão em análise", "Reembolso ou disputa no Stripe. Confira antes de reativar.", "/investidores?etapa=pagamento"),
-    queue("ordersPayment", "Pagamentos de pedido em análise", "Pedidos com pagamento que exige conferência.", "/pedidos?etapa=pagamento"),
-    queue("leasesWithIssues", "Locações com pendência", "Mensalidade em atraso ou em análise.", "/locacoes"),
-    queue("enrollmentReview", "Investidores para aprovar", "Dados enviados, aguardando liberação do acordo.", "/investidores?etapa=analise"),
-    queue("applications", "Cadastros do site sem convite", "Interesse recebido, aguardando contato e convite.", `/investidores?etapa=${APPLICATIONS_STAGE}`),
-    queue("ordersToQuote", "Pedidos para confirmar", "Pedidos novos aguardando confirmação ou proposta.", "/pedidos?etapa=proposta"),
-    queue("ordersToFulfill", "Pedidos em entrega", "Pagos, em preparação, enviados ou instalados, sem conclusão.", "/pedidos?etapa=entrega"),
-    queue("leasesToAllocate", "Locações sem equipamento", "Oferecidas, aguardando alocação de unidade.", "/locacoes"),
-    queue("leasesToInstall", "Instalações a confirmar", "Locações pagas sem instalação confirmada.", "/locacoes"),
-    queue("ticketsOpen", "Chamados abertos", "Aguardando resposta da equipe.", "/equipe"),
+    queue("enrollmentPayment", "Pagamentos de adesão em análise", "Reembolso ou disputa no Stripe. Confira antes de reativar.", "/investors?etapa=pagamento"),
+    queue("ordersPayment", "Pagamentos de pedido em análise", "Pedidos com pagamento que exige conferência.", "/orders?etapa=pagamento"),
+    queue("leasesWithIssues", "Locações com pendência", "Mensalidade em atraso ou em análise.", "/leases"),
+    queue("enrollmentReview", "Investidores para aprovar", "Dados enviados, aguardando liberação do acordo.", "/investors?etapa=analise"),
+    queue("applications", "Cadastros do site sem convite", "Interesse recebido, aguardando contato e convite.", `/investors?etapa=${APPLICATIONS_STAGE}`),
+    queue("ordersToQuote", "Pedidos para confirmar", "Pedidos novos aguardando confirmação ou proposta.", "/orders?etapa=proposta"),
+    queue("ordersToFulfill", "Pedidos em entrega", "Pagos, em preparação, enviados ou instalados, sem conclusão.", "/orders?etapa=entrega"),
+    queue("leasesToAllocate", "Locações sem equipamento", "Oferecidas, aguardando alocação de unidade.", "/leases"),
+    queue("leasesToInstall", "Instalações a confirmar", "Locações pagas sem instalação confirmada.", "/leases"),
+    queue("ticketsOpen", "Chamados abertos", "Aguardando resposta da equipe.", "/team"),
   ];
 }
 

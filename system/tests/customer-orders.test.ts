@@ -11,8 +11,8 @@ it("accepts customer roles only after verified email", () => {
   ).toBe("customer");
 });
 it("preserves product selections through login without accepting external destinations", () => {
-  expect(customerDestination("/pedido?product=neo-up&mode=lease")).toBe(
-    "/pedido?product=neo-up&mode=lease",
+  expect(customerDestination("/order?product=neo-up&mode=lease")).toBe(
+    "/order?product=neo-up&mode=lease",
   );
   for (const value of [
     "https://evil.example",
@@ -20,5 +20,5 @@ it("preserves product selections through login without accepting external destin
     "/admin",
     "/api/stripe/webhook",
   ])
-    expect(customerDestination(value)).toBe("/pedidos");
+    expect(customerDestination(value)).toBe("/orders");
 });

@@ -85,7 +85,7 @@ export function CalendarUpcoming({ installments, onShow, onReceipt }: Props) {
                       items={[
                         { label: "Ver detalhes", icon: FileText, onSelect: () => onReceipt(i) },
                         { label: "Adicionar à minha agenda", icon: CalendarPlus, onSelect: () => addToCalendar(i) },
-                        { label: "Ver extrato", icon: ReceiptText, href: "/extrato", separatorBefore: true },
+                        { label: "Ver extrato", icon: ReceiptText, href: "/statement", separatorBefore: true },
                       ]}
                     />
                   </div>
@@ -97,7 +97,7 @@ export function CalendarUpcoming({ installments, onShow, onReceipt }: Props) {
       </div>
       <p className="mt-3 text-[13.5px] text-ink-soft">
         Mostrando os próximos {upcoming.length} repasses.{" "}
-        <Link href="/extrato#detalhamento" className="font-semibold text-brand hover:underline">
+        <Link href="/statement#detalhamento" className="font-semibold text-brand hover:underline">
           Ver todos no extrato
         </Link>
       </p>

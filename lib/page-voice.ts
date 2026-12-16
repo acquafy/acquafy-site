@@ -11,7 +11,7 @@ export const VOICE = {
       title: "Comando de voz para mais praticidade.",
       text: "Peça água na temperatura ideal, consulte os filtros, verifique o consumo e muito mais, tudo por voz.",
       primary: { label: "Veja em ação", href: "#video" },
-      secondary: { label: "Modelos compatíveis", href: "#modelos" },
+      secondary: { label: "Modelos compatíveis", href: "#models" },
       // SITE NEW V2\VOICE\BANNER TOPO - ACQUAFY VOICE.png (9526×3126, versão clara: moça falando com o Neo TOUCH pelo celular
       // na cozinha): no computador, o texto fica na parede clara à esquerda; o purificador (a partir de 46,1% da largura)
       // fica sempre depois do fim do texto; no celular/tablet a cena é o purificador + a moça, da cabeça (11%) até 95%
@@ -72,15 +72,15 @@ export const VOICE = {
     // documento v2.0: o Neo UP não tem painel nem placa (sem Wi-Fi e sem voz); todos os outros modelos têm
     text: "Previsto para todos os modelos com painel touch das linhas Essentials, Professional e Platinum. O Neo UP não tem painel e fica de fora.",
     items: [
-      { name: "Neo FIT", img: "/img/p/neo-fit.webp", href: "/linha/essentials?modelo=neo-fit#modelos" , buy: ROUTES.comprarModelo("neo-essentials", "neo-fit") },
-      { name: "Neo TOUCH", img: "/img/p/neo-touch.webp", href: "/linha/essentials?modelo=neo-touch#modelos" , buy: ROUTES.comprarModelo("neo-essentials", "neo-touch") },
-      { name: "Neo PLUS", img: "/img/p/neo-plus.webp", href: "/linha/essentials?modelo=neo-plus#modelos" , buy: ROUTES.comprarModelo("neo-essentials", "neo-plus") },
-      { name: "Neo SMART H₂", img: "/img/p/neo-smart-h2.webp", href: "/linha/essentials?modelo=neo-smart-h2#modelos" , buy: ROUTES.comprarModelo("neo-essentials", "neo-smart-h2") },
-      { name: "Neo ULTRA", img: "/img/p/neo-ultra.webp", href: "/linha/professional?modelo=neo-ultra#modelos" , buy: ROUTES.comprarModelo("neo-ultra", "neo-ultra") },
-      { name: "Neo MAX", img: "/img/p/neo-max.webp", href: "/linha/professional?modelo=neo-max#modelos" , buy: ROUTES.comprarModelo("neo-max", "neo-max") },
-      { name: "Neo PRESTIGE", img: "/img/p/neo-prestige.webp", href: "/linha/platinum?modelo=neo-prestige#modelos" , buy: ROUTES.comprarModelo("neo-prestige", "neo-prestige") },
-      { name: "Neo PRIME", img: "/img/p/neo-prime.webp", href: "/linha/platinum?modelo=neo-prime#modelos" , buy: ROUTES.comprarModelo("neo-prime", "neo-prime") },
-      { name: "Neo INFINITY", img: "/img/p/neo-infinity.webp", href: "/linha/platinum?modelo=neo-infinity#modelos" , buy: ROUTES.comprarModelo("neo-infinity", "neo-infinity") },
+      { name: "Neo FIT", img: "/img/p/neo-fit.webp", href: "/lines/essentials?model=neo-fit#models" , buy: ROUTES.comprarModelo("neo-essentials", "neo-fit") },
+      { name: "Neo TOUCH", img: "/img/p/neo-touch.webp", href: "/lines/essentials?model=neo-touch#models" , buy: ROUTES.comprarModelo("neo-essentials", "neo-touch") },
+      { name: "Neo PLUS", img: "/img/p/neo-plus.webp", href: "/lines/essentials?model=neo-plus#models" , buy: ROUTES.comprarModelo("neo-essentials", "neo-plus") },
+      { name: "Neo SMART H₂", img: "/img/p/neo-smart-h2.webp", href: "/lines/essentials?model=neo-smart-h2#models" , buy: ROUTES.comprarModelo("neo-essentials", "neo-smart-h2") },
+      { name: "Neo ULTRA", img: "/img/p/neo-ultra.webp", href: "/lines/professional?model=neo-ultra#models" , buy: ROUTES.comprarModelo("neo-ultra", "neo-ultra") },
+      { name: "Neo MAX", img: "/img/p/neo-max.webp", href: "/lines/professional?model=neo-max#models" , buy: ROUTES.comprarModelo("neo-max", "neo-max") },
+      { name: "Neo PRESTIGE", img: "/img/p/neo-prestige.webp", href: "/lines/platinum?model=neo-prestige#models" , buy: ROUTES.comprarModelo("neo-prestige", "neo-prestige") },
+      { name: "Neo PRIME", img: "/img/p/neo-prime.webp", href: "/lines/platinum?model=neo-prime#models" , buy: ROUTES.comprarModelo("neo-prime", "neo-prime") },
+      { name: "Neo INFINITY", img: "/img/p/neo-infinity.webp", href: "/lines/platinum?model=neo-infinity#models" , buy: ROUTES.comprarModelo("neo-infinity", "neo-infinity") },
     ],
   },
   // mesmo layout da tela 07 da Home (AppShowcase): cada item mostra os seus blocos e a sua tela do app.

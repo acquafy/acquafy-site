@@ -32,9 +32,9 @@ export const EXPANSAO = {
     primary: { label: "Explore oportunidades", href: ROUTES.parceria },
     // topo de linha (Neo Platinum), em ambiente real, passando em slide
     products: [
-      { name: "Neo INFINITY", text: "Sofisticação sem limites.", img: "/site/expansao/ambiente-neo-infinity.webp", href: "/linha/platinum?modelo=neo-infinity#modelos" },
-      { name: "Neo PRESTIGE", text: "Tecnologia integrada à arquitetura.", img: "/site/expansao/ambiente-neo-prestige.webp", href: "/linha/platinum?modelo=neo-prestige#modelos" },
-      { name: "Neo PRIME", text: "Design e performance em perfeita harmonia.", img: "/site/expansao/ambiente-neo-prime.webp", href: "/linha/platinum?modelo=neo-prime#modelos" },
+      { name: "Neo INFINITY", text: "Sofisticação sem limites.", img: "/site/expansao/ambiente-neo-infinity.webp", href: "/lines/platinum?model=neo-infinity#models" },
+      { name: "Neo PRESTIGE", text: "Tecnologia integrada à arquitetura.", img: "/site/expansao/ambiente-neo-prestige.webp", href: "/lines/platinum?model=neo-prestige#models" },
+      { name: "Neo PRIME", text: "Design e performance em perfeita harmonia.", img: "/site/expansao/ambiente-neo-prime.webp", href: "/lines/platinum?model=neo-prime#models" },
     ],
   },
   stats: [

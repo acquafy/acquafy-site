@@ -1,6 +1,6 @@
 import { old } from "./site";
 
-// Dados do check-in (/buy/checkin-<família>?modelo=<versão>): os mesmos do site atual
+// Dados do check-in (/buy/checkin-<família>?model=<versão>): os mesmos do site atual
 // (CODE - Site Acquafy: lib/checkin-products.ts, lib/products.ts e components/CheckinProduct.tsx, textos em pt).
 // Só a linguagem visual muda; produtos, preços, fotos, ficha técnica, filtros e o pedido continuam iguais.
 // As fotos ficam em public/images (cópias otimizadas das do site antigo, até 2880 px).
@@ -249,7 +249,7 @@ export const TXT = {
 /* ── Pedido: a configuração segue para a Acquafy Account (portal do site atual) ── */
 export const orderHref = (o: { product: string; lease: boolean; image: string; color?: string }) =>
   old(
-    "/app/pedido?" +
+    "/app/order?" +
       new URLSearchParams({ product: o.product, mode: o.lease ? "lease" : "purchase", currency: "brl", image: o.image, ...(o.color ? { color: o.color } : {}) }).toString(),
   );
 export const STOCK_URL = "/api/stock"; // app/api/stock/route.ts repassa o estoque do portal

@@ -155,8 +155,8 @@ export async function inviteInvestor(
       : await ctx.db.rpc("enrollment_staff", { action: "invite", payload });
     if (error) return failure();
     const link = inviteHash
-      ? `${origin}/app/ativar?token_hash=${encodeURIComponent(inviteHash)}&type=${inviteType}&enrollment=${id}`
-      : `${origin}/app/adesao?enrollment=${id}`;
+      ? `${origin}/app/activate?token_hash=${encodeURIComponent(inviteHash)}&type=${inviteType}&enrollment=${id}`
+      : `${origin}/app/enrollment?enrollment=${id}`;
     revalidatePath("/", "layout");
     return {
       success:
@@ -222,7 +222,7 @@ export async function activateInvestor(
         "acq-activation",
         activationProof(current.data.user.id, enrollment),
         {
-          path: "/app/ativar",
+          path: "/app/activate",
           httpOnly: true,
           secure: process.env.NODE_ENV === "production",
           sameSite: "lax",
@@ -255,14 +255,14 @@ export async function activateInvestor(
         "Não foi possível definir a senha. Use outra senha ou solicite ajuda à equipe.",
     };
   jar.set("acq-activation", "", {
-    path: "/app/ativar",
+    path: "/app/activate",
     maxAge: 0,
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
   });
   const id = value(form, "enrollment");
-  redirect("/adesao" + (uuid(id) ? "?enrollment=" + id : ""));
+  redirect("/enrollment" + (uuid(id) ? "?enrollment=" + id : ""));
 }
 export async function memberEnrollment(
   _previous: ActionResult,
@@ -381,8 +381,8 @@ export async function beginCheckout(
               attempt_id: attempt.id,
             },
           },
-          success_url: `${origin}/app/adesao?enrollment=${id}&checkout=returned`,
-          cancel_url: `${origin}/app/adesao?enrollment=${id}&checkout=cancelled`,
+          success_url: `${origin}/app/enrollment?enrollment=${id}&checkout=returned`,
+          cancel_url: `${origin}/app/enrollment?enrollment=${id}&checkout=cancelled`,
           expires_at:
             Math.floor(new Date(attempt.created_at).getTime() / 1000) +
             23 * 3600,
@@ -482,7 +482,7 @@ export async function renewInvitation(
     if (user.data.user.email_confirmed_at)
       return {
         success: "Compartilhe o link com o participante já cadastrado.",
-        link: `${origin}/app/adesao?enrollment=${id}`,
+        link: `${origin}/app/enrollment?enrollment=${id}`,
       };
     const generated = await service.auth.admin.generateLink({
       type: "magiclink",
@@ -492,7 +492,7 @@ export async function renewInvitation(
     return {
       success:
         "Novo link preparado. Compartilhe de forma privada com o destinatário.",
-      link: `${origin}/app/ativar?token_hash=${encodeURIComponent(generated.data.properties.hashed_token)}&type=magiclink&enrollment=${id}`,
+      link: `${origin}/app/activate?token_hash=${encodeURIComponent(generated.data.properties.hashed_token)}&type=magiclink&enrollment=${id}`,
     };
   } catch {
     return failure();

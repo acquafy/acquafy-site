@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ButtonSize, ButtonVariant } from "@/components/ui/Button";
 import { FormDialog } from "@/components/ui/FormDialog";
 import type { ActionResult } from "@/lib/enrollment/types";
+import { useT } from "@/components/providers/LangProvider";
 import { ActionForm } from "./ActionForm";
 
 /**
@@ -40,6 +41,7 @@ export function ActionDialog({
   defaultOpen?: boolean;
   children?: ReactNode;
 }) {
+  const T = useT();
   return (
     <FormDialog
       trigger={trigger}
@@ -52,7 +54,7 @@ export function ActionDialog({
       triggerLabel={triggerLabel}
       defaultOpen={defaultOpen}
     >
-      <ActionForm action={action} title={title} submit={submit ?? (typeof trigger === "string" ? trigger : "Confirmar")} variant={danger ? "danger" : "primary"}>
+      <ActionForm action={action} title={title} submit={submit ?? (typeof trigger === "string" ? trigger : T("Confirmar"))} variant={danger ? "danger" : "primary"}>
         {children}
       </ActionForm>
     </FormDialog>

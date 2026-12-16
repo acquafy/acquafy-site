@@ -144,7 +144,7 @@ export function PurifierDetail({ purifier: p, requests, onMaintenance }: Props) 
       </TabPanel>
 
       <div className="grid gap-3 p-4 pt-0 @sm:grid-cols-2">
-        <ButtonLink href="/contrato" variant="outline" size="sm">
+        <ButtonLink href="/contracts" variant="outline" size="sm">
           <FileText className="size-4" aria-hidden="true" />
           Ver contrato
         </ButtonLink>
