@@ -3,6 +3,7 @@ import { after } from "next/server";
 import { revalidatePath } from "next/cache";
 import { context } from "@/lib/live/data";
 import type { ActionResult } from "@/lib/enrollment/types";
+import { isLang } from "@/lib/i18n";
 import { deliveryFromForm } from "./delivery";
 import { sendPendingNotifications } from "./notifications";
 
@@ -12,7 +13,10 @@ export async function updateDelivery(_state: ActionResult, f: FormData): Promise
   const parsed = deliveryFromForm(f);
   const orderId = String(f.get("order_id") ?? "");
   if ("error" in parsed) return { error: parsed.error };
-  const delivery = parsed.delivery;
+  // The order keeps the language it was placed in (order e-mails).
+  const { data: before } = await ctx.db.from("product_orders").select("delivery").eq("id", orderId).maybeSingle();
+  const lang = before?.delivery?.lang;
+  const delivery = { ...parsed.delivery, ...(isLang(lang) ? { lang } : {}) };
   const result = await ctx.db.rpc("order_delivery_update", { payload: { order_id: orderId, delivery } });
   if (result.error) return { error: "Não foi possível alterar. Depois da confirmação, fale com o suporte." };
   revalidatePath("/orders/" + orderId);

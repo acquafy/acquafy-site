@@ -21,6 +21,7 @@ vi.mock("@/lib/enrollment/server", () => ({
   }),
 }));
 import { canCancel, orderTasks, windowLabel } from "@/lib/orders/tasks";
+import { LANGS } from "@/lib/i18n";
 import { renderOrderEmail } from "@/lib/orders/emails";
 import { sendPendingNotifications } from "@/lib/orders/notifications";
 import { GET } from "../app/api/orders/notifications/route";
@@ -87,6 +88,22 @@ describe("order e-mails", () => {
   it("writes English for USD orders", () => {
     expect(renderOrderEmail("installed", { ...emailOrder, currency: "usd" }, "https://acquafy.example").subject).toBe("Purifier installed · Order 8B8CD9D9");
   });
+  it("writes the 16 languages, whatever the currency, with nothing left in Portuguese", () => {
+    const kinds = ["placed", "confirmed", "paid", "installation_booked", "shipped", "installed", "cancelled", "refunded"] as const;
+    const booking = { starts_at: "2026-12-15T11:00:00Z", ends_at: "2026-12-15T15:00:00Z" };
+    for (const lang of LANGS)
+      for (const kind of kinds)
+        for (const order of [emailOrder, { ...emailOrder, kind: "lease" as const, delivery_estimate: null, tracking_reference: "BR123" }]) {
+          const email = renderOrderEmail(kind, order, "https://acquafy.example", booking, lang);
+          const pt = renderOrderEmail(kind, order, "https://acquafy.example", booking, "pt");
+          expect(email.text).not.toMatch(/\{\d\}/);
+          // Each sentence changes language (European Portuguese shares some with Brazilian).
+          if (lang !== "pt" && lang !== "pt-pt") expect(email.text.split("\n\n")[1], `${lang} ${kind}`).not.toBe(pt.text.split("\n\n")[1]);
+          if (lang !== "pt" && lang !== "pt-pt") expect(email.text, `${lang} ${kind}`).not.toMatch(/Seu pedido|próximo passo|Ver meu|horário|agendada/);
+        }
+    expect(renderOrderEmail("confirmed", emailOrder, "https://acquafy.example", undefined, "de").subject).toBe("Bestellung bestätigt · Bestellung 8B8CD9D9");
+    expect(renderOrderEmail("paid", emailOrder, "https://acquafy.example", undefined, "he").html).toContain('dir="rtl"');
+  });
 });
 
 describe("order e-mail sender", () => {
@@ -116,6 +133,14 @@ describe("order e-mail sender", () => {
     expect(body).toMatchObject({ FromEmailAddress: "Acquafy <pedidos@acquafy.example>", Destination: { ToAddresses: ["cliente@example.com"] } });
     expect(body.Content.Simple.Subject.Data).toBe("Recebemos seu pedido · Pedido 8B8CD9D9");
     expect(db.updates[0]).toMatchObject({ status: "sent", provider_id: "email_1" });
+  });
+  it("sends in the language saved on the order", async () => {
+    db.order = { delivery: { lang: "fr" } };
+    db.rpc.mockResolvedValue({ data: [{ id: 11, order_id: emailOrder.id, kind: "paid", to_email: "d@example.com", attempts: 1, payload: emailOrder }], error: null });
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ MessageId: "email_3" }), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    await sendPendingNotifications();
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).Content.Simple.Subject.Data).toBe("Paiement reçu · Commande 8B8CD9D9");
   });
   it("puts a failed e-mail back in the queue, and gives up after 5 attempts", async () => {
     db.rpc.mockResolvedValue({

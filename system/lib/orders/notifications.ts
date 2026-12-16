@@ -1,6 +1,7 @@
 import "server-only";
 import { publicOrigin, serviceClient } from "@/lib/enrollment/server";
 import { renderOrderEmail, type EmailOrder, type NotificationKind } from "./emails";
+import { isLang } from "@/lib/i18n";
 import { sendSesEmail, sesConfigured } from "./ses";
 
 type Row = {
@@ -33,7 +34,10 @@ export async function sendPendingNotifications(batch = 20) {
   for (const row of (claimed.data ?? []) as Row[]) {
     try {
       if (!row.payload?.id) throw Error("Payload missing");
-      const email = renderOrderEmail(row.kind, row.payload, publicOrigin(), row.payload.booking);
+      // Language of the order (delivery.lang, saved when it was placed); without it the currency decides.
+      const { data: order } = await db.from("product_orders").select("delivery").eq("id", row.order_id).maybeSingle();
+      const lang = order?.delivery?.lang;
+      const email = renderOrderEmail(row.kind, row.payload, publicOrigin(), row.payload.booking, isLang(lang) ? lang : undefined);
       // The row is claimed ("sending") before this call, so parallel runs never send it twice.
       const messageId = await sendSesEmail({ from: process.env.ORDER_EMAIL_FROM!, to: row.to_email, subject: email.subject, html: email.html, text: email.text });
       await db.from("order_notifications").update({ status: "sent", sent_at: new Date().toISOString(), provider_id: messageId, last_error: null }).eq("id", row.id);

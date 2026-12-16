@@ -2,6 +2,7 @@
 import { after } from "next/server";
 import { serverClient } from "@/lib/live/data";
 import { buyNow } from "@/lib/flags";
+import { isLang } from "@/lib/i18n";
 import { depositIntent, isIntentRef, paymentCheckoutUrl } from "./checkout";
 import { deliveryFromZip, type ZipDelivery } from "./delivery";
 import { sendPendingNotifications } from "./notifications";
@@ -12,6 +13,8 @@ export type PlaceInput = {
   currency: "brl" | "usd";
   items: { product: string; quantity: number; color?: string }[];
   delivery: ZipDelivery;
+  /** Language of the form: the order e-mails go out in it. */
+  lang: string;
   /** "card": charged inside the form; "page": Stripe's own page (Google Pay, or while the card form is not set up). */
   pay: "card" | "page";
 };
@@ -33,7 +36,7 @@ export async function placeOrder(input: PlaceInput): Promise<PlaceResult> {
   try {
     const placed = await db.rpc("order_command", {
       action: "place",
-      payload: { kind: input.kind, currency: input.currency, terms: "yes", items, delivery: parsed.delivery },
+      payload: { kind: input.kind, currency: input.currency, terms: "yes", items, delivery: { ...parsed.delivery, ...(isLang(input.lang) ? { lang: input.lang } : {}) } },
     });
     if (placed.error || !placed.data) return { error: "order" };
     const orderId = String(placed.data);

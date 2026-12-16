@@ -177,6 +177,7 @@ export function OrderForm({
       const { country, ...place } = to;
       const input: PlaceInput = {
         ...order,
+        lang,
         delivery: { ...place, iso: country, name: `${v.first.trim()} ${v.last.trim()}`, phone },
         pay: payOnPage ? "page" : "card",
       };
