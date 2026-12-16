@@ -73,7 +73,7 @@ export default async function Leases() {
         const rows = receipts.data.filter((r) => r.lease_id === l.id);
         const allocated = assignments.data.some((u) => u.lease_id === l.id);
         return (
-          <Card key={l.id} title={l.title} action={<StatusPill status={l.status} label={T(statusLabel(l.status))} />}>
+          <Card key={l.id} title={l.title.split(" · ").map((part: string) => T(part)).join(" · ")} action={<StatusPill status={l.status} label={T(statusLabel(l.status))} />}>
             <DefinitionList
               rows={[
                 ...(admin ? [{ label: T("Conta"), value: ctx.accounts.find((a) => a.id === l.account_id)?.name ?? l.account_id }] : []),

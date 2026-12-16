@@ -111,7 +111,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
       }
     >
       <Link href="/orders" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand hover:underline">
-        <ArrowLeft className="size-4" aria-hidden="true" />
+        <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
         {T("Meus pedidos")}
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-3">

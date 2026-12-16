@@ -62,7 +62,7 @@ export function FlowShell({
                 <summary className="cursor-pointer list-none rounded-[4px] bg-[#f0f1f3] px-4 py-1.5 text-[14px] leading-5 font-semibold text-ink hover:bg-[#e6e8ec] focus-visible:outline-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">{T("Menu")}</summary>
                 <ul className="absolute end-0 mt-3 grid w-56 gap-1 rounded-2xl bg-white p-2 shadow-[0_18px_40px_rgba(11,31,77,.18)]">
                   {[...nav.map((item) => ({ ...item, site: false })), { href: "/support", label: T("Ajuda"), site: true }].map((item) => (
-                    <li key={item.href}>
+                    <li key={item.site ? "site" : item.href}>
                       {item.site ? (
                         <a href={item.href} className={MENU_LINK}>{item.label}</a>
                       ) : (
