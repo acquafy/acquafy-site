@@ -22,6 +22,14 @@ const demo = (id: string) => `/demo?produto=${id}`;
 /** anúncios do site (MediaAd, traduzidos) que cobrem a tela do Neo Media nas fotos */
 const ADS = ["ad:neo-media", "ad:neo-max", "ad:neo-prestige", "ad:neo-infinity"];
 
+/** Faixa do Neo Media: no Corporate Media e no slide dele na Linha Platinum (não tem osmose reversa, gás, H₂ nem LCD Touch) */
+const MEDIA_STRIP: Item[] = [
+  { icon: "drop", title: "Hidratação premium", text: "Água pura e de qualidade para o dia a dia." },
+  { icon: "screen", title: "Mídia digital", text: "Campanhas, anúncios e conteúdos em tela." },
+  { icon: "layers", title: "Gestão remota", text: "Programação e atualização centralizada." },
+  { icon: "phone", title: "App + AI + IoT", text: "Conectividade, monitoramento e inteligência." },
+];
+
 const MEDIA_PHOTO = {
   img: "/site/banners/home-media.webp",
   imgSm: "/site/banners/home-media-sm.webp",
@@ -389,7 +397,7 @@ export const PREMIUM = {
     // os banners da linha, como na home: Neo PRESTIGE, Neo INFINITY e Neo Media (o "Saiba mais" abre o Neo Media no Explore)
     onLine(BANNER.premium),
     onLine(BANNER.platinum2),
-    { ...BANNER.media, secondary: { label: "Saiba mais", href: "/lines/platinum?model=acquafy-media#models" } },
+    { ...BANNER.media, strip: MEDIA_STRIP, secondary: { label: "Saiba mais", href: "/lines/platinum?model=acquafy-media#models" } },
   ] as Slide[],
   strip: [
     { icon: "layers", title: "Aço Inox", text: "Durabilidade e acabamento premium" },
@@ -463,12 +471,7 @@ export const CORPORATE = {
       product: "/site/acquafy-media-totem.webp",
     },
   ] as Slide[],
-  strip: [
-    { icon: "drop", title: "Hidratação premium", text: "Água pura e de qualidade para o dia a dia." },
-    { icon: "screen", title: "Mídia digital", text: "Campanhas, anúncios e conteúdos em tela." },
-    { icon: "layers", title: "Gestão remota", text: "Programação e atualização centralizada." },
-    { icon: "phone", title: "App + AI + IoT", text: "Conectividade, monitoramento e inteligência." },
-  ] as Item[],
+  strip: MEDIA_STRIP,
   solutions: {
     title: "Conheça as soluções do Acquafy Corporate Media",
     text: "Escolha o formato ideal para levar água e comunicação digital para sua operação.",

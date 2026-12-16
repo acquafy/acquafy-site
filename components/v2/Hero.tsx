@@ -218,6 +218,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
   const T = useT();
   const slides = T(slides0);
   const strip = T(strip0);
+  const strips = strip ? [strip, ...slides.flatMap((h) => (h.strip ? [h.strip] : []))] : []; // a da página e as próprias de algum slide
   const label = T(label0);
   const [i, setI] = useState(0);
   const [auto, setAuto] = useState(true);
@@ -254,6 +255,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
     setI(((k % n) + n) % n);
   };
   const s = slides[i];
+  const stripAt = s.strip ? strips.indexOf(s.strip) : 0;
   const secRef = useRef<HTMLElement>(null);
   // celular/tablet: fundo escuro atrás do texto (top) ou dos botões (bot) → véu escuro e texto branco em vez do véu branco
   const [tones, setTones] = useState<{ top: boolean; bot: boolean }[]>([]);
@@ -626,8 +628,10 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
       </section>
 
       {strip && (
-        <section aria-label={T("Destaques")} className="shrink-0 border-b border-v-line bg-[linear-gradient(180deg,#f6f9fe_0%,#ffffff_100%)]">
-          <ul className={`mx-auto grid max-w-[1440px] grid-cols-2 gap-x-[16px] gap-y-[20px] px-[clamp(16px,3vw,40px)] py-[22px] sm:gap-y-[16px] ${strip.length > 5 ? "lg:grid-cols-6" : strip.length > 4 ? "max-lg:[&>li:last-child]:col-span-2 lg:grid-cols-5" : "lg:grid-cols-4"} lg:divide-x lg:divide-v-line`}>
+        <section aria-label={T("Destaques")} className="grid shrink-0 border-b border-v-line bg-[linear-gradient(180deg,#f6f9fe_0%,#ffffff_100%)]">
+          {/* slide com faixa própria: as faixas ficam sobrepostas (altura da maior), para a página não pular na troca */}
+          {strips.map((strip, q) => (
+          <ul key={q} aria-hidden={q !== stripAt} className={`[grid-area:1/1] w-full content-center transition-opacity duration-500 ${q === stripAt ? "" : "invisible opacity-0"} mx-auto grid max-w-[1440px] grid-cols-2 gap-x-[16px] gap-y-[20px] px-[clamp(16px,3vw,40px)] py-[22px] sm:gap-y-[16px] ${strip.length > 5 ? "lg:grid-cols-6" : strip.length > 4 ? "max-lg:[&>li:last-child]:col-span-2 lg:grid-cols-5" : "lg:grid-cols-4"} lg:divide-x lg:divide-v-line`}>
             {strip.map((h) => (
               <li key={h.title} className="flex flex-col items-center gap-[10px] text-center sm:flex-row sm:gap-[14px] sm:text-left lg:justify-center lg:px-[14px]">
                 <span className="text-azul"><Icon name={h.icon} size={strip.length > 4 ? 30 : 36} stroke={1.3} /></span>
@@ -638,6 +642,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
               </li>
             ))}
           </ul>
+          ))}
         </section>
       )}
     </div>
