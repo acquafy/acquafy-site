@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
     return portal ? [{ source: "/app", destination: `${portal}/app` }, { source: "/app/:path*", destination: `${portal}/app/:path*` }] : [];
   },
   // Endereços do site antigo (buscadores e links salvos) levam à página equivalente. Sem equivalente ainda: temporário.
+  // pedaços dos vídeos (components/v2/StreamVideo.tsx): sem tipo de arquivo para baixar
+  async headers() {
+    return [{ source: "/site/v/:name/:part.dat", headers: [{ key: "Content-Type", value: "text/plain" }] }];
+  },
   async redirects() {
     const to = (destination: string, permanent: boolean, ...sources: string[]) => sources.map((source) => ({ source, destination, permanent }));
     // Os endereços são em inglês, iguais nos 16 idiomas. Os em português (usados até 12/2026) levam aos novos.

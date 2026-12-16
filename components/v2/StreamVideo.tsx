@@ -3,13 +3,14 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 
 // Vídeo protegido contra download: não existe um .mp4 inteiro no site. Cada vídeo fica em public/site/v/<nome>/
-// cortado em pedaços de 1 s (HLS fMP4: i.bin + 0.bin, 1.bin…, m.json com o codec e o total; index.m3u8 para o Safari).
+// cortado em pedaços de 1 s (HLS fMP4: i.dat + 0.dat, 1.dat…, m.json com o codec e o total; index.m3u8 para o Safari).
 // No Chrome/Edge/Firefox os pedaços são baixados por fetch e montados no próprio player (Media Source), então o
 // <video> só recebe um endereço blob: (o "Salvar vídeo como" e os capturadores como o IDM não acham um arquivo).
 // No Safari do iPhone antigo, sem Media Source, toca a lista HLS nativa. Sem menu de clique direito, sem baixar pelos
 // controles, sem picture-in-picture e sem arrastar.
-// Para gerar os pedaços: ffmpeg -f hls -hls_time 1 -hls_segment_type fmp4 -hls_fmp4_init_filename i.bin
-//   -hls_segment_filename "<dir>/%d.bin" (com keyframe a cada 1 s) e o m.json { codec, n }.
+// Os pedaços são .dat e saem como text/plain (next.config.ts): com .bin, o IDM e parecidos abriam um download por pedaço.
+// Para gerar os pedaços: ffmpeg -f hls -hls_time 1 -hls_segment_type fmp4 -hls_fmp4_init_filename i.dat
+//   -hls_segment_filename "<dir>/%d.dat" (com keyframe a cada 1 s) e o m.json { codec, n }.
 
 type MS = typeof MediaSource;
 
@@ -41,7 +42,7 @@ function attach(v: HTMLVideoElement, base: string) {
     });
     const get = (f: string) => fetch(`${base}/${f}`, { signal: ctl.signal }).then((r) => r.arrayBuffer());
     // baixa os pedaços em paralelo e entrega em ordem
-    const parts = [get("i.bin"), ...Array.from({ length: meta.n }, (_, i) => get(`${i}.bin`))];
+    const parts = [get("i.dat"), ...Array.from({ length: meta.n }, (_, i) => get(`${i}.dat`))];
     for (const p of parts) {
       const buf = await p;
       if (dead) return;

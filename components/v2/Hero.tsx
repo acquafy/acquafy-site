@@ -284,6 +284,9 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
     const sec = secRef.current;
     if (!sec) return;
     const measure = () => {
+      // altura da faixa de destaques (uma ou duas linhas), usada na altura do conjunto em telas ultrawide
+      const strip = sec.nextElementSibling as HTMLElement | null;
+      if (strip?.offsetHeight) sec.parentElement?.style.setProperty("--strip", `${strip.offsetHeight}px`);
       const r = sec.getBoundingClientRect();
       const t = sec.querySelector("[data-hero-text]")?.getBoundingClientRect();
       const b = sec.querySelector("[data-hero-btns]")?.getBoundingClientRect();
@@ -440,7 +443,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
     // banner + faixa ocupam a tela abaixo do cabeçalho (56): a faixa fica no rodapé da tela
     // ultrawide (ex.: 2560×1080): a foto cobre a largura e fica mais alta que a tela; o banner sobe até 38% da largura (no
     // máximo a tela inteira) para os produtos altos (Neo Media) não encostarem no topo e no pé. A faixa vem logo abaixo.
-    <div className={`flex min-h-[600px] flex-col ${strip?.length ? "lg:h-[max(calc(100svh-56px),calc(min(100svh-56px,38vw)+85px))]" : "lg:h-[calc(100svh-56px)]"}`}>
+    <div className={`flex min-h-[600px] flex-col ${strip?.length ? "lg:h-[max(calc(100svh-56px),calc(min(100svh-56px,38vw)+var(--strip,85px)))]" : "lg:h-[calc(100svh-56px)]"}`}>
       <section
         ref={secRef}
         onFocus={() => setHold(true)}
