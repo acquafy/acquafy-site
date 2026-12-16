@@ -124,11 +124,14 @@ export const HEADER = {
     { code: "ro", label: "Română", flag: "ro" },
     { code: "he", label: "עברית", flag: "he" },
   ],
+  // Conta: o ícone abre os pedidos; o menu traz as telas que o cliente tem dentro dela (system/config/live-navigation.ts).
+  // Quem não entrou passa antes pela tela de acesso.
+  accountHref: "/app/pedidos",
   account: [
-    { label: "Pedidos", href: old("/app/pedidos") },
-    { label: "Contratos", href: old("/app/contratos") },
-    { label: "Produtos", href: old("/app/produtos") },
-    { label: "Pagamentos", href: old("/app/pagamentos") },
+    { label: "Pedidos", href: "/app/pedidos" },
+    { label: "Locações", href: "/app/locacoes" },
+    { label: "Suporte", href: "/app/suporte" },
+    { label: "Minha conta", href: "/app/perfil" },
   ] as Link[],
 };
 

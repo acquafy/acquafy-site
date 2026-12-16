@@ -83,7 +83,7 @@ export default function MobileMenu({ nav, support, account, lang, pick, close }:
         </div>
         <div className="px-[24px] pb-[32px] pt-[16px]">
           {panel === LANG && <div className="-mx-[10px]"><Langs lang={lang} pick={pick} /></div>}
-          {panel === ACCOUNT && account.map((l) => <L key={l.label} href={l.href} className={row}>{l.label}</L>)}
+          {panel === ACCOUNT && account.map((l) => <a key={l.label} href={l.href} className={row}>{l.label}</a>)}
           {item?.products && (
             <ul className="flex flex-col gap-[20px]">
               {item.products.map((p) => (

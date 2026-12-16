@@ -128,9 +128,10 @@ export default function Header() {
               <img alt="" src={`/site/flags/${HEADER.languages.find((l) => l.code === lang)?.flag ?? "br"}.svg`} width={22} height={22} className="size-[22px] shrink-0 rounded-full object-cover" />
               <Icon name="chevron" size={14} className={`transition-transform duration-200 ${open === "@region" ? "rotate-180" : ""}`} />
             </button>
-            <button type="button" aria-expanded={open === "@account"} aria-label={T("Conta")} title={T("Conta")} onMouseEnter={() => show("@account")} onClick={() => show(open === "@account" ? null : "@account")} className={`${iconBtn} hidden min-[1024px]:grid ${open === "@account" ? "bg-black/5" : ""}`}>
+            {/* passar o mouse abre o menu; clicar leva à conta (como nos itens das linhas) */}
+            <a href={HEADER.accountHref} aria-expanded={open === "@account"} aria-label={T("Conta")} title={T("Conta")} onMouseEnter={() => show("@account")} onFocus={() => show("@account")} className={`${iconBtn} hidden min-[1024px]:grid ${open === "@account" ? "bg-black/5" : ""}`}>
               <Icon name="account" size={24} />
-            </button>
+            </a>
             <button type="button" aria-expanded={mobile} onClick={() => setMobile(true)} className="rounded-[4px] bg-black/5 px-[16px] py-[4px] font-heavy text-[14px] leading-[24px] text-t-title min-[1024px]:hidden">
               {T("Menu")}
             </button>
@@ -193,7 +194,7 @@ export default function Header() {
             <ul className="flex flex-col">
               {HEADER.account.map((l) => (
                 <li key={l.label}>
-                  <L href={l.href} className="block rounded-[4px] px-[10px] py-[8px] text-[14px] text-t-title hover:bg-black/5">{l.label}</L>
+                  <a href={l.href} className="block rounded-[4px] px-[10px] py-[8px] text-[14px] text-t-title hover:bg-black/5">{l.label}</a>
                 </li>
               ))}
             </ul>
