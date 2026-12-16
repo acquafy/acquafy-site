@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
     const portal = process.env.PORTAL_ORIGIN?.replace(/\/$/, "");
     return portal ? [{ source: "/app", destination: `${portal}/app` }, { source: "/app/:path*", destination: `${portal}/app/:path*` }] : [];
   },
+  // Endereços do site antigo levam à página equivalente.
+  async redirects() {
+    return [["/contato", "/contact"], ["/support-center", "/central-de-suporte"], ["/terms-of-use", "/termos-de-uso"], ["/privacy-policy", "/politicas-privacidade"], ["/parceria", "/parceiros"], ["/partnership", "/parceiros"]]
+      .map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
   // só no PC; na Vercel o node_modules é o do próprio projeto
   turbopack: process.env.VERCEL ? undefined : { root: path.resolve(__dirname, "..") },
 };

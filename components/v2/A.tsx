@@ -4,7 +4,7 @@ import { useT } from "@/components/v2/LangProvider";
 
 // Link da V2 que só fica ativo para as páginas já feitas a partir das imagens de referência.
 // O resto aparece em cinza claro e não é clicável, até a página existir. Para liberar uma página, acrescente o caminho em LIVE.
-export const LIVE = new Set(["/", "/linha/essentials", "/linha/professional", "/linha/platinum", "/corporate-media", "/voice-ai", "/sobre", "/plataforma", "/sustentabilidade", "/expansao-global", "/parceiros", "/waas", "/filtragem"]);
+export const LIVE = new Set(["/", "/linha/essentials", "/linha/professional", "/linha/platinum", "/corporate-media", "/voice-ai", "/sobre", "/plataforma", "/sustentabilidade", "/expansao-global", "/parceiros", "/waas", "/filtragem", "/contact", "/central-de-suporte", "/termos-de-uso", "/politicas-privacidade"]);
 
 /** O link leva a uma página pronta? Âncoras da própria página (#…) e redes sociais (https) também valem. */
 export function isLive(href?: string) {

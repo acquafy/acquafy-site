@@ -18,12 +18,21 @@ export const PARCEIROS = {
     text: "Três níveis para crescer com a marca em escala global: indicar, operar ou distribuir.",
     primary: { label: "Modelos de parceria", href: "#modelos" },
     secondary: { label: "Falar com especialista", href: ROUTES.contato },
-    // cena em 3D (components/v2/ParceirosScene.tsx, passada ao Hero em `art`): Neo Infinity, blocos flutuantes e cubos.
-    // O fundo (planeta e plataforma) virá do usuário; até lá, o fundo padrão. (Antes: /site/parceiros/bg-padrao.webp,
-    // foto com tudo isso pronto, frame 1, cx 0.5, clear 0.42, ratio 3200/1094.)
-    img: "",
+    // foto do usuário (aperto de mão na sala de reunião, com o Neo INFINITY SPARK H₂ e cadeiras; 5600×2880)
+    img: "/site/parceiros/banner.webp",
+    imgSm: "/site/parceiros/banner-sm.webp",
+    frame: 0.6, cx: 0.5, cy: 0.54, after: 0.465, ratio: 5600 / 2880, light: true,
+    phone: { w: 260, x: 0.63, top: 0.3, bottom: 0.76, fill: "#4d4a44" },
   },
   ] as Slide[],
+  // faixa no rodapé do banner
+  strip: [
+    { icon: "phone", title: "App + AI + IoT", text: "Controle total na palma da mão" },
+    { icon: "translate", title: "16 idiomas", text: "Plataforma pronta para o mundo" },
+    { icon: "globe", title: "Preparado para 180+ países", text: "Estrutura pronta para a expansão global" },
+    { icon: "play", title: "Media Network", text: "Rede global de conteúdo e valor" },
+    { icon: "bars", title: "Expansão Global", text: "Presença em 6 regiões comerciais" },
+  ],
   // números do programa (mesmos fatos dos níveis e da expansão)
   numbers: [
     { value: "20%", label: "Comissão Silver e Gold", text: "Sobre vendas indicadas via link ou QR Code." },

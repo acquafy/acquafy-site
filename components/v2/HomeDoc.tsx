@@ -94,7 +94,7 @@ function framed(f: Frame, fit: number | "fit" = FRAME_HD): React.CSSProperties {
 }
 
 // bare: só a foto, a frase e o nome (sem preço e botões), para outras páginas
-async function PhotoCard({ c, hd, bare = false }: { c: Card & { focus?: string; light?: boolean; frame?: Frame }; hd?: number | "fit"; bare?: boolean }) {
+async function PhotoCard({ c, hd, bare = false, tag = false }: { c: Card & { focus?: string; light?: boolean; frame?: Frame }; hd?: number | "fit"; bare?: boolean; tag?: boolean }) {
   const T = await getT();
   const photo = !!c.img;
   const white = photo;
@@ -124,7 +124,7 @@ async function PhotoCard({ c, hd, bare = false }: { c: Card & { focus?: string; 
       ) : (
         <img alt={c.name} src={c.product} loading="lazy" className="absolute -z-10 object-contain object-bottom max-md:inset-x-[18%] max-md:top-[13%] max-md:h-[46%] max-md:w-[64%] md:bottom-[8%] md:right-[4%] md:h-[74%] md:w-[40%]" />
       )}
-      <p className={`absolute left-[clamp(20px,2.2vw,32px)] top-[clamp(18px,2vw,28px)] max-w-[60%] text-[16px] ${photo ? "" : "md:max-w-[52%]"} leading-[22px] ${white ? "text-white" : "text-v-ink"}`}>{c.call}</p>
+      <p className={tag ? "absolute left-[clamp(20px,2.2vw,32px)] top-[clamp(18px,2vw,28px)] rounded-full bg-white px-[14px] py-[6px] font-heavy text-[15px] leading-[20px] text-v-ink" : `absolute left-[clamp(20px,2.2vw,32px)] top-[clamp(18px,2vw,28px)] max-w-[60%] text-[16px] ${photo ? "" : "md:max-w-[52%]"} leading-[22px] ${white ? "text-white" : "text-v-ink"}`}>{c.call}</p>
       <div className="absolute inset-x-[clamp(20px,2.2vw,32px)] bottom-[clamp(20px,2.2vw,32px)]">
         <h3 className={`font-heavy text-[clamp(30px,2.8vw,44px)] leading-[1.05] tracking-[-0.02em] ${white ? "text-white" : "text-v-ink"}`}>{c.name}</h3>
         {!bare && <p className={`mt-[6px] text-[16px] ${white ? "text-white" : "text-azul"}`}>{c.price}</p>}
@@ -271,7 +271,7 @@ export async function MediaCards({ item = rowItem }: { item?: string } = {}) {
   const T = await getT();
   return T10.scenes.map((sc, k) => (
     <li key={sc.img} className={item}>
-      <PhotoCard c={{ name: "Neo Media", call: T(PLACES[k] ?? ""), price: "", img: sc.img, product: "", focus: "74% 40%", buy: "", more: "" }} bare />
+      <PhotoCard c={{ name: "Neo Media", call: T(PLACES[k] ?? ""), price: "", img: sc.img, product: "", focus: "74% 40%", buy: "", more: "" }} bare tag />
     </li>
   ));
 }

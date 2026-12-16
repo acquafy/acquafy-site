@@ -3,7 +3,6 @@ import { getT } from "@/lib/i18n-server";
 import { pageMeta } from "@/lib/seo";
 import Page from "@/components/v2/Page";
 import Hero from "@/components/v2/Hero";
-import ParceirosScene from "@/components/v2/ParceirosScene";
 import Icon from "@/components/v2/Icon";
 import { CtaBand } from "@/components/v2/PageBlocks";
 import { wrap } from "@/components/v2/Sections";
@@ -25,8 +24,6 @@ const tile = "rounded-[16px] bg-[#f4f7fb]";
 const btnBlue = "inline-flex items-center justify-center gap-[8px] whitespace-nowrap rounded-[10px] bg-azul px-[22px] py-[12px] font-heavy text-[15px] text-white transition-colors hover:bg-azul-hover press";
 const link = "inline-flex items-center gap-[6px] font-heavy text-[16px] text-azul hover:underline";
 const h3 = "font-heavy text-[clamp(22px,2vw,30px)] leading-[1.15] text-v-ink";
-// cartões de produto da Home em tamanho menor: 3 por vez no computador (na Home são 2)
-const card = "w-[78vw] shrink-0 snap-start sm:w-[46vw] lg:w-[calc((min(100vw,1440px)-80px-48px)/3)]";
 
 export default async function Parceiros() {
   const T = await getT();
@@ -34,7 +31,7 @@ export default async function Parceiros() {
   const pr = P.products;
   return (
     <Page>
-      <Hero slides={P.slides} label={T("Programa de Parceria Global")} art={<ParceirosScene className="size-full" />} />
+      <Hero slides={P.slides} strip={P.strip} label={T("Programa de Parceria Global")} />
 
       {/* 1 · Modelos de parceria: 3 cartões grandes lado a lado */}
       <section id="modelos" aria-labelledby="pa-tiers" className={`${wrap} ${sec} scroll-mt-[80px]`}>
@@ -95,8 +92,8 @@ export default async function Parceiros() {
           className="no-scrollbar mx-auto mt-[clamp(20px,2.4vw,32px)] flex max-w-[1440px] snap-x snap-mandatory gap-[clamp(12px,1.6vw,24px)] overflow-x-auto px-[clamp(16px,3vw,40px)] pb-[8px] [scroll-padding-inline:clamp(16px,3vw,40px)]"
         >
           {/* os mesmos cartões com foto da Home (Essentials e Professional), sem preço e botões */}
-          <LineCards line="essentials" bare item={card} />
-          <LineCards line="professional" bare item={card} />
+          <LineCards line="essentials" bare />
+          <LineCards line="professional" bare />
         </WheelRow>
       </section>
 
@@ -114,7 +111,7 @@ export default async function Parceiros() {
           }
           className="no-scrollbar mx-auto mt-[clamp(20px,2.4vw,32px)] flex max-w-[1440px] snap-x snap-mandatory gap-[clamp(12px,1.6vw,24px)] overflow-x-auto px-[clamp(16px,3vw,40px)] pb-[8px] [scroll-padding-inline:clamp(16px,3vw,40px)]"
         >
-          <PlatinumCards bare item={card} />
+          <PlatinumCards bare />
         </WheelRow>
       </section>
 
@@ -132,7 +129,7 @@ export default async function Parceiros() {
           }
           className="no-scrollbar mx-auto mt-[clamp(20px,2.4vw,32px)] flex max-w-[1440px] snap-x snap-mandatory gap-[clamp(12px,1.6vw,24px)] overflow-x-auto px-[clamp(16px,3vw,40px)] pb-[8px] [scroll-padding-inline:clamp(16px,3vw,40px)]"
         >
-          <MediaCards item={card} />
+          <MediaCards />
         </WheelRow>
       </section>
 

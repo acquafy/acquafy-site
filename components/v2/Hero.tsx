@@ -590,7 +590,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
 
       {strip && (
         <section aria-label={T("Destaques")} className="shrink-0 border-b border-v-line bg-[linear-gradient(180deg,#f6f9fe_0%,#ffffff_100%)]">
-          <ul className={`mx-auto grid max-w-[1440px] grid-cols-2 gap-x-[16px] gap-y-[20px] px-[clamp(16px,3vw,40px)] py-[22px] sm:gap-y-[16px] ${strip.length > 4 ? "lg:grid-cols-6" : "lg:grid-cols-4"} lg:divide-x lg:divide-v-line`}>
+          <ul className={`mx-auto grid max-w-[1440px] grid-cols-2 gap-x-[16px] gap-y-[20px] px-[clamp(16px,3vw,40px)] py-[22px] sm:gap-y-[16px] ${strip.length > 5 ? "lg:grid-cols-6" : strip.length > 4 ? "max-lg:[&>li:last-child]:col-span-2 lg:grid-cols-5" : "lg:grid-cols-4"} lg:divide-x lg:divide-v-line`}>
             {strip.map((h) => (
               <li key={h.title} className="flex flex-col items-center gap-[10px] text-center sm:flex-row sm:gap-[14px] sm:text-left lg:justify-center lg:px-[14px]">
                 <span className="text-azul"><Icon name={h.icon} size={strip.length > 4 ? 30 : 36} stroke={1.3} /></span>

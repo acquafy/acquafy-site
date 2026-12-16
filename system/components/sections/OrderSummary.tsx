@@ -17,7 +17,6 @@ export function OrderSummary({
   total,
   fee,
   balance,
-  withdrawalDays,
   quantityHref,
   availability,
 }: {
@@ -27,7 +26,6 @@ export function OrderSummary({
   total: number;
   fee: number;
   balance: number;
-  withdrawalDays: number;
   quantityHref?: (quantity: number) => string;
   /** "Disponível agora · entrega em até 3 dias" or the made-to-order estimate (purchases). */
   availability?: string;
@@ -94,8 +92,8 @@ export function OrderSummary({
         </li>
         <li>
           {lease
-            ? `A taxa reserva sua locação. A mensalidade começa com o acordo de locação, depois da confirmação.`
-            : `A taxa é abatida do total. Cancele em até ${withdrawalDays} dias, antes do envio, e recebe tudo de volta.`}
+            ? "A taxa reserva sua locação e não é reembolsável. A mensalidade começa com o acordo de locação, depois da confirmação."
+            : "A taxa é abatida do total e não é reembolsável."}
         </li>
       </ul>
     </Card>

@@ -1,0 +1,370 @@
+{
+ "pt": {
+  "title": "Fale com a Acquafy",
+  "body": "Tem dúvidas, quer saber mais sobre nossas soluções ou se tornar um parceiro? Estamos prontos para ouvir você e encontrar a melhor solução juntos.",
+  "hours": "Segunda a Sexta, 8h às 18h (EST)",
+  "form": "Envie uma mensagem",
+  "name": "Nome completo",
+  "namePh": "Seu nome",
+  "subject": "Assunto",
+  "subjectPh": "Digite o assunto",
+  "message": "Mensagem",
+  "messagePh": "Como podemos ajudar você",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "Atendimento rápido pelo WhatsApp.",
+   "cta": "Abrir WhatsApp"
+  },
+  "call": {
+   "title": "Ligue para nós",
+   "desc": "Entre em contato diretamente.",
+   "cta": "Ligar agora"
+  },
+  "emailDesc": "Envie sua dúvida ou solicitação que responderemos em breve."
+ },
+ "en": {
+  "title": "Talk to Acquafy",
+  "body": "Have questions, want to learn more about our solutions or become a partner? We're ready to listen and find the best solution together.",
+  "hours": "Monday to Friday, 8am to 6pm (EST)",
+  "form": "Send a Message",
+  "name": "Full Name",
+  "namePh": "Your name",
+  "subject": "Subject",
+  "subjectPh": "Enter the subject",
+  "message": "Message",
+  "messagePh": "How can we help you",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "Quick support via WhatsApp.",
+   "cta": "Open WhatsApp"
+  },
+  "call": {
+   "title": "Call Us",
+   "desc": "Get in touch directly.",
+   "cta": "Call Now"
+  },
+  "emailDesc": "Send your question or request and we will reply shortly."
+ },
+ "en-gb": {
+  "title": "Talk to Acquafy",
+  "body": "Have questions, want to learn more about our solutions or become a partner? We're ready to listen and find the best solution together.",
+  "hours": "Monday to Friday, 8am to 6pm (EST)",
+  "form": "Send a Message",
+  "name": "Full Name",
+  "namePh": "Your name",
+  "subject": "Subject",
+  "subjectPh": "Enter the subject",
+  "message": "Message",
+  "messagePh": "How can we help you",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "Quick support via WhatsApp.",
+   "cta": "Open WhatsApp"
+  },
+  "call": {
+   "title": "Call Us",
+   "desc": "Get in touch directly.",
+   "cta": "Call Now"
+  },
+  "emailDesc": "Send your question or request and we will reply shortly."
+ },
+ "es": {
+  "title": "Habla con Acquafy",
+  "body": "¿Tienes dudas, quieres saber más sobre nuestras soluciones o convertirte en socio? Estamos listos para escucharte y encontrar la mejor solución juntos.",
+  "hours": "Lunes a Viernes, 8h a 18h (EST)",
+  "form": "Envía un Mensaje",
+  "name": "Nombre Completo",
+  "namePh": "Tu nombre",
+  "subject": "Asunto",
+  "subjectPh": "Escribe el asunto",
+  "message": "Mensaje",
+  "messagePh": "¿Cómo podemos ayudarte?",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "Atención rápida por WhatsApp.",
+   "cta": "Abrir WhatsApp"
+  },
+  "call": {
+   "title": "Llámanos",
+   "desc": "Contáctanos directamente.",
+   "cta": "Llamar Ahora"
+  },
+  "emailDesc": "Envía tu consulta o solicitud y responderemos pronto."
+ },
+ "fr": {
+  "title": "Parlez à Acquafy",
+  "body": "Vous avez des questions, souhaitez en savoir plus sur nos solutions ou devenir partenaire ? Nous sommes prêts à vous écouter et à trouver ensemble la meilleure solution.",
+  "hours": "Lundi au Vendredi, 8h à 18h (EST)",
+  "form": "Envoyer un Message",
+  "name": "Nom Complet",
+  "namePh": "Votre nom",
+  "subject": "Sujet",
+  "subjectPh": "Saisissez le sujet",
+  "message": "Message",
+  "messagePh": "Comment pouvons-nous vous aider ?",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "Assistance rapide via WhatsApp.",
+   "cta": "Ouvrir WhatsApp"
+  },
+  "call": {
+   "title": "Appelez-nous",
+   "desc": "Contactez-nous directement.",
+   "cta": "Appeler maintenant"
+  },
+  "emailDesc": "Envoyez votre question ou demande et nous vous répondrons rapidement."
+ },
+ "de": {
+  "title": "Sprechen Sie mit Acquafy",
+  "body": "Haben Sie Fragen, möchten Sie mehr über unsere Lösungen erfahren oder Partner werden? Wir sind bereit, Ihnen zuzuhören und gemeinsam die beste Lösung zu finden.",
+  "hours": "Montag bis Freitag, 8–18 Uhr (EST)",
+  "form": "Eine Nachricht Senden",
+  "name": "Vollständiger Name",
+  "namePh": "Ihr Name",
+  "subject": "Betreff",
+  "subjectPh": "Betreff eingeben",
+  "message": "Nachricht",
+  "messagePh": "Wie können wir Ihnen helfen?",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "Schneller Support via WhatsApp.",
+   "cta": "WhatsApp öffnen"
+  },
+  "call": {
+   "title": "Rufen Sie uns an",
+   "desc": "Nehmen Sie direkt Kontakt auf.",
+   "cta": "Jetzt anrufen"
+  },
+  "emailDesc": "Senden Sie Ihre Frage oder Anfrage und wir antworten Ihnen bald."
+ },
+ "it": {
+  "title": "Parla con Acquafy",
+  "body": "Hai domande, vuoi saperne di più sulle nostre soluzioni o diventare un partner? Siamo pronti ad ascoltarti e a trovare insieme la soluzione migliore.",
+  "hours": "Lunedì al Venerdì, 8h alle 18h (EST)",
+  "form": "Invia un Messaggio",
+  "name": "Nome Completo",
+  "namePh": "Il tuo nome",
+  "subject": "Oggetto",
+  "subjectPh": "Inserisci l'oggetto",
+  "message": "Messaggio",
+  "messagePh": "Come possiamo aiutarti?",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "Assistenza rapida via WhatsApp.",
+   "cta": "Apri WhatsApp"
+  },
+  "call": {
+   "title": "Chiamaci",
+   "desc": "Contattaci direttamente.",
+   "cta": "Chiama ora"
+  },
+  "emailDesc": "Invia la tua domanda o richiesta e ti risponderemo presto."
+ },
+ "zh": {
+  "title": "联系 Acquafy",
+  "body": "有任何疑问、想了解更多关于我们解决方案的信息，或有意成为合作伙伴？我们随时准备倾听并共同找到最佳方案。",
+  "hours": "周一至周五，上午8点至下午6点（EST）",
+  "form": "发送消息",
+  "name": "全名",
+  "namePh": "您的姓名",
+  "subject": "主题",
+  "subjectPh": "请输入主题",
+  "message": "消息",
+  "messagePh": "我们如何为您提供帮助？",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "通过 WhatsApp 快速获得支持。",
+   "cta": "打开 WhatsApp"
+  },
+  "call": {
+   "title": "致电我们",
+   "desc": "直接与我们联系。",
+   "cta": "立即致电"
+  },
+  "emailDesc": "发送您的问题或请求，我们将尽快回复。"
+ },
+ "ja": {
+  "title": "Acquafyへのお問い合わせ",
+  "body": "ご質問がある方、ソリューションの詳細を知りたい方、またはパートナーになりたい方は、ぜひご連絡ください。最善の解決策をご一緒に見つけます。",
+  "hours": "月曜〜金曜、午前8時〜午後6時（EST）",
+  "form": "メッセージを送る",
+  "name": "氏名",
+  "namePh": "お名前",
+  "subject": "件名",
+  "subjectPh": "件名を入力してください",
+  "message": "メッセージ",
+  "messagePh": "どのようにお手伝いできますか？",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "WhatsApp で迅速なサポートを提供します。",
+   "cta": "WhatsApp を開く"
+  },
+  "call": {
+   "title": "お電話でのお問い合わせ",
+   "desc": "直接ご連絡ください。",
+   "cta": "今すぐ電話"
+  },
+  "emailDesc": "ご質問やリクエストをお送りください。すぐにご返答いたします。"
+ },
+ "ko": {
+  "title": "Acquafy에 문의하기",
+  "body": "궁금한 점이 있거나 솔루션에 대해 더 알고 싶거나 파트너가 되고 싶으신가요? 저희는 여러분의 이야기를 듣고 최선의 솔루션을 함께 찾을 준비가 되어 있습니다.",
+  "hours": "월요일~금요일, 오전 8시~오후 6시 (EST)",
+  "form": "메시지 보내기",
+  "name": "전체 이름",
+  "namePh": "이름을 입력하세요",
+  "subject": "제목",
+  "subjectPh": "제목을 입력하세요",
+  "message": "메시지",
+  "messagePh": "어떻게 도와드릴까요?",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "WhatsApp으로 빠른 지원을 받으세요.",
+   "cta": "WhatsApp 열기"
+  },
+  "call": {
+   "title": "전화하기",
+   "desc": "직접 연락하세요.",
+   "cta": "지금 전화"
+  },
+  "emailDesc": "질문이나 요청을 보내주시면 곧 답변드리겠습니다."
+ },
+ "sv": {
+  "title": "Prata med Acquafy",
+  "body": "Har du frågor, vill du veta mer om våra lösningar eller bli partner? Vi är redo att lyssna och hitta den bästa lösningen tillsammans.",
+  "hours": "Måndag till fredag, 8–18 (EST)",
+  "form": "Skicka ett Meddelande",
+  "name": "Fullständigt Namn",
+  "namePh": "Ditt namn",
+  "subject": "Ämne",
+  "subjectPh": "Ange ämne",
+  "message": "Meddelande",
+  "messagePh": "Hur kan vi hjälpa dig?",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "Snabb support via WhatsApp.",
+   "cta": "Öppna WhatsApp"
+  },
+  "call": {
+   "title": "Ring oss",
+   "desc": "Kontakta oss direkt.",
+   "cta": "Ring nu"
+  },
+  "emailDesc": "Skicka din fråga eller förfrågan så svarar vi snart."
+ },
+ "fi": {
+  "title": "Ota yhteyttä Acquafy",
+  "body": "Onko sinulla kysyttävää, haluatko tietää enemmän ratkaisuistamme tai tulla kumppaniksi? Olemme valmiita kuuntelemaan ja löytämään parhaan ratkaisun yhdessä.",
+  "hours": "Maanantai–perjantai, 8–18 (EST)",
+  "form": "Lähetä Viesti",
+  "name": "Koko Nimi",
+  "namePh": "Nimesi",
+  "subject": "Aihe",
+  "subjectPh": "Anna aihe",
+  "message": "Viesti",
+  "messagePh": "Kuinka voimme auttaa sinua?",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "Nopea tuki WhatsAppin kautta.",
+   "cta": "Avaa WhatsApp"
+  },
+  "call": {
+   "title": "Soita meille",
+   "desc": "Ota suoraan yhteyttä.",
+   "cta": "Soita nyt"
+  },
+  "emailDesc": "Lähetä kysymyksesi tai pyyntösi ja vastaamme pian."
+ },
+ "ru": {
+  "title": "Свяжитесь с Acquafy",
+  "body": "Есть вопросы, хотите узнать больше о наших решениях или стать партнёром? Мы готовы выслушать вас и вместе найти лучшее решение.",
+  "hours": "Понедельник–пятница, 8:00–18:00 (EST)",
+  "form": "Отправить Сообщение",
+  "name": "Полное Имя",
+  "namePh": "Ваше имя",
+  "subject": "Тема",
+  "subjectPh": "Введите тему",
+  "message": "Сообщение",
+  "messagePh": "Как мы можем вам помочь?",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "Быстрая поддержка через WhatsApp.",
+   "cta": "Открыть WhatsApp"
+  },
+  "call": {
+   "title": "Позвоните нам",
+   "desc": "Свяжитесь с нами напрямую.",
+   "cta": "Позвонить"
+  },
+  "emailDesc": "Отправьте ваш вопрос или запрос, и мы ответим вам в ближайшее время."
+ },
+ "ro": {
+  "title": "Vorbeste cu Acquafy",
+  "body": "Ai intrebari, vrei sa afli mai multe despre solutiile noastre sau sa devii partener? Suntem gata sa te ascultam si sa gasim impreuna cea mai buna solutie.",
+  "hours": "Luni pana vineri, 8:00–18:00 (EST)",
+  "form": "Trimite un Mesaj",
+  "name": "Nume Complet",
+  "namePh": "Numele tau",
+  "subject": "Subiect",
+  "subjectPh": "Introduceti subiectul",
+  "message": "Mesaj",
+  "messagePh": "Cum te putem ajuta?",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "Suport rapid prin WhatsApp.",
+   "cta": "Deschide WhatsApp"
+  },
+  "call": {
+   "title": "Suna-ne",
+   "desc": "Contacteaza-ne direct.",
+   "cta": "Suna acum"
+  },
+  "emailDesc": "Trimite intrebarea sau solicitarea ta si iti vom raspunde curand."
+ },
+ "he": {
+  "title": "דברו עם Acquafy",
+  "body": "יש לכם שאלות, רוצים לדעת יותר על הפתרונות שלנו או להפוך לשותפים? אנחנו מוכנים להקשיב ולמצוא יחד את הפתרון הטוב ביותר.",
+  "hours": "שני עד שישי, 8:00–18:00 (EST)",
+  "form": "שלח הודעה",
+  "name": "שם מלא",
+  "namePh": "השם שלך",
+  "subject": "נושא",
+  "subjectPh": "הזן נושא",
+  "message": "הודעה",
+  "messagePh": "כיצד נוכל לעזור לך?",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "תמיכה מהירה דרך WhatsApp.",
+   "cta": "פתח WhatsApp"
+  },
+  "call": {
+   "title": "התקשר אלינו",
+   "desc": "צור קשר ישירות.",
+   "cta": "התקשר עכשיו"
+  },
+  "emailDesc": "shloach et hasheilah o habakashah shelcha venashiv bkarov."
+ },
+ "pt-pt": {
+  "title": "Fale com a Acquafy",
+  "body": "Tem dúvidas, quer saber mais sobre as nossas soluções ou tornar-se parceiro? Estamos prontos para ouvi-lo e encontrar juntos a melhor solução.",
+  "hours": "Segunda a Sexta, 8h às 18h (EST)",
+  "form": "Envie uma mensagem",
+  "name": "Nome completo",
+  "namePh": "O seu nome",
+  "subject": "Assunto",
+  "subjectPh": "Digite o assunto",
+  "message": "Mensagem",
+  "messagePh": "Como podemos ajudá-lo",
+  "whatsapp": {
+   "title": "WhatsApp",
+   "desc": "Atendimento rápido pelo WhatsApp.",
+   "cta": "Abrir WhatsApp"
+  },
+  "call": {
+   "title": "Ligue para nós",
+   "desc": "Entre em contacto diretamente.",
+   "cta": "Ligar agora"
+  },
+  "emailDesc": "Envie a sua dúvida ou solicitação e responderemos brevemente."
+ }
+}
