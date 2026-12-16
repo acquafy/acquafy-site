@@ -523,7 +523,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
             <div key={h.title} className="absolute inset-x-[clamp(16px,3vw,40px)] mx-auto max-w-[600px] text-center">
               <div><span className="inline-block font-heavy text-[clamp(15px,1.3vw,20px)] leading-[1.3] after:mt-[8px] after:block after:h-[4px] after:w-[48px]">{h.eyebrow}</span></div>
               <div className="mt-[16px] font-heavy text-[clamp(34px,3.8vw,60px)] max-lg:text-[clamp(27.2px,3.04vw,48px)] leading-[1.06] tracking-[-0.03em]">{h.title}</div>
-              <div className="mx-auto mt-[16px] max-w-[600px] text-[clamp(15px,1.2vw,19px)] leading-[1.45]">{h.text}</div>
+              <div className="mx-auto mt-[16px] max-w-[600px] font-mid text-[clamp(15px,1.2vw,19px)] leading-[1.45]">{h.text}</div>
               {h.offer && <div className="mt-[16px] h-[58px] sm:mt-[20px] sm:h-[78px]" />}
             </div>
           ))}
@@ -534,7 +534,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
           <div key={i} data-hero-text className={`t-fade mx-auto max-w-[600px] text-center lg:mx-0 lg:max-w-[min(600px,var(--tmax,600px))] lg:text-left ${s.map ? "lg:mb-[18cqh]" : ""}`} style={textMax(s) ? ({ "--tmax": textMax(s) } as React.CSSProperties) : undefined}>
             <p className={`inline-block font-heavy text-[clamp(15px,1.3vw,20px)] leading-[1.3] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""} ${photo && s.light ? "lg:text-white" : ""} after:mt-[8px] after:block after:h-[4px] after:w-[48px] after:mx-auto after:rounded-full after:bg-azul lg:after:mx-0`}>{s.eyebrow}</p>
             <h1 className={`mt-[16px] font-heavy text-[clamp(34px,3.8vw,60px)] max-lg:text-[clamp(27.2px,3.04vw,48px)] leading-[1.06] tracking-[-0.03em] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""} ${photo && s.light ? "lg:text-white" : ""}`}>{s.title}</h1>
-            <p className={`mx-auto mt-[16px] max-w-[600px] lg:mx-0 lg:max-w-[var(--tw,600px)] text-[clamp(15px,1.2vw,19px)] leading-[1.45] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""} ${photo && s.light ? "lg:text-white" : ""}`}>{s.text}</p>
+            <p className={`mx-auto mt-[16px] max-w-[600px] lg:mx-0 lg:max-w-[var(--tw,600px)] font-mid text-[clamp(15px,1.2vw,19px)] leading-[1.45] text-v-ink ${photo && dark.top ? "max-lg:text-white" : ""} ${photo && s.light ? "lg:text-white" : ""}`}>{s.text}</p>
             {s.offer && (
               <dl className="mt-[16px] grid grid-cols-2 gap-[8px] sm:mt-[20px] sm:inline-flex sm:flex-wrap sm:gap-[12px]">
                 {s.offer.map((o) => (

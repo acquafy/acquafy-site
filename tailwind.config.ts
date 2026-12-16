@@ -32,6 +32,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['"Avenir LT Pro:55 Roman"', '"Avenir Roman Fallback"', "Arial", "sans-serif"],
+        mid: ['"Avenir LT Pro:65 Medium"', '"Avenir Roman Fallback"', "Arial", "sans-serif"],
         heavy: ['"Avenir LT Pro:85 Heavy"', '"Avenir Heavy Fallback"', "Arial", "sans-serif"],
         montserrat: ["var(--font-montserrat)", "Arial", "sans-serif"],
         jakarta: ["var(--font-jakarta)", "Arial", "sans-serif"],

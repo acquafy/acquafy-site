@@ -9,6 +9,11 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Avenir LT Pro:65 Medium";
+  src: url("/fonts/avenir-lt-pro-medium.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
   font-family: "Avenir LT Pro:85 Heavy";
   src: url("/fonts/avenir-lt-pro-heavy.woff2") format("woff2");
   font-display: swap;
