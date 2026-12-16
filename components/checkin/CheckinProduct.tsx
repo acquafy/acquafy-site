@@ -1367,9 +1367,12 @@ export default function CheckinProduct({ slug }: { slug: string }) {
 
   // Step 2 is on this page, below the configuration: it opens under the payment buttons when one of them is pressed
   // (normal links, so they still work in a new tab or without script). While it is on screen the header marks step 2.
-  // The bottom bar always shows only what is paid today, with the purchase type; the bar leaves whenever the payment or "place order" buttons are in view.
+  // The bottom bar shows the price of the chosen plan (Tesla) and changes to what is paid today once that line is on
+  // screen; it leaves whenever the payment or "place order" buttons are in view.
   const [orderOpen, setOrderOpen] = useState(false);
   const [payVisible, setPayVisible] = useState(false);
+  const [dueSeen, setDueSeen] = useState(false);
+  const dueRef = useRef<HTMLDivElement>(null);
   const orderRef = useRef<HTMLDivElement>(null);
   const payTop = useRef(Infinity);
   const goingToOrder = useRef(false);
@@ -1458,18 +1461,6 @@ export default function CheckinProduct({ slug }: { slug: string }) {
 
   const specs = SPECS[activeVariant.id] ?? SPECS["neo-fit"]!;
   const accent = "#0b1d4a"; // same look in every line, as in the new site
-  const swatchEls = colorOptions.map((color, i) => {
-      const isActive = i === activeColorIdx;
-      const name = getColorName(colorKey(color), lang, color.name);
-      return (
-        <button key={color.slug} onClick={() => setActiveColorIdx(i)}
-          title={name} aria-label={name}
-          className="size-[30px] rounded-full flex items-center justify-center transition-all shrink-0"
-          style={{ border: isActive ? `2px solid ${accent}` : "2px solid #dfe7f3", padding: "3px" }}>
-          <div className="size-full rounded-full" style={{ background: color.gradient }} />
-        </button>
-      );
-    });
 
   const handleScroll = useCallback(() => {
     if (!scrollRef.current) return;
@@ -1483,6 +1474,7 @@ export default function CheckinProduct({ slug }: { slug: string }) {
     const form = orderRef.current?.getBoundingClientRect().top ?? Infinity;
     const close = closeRef.current?.getBoundingClientRect();
     setPayVisible(form + payTop.current < containerTop + clientHeight - 120 || (!!close && close.bottom > containerTop + 60 && close.bottom - 60 < containerTop + clientHeight));
+    setDueSeen((dueRef.current?.getBoundingClientRect().bottom ?? Infinity) < containerTop + clientHeight);
     const atEnd = scrollTop + clientHeight >= container.scrollHeight - 4;
     setActiveSection(!atEnd && at("filtros") < clientHeight * 0.5 && at("valores") > clientHeight * 0.5 ? "filtros" : "produto");
   }, []);
@@ -1867,8 +1859,8 @@ export default function CheckinProduct({ slug }: { slug: string }) {
               {([
                 [payTab === "financiar" ? lb.parcelaTitle : lb.totalLabel, payTab === "financiar" ? lb.parcelaDesc : null, tabPrice(activeVariant)],
                 [lb.dueTodayTitle, lb.taxaPedidoDesc, formatPrice(ORDER_FEE_BRL, lang)],
-              ] as const).map(([title, desc, value]) => (
-                <div key={title} className="flex items-start justify-between gap-[12px] pt-[8px]">
+              ] as const).map(([title, desc, value], i) => (
+                <div key={title} ref={i === 1 ? dueRef : undefined} className="flex items-start justify-between gap-[12px] pt-[8px]">
                   <div className="flex flex-col gap-[3px] min-w-0">
                     <p className="font-heavy text-[18px] leading-snug text-[#0b1d4a]">{title}</p>
                     {desc && <p className="font-sans text-[14px] text-[#6b7591]">{desc}</p>}
@@ -1938,11 +1930,6 @@ export default function CheckinProduct({ slug }: { slug: string }) {
               ].filter(Boolean).join(" · ")}
             </span>
           </div>
-          {!family.isPremium && (
-            <div className="hidden min-[1200px]:flex gap-[8px] items-center shrink-0">
-              {swatchEls}
-            </div>
-          )}
         </div>
         {/* Right: same width as the sidebar panel */}
         <div className="w-full md:w-[400px] xl:w-[440px] shrink-0 px-[24px] py-[16px] md:py-[20px] flex items-center gap-[16px]">
@@ -1950,10 +1937,10 @@ export default function CheckinProduct({ slug }: { slug: string }) {
             <span
               className="font-heavy text-[20px] leading-none text-[#0b1d4a]"
             >
-              {formatPrice(ORDER_FEE_BRL, lang)}
+              {dueSeen ? formatPrice(ORDER_FEE_BRL, lang) : tabPrice(activeVariant)}
             </span>
             <span className="font-sans text-[14px] text-[#6b7591] leading-[18px]">
-              {lb.dueTodayTitle} · {orderLabel}
+              {dueSeen ? `${lb.dueTodayTitle} · ${orderLabel}` : payTab === "financiar" ? lb.parcelaTitle : lb.totalLabel}
             </span>
           </div>
           <a
