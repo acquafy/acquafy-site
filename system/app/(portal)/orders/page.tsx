@@ -164,7 +164,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
                 <p className="text-[13.5px] font-semibold text-brand">{o.kind === "lease" ? T("Mensalidade") : T("Preço do pedido")}</p>
                 <p className="tabular text-[26px] leading-tight font-extrabold tracking-tight text-ink">
                   {formatMinor(o.total_minor, currency)}
-                  {o.kind === "lease" && <span className="text-[15px] font-semibold text-ink-soft">{" " + T("/mês")}</span>}
+                  {o.kind === "lease" && <span className="text-[15px] whitespace-nowrap font-semibold text-ink-soft">{"\u00a0" + T("/mês")}</span>}
                 </p>
                 <dl className="mt-2 grid gap-1 text-[14.5px]">
                   {[
@@ -189,7 +189,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
                 <p className="text-[13.5px] font-semibold text-violet">{T("Proposta final")}</p>
                 <p className="tabular text-[26px] leading-tight font-extrabold tracking-tight text-ink">
                   {money(o.total_minor / 100)}
-                  {o.kind === "lease" && <span className="text-[15px] font-semibold text-ink-soft">{" " + T("/mês")}</span>}
+                  {o.kind === "lease" && <span className="text-[15px] whitespace-nowrap font-semibold text-ink-soft">{"\u00a0" + T("/mês")}</span>}
                 </p>
                 {o.discount_minor > 0 && o.paid_minor !== null && (
                   <p className="mt-1 text-[14.5px] font-semibold text-ink">

@@ -73,7 +73,7 @@ export function OrderSummary({
           <dt className="text-ink-soft">{lease ? T("Mensalidade (36 meses)") : T("Total")}</dt>
           <dd className="tabular text-[22px] font-extrabold tracking-tight whitespace-nowrap text-ink">
             {money(total)}
-            {lease && <span className="text-[14px] font-semibold text-ink-soft">{T("/mês")}</span>}
+            {lease && <span className="text-[14px] whitespace-nowrap font-semibold text-ink-soft">{T("/mês")}</span>}
           </dd>
         </div>
         <div className="flex items-baseline justify-between gap-4 rounded-xl bg-brand-soft px-3 py-2.5">

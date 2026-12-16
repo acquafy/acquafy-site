@@ -352,3 +352,11 @@ html[data-rtl] :is(a, button, span) { unicode-bidi: plaintext; }
 @media (max-width: 639px) {
   .btn-row > * { flex: 1 1 auto; justify-content: center; text-align: center; }
 }
+
+/* Celular: leitura. Cada texto pequeno sobe um nível (12/13 → 14, 14 → 15, 15 → 16 px), sem tocar nas classes das páginas.
+   O tamanho de exibição e de fonte do aparelho e o zoom do navegador continuam valendo por cima (WCAG 1.4.4 e 1.4.10). */
+@media (max-width: 639px) {
+  .text-\[12px\], .text-\[13px\] { font-size: 14px; }
+  .text-\[14px\], [class^="text-[clamp(14px"], [class*=" text-[clamp(14px"] { font-size: 15px; }
+  .text-\[15px\], [class^="text-[clamp(15px"], [class*=" text-[clamp(15px"] { font-size: 16px; }
+}

@@ -82,7 +82,7 @@ export default async function CorporateMedia() {
             {C.plans.items.map((p, k) => (
               <li key={p.title} className={`px-[clamp(0px,1.6vw,28px)] first:pl-0 ${k > 0 ? "sm:border-l sm:border-white/20" : ""}`}>
                 <span className="text-[#8fb4ff]"><Icon name={p.icon} size={30} stroke={1.4} /></span>
-                <p className="mt-[14px] font-heavy leading-[1] tracking-[-0.02em]">
+                <p className="mt-[14px] whitespace-nowrap font-heavy leading-[1] tracking-[-0.02em]">
                   <span className="text-[clamp(16px,1.3vw,20px)]">US$ </span>
                   <span className="text-[clamp(40px,4vw,60px)]">{p.price}</span>
                   <span className="text-[clamp(16px,1.3vw,20px)]">{T("/mês")}</span>

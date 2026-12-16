@@ -262,7 +262,7 @@ export default function NetworkMap({ footer, actions }: { footer?: ReactNode; ac
       </div>
 
       {/* texto + números */}
-      <div className="grid gap-x-[24px] px-[clamp(4px,2.4vw,40px)] pt-[clamp(24px,2.6vw,36px)] lg:grid-cols-[1fr_auto] lg:items-end">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-[24px] px-[clamp(4px,2.4vw,40px)] pt-[clamp(24px,2.6vw,36px)] lg:grid-cols-[1fr_auto] lg:items-end">
         {/* no celular os números ficam entre o texto e os botões */}
         <div className="lg:self-start">{footer}</div>
         <dl className="mt-[24px] grid grid-cols-[auto_auto_auto] justify-between lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 gap-[16px] sm:flex sm:gap-[clamp(20px,3vw,48px)]">

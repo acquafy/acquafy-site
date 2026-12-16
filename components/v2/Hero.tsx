@@ -258,7 +258,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
   const stripAt = s.strip ? strips.indexOf(s.strip) : 0;
   const secRef = useRef<HTMLElement>(null);
   // celular/tablet: fundo escuro atrás do texto (top) ou dos botões (bot) → véu escuro e texto branco em vez do véu branco
-  const [tones, setTones] = useState<{ top: boolean; bot: boolean }[]>([]);
+  const [tones, setTones] = useState<{ top: boolean; bot: boolean; veil?: boolean }[]>([]);
   const dark = tones[i] ?? { top: false, bot: false }; // tom já medido de cada slide: troca na hora, sem atraso
   // celular/tablet: posição da foto de cada slide (px), calculada na medição; todos os slides com a mesma altura de banner
   // a posição da foto pode depender da largura do texto (--tx, --tw, medida na página) e os anúncios da tela só se
@@ -280,7 +280,7 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
     return () => { dead = true; clearTimeout(safety); };
   }, []);
   useEffect(() => { if (placed) { const id = requestAnimationFrame(() => requestAnimationFrame(() => setFade(true))); return () => cancelAnimationFrame(id); } }, [placed]);
-  const [ph, setPh] = useState<{ height: number; width: number; top: number; left: number; fadeTop: boolean; fadeBot: boolean }[] | null>(null);
+  const [ph, setPh] = useState<{ height: number; width: number; top: number; left: number; fadeTop: boolean; fadeBot: boolean; te: number }[] | null>(null);
   // mede onde o texto termina e onde os botões começam, para a cena da foto ocupar exatamente o espaço entre eles
   useEffect(() => {
     const sec = secRef.current;
@@ -322,14 +322,14 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
         // cada slide: produto no tamanho definido, centralizado entre o fim do texto e os botões (com o espaço de
         // segurança de 30 px de cada lado); onde a foto não chega ao topo/pé do banner, ela esfuma para a cor `fill`
         const next = shots.map((h, k) => {
-          if (!h) return { height: 0, width: 0, top: 0, left: 0, fadeTop: false, fadeBot: false };
+          if (!h) return { height: 0, width: 0, top: 0, left: 0, fadeTop: false, fadeBot: false, te: 0 };
           const { p, ra, hh0 } = size(h, k);
           const te = tes[k];
           const yc = te + (H - te - bt) / 2;
           const hh = hh0;
           const top = yc - ((p.top + p.bottom) / 2) * hh;
           const ww = hh * ra;
-          return { height: Math.round(hh), width: Math.round(ww), top: Math.round(top), left: Math.round(Math.min(0, Math.max(W - ww, W / 2 - p.x * ww))), fadeTop: top > 0.5, fadeBot: top + hh < H - 0.5 };
+          return { height: Math.round(hh), width: Math.round(ww), top: Math.round(top), left: Math.round(Math.min(0, Math.max(W - ww, W / 2 - p.x * ww))), fadeTop: top > 0.5, fadeBot: top + hh < H - 0.5, te: Math.round(te) };
         });
         setPh((old) => (JSON.stringify(old) === JSON.stringify(next) ? old : next));
       } else setPh(null);
@@ -422,11 +422,22 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
             if (v < 100) darkPx++;
           }
           const px = d.length / 4;
-          return sum / px < 150 || darkPx / px >= 0.3 ? 1 : 0;
+          const isDark = sum / px < 150 || darkPx / px >= 0.3;
+          // contraste mínimo de 4,5:1 (WCAG): pontos da foto em que a cor do texto (branco ou azul-marinho) não se lê
+          let weak = 0;
+          for (let j = 0; j < d.length; j += 4) {
+            const v = 0.2126 * d[j] + 0.7152 * d[j + 1] + 0.0722 * d[j + 2];
+            if (isDark ? v > 118 : v < 132) weak++;
+          }
+          return { dark: isDark, weak: weak / px > 0.03 };
         };
         const tq = new DOMRect(t.left, t.top, t.width, hs[n] ?? t.height);
         const bq = b && b.height ? new DOMRect(b.left, b.top, b.width, r.bottom - b.top) : undefined;
-        return { top: lum(tq) === 1, bot: !!bq && lum(bq) === 1 };
+        const top = lum(tq);
+        // com o véu, o fundo do texto passa a ser a cor do topo do banner (fill): o texto segue o tom dela
+        const f = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(cur.phone?.fill ?? "#eef4fd");
+        const fillDark = !!f && 0.2126 * parseInt(f[1], 16) + 0.7152 * parseInt(f[2], 16) + 0.0722 * parseInt(f[3], 16) < 150;
+        return { top: top.weak ? fillDark : top.dark, bot: !!bq && lum(bq).dark, veil: top.weak };
       });
       setTones((old) => {
         const next = res.map((v, n) => v ?? old[n] ?? { top: false, bot: false });
@@ -481,6 +492,8 @@ export default function Hero({ slides: slides0 = HERO, strip: strip0, label: lab
                       style={ph?.[k]?.height ? phonePlaced(ph[k]) : phoneStyle(h)}
                     />
                   )}
+                  {/* tela baixa ou "tamanho de exibição" maior: a foto sobe e fica atrás do texto; um véu na cor do topo mantém a leitura */}
+                  {!!ph?.[k]?.te && tones[k]?.veil && <div aria-hidden className="absolute inset-x-0 top-0 opacity-80" style={{ height: ph[k].te + 48, background: `linear-gradient(180deg, ${h.phone?.fill ?? "#eef4fd"} 72%, transparent)` }} />}
                   {h.screen && h.ads && <div className="absolute" style={{ ...noMask(ph?.[k]?.height ? phonePlaced(ph[k]) : phoneStyle(h)), ...adMask(h) }}><HeroAds quad={h.screen} ads={h.ads} /></div>}
                   {h.map && (
                     <div className="absolute" style={{ ...noMask(ph?.[k]?.height ? phonePlaced(ph[k]) : phoneStyle(h)), left: 0, right: 0, width: "auto" }}>

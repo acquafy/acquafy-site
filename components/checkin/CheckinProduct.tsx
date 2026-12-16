@@ -12,6 +12,7 @@ import OrderStep from "./OrderStep";
 import DeliveryZip from "./DeliveryZip";
 import type { ZipAddress } from "./zip";
 import { useLang } from "@/components/v2/LangProvider";
+import { glue } from "@/lib/price-text";
 import type { Lang } from "@/lib/i18n";
 
 /* ── Spec data per variant ─────────────────────────────────────────────────── */
@@ -1446,7 +1447,7 @@ export default function CheckinProduct({ slug }: { slug: string }) {
   }, []);
 
   const tabPrice = (variant: { id: string; price: number }, spaced = false) => {
-    if (payTab === "financiar") return `${formatPrice(leaseBRL(variant.id), lang)}${spaced ? " " : ""}${lb.perMonth}`;
+    if (payTab === "financiar") return glue(`${formatPrice(leaseBRL(variant.id), lang)}${spaced ? " " : ""}${lb.perMonth}`);
     return formatPrice(variant.price, lang);
   };
 

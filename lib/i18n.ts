@@ -3,6 +3,8 @@
 // A tradução troca só textos inteiros que estão no dicionário (o que não está nele continua como está: caminhos,
 // nomes de ícones, links). O idioma escolhido fica no cookie "acquafy-lang" (o mesmo do site atual).
 
+import { glue } from "./price-text";
+
 export const LANGS = ["pt", "en-gb", "en", "pt-pt", "es", "fr", "de", "it", "zh", "ja", "ko", "sv", "fi", "ru", "ro", "he"] as const;
 export type Lang = (typeof LANGS)[number];
 export const isLang = (x: unknown): x is Lang => typeof x === "string" && (LANGS as readonly string[]).includes(x);
@@ -15,12 +17,13 @@ export type Dict = Record<string, string>;
 // chaves que nunca são texto (o valor é caminho, link, ícone, identificador ou cor)
 const SKIP = new Set(["href", "src", "img", "imgSm", "imgs", "icon", "id", "poster", "flag", "focus", "pos", "thumbs", "label3d", "colour", "color", "hex", "screen", "model", "code", "cat", "ratio", "frame", "cx", "cy", "gradient", "slug", "key"]);
 
+// português: sem dicionário, mas os preços também saem juntos (glue)
+const SOURCE: Dict = {};
 const memo = new WeakMap<Dict, WeakMap<object, unknown>>();
 
 /** Traduz um texto ou, em objetos e listas, todos os textos de dentro (cópia; o original não muda). */
 export function translate<T>(value: T, d: Dict | null | undefined): T {
-  if (!d) return value;
-  return walk(value, d) as T;
+  return walk(value, d ?? SOURCE) as T;
 }
 
 // telas do Portal: cada idioma tem as suas capturas em /site/sistema/<idioma>/ (o dicionário traz "__sys": "<idioma>")
@@ -29,7 +32,10 @@ const sysPath = (v: unknown, d: Dict): unknown =>
   typeof v === "string" ? (d.__sys && v.startsWith(SYS) && !v.startsWith(SYS + d.__sys + "/") ? SYS + d.__sys + "/" + v.slice(SYS.length) : v) : Array.isArray(v) ? v.map((x) => sysPath(x, d)) : v;
 
 function walk(v: unknown, d: Dict): unknown {
-  if (typeof v === "string") return d[v] ?? sysPath(v, d);
+  if (typeof v === "string") {
+    const s = d[v] ?? sysPath(v, d);
+    return typeof s === "string" ? glue(s) : s;
+  }
   if (!v || typeof v !== "object") return v;
   // só objetos simples e listas (não mexe em datas, elementos React etc.)
   const isArr = Array.isArray(v);

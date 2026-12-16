@@ -139,7 +139,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
         <Card title={o.kind === "lease" ? T("Mensalidade e pagamentos") : T("Preço e pagamentos")}>
           <p className="tabular text-[24px] leading-tight font-black tracking-tight text-ink">
             {formatMinor(o.total_minor, currency)}
-            {o.kind === "lease" && <span className="text-[14px] font-semibold text-ink-soft">{" " + T("/mês")}</span>}
+            {o.kind === "lease" && <span className="text-[14px] whitespace-nowrap font-semibold text-ink-soft">{"\u00a0" + T("/mês")}</span>}
           </p>
           <dl className="mt-2 grid gap-1 text-[14px]">
             {payments

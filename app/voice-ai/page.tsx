@@ -54,8 +54,8 @@ export default async function VoiceAI() {
                 </A>
                 <A href={m.href} className="mt-[8px] block text-center font-heavy text-[14px] leading-[1.25] text-v-ink hover:text-azul">{m.name}</A>
                 <div className="mt-[10px] grid gap-[6px]">
-                  <A href={m.href} className="press rounded-[8px] bg-[#eef1f6] px-[8px] py-[7px] text-center font-heavy text-[14px] text-v-ink transition-colors hover:bg-[#e2e7ef]">{T("Saiba mais")}</A>
-                  <A href={m.buy} className="press rounded-[8px] bg-azul px-[8px] py-[7px] text-center font-heavy text-[14px] text-white transition-colors hover:bg-azul-hover">{T("Encomendar")}</A>
+                  <A href={m.href} className="press rounded-[8px] bg-[#eef1f6] whitespace-nowrap px-[2px] py-[7px] text-center max-sm:tracking-[-0.02em] sm:px-[8px] font-heavy text-[14px] text-v-ink transition-colors hover:bg-[#e2e7ef]">{T("Saiba mais")}</A>
+                  <A href={m.buy} className="press rounded-[8px] bg-azul whitespace-nowrap px-[2px] py-[7px] text-center max-sm:tracking-[-0.02em] sm:px-[8px] font-heavy text-[14px] text-white transition-colors hover:bg-azul-hover">{T("Encomendar")}</A>
                 </div>
               </li>
           ))}

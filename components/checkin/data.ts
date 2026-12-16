@@ -1,4 +1,5 @@
 import { FAMILIES, USD_TO_BRL, formatBRL, priceBRL } from "@/lib/checkin";
+import { glue } from "@/lib/price-text";
 
 // Dados no formato do check-in (components/checkin/CheckinProduct.tsx, a estrutura do site anterior), montados a partir
 // de lib/checkin.ts, que continua sendo a única fonte de produtos, preços e fotos.
@@ -24,6 +25,6 @@ export function checkinFamily(slug: string): CheckinFamily | undefined {
 
 /** Português em reais; os outros idiomas em dólar, como o pedido no portal. */
 export function formatPrice(brl: number, lang: string): string {
-  if (lang === "pt" || lang === "pt-pt") return formatBRL(brl);
-  return `US$ ${(brl / USD_TO_BRL).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  if (lang === "pt" || lang === "pt-pt") return glue(formatBRL(brl));
+  return glue(`US$ ${(brl / USD_TO_BRL).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
 }
