@@ -267,6 +267,33 @@ html:has(.flow-embed) body {
   background: #f3f6fb;
 }
 
+/* Login photos (components/sections/LoginBrandPanel.tsx): 4 of 6 seconds each, crossfading; the first one stays with reduced motion. */
+.login-photo {
+  opacity: 0;
+  animation: login-photo 24s infinite;
+}
+.login-photo:first-of-type {
+  animation-name: login-photo-first;
+}
+@keyframes login-photo {
+  0% { opacity: 0; }
+  5%, 25% { opacity: 1; }
+  30%, 100% { opacity: 0; }
+}
+@keyframes login-photo-first {
+  0%, 25% { opacity: 1; }
+  30%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-photo {
+    animation: none !important;
+  }
+  .login-photo:first-of-type {
+    opacity: 1;
+  }
+}
+
 /* Receipts and other `Modal printable` dialogs: print only the dialog, without its action buttons. */
 @media print {
   body * {
