@@ -37,14 +37,14 @@ export function OrderForm({
   order: Order;
   fee: string;
   next: string;
-  /** Signed-in customer: the account fields start filled and the e-mail is already confirmed. */
+  /** Signed-in customer: the account fields start filled; this e-mail needs no code. */
   account: { email: string; first_name: string; last_name: string; phone: string } | null;
   publishableKey: string | null;
   gpay: boolean;
 }) {
   const t = ORDER_COPY[lang]!;
-  const [signedIn] = useState(account); // as the form opened: signing in midway must not change the fields
-  const signed = useRef(!!account);
+  // E-mail already confirmed in this browser: ordering with it asks for no code; another one does (Tesla: the e-mail is the account).
+  const signed = useRef(account?.email.toLowerCase() ?? "");
   const [v, setV] = useState({
     first: account?.first_name ?? "",
     last: account?.last_name ?? "",
@@ -160,7 +160,7 @@ export function OrderForm({
     setBusy(true);
     try {
       const details = { first_name: v.first, last_name: v.last, phone };
-      if (!signed.current) {
+      if (signed.current !== email) {
         if (!codeStep) {
           const sent = await sendOrderCode({ ...details, email, email_confirm: v.emailConfirm, next });
           if (sent.error) return accountError(sent.error);
@@ -170,7 +170,7 @@ export function OrderForm({
         }
         const checked = await verifyOrderCode({ ...details, email, code: v.code });
         if (checked.error) return accountError(checked.error);
-        signed.current = true;
+        signed.current = email;
         setCodeStep(false);
       }
       const to = address ?? (await findZip(lang, v.deliveryZip)).address;
@@ -185,7 +185,7 @@ export function OrderForm({
       if (placed.current?.key !== key) {
         const result = await placeOrder(input);
         if ("error" in result) {
-          if (result.error === "signin") signed.current = false;
+          if (result.error === "signin") signed.current = "";
           return result.error === "postal" ? stop({ deliveryZip: t.errZip }) : stop({}, t.errOrder);
         }
         if (result.url) return leave(result.url);
@@ -212,11 +212,10 @@ export function OrderForm({
   return (
     <form ref={form} onSubmit={submit} noValidate lang={lang} dir={lang === "he" ? "rtl" : undefined} aria-label={t.account} className="grid gap-5 pb-2">
       <h2 className="pt-2 text-center text-[24px] leading-tight font-extrabold text-ink">{t.account}</h2>
-      {signedIn && <p className="text-[14px] [overflow-wrap:anywhere] text-ink-soft">{t.signedIn.replace("{email}", signedIn.email)}</p>}
       {input("first", t.first, { autoComplete: "given-name", maxLength: 80 })}
       {input("last", t.last, { autoComplete: "family-name", maxLength: 80 })}
-      {!signedIn && input("email", t.email, { type: "email", autoComplete: "email", maxLength: 254 }, t.emailHint)}
-      {!signedIn && input("emailConfirm", t.emailConfirm, { type: "email", autoComplete: "off", maxLength: 254 })}
+      {input("email", t.email, { type: "email", autoComplete: "email", maxLength: 254 }, t.emailHint)}
+      {input("emailConfirm", t.emailConfirm, { type: "email", autoComplete: "off", maxLength: 254 })}
       <Row name="phone" label={t.phone} error={bad.phone}>
         {(a) => (
           <div className="relative" dir="ltr">

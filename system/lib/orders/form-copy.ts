@@ -4,7 +4,7 @@ export type OrderCopy = {
   account: string; email: string; emailConfirm: string; phone: string; contact: string; billingZip: string; deliveryZip: string; enterZip: string;
   dueToday: string; deposit: string; agree: string[]; more: string; depositTitle: string; aboutPurchase: string; aboutLease: string; order: string; orderWith: string;
   errName: string; errEmail: string; errEmailConfirm: string; errPhone: string;
-  first: string; last: string; emailHint: string; card: string; nameOnCard: string; cardNumber: string; expiry: string; cvc: string; processing: string; codeSent: string; codeLabel: string; codeConfirm: string; errZip: string; errCard: string; errCode: string; errSend: string; errOrder: string; errPay: string; signedIn: string; securePage: string;
+  first: string; last: string; emailHint: string; card: string; nameOnCard: string; cardNumber: string; expiry: string; cvc: string; processing: string; codeSent: string; codeLabel: string; codeConfirm: string; errZip: string; errCard: string; errCode: string; errSend: string; errOrder: string; errPay: string; securePage: string;
 };
 
 export const ORDER_COPY: Record<string, OrderCopy> = {
@@ -54,7 +54,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "Não foi possível enviar o código agora. Aguarde um minuto e tente de novo.",
     "errOrder": "Não foi possível criar o pedido. Confira os dados e tente de novo.",
     "errPay": "O pagamento não foi aprovado. Confira o cartão ou use outro.",
-    "signedIn": "Conectado como {email}",
     "securePage": "O pagamento é feito na página segura do Stripe, que abre em seguida."
   },
   "pt-pt": {
@@ -103,7 +102,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "Não foi possível enviar o código agora. Aguarde um minuto e tente novamente.",
     "errOrder": "Não foi possível criar a encomenda. Verifique os dados e tente novamente.",
     "errPay": "O pagamento não foi aprovado. Verifique o cartão ou use outro.",
-    "signedIn": "Sessão iniciada como {email}",
     "securePage": "O pagamento é feito na página segura do Stripe, que abre a seguir."
   },
   "en": {
@@ -152,7 +150,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "We could not send the code right now. Wait a minute and try again.",
     "errOrder": "We could not create your order. Check your details and try again.",
     "errPay": "The payment was not approved. Check the card or use another one.",
-    "signedIn": "Signed in as {email}",
     "securePage": "You pay on Stripe’s secure page, which opens next."
   },
   "en-gb": {
@@ -201,7 +198,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "We could not send the code right now. Wait a minute and try again.",
     "errOrder": "We could not create your order. Check your details and try again.",
     "errPay": "The payment was not approved. Check the card or use another one.",
-    "signedIn": "Signed in as {email}",
     "securePage": "You pay on Stripe’s secure page, which opens next."
   },
   "es": {
@@ -250,7 +246,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "No se pudo enviar el código ahora. Espera un minuto e inténtalo de nuevo.",
     "errOrder": "No se pudo crear el pedido. Revisa los datos e inténtalo de nuevo.",
     "errPay": "El pago no fue aprobado. Revisa la tarjeta o usa otra.",
-    "signedIn": "Sesión iniciada como {email}",
     "securePage": "El pago se realiza en la página segura de Stripe, que se abre a continuación."
   },
   "fr": {
@@ -299,7 +294,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "Impossible d'envoyer le code pour le moment. Patientez une minute et réessayez.",
     "errOrder": "Impossible de créer la commande. Vérifiez les informations et réessayez.",
     "errPay": "Le paiement n'a pas été approuvé. Vérifiez la carte ou utilisez-en une autre.",
-    "signedIn": "Connecté en tant que {email}",
     "securePage": "Le paiement se fait sur la page sécurisée de Stripe, qui s'ouvre ensuite."
   },
   "de": {
@@ -348,7 +342,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "Der Code konnte gerade nicht gesendet werden. Warten Sie eine Minute und versuchen Sie es erneut.",
     "errOrder": "Die Bestellung konnte nicht angelegt werden. Prüfen Sie die Angaben und versuchen Sie es erneut.",
     "errPay": "Die Zahlung wurde nicht genehmigt. Prüfen Sie die Karte oder verwenden Sie eine andere.",
-    "signedIn": "Angemeldet als {email}",
     "securePage": "Sie zahlen auf der sicheren Seite von Stripe, die sich anschließend öffnet."
   },
   "it": {
@@ -397,7 +390,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "Non è stato possibile inviare il codice. Attendi un minuto e riprova.",
     "errOrder": "Non è stato possibile creare l'ordine. Controlla i dati e riprova.",
     "errPay": "Il pagamento non è stato approvato. Controlla la carta o usane un'altra.",
-    "signedIn": "Accesso effettuato come {email}",
     "securePage": "Il pagamento avviene sulla pagina sicura di Stripe, che si apre subito dopo."
   },
   "zh": {
@@ -446,7 +438,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "暂时无法发送验证码。请等待一分钟后重试。",
     "errOrder": "无法创建订单。请检查信息后重试。",
     "errPay": "付款未获批准。请检查银行卡或更换一张。",
-    "signedIn": "已登录：{email}",
     "securePage": "付款在随后打开的 Stripe 安全页面完成。"
   },
   "ja": {
@@ -495,7 +486,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "現在コードを送信できません。1分ほど待ってからもう一度お試しください。",
     "errOrder": "注文を作成できませんでした。入力内容を確認してもう一度お試しください。",
     "errPay": "お支払いが承認されませんでした。カードを確認するか、別のカードをご利用ください。",
-    "signedIn": "{email} でログイン中",
     "securePage": "お支払いは、次に開く Stripe の安全なページで行います。"
   },
   "ko": {
@@ -544,7 +534,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "지금은 코드를 보낼 수 없습니다. 1분 후 다시 시도해 주세요.",
     "errOrder": "주문을 만들 수 없습니다. 정보를 확인하고 다시 시도해 주세요.",
     "errPay": "결제가 승인되지 않았습니다. 카드를 확인하거나 다른 카드를 사용해 주세요.",
-    "signedIn": "{email}(으)로 로그인됨",
     "securePage": "결제는 다음에 열리는 Stripe 보안 페이지에서 진행됩니다."
   },
   "sv": {
@@ -593,7 +582,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "Koden kunde inte skickas just nu. Vänta en minut och försök igen.",
     "errOrder": "Beställningen kunde inte skapas. Kontrollera uppgifterna och försök igen.",
     "errPay": "Betalningen godkändes inte. Kontrollera kortet eller använd ett annat.",
-    "signedIn": "Inloggad som {email}",
     "securePage": "Betalningen sker på Stripes säkra sida, som öppnas härnäst."
   },
   "fi": {
@@ -642,7 +630,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "Koodia ei voitu lähettää juuri nyt. Odota hetki ja yritä uudelleen.",
     "errOrder": "Tilausta ei voitu luoda. Tarkista tiedot ja yritä uudelleen.",
     "errPay": "Maksua ei hyväksytty. Tarkista kortti tai käytä toista korttia.",
-    "signedIn": "Kirjautunut: {email}",
     "securePage": "Maksu tehdään Stripen suojatulla sivulla, joka avautuu seuraavaksi."
   },
   "ru": {
@@ -691,7 +678,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "Сейчас не удалось отправить код. Подождите минуту и попробуйте ещё раз.",
     "errOrder": "Не удалось создать заказ. Проверьте данные и попробуйте ещё раз.",
     "errPay": "Платёж не одобрен. Проверьте карту или используйте другую.",
-    "signedIn": "Вы вошли как {email}",
     "securePage": "Оплата проходит на защищённой странице Stripe, которая откроется следующей."
   },
   "ro": {
@@ -740,7 +726,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "Codul nu a putut fi trimis acum. Așteaptă un minut și încearcă din nou.",
     "errOrder": "Comanda nu a putut fi creată. Verifică datele și încearcă din nou.",
     "errPay": "Plata nu a fost aprobată. Verifică cardul sau folosește altul.",
-    "signedIn": "Conectat ca {email}",
     "securePage": "Plata se face pe pagina securizată Stripe, care se deschide imediat."
   },
   "he": {
@@ -789,7 +774,6 @@ export const ORDER_COPY: Record<string, OrderCopy> = {
     "errSend": "לא ניתן לשלוח את הקוד כרגע. המתינו דקה ונסו שוב.",
     "errOrder": "לא ניתן ליצור את ההזמנה. בדקו את הפרטים ונסו שוב.",
     "errPay": "התשלום לא אושר. בדקו את הכרטיס או השתמשו באחר.",
-    "signedIn": "מחוברים בתור {email}",
     "securePage": "התשלום מתבצע בדף המאובטח של Stripe, שייפתח מיד."
   }
 };
